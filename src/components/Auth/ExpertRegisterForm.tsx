@@ -50,12 +50,11 @@ function ExpertRegisterForm() {
       email: data.user.email,
       fullName: data.user.fullName,
       phone: data.user.phone,
-
       category: data.category,
       bio: data.bio,
       skills: data.skills,
       yearsOfExperience: data.yearsOfExperience,
-      portfolioUrl: data.portfolioUrl,
+      portfolioUrl: data.portfolioUrl || "", // nếu null thì gửi chuỗi rỗng
     };
 
     expertRegister.mutate(request);
@@ -71,12 +70,13 @@ function ExpertRegisterForm() {
         password: "",
         phone: "",
         email: "",
+        avatarUrl: null,
       },
       category: "",
       bio: "",
       skills: "",
       yearsOfExperience: 0,
-      portfolioUrl: "",
+      portfolioUrl: null,
     },
   });
 
@@ -245,6 +245,9 @@ function ExpertRegisterForm() {
             <Input
               {...field}
               type="number"
+              value={field.value ?? 0} // nếu null or undefined thì hiển thị 0
+              // || falsy => false, 0, "", null, undefined, NaN
+
               className={inputClass}
               placeholder="0"
             />
@@ -263,6 +266,7 @@ function ExpertRegisterForm() {
             </Label>
             <Input
               {...field}
+              value={field.value || ""} // đảm bảo luôn là chuỗi
               className={inputClass}
               placeholder="https://portfolio.com"
             />

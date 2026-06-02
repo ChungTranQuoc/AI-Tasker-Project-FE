@@ -40,7 +40,7 @@ function FormField() {
           Back to choose role
         </button>
 
-        <div className="flex-1 overflow-y-auto pr-2">
+        <div className="flex-1 overflow-y-auto pr-2 mt-7">
           <div className="mb-3 flex flex-col items-center">
             <label className="cursor-pointer">
               <input
@@ -57,7 +57,7 @@ function FormField() {
                 }}
               />
 
-              <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-gray-300 bg-gray-50 text-xs text-gray-500 hover:border-black hover:text-black">
+              <div className="flex h-30 w-30 items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-gray-300 bg-gray-50 text-xs text-gray-500 hover:border-black hover:text-black">
                 {avatarPreview ? (
                   <img
                     src={avatarPreview}
@@ -89,7 +89,13 @@ function FormField() {
             Register as {role}
           </p>
 
-          <div>{role === "CLIENT" ? <ClientRegisterForm /> : <ExpertRegisterForm />}</div>
+          <div>
+            {role === "CLIENT" ? (
+              <ClientRegisterForm />
+            ) : (
+              <ExpertRegisterForm />
+            )}
+          </div>
         </div>
       </div>
     </section>

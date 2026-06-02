@@ -1,8 +1,7 @@
 import { errorForms } from "@/components/error/errorForm";
 import z from "zod";
 
-export const  userSchema = z.object({
- 
+export const userSchema = z.object({
   username: z
     .string()
     .min(5, errorForms.MIN("username", 5))
@@ -14,5 +13,5 @@ export const  userSchema = z.object({
     .min(5, errorForms.MIN("username", 5))
     .max(50, errorForms.MAX("username", 50)),
   phone: z.string().regex(/^\d{10}$/, errorForms.INVALID("phone")),
-  avatarUrl: z.string().nullable().optional(), // có thẻ null
+  avatarUrl: z.string().nullable(), // có thẻ null
 });

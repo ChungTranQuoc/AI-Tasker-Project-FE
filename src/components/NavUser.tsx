@@ -11,41 +11,88 @@ import {
 import { ROUTES } from "@/models/routePath";
 import { clearProfile } from "@/redux/features/profileUserSlice";
 import { logout } from "@/redux/features/userSlice";
+import type { ChangeEvent } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
-export function AvatarDropdown() {
+type AvatarDropdownProps = {
+  avatarUrl: string;
+  onAvatarChange: (e: ChangeEvent<HTMLInputElement>) => void;
+};
 
+export function AvatarDropdown({
+  avatarUrl,
+  onAvatarChange,
+}: AvatarDropdownProps) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const handleLogout = () => {
     dispatch(logout());
     dispatch(clearProfile());
-    localStorage.removeItem("accessToken")
+    localStorage.removeItem("accessToken");
     navigate(ROUTES.HOME_PAGE);
-  }
+  };
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="rounded-full">
           <Avatar className="h-10 w-10">
-            <AvatarImage src="https://github.com/shadcn.png" alt="shadcn" />
+            <AvatarImage src={avatarUrl} alt="avatar" />
+
+            {/* <img
+              src={avatarUrl}
+              alt="avatar"
+              className="h-10 w-10 rounded-full"
+            /> */}
             <AvatarFallback>CN</AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-32">
+
+      <DropdownMenuContent className="w-40">
         <DropdownMenuGroup>
           <DropdownMenuItem>Profile</DropdownMenuItem>
-          <DropdownMenuItem>Billing</DropdownMenuItem>
+
+          <DropdownMenuItem onSelect={(e) => e.preventDefault()} asChild>
+            <label className="flex w-full cursor-pointer items-center rounded-sm px-2 py-1.5 text-sm">
+              Change avatar
+              <input
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={onAvatarChange}
+              />
+            </label>
+          </DropdownMenuItem>
+
+          {/* <DropdownMenuItem asChild>
+            <label className="flex w-full cursor-pointer items-center rounded-sm px-2 py-1.5 text-sm">
+              Change avatar
+              <input
+                type="file" //kiểu file
+                accept="image/*" // mở máy để chọn ảnh
+                className="hidden"
+                onChange={onAvatarChange} // chọn ảnh xong onChange
+                //khi người dùng ấn nút 
+                //input bên con xảy ra onChange
+                //onAvaterChange chính là HandleAvatarChange đã được truyền từ cha xuống con ròi,
+                // như vậy khi ấn nút của th con thì th cha chạy
+
+              />
+            </label>
+          </DropdownMenuItem> */}
+
           <DropdownMenuItem>Settings</DropdownMenuItem>
         </DropdownMenuGroup>
+
         <DropdownMenuSeparator />
+
         <DropdownMenuGroup>
-          <DropdownMenuItem variant="destructive"
-         onClick={handleLogout}
-          >Log out</DropdownMenuItem>
+          <DropdownMenuItem variant="destructive" onClick={handleLogout}>
+            Log out
+          </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>

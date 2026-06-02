@@ -238,7 +238,8 @@ function ClientRegisterForm() {
         name="address"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div className="col-span-2">
+          // chiếm 2 cột
+          <div className="col-span-2"> 
             <Label className="mb-1 block text-xs font-semibold">Address</Label>
             <Input
               {...field}
@@ -260,7 +261,7 @@ function ClientRegisterForm() {
             </Label>
             <Textarea
               {...field}
-              className="min-h-16 w-full resize-none rounded-xl border px-4 py-2 outline-none focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0"
+              className="min-h-16 w-full resize-none rounded-xl border px-4 py-15 outline-none focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0"
               placeholder="Describe your company..."
             />
             <p className={errorClass}>{fieldState.error?.message}</p>
@@ -269,7 +270,7 @@ function ClientRegisterForm() {
       />
       <Button
         type="submit"
-        className="col-span-2 mt-3 h-10 rounded-xl bg-gray-200 text-gray-900 hover:bg-gray-300"
+        className="col-span-2 mt-3 h-10 rounded-xl bg-gray-200 text-gray-700 hover:bg-gray-300"
       >
         Register
       </Button>
