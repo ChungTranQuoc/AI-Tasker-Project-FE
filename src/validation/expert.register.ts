@@ -24,7 +24,7 @@ export const expertRegisterValidation = z.object({
     .number()
     .min(0, "years of experience must be at least 0"),
 
-  portfolioUrl: z.string().nullable().or(z.literal("")),
+  portfolioUrl: z.string().url().nullable().optional().or(z.literal("")),
 });
 
 export type ExpertRegisterFormValues = z.input<

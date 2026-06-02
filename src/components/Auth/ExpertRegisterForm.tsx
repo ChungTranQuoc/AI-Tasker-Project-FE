@@ -50,11 +50,13 @@ function ExpertRegisterForm() {
       email: data.user.email,
       fullName: data.user.fullName,
       phone: data.user.phone,
+      avatarUrl: data.user.avatarUrl ?? null,
+
       category: data.category,
       bio: data.bio,
       skills: data.skills,
       yearsOfExperience: data.yearsOfExperience,
-      portfolioUrl: data.portfolioUrl || "", // nếu null thì gửi chuỗi rỗng
+      portfolioUrl: data.portfolioUrl || "",
     };
 
     expertRegister.mutate(request);

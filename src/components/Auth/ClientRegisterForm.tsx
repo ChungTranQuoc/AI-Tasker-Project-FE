@@ -52,6 +52,7 @@ function ClientRegisterForm() {
       email: data.user.email,
       fullName: data.user.fullName,
       phone: data.user.phone,
+      avatarUrl: data.user.avatarUrl ?? null,
 
       companyName: data.companyName,
       businessField: data.businessField,
@@ -73,6 +74,7 @@ function ClientRegisterForm() {
         password: "",
         phone: "",
         email: "",
+        avatarUrl: null,
       },
       companyName: "",
       contactName: "",
