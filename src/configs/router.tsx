@@ -1,4 +1,4 @@
-import FormField from "@/components/auth/FormField";
+import FormField from "@/components/Auth/FormField";
 import AuthLayout from "@/layouts/AuthLayout";
 import MainLayout from "@/layouts/MainLayout";
 import UserLayout from "@/layouts/UserLayout";

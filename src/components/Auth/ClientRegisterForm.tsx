@@ -21,7 +21,12 @@ import { useNavigate } from "react-router-dom";
 import type { ClientRegisterRequest } from "@/types/client.type";
 import { ROUTES } from "@/models/routePath";
 
-function ClientRegisterForm() {
+// Nhận avatarUrl từ FormField (đã upload Supabase xong)
+type ClientRegisterFormProps = {
+  avatarUrl?: string | null;
+};
+
+function ClientRegisterForm({ avatarUrl }: ClientRegisterFormProps) {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
@@ -45,6 +50,7 @@ function ClientRegisterForm() {
   const onSubmit = (data: ClientRegisterFormValues) => {
     console.log("chay di");
     console.log("submit", data);
+    console.log("[ClientRegister] avatarUrl từ Supabase:", avatarUrl);
 
     const request: ClientRegisterRequest = {
       username: data.user.username,
@@ -52,7 +58,7 @@ function ClientRegisterForm() {
       email: data.user.email,
       fullName: data.user.fullName,
       phone: data.user.phone,
-      avatarUrl: data.user.avatarUrl ?? null,
+      avatarUrl: avatarUrl ?? null, // lấy từ prop (FormField đã upload Supabase)
 
       companyName: data.companyName,
       businessField: data.businessField,

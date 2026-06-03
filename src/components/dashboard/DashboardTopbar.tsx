@@ -5,7 +5,7 @@ import type { User } from "@/models/user";
 import { AvatarDropdown } from "../NavUser";
 import { useNavigate } from "react-router-dom";
 import { uploadAvatar } from "@/services/uploadAvatar";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 function DashboardTopbar() {
 
@@ -34,7 +34,7 @@ function DashboardTopbar() {
            //Cập nhật state avatarUrl.
            //đưa file về supabase storage và trả về lại đúng đường dẫn
 
-           
+
 
            console.log("Uploaded avatar URL:", url);
            setAvatarUrl(url); // truyền lại url set re-render lại
