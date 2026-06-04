@@ -13,8 +13,13 @@ import {
 } from "@/validation/client.profile";
 
 import { uploadAvatar } from "@/services/uploadAvatar";
+import { useSelector } from "react-redux";
+import type { User } from "@supabase/supabase-js";
 
 function ClientProfileForm() {
+
+  const user = useSelector((state : {user : User}) => state.user)
+
   const form = useForm<ClientProfileFormValues>({
     resolver: zodResolver(clientProfileValidation),
     mode: "onBlur",

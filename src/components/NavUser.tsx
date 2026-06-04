@@ -34,6 +34,11 @@ export function AvatarDropdown({
     navigate(ROUTES.HOME_PAGE);
   };
 
+  const handleNavigateProfile = () => {
+
+    navigate(`${ROUTES.CLIENT_PAGE}/${ROUTES.PROFILE_PAGE}`);
+  }
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -53,8 +58,10 @@ export function AvatarDropdown({
 
       <DropdownMenuContent className="w-40">
         <DropdownMenuGroup>
-          <DropdownMenuItem>Profile</DropdownMenuItem>
-
+          <DropdownMenuItem onClick={handleNavigateProfile}>                                            
+            Profile
+          </DropdownMenuItem>
+          {/* 
           <DropdownMenuItem onSelect={(e) => e.preventDefault()} asChild>
             <label className="flex w-full cursor-pointer items-center rounded-sm px-2 py-1.5 text-sm">
               Change avatar
@@ -65,7 +72,7 @@ export function AvatarDropdown({
                 onChange={onAvatarChange}
               />
             </label>
-          </DropdownMenuItem>
+          </DropdownMenuItem> */}
 
           {/* <DropdownMenuItem asChild>
             <label className="flex w-full cursor-pointer items-center rounded-sm px-2 py-1.5 text-sm">
