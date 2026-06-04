@@ -20,14 +20,15 @@ import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import type { ClientRegisterRequest } from "@/types/client.type";
 import { ROUTES } from "@/models/routePath";
+import { isAxiosError } from "axios";
 
-// Nhận avatarUrl từ FormField (đã upload Supabase xong)
 type ClientRegisterFormProps = {
-  avatarUrl?: string | null;
+  getAvatarUrl?: () => Promise<string | null>;
 };
 
-function ClientRegisterForm({ avatarUrl }: ClientRegisterFormProps) {
+function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
   const [showPassword, setShowPassword] = useState(false);
+  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const navigate = useNavigate();
 
   const clientRegister = useMutation<
@@ -41,33 +42,41 @@ function ClientRegisterForm({ avatarUrl }: ClientRegisterFormProps) {
       toast.success("Login Success");
       navigate(ROUTES.HOME_PAGE);
     },
-    onError: (error: any) => {
-      console.log(error.response.data.message);
-      toast.error(error.response.data.message || "Login failed");
+    onError: (error) => {
+      const message = isAxiosError<{ message?: string }>(error)
+        ? error.response?.data?.message
+        : undefined;
+
+      toast.error(message || "Login failed");
     },
   });
 
-  const onSubmit = (data: ClientRegisterFormValues) => {
-    console.log("chay di");
-    console.log("submit", data);
-    console.log("[ClientRegister] avatarUrl từ Supabase:", avatarUrl);
+  const onSubmit = async (data: ClientRegisterFormValues) => {
+    try {
+      setIsUploadingAvatar(true);
+      const avatarUrl = getAvatarUrl ? await getAvatarUrl() : null;
 
-    const request: ClientRegisterRequest = {
-      username: data.user.username,
-      password: data.user.password,
-      email: data.user.email,
-      fullName: data.user.fullName,
-      phone: data.user.phone,
-      avatarUrl: avatarUrl ?? null, // lấy từ prop (FormField đã upload Supabase)
+      const request: ClientRegisterRequest = {
+        username: data.user.username,
+        password: data.user.password,
+        email: data.user.email,
+        fullName: data.user.fullName,
+        phone: data.user.phone,
+        avatarUrl,
 
-      companyName: data.companyName,
-      businessField: data.businessField,
-      address: data.address,
-      contactName: data.contactName,
-      description: data.description,
-    };
+        companyName: data.companyName,
+        businessField: data.businessField,
+        address: data.address,
+        contactName: data.contactName,
+        description: data.description,
+      };
 
-    clientRegister.mutate(request);
+      clientRegister.mutate(request);
+    } catch {
+      toast.error("Failed to upload avatar. Please try again.");
+    } finally {
+      setIsUploadingAvatar(false);
+    }
   };
 
   const formRegister = useForm<ClientRegisterFormValues>({
@@ -278,9 +287,12 @@ function ClientRegisterForm({ avatarUrl }: ClientRegisterFormProps) {
       />
       <Button
         type="submit"
+        disabled={isUploadingAvatar || clientRegister.isPending}
         className="col-span-2 mt-3 h-10 rounded-xl bg-gray-200 text-gray-700 hover:bg-gray-300"
       >
-        Register
+        {isUploadingAvatar || clientRegister.isPending
+          ? "Registering..."
+          : "Register"}
       </Button>
     </form>
   );

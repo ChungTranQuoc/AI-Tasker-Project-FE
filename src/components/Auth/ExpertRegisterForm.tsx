@@ -21,14 +21,15 @@ import type { ExpertRegisterRequest } from "@/types/expert.type";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "@/models/routePath";
+import { isAxiosError } from "axios";
 
-// Nhận avatarUrl từ FormField (đã upload Supabase xong)
 type ExpertRegisterFormProps = {
-  avatarUrl?: string | null;
+  getAvatarUrl?: () => Promise<string | null>;
 };
 
-function ExpertRegisterForm({ avatarUrl }: ExpertRegisterFormProps) {
+function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
   const [showPassword, setShowPassword] = useState(false);
+  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const navigate = useNavigate();
 
   const expertRegister = useMutation<
@@ -42,31 +43,41 @@ function ExpertRegisterForm({ avatarUrl }: ExpertRegisterFormProps) {
       toast.success("Register Success");
       navigate(ROUTES.HOME_PAGE);
     },
-    onError: (error: any) => {
-      console.log(error.response?.data?.message);
-      toast.error(error.response?.data?.message || "Register failed");
+    onError: (error) => {
+      const message = isAxiosError<{ message?: string }>(error)
+        ? error.response?.data?.message
+        : undefined;
+
+      toast.error(message || "Register failed");
     },
   });
 
-  const onSubmit = (data: ExpertRegisterFormValues) => {
-    console.log("[ExpertRegister] avatarUrl từ Supabase:", avatarUrl);
+  const onSubmit = async (data: ExpertRegisterFormValues) => {
+    try {
+      setIsUploadingAvatar(true);
+      const avatarUrl = getAvatarUrl ? await getAvatarUrl() : null;
 
-    const request: ExpertRegisterRequest = {
-      username: data.user.username,
-      password: data.user.password,
-      email: data.user.email,
-      fullName: data.user.fullName,
-      phone: data.user.phone,
-      avatarUrl: avatarUrl ?? null, // lấy từ prop (FormField đã upload Supabase)
+      const request: ExpertRegisterRequest = {
+        username: data.user.username,
+        password: data.user.password,
+        email: data.user.email,
+        fullName: data.user.fullName,
+        phone: data.user.phone,
+        avatarUrl,
 
-      category: data.category,
-      bio: data.bio,
-      skills: data.skills,
-      yearsOfExperience: data.yearsOfExperience,
-      portfolioUrl: data.portfolioUrl || "",
-    };
+        category: data.category,
+        bio: data.bio,
+        skills: data.skills,
+        yearsOfExperience: data.yearsOfExperience,
+        portfolioUrl: data.portfolioUrl || "",
+      };
 
-    expertRegister.mutate(request);
+      expertRegister.mutate(request);
+    } catch {
+      toast.error("Failed to upload avatar. Please try again.");
+    } finally {
+      setIsUploadingAvatar(false);
+    }
   };
 
   const formRegister = useForm<ExpertRegisterFormValues>({
@@ -286,9 +297,12 @@ function ExpertRegisterForm({ avatarUrl }: ExpertRegisterFormProps) {
 
       <Button
         type="submit"
+        disabled={isUploadingAvatar || expertRegister.isPending}
         className="col-span-2 mt-3 h-10 rounded-xl bg-gray-200 text-gray-900 hover:bg-gray-300"
       >
-        Register
+        {isUploadingAvatar || expertRegister.isPending
+          ? "Registering..."
+          : "Register"}
       </Button>
     </form>
   );

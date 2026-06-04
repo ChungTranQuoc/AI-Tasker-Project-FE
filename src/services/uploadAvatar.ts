@@ -9,7 +9,7 @@ export async function uploadAvatar(file: File) {
 
   const { error } = await supabase.storage
     .from(BUCKET_NAME)
-    .upload(fileName, file);
+    .upload(fileName, file); // lấy publicUrl ra
 
   if (error) throw error;
 

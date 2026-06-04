@@ -1,7 +1,6 @@
 
 import { AppSidebar } from '@/components/SideBar';
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
-import React from 'react'
 import { Outlet } from 'react-router-dom'
 
 function UserLayout() {

@@ -1,13 +1,14 @@
 import * as z from "zod";
+import { userSchema } from "./auth";
+
+//omit lấy schema cũ nhưng bỏ bớt field đi
+const clientProfileUserSchema = userSchema.omit({
+  password: true,
+});
 
 export const clientProfileValidation = z.object({
-  avatarUrl: z.string().nullable().optional(),
-
-  fullName: z.string().min(2, "Full name must be at least 2 characters"),
-  username: z.string().min(3, "Username must be at least 3 characters"),
-  phone: z.string().min(9, "Phone must be at least 9 characters"),
-  email: z.string().email("Invalid email"),
-
+  user: clientProfileUserSchema,
+  clientProfileId: z.number(),
   companyName: z.string().min(2, "Company name must be at least 2 characters"),
   contactName: z.string().min(2, "Contact name must be at least 2 characters"),
   businessField: z.string().min(2, "Business field is required"),

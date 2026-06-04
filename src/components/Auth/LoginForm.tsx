@@ -15,48 +15,33 @@ import { toast } from "react-toastify";
 
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
+import { isAxiosError } from "axios";
 
 function LoginForm() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
 
-  const [rememberMe, setRememberMe] = useState<boolean>(() => {
-    return localStorage.getItem("rememberMe") === "true";
-  });
-
-  const rememberedUsername = localStorage.getItem("rememberedUsername") || "";
-  const rememberedPassword = localStorage.getItem("rememberedPassword") || "";
-
   const loginMutation = useMutation<User, Error, LoginRequest>({
     mutationFn: authLogin,
 
-    onSuccess: (data, variables) => {
-      const { accessToken, ...user } = data;
-
-      localStorage.setItem("accessToken", accessToken);
-      dispatch(login(user));
-
-      if (rememberMe) {
-        localStorage.setItem("rememberMe", "true");
-        localStorage.setItem("rememberedUsername", variables.username);
-        localStorage.setItem("rememberedPassword", variables.password);
-      } else {
-        localStorage.removeItem("rememberMe");
-        localStorage.removeItem("rememberedUsername");
-        localStorage.removeItem("rememberedPassword");
-      }
-
+    onSuccess: (data) => {
+      localStorage.setItem("accessToken", data.accessToken);
+      dispatch(login(data));
       toast.success("Login Success");
-      if(user.role === "CLIENT"){
-           navigate(`${ROUTES.CLIENT_PAGE}/${ROUTES.DASHBOARD_PAGE}`);
-      }else{
+      if (data.role === "CLIENT") {
+        navigate(`${ROUTES.CLIENT_PAGE}/${ROUTES.DASHBOARD_PAGE}`);
+      } else {
         navigate(`${ROUTES.EXPERT_PAGE}/${ROUTES.DASHBOARD_PAGE}`);
       }
     },
 
-    onError: (error: any) => {
-      toast.error(error.response?.data?.message || "Login Failed");
+    onError: (error) => {
+      const message = isAxiosError<{ message?: string }>(error)
+        ? error.response?.data?.message
+        : undefined;
+
+      toast.error(message || "Login Failed");
     },
   });
 
@@ -121,7 +106,6 @@ function LoginForm() {
           <Input
             name="username"
             type="text"
-            defaultValue={rememberedUsername}
             placeholder="lmquang622005@gmail.com"
             className="h-10 w-full rounded-none border-0 border-b border-[#555555] bg-transparent px-0 pb-1 text-[17px] text-[#333333] shadow-none placeholder:text-[#555555] focus-visible:ring-0 focus-visible:ring-offset-0"
           />
@@ -136,7 +120,6 @@ function LoginForm() {
             <Input
               name="password"
               type={showPassword ? "text" : "password"}
-              defaultValue={rememberedPassword}
               placeholder="Enter your password"
               className="h-10 w-full rounded-none border-0 border-b border-[#555555] bg-transparent px-0 pb-1 pr-10 text-[17px] text-[#333333] shadow-none placeholder:text-[#555555] focus-visible:ring-0 focus-visible:ring-offset-0"
             />
@@ -158,8 +141,7 @@ function LoginForm() {
           <label className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap text-[#555555]">
             <input
               type="checkbox"
-              checked={rememberMe}
-              onChange={(e) => setRememberMe(e.target.checked)}
+              // onChange={(e) => setRememberMe(e.target.checked)}
               className="h-3.5 w-3.5 accent-black"
             />
             Remember me

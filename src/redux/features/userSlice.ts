@@ -1,6 +1,7 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { User } from "@/models/user";
 
-const initialState = null;
+const initialState = null as User | null;
 
 //slice
 export const userSlice = createSlice({
@@ -8,7 +9,7 @@ export const userSlice = createSlice({
     name: "user",
     initialState,
     reducers: {
-        login: (_,action) => action.payload,
+        login: (_, action: PayloadAction<User>) => action.payload,
         logout: () => null,
     }
 });

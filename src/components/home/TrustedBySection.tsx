@@ -1,5 +1,3 @@
-import React from 'react'
-
 function TrustedBySection() {
   return (
     <section className="border-t border-b border-zinc-150/70 bg-zinc-50/50 py-8 w-full">

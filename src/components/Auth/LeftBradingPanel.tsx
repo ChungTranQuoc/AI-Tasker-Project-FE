@@ -1,4 +1,3 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "@/models/routePath";
 import { ArrowLeftIcon } from "lucide-react";

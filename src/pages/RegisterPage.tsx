@@ -1,4 +1,4 @@
-import ButtonChoose from "@/components/auth/ButtonChoose";
+import ButtonChoose from "@/components/Auth/ButtonChoose";
 
 function RegisterPage() {
   return (

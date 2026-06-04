@@ -1,64 +1,98 @@
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Save } from "lucide-react";
-
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { useState } from "react";
 
 import {
   clientProfileValidation,
   type ClientProfileFormValues,
 } from "@/validation/client.profile";
 
-import { uploadAvatar } from "@/services/uploadAvatar";
 import { useSelector } from "react-redux";
-import type { User } from "@supabase/supabase-js";
+import type { RootState } from "@/redux/store";
+import { uploadAvatar } from "@/services/uploadAvatar";
+import { useAvatarPreview } from "@/hooks/useAvatarPreview";
+import { toast } from "react-toastify";
+
+
 
 function ClientProfileForm() {
+  //useSelector dùng để lấy dữ liệu trong redux
+  //(state : {user : User}) => Ở đây bạn đang tự bịa kiểu dữ liệu cho state.
 
-  const user = useSelector((state : {user : User}) => state.user)
+  // state = {
+  //   user: User,
+  // };
+
+  // => và trong redux có user:userSlice nên có thể lấy được
+
+  //RootState là kiểu dữ liệu gốc của redux nên có thể hiểu và lấy được hết Feature trong reduce
+  //   reducer: {
+  //   user: userReducer,
+  //   post: postReducer,
+  // },
+
+  const user = useSelector((state: RootState) => state.user);
+  const clientProfile = user?.clientProfile;
+  const initialAvatarUrl = user?.avatarUrl ?? null;
+  const { avatarFile, selectAvatar } = useAvatarPreview(initialAvatarUrl);
+  //useAvatarPreview(initialAvatarUrl) là custom hook
+  // bên trong useAvatarPreview có useState nên khi
+  //ClientProfileForm gọi useAvatarPreview  thì data trong useState của bên custom hook cũng có bên ClientProfileForm
+
+  const [isSaving, setIsSaving] = useState(false);
 
   const form = useForm<ClientProfileFormValues>({
     resolver: zodResolver(clientProfileValidation),
     mode: "onBlur",
     defaultValues: {
-      avatarUrl: null,
-
-      fullName: "Le Minh Quang",
-      username: "quanglm",
-      phone: "0947750802",
-      email: "client@gmail.com",
-
-      companyName: "AITasker Company",
-      contactName: "Mr. Quang",
-      businessField: "Technology, Education",
-      address: "Ho Chi Minh City",
-      description: "Describe your company...",
+      user: {
+        //? optional changing
+        username: user?.username ?? "",
+        email: user?.email ?? "",
+        fullName: user?.fullName ?? "",
+        phone: user?.phone ?? "",
+        avatarUrl: initialAvatarUrl,
+      },
+      clientProfileId: clientProfile?.clientProfileId ?? 0,
+      companyName: clientProfile?.companyName ?? "",
+      contactName: clientProfile?.contactName ?? "",
+      businessField: clientProfile?.bussinessField ?? "",
+      address: clientProfile?.address ?? "",
+      description: clientProfile?.description ?? "",
     },
   });
 
   const onSubmit = async (data: ClientProfileFormValues) => {
-    let finalAvatarUrl = data.avatarUrl;
+    try {
+      setIsSaving(true);
 
-    if (data.avatarUrl?.startsWith("blob:")) {
-      const response = await fetch(data.avatarUrl);
-      const blob = await response.blob();
+      const uploadedAvatarUrl = avatarFile
+        ? await uploadAvatar(avatarFile)
+        : data.user.avatarUrl; //Thì giữ avatar cũ.
 
-      const file = new File([blob], "avatar.png", {
-        type: blob.type,
-      });
+      const payload = {
+        ...data,
+        user: {
+          ...data.user,
+          avatarUrl: uploadedAvatarUrl, //Nghĩa là thay blob: tạm bằng URL thật từ Supabase.
+        },
+      };
 
-      finalAvatarUrl = await uploadAvatar(file);
+      form.setValue("user.avatarUrl", uploadedAvatarUrl ?? null);
+      console.log("Client profile update:", payload);
+    } catch {
+      toast.error("Failed to upload avatar. Please try again.");
+    } finally {
+      setIsSaving(false);
     }
-
-    console.log("Client profile update:", {
-      ...data,
-      avatarUrl: finalAvatarUrl,
-    });
   };
 
+  //=========== css khi nhấn vào ô input
   const inputClass =
     "h-10 w-full rounded-xl border bg-white px-4 outline-none focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0";
 
@@ -69,7 +103,7 @@ function ClientProfileForm() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 rounded-[32px] bg-gray-100 p-6 lg:grid-cols-[380px_1fr]">
         <div className="space-y-6">
           <Controller
-            name="avatarUrl"
+            name="user.avatarUrl"
             control={form.control}
             render={({ field }) => (
               <div className="rounded-[26px] bg-white p-6 shadow-sm">
@@ -101,13 +135,16 @@ function ClientProfileForm() {
                         type="file"
                         accept="image/*"
                         className="hidden"
+                        // khi bấm thay đổi onChange chạy
                         onChange={(e) => {
                           const file = e.target.files?.[0];
 
                           if (!file) return;
 
-                          const previewUrl = URL.createObjectURL(file);
-                          field.onChange(previewUrl);
+                          //tạo 1 đường dẫn tạm trong browser cho file ảnh vừa chọn
+                          const previewUrl = selectAvatar(file); // gọi selectAvatar(file)
+                          field.onChange(previewUrl); //Cập nhật giá trị form user.avatarUrl = previewUrl
+                          e.target.value = "";
                         }}
                       />
                     </Label>
@@ -131,7 +168,7 @@ function ClientProfileForm() {
 
             <div className="space-y-4">
               <Controller
-                name="fullName"
+                name="user.fullName"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <div>
@@ -145,7 +182,7 @@ function ClientProfileForm() {
               />
 
               <Controller
-                name="username"
+                name="user.username"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <div>
@@ -159,7 +196,7 @@ function ClientProfileForm() {
               />
 
               <Controller
-                name="phone"
+                name="user.phone"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <div>
@@ -173,7 +210,7 @@ function ClientProfileForm() {
               />
 
               <Controller
-                name="email"
+                name="user.email"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <div>
@@ -275,10 +312,11 @@ function ClientProfileForm() {
           <div className="mt-auto flex justify-end pt-10">
             <Button
               type="submit"
+              disabled={isSaving}
               className="h-10 rounded-xl bg-[#0f4a3a] px-6 text-white hover:bg-[#0c3c30]"
             >
               <Save size={18} className="mr-2" />
-              Save changes
+              {isSaving ? "Saving..." : "Save changes"}
             </Button>
           </div>
         </div>
@@ -288,3 +326,25 @@ function ClientProfileForm() {
 }
 
 export default ClientProfileForm;
+
+
+// 1. User chọn file
+// 2. input onChange chạy
+// 3. selectAvatar(file) chạy
+// 4. Trong selectAvatar:
+//    - setAvatarFile(file)
+//    - setAvatarPreviewUrl(nextPreviewUrl)
+//    - return nextPreviewUrl
+// 5. field.onChange(previewUrl) chạy
+//    - react-hook-form cập nhật user.avatarUrl
+// 6. Event handler kết thúc
+// 7. React batch/gom các update lại
+// 8. ClientProfileForm và Controller re-render
+
+// State nằm trong hook file
+// Nhưng state thuộc về component gọi hook
+
+//========sau khi re-render-----
+// avatarFile = file thật mới chọn
+// selectAvatar = function để chọn ảnh lần sau\
+// khi submit vì avatarFile đã có data mới nên sẽ gọi superbase 
