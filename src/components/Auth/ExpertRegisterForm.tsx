@@ -265,9 +265,12 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
             <Input
               {...field}
               type="number"
-              value={field.value ?? 0} // nếu null or undefined thì hiển thị 0
-              // || falsy => false, 0, "", null, undefined, NaN
-
+              onChange={(e) => {
+                field.onChange(
+                  e.target.value === "" ? undefined : e.target.valueAsNumber
+                );
+              }}
+              value={field.value ?? ""}
               className={inputClass}
               placeholder="0"
             />

@@ -26,6 +26,7 @@ function FormField() {
     e.target.value = "";
   };
 
+  //funtion props qua cho th con
   const getAvatarUrl = async () => {
     if (!avatarFile) return null;
     return uploadAvatar(avatarFile);

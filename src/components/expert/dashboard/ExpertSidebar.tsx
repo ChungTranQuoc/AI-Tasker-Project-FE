@@ -11,14 +11,18 @@ import {
   FileText,
   FolderOpen,
   HelpCircle,
+  LayoutDashboard,
   LogOut,
   Settings,
   Sparkles,
+  User,
   Wallet,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 const expertItems = [
+  { title: "Dashboard", url: "/expert/dashboard", icon: LayoutDashboard },
+  { title: "Profile", url: "/expert/profile", icon: User },
   { title: "Projects", url: "/expert/projects", icon: FolderOpen },
   { title: "Proposals", url: "/expert/proposals", icon: FileText },
   { title: "Services", url: "/expert/services", icon: Sparkles },
@@ -61,7 +65,7 @@ function ExpertSidebar() {
 
           <div className="flex items-center gap-3">
             <LogOut size={18} />
-            Log Out
+            
           </div>
         </div>
       </SidebarFooter>

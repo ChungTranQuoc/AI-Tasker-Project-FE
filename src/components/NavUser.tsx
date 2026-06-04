@@ -13,6 +13,8 @@ import type { User } from "@/models/user";
 import { clearProfile } from "@/redux/features/profileUserSlice";
 import { logout } from "@/redux/features/userSlice";
 import type { RootState } from "@/redux/store";
+import { LogOut } from "lucide-react";
+
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
@@ -37,11 +39,9 @@ export function AvatarDropdown({
 
   const handleNavigateProfile = () => {
     const profilePath =
-
-    // ? là optional chaining có thể null hoặc không => nếu null không báo lỗi
       user?.role === "CLIENT"
         ? `${ROUTES.CLIENT_PAGE}/${ROUTES.PROFILE_PAGE}`
-        : `${ROUTES.EXPERT_PAGE}/${ROUTES.DASHBOARD_PAGE}`;
+        : `${ROUTES.EXPERT_PAGE}/${ROUTES.PROFILE_PAGE}`;
 
     navigate(profilePath);
   };
@@ -51,8 +51,11 @@ export function AvatarDropdown({
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="rounded-full">
           <Avatar className="h-10 w-10">
-            <AvatarImage src={avatarUrl ?? user?.avatarUrl ?? ""} alt="avatar" />
-
+            <AvatarImage
+              src={avatarUrl ?? ""}
+              alt="avatar"
+            />
+            {/* src={avatarUrl ?? user?.avatarUrl ?? ""} alt="avatar" /> */}
             {/* <img
               src={avatarUrl}
               alt="avatar"
@@ -65,7 +68,7 @@ export function AvatarDropdown({
 
       <DropdownMenuContent className="w-40">
         <DropdownMenuGroup>
-          <DropdownMenuItem onClick={handleNavigateProfile}>                                            
+          <DropdownMenuItem onClick={handleNavigateProfile}>
             Profile
           </DropdownMenuItem>
 
@@ -76,6 +79,7 @@ export function AvatarDropdown({
 
         <DropdownMenuGroup>
           <DropdownMenuItem variant="destructive" onClick={handleLogout}>
+            <LogOut size={18} />
             Log out
           </DropdownMenuItem>
         </DropdownMenuGroup>

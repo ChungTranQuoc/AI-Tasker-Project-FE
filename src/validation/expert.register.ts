@@ -20,13 +20,13 @@ export const expertRegisterValidation = z.object({
     .min(5, errorForms.MIN("skills", 5))
     .max(500, errorForms.MAX("skills", 500)),
 
-  yearsOfExperience: z.coerce
+  yearsOfExperience: z
     .number()
     .min(0, "years of experience must be at least 0"),
 
   portfolioUrl: z.string().url().nullable().optional().or(z.literal("")),
 });
 
-export type ExpertRegisterFormValues = z.input<
+export type ExpertRegisterFormValues = z.infer<
   typeof expertRegisterValidation
 >;

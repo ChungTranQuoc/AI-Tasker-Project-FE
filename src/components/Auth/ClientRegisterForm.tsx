@@ -54,8 +54,17 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
   const onSubmit = async (data: ClientRegisterFormValues) => {
     try {
       setIsUploadingAvatar(true);
-      const avatarUrl = getAvatarUrl ? await getAvatarUrl() : null;
 
+        //       getAvatarUrl ? 
+        // -> có function không?
+        // -> có
+        // -> await getAvatarUrl()
+        // -> chạy hàm ở FormField
+        // -> nếu avatarFile null thì return null
+        // -> nếu có avatarFile thì uploadAvatar(avatarFile)
+        // -> trả về publicUrl
+
+      const avatarUrl = getAvatarUrl ? await getAvatarUrl() : null;
       const request: ClientRegisterRequest = {
         username: data.user.username,
         password: data.user.password,

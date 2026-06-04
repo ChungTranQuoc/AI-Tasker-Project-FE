@@ -16,7 +16,7 @@ export interface clientProfile {
   companyName: string,
   contactName: string,
   description: string,
-  bussinessField: string,
+  businessField: string,
   address: string,
 }
 
@@ -25,9 +25,9 @@ export interface expertProfile {
   bio: string,
   category: string,
   skills: string,
-  yearsOfExperience: string,
+  yearsOfExperience: number,
   portfolioUrl: string,
   rating: number,
-  completeProjects: number
+  completedProjects: number
 
 }
