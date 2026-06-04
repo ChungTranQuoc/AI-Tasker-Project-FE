@@ -17,8 +17,7 @@ import { useSelector } from "react-redux";
 import type { User } from "@supabase/supabase-js";
 
 function ClientProfileForm() {
-
-  const user = useSelector((state : {user : User}) => state.user)
+  const user = useSelector((state: { user: User }) => state.user);
 
   const form = useForm<ClientProfileFormValues>({
     resolver: zodResolver(clientProfileValidation),
@@ -264,7 +263,7 @@ function ClientProfileForm() {
                   </Label>
                   <Textarea
                     {...field}
-                    className="min-h-80 w-full resize-none rounded-xl border bg-white px-4 py-3 outline-none focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0"
+                    className="min-h-40 w-full resize-none rounded-xl border bg-white px-4 py-3 outline-none focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0"
                   />
                   <p className={errorClass}>{fieldState.error?.message}</p>
                 </div>

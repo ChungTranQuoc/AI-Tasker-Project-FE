@@ -11,6 +11,7 @@ import {
 import { ROUTES } from "@/models/routePath";
 import { clearProfile } from "@/redux/features/profileUserSlice";
 import { logout } from "@/redux/features/userSlice";
+import { LogOut } from "lucide-react";
 import type { ChangeEvent } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -58,7 +59,8 @@ export function AvatarDropdown({
 
       <DropdownMenuContent className="w-40">
         <DropdownMenuGroup>
-          <DropdownMenuItem onClick={handleNavigateProfile}>                                            
+          <DropdownMenuItem onClick={handleNavigateProfile}>
+                                                      
             Profile
           </DropdownMenuItem>
           {/* 
@@ -98,6 +100,7 @@ export function AvatarDropdown({
 
         <DropdownMenuGroup>
           <DropdownMenuItem variant="destructive" onClick={handleLogout}>
+            <LogOut size={18} />
             Log out
           </DropdownMenuItem>
         </DropdownMenuGroup>

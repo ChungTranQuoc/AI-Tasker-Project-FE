@@ -61,7 +61,7 @@ function ExpertSidebar() {
 
           <div className="flex items-center gap-3">
             <LogOut size={18} />
-            Log Out
+            
           </div>
         </div>
       </SidebarFooter>

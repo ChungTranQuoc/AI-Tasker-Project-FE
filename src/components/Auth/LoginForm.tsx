@@ -162,7 +162,7 @@ function LoginForm() {
               onChange={(e) => setRememberMe(e.target.checked)}
               className="h-3.5 w-3.5 accent-black"
             />
-            Remember me
+            Remember me please!!!!!
           </label>
 
           <button

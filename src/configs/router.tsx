@@ -6,6 +6,7 @@ import ClientLayout from "@/layouts/ClientLayout";
 import ExpertLayout from "@/layouts/ExpertLayout";
 import ClientPage from "@/pages/ClientPage";
 
+
 import { ROUTES } from "@/models/routePath";
 import ExpertPage from "@/pages/ExpertPage";
 import HomePage from "@/pages/HomePage";
@@ -13,7 +14,9 @@ import LoginPage from "@/pages/LoginPage";
 import RegisterPage from "@/pages/RegisterPage";
 import UserPage from "@/pages/UserPage";
 import { createBrowserRouter } from "react-router-dom";
+
 import ClientProfilePage from "@/pages/ClientProfilePage";
+import ExpertProfilePage from "@/pages/ExpertProfilePage";
 
 export const router = createBrowserRouter([
   {
@@ -76,6 +79,10 @@ export const router = createBrowserRouter([
         path: ROUTES.DASHBOARD_PAGE,
         element: <ExpertPage />,
       },
+      {
+      path: ROUTES.PROFILE_PAGE,
+      element: <ExpertProfilePage />,
+    },
     ],
   },
 ]);
