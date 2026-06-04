@@ -24,6 +24,7 @@ function Header() {
             >
               <path d="M12 2L2 22h4.5l5.5-11 5.5 11H22L12 2zm0 6l3.5 7h-7L12 8z" />
             </svg>
+            
             <span className="text-xl font-bold tracking-tight text-zinc-950">
               AITasker
             </span>

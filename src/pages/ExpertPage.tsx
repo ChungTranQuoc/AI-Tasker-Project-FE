@@ -1,11 +1,7 @@
-import React from 'react'
+import ExpertDashboard from "@/components/expert/dashboard/ExpertDashboard";
 
 function ExpertPage() {
-  return (
-    <div>
-      expert page
-    </div>
-  )
+  return <ExpertDashboard />;
 }
 
-export default ExpertPage
+export default ExpertPage;

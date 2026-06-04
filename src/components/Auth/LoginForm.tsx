@@ -15,19 +15,37 @@ import { toast } from "react-toastify";
 
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
+
 function LoginForm() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
 
+  const [rememberMe, setRememberMe] = useState<boolean>(() => {
+    return localStorage.getItem("rememberMe") === "true";
+  });
+
+  const rememberedUsername = localStorage.getItem("rememberedUsername") || "";
+  const rememberedPassword = localStorage.getItem("rememberedPassword") || "";
+
   const loginMutation = useMutation<User, Error, LoginRequest>({
     mutationFn: authLogin,
 
-    onSuccess: (data) => {
+    onSuccess: (data, variables) => {
       const { accessToken, ...user } = data;
 
       localStorage.setItem("accessToken", accessToken);
       dispatch(login(user));
+
+      if (rememberMe) {
+        localStorage.setItem("rememberMe", "true");
+        localStorage.setItem("rememberedUsername", variables.username);
+        localStorage.setItem("rememberedPassword", variables.password);
+      } else {
+        localStorage.removeItem("rememberMe");
+        localStorage.removeItem("rememberedUsername");
+        localStorage.removeItem("rememberedPassword");
+      }
 
       toast.success("Login Success");
       navigate(ROUTES.USER_PAGE);
@@ -62,39 +80,61 @@ function LoginForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-full max-w-[560px] rounded-2xl border border-gray-200 bg-[#F7F4EE] px-10 py-10 shadow-sm"
+      className="w-full max-w-[680px] rounded-[24px] bg-white px-10 py-10 shadow-sm bg-red-500"
     >
-      <div className="mb-8 text-center">
-        <h1 className="text-3xl font-bold tracking-tight text-[#10251d]">
-          Login
-        </h1>
-        <p className="mt-2 text-sm text-gray-500">Welcome back to AITasker</p>
+      {/* Logo and Title */}
+      <div className="mb-7 flex flex-col items-center justify-center gap-2">
+        <svg
+          className="h-20 w-20 text-zinc-950"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+        >
+          <path d="M12 2L2 22h4.5l5.5-11 5.5 11H22L12 2zm0 6l3.5 7h-7L12 8z" />
+        </svg>
+
+        <span className="text-[34px] font-extrabold leading-none tracking-tight text-zinc-950">
+          AITasker
+        </span>
       </div>
 
-      <div className="space-y-5">
-        <Field>
-          <FieldLabel className="text-sm font-semibold text-[#10251d]">
-            Username
+      {/* Welcome Message */}
+      <div className="mb-8 text-center">
+        <h1 className="text-[24px] font-bold tracking-wide text-[#333333]">
+          Welcome back!
+        </h1>
+        <p className="mt-2 text-[17px] font-medium text-[#555555]">
+          Please enter your details
+        </p>
+      </div>
+
+      {/* Form Fields */}
+      <div className="w-full space-y-6">
+        <Field className="w-full">
+          <FieldLabel className="mb-1 text-[17px] font-bold text-[#333333]">
+            Email
           </FieldLabel>
+
           <Input
             name="username"
-            className="h-12 rounded-xl border border-gray-200 bg-white px-4 text-sm shadow-sm placeholder:text-gray-400 focus-visible:border-[#123C2F] focus-visible:ring-0"
             type="text"
-            placeholder="Enter your username"
+            defaultValue={rememberedUsername}
+            placeholder="lmquang622005@gmail.com"
+            className="h-10 w-full rounded-none border-0 border-b border-[#555555] bg-transparent px-0 pb-1 text-[17px] text-[#333333] shadow-none placeholder:text-[#555555] focus-visible:ring-0 focus-visible:ring-offset-0"
           />
         </Field>
 
-        <Field>
-          <FieldLabel className="text-sm font-semibold text-[#10251d]">
+        <Field className="w-full">
+          <FieldLabel className="mb-1 text-[17px] font-bold text-[#333333]">
             Password
           </FieldLabel>
 
-          <div className="relative">
+          <div className="relative w-full">
             <Input
               name="password"
-              className="h-12 rounded-xl border border-gray-200 bg-white px-4 pr-12 text-sm shadow-sm placeholder:text-gray-400 focus-visible:border-[#123C2F] focus-visible:ring-0"
               type={showPassword ? "text" : "password"}
+              defaultValue={rememberedPassword}
               placeholder="Enter your password"
+              className="h-10 w-full rounded-none border-0 border-b border-[#555555] bg-transparent px-0 pb-1 pr-10 text-[17px] text-[#333333] shadow-none placeholder:text-[#555555] focus-visible:ring-0 focus-visible:ring-offset-0"
             />
 
             <Button
@@ -102,48 +142,66 @@ function LoginForm() {
               variant="ghost"
               size="icon"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-2 top-1/2 h-8 w-8 -translate-y-1/2 text-gray-500 hover:text-black"
+              className="absolute right-0 top-1/2 h-8 w-8 -translate-y-1/2 p-0 text-[#333333] hover:bg-transparent hover:text-black"
             >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
             </Button>
           </div>
         </Field>
 
+        {/* Remember Me and Forget Password */}
+        <div className="-mt-2 flex w-full items-center justify-between text-[13px] leading-none">
+          <label className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap text-[#555555]">
+            <input
+              type="checkbox"
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+              className="h-3.5 w-3.5 accent-black"
+            />
+            Remember me
+          </label>
+
+          <button
+            type="button"
+            className="whitespace-nowrap text-[13px] text-[#9a9a9a] transition hover:text-black"
+          >
+            Forget password?
+          </button>
+        </div>
+
+        {/* Login Button */}
         <Button
           type="submit"
-          className="mt-2 h-12 w-full rounded-xl bg-[#123C2F] text-sm font-semibold text-white shadow-sm hover:bg-[#0d2d23]"
+          disabled={loginMutation.isPending}
+          className="h-[56px] w-full rounded-lg bg-black text-[17px] font-bold text-white shadow-none transition hover:bg-[#222222]"
         >
-          Login
+          {loginMutation.isPending ? "Logging in..." : "Log in"}
         </Button>
-      </div>
 
-      <div className="my-6 flex items-center gap-3">
-        <div className="h-px flex-1 bg-gray-200" />
-        <span className="text-xs font-medium text-gray-400">OR</span>
-        <div className="h-px flex-1 bg-gray-200" />
-      </div>
-
-      <div className="grid grid-cols-2 gap-3">
         <Button
           type="button"
-          variant="outline"
           onClick={handleGoogleLogin}
-          className="h-12 rounded-xl border-gray-200 bg-white text-sm font-semibold hover:bg-gray-50"
+          className="flex h-[56px] w-full items-center justify-center gap-3 rounded-lg bg-[#eeeeee] text-[17px] font-bold text-[#333333] shadow-none transition hover:bg-[#e2e2e2]"
         >
-          <span className="mr-2 text-base font-bold text-red-500">G</span>
-          Google
+          <span className="text-2xl font-bold text-red-500">G</span>
+          Log in with Google
         </Button>
 
-        <Button
-          type="button"
-          variant="outline"
-          onClick={handleGithubLogin}
-          className="h-12 rounded-xl border-gray-200 bg-white text-sm font-semibold hover:bg-gray-50"
-        >
-          <span className="mr-2 text-base">●</span>
+        <Button type="button" onClick={handleGithubLogin} className="hidden">
           GitHub
         </Button>
       </div>
+
+      <p className="mt-14 text-center text-[15px] text-[#555555]">
+        Don&apos;t have an account?{" "}
+        <button
+          type="button"
+          onClick={() => navigate("/auth/register")}
+          className="font-bold text-black transition hover:underline"
+        >
+          Sign Up
+        </button>
+      </p>
     </form>
   );
 }

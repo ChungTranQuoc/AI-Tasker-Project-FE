@@ -1,4 +1,4 @@
-import LeftBradingPanel from "@/components/auth/LeftBradingPanel";
+import LeftBradingPanel from "@/components/Auth/LeftBradingPanel";
 import { Outlet } from "react-router-dom";
 
 function AuthLayout() {
@@ -8,7 +8,7 @@ function AuthLayout() {
       <LeftBradingPanel />
 
       {/* Right Login Area */}
-      <section className="w-full lg:w-[58%] h-full bg-[#FAFAF7] flex items-center justify-center p-6 sm:p-12 overflow-y-auto">
+      <section className="flex min-h-screen w-screen items-center justify-center bg-gray-100 px-6">
         <Outlet />
       </section>
     </main>

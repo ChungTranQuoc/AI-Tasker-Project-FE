@@ -6,12 +6,13 @@ export const ROUTES = {
   FORM_FIELD: "form",
 
   MARKETPLACE_PAGE: "/marketplace",
-  
+
   CLIENT_PAGE: "/client",
   EXPERT_PAGE: "/expert",
   DASHBOARD_PAGE: "dashboard",
-   USER_PAGE: "/userpage",
-   
+  USER_PAGE: "/userpage",
+  PROFILE_PAGE: "profile",
+
   PROJECTS_PAGE: "/projects",
   PRICING_PAGE: "/pricing",
   ABOUT_PAGE: "/about",
