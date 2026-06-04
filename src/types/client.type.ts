@@ -6,6 +6,7 @@ export interface ClientRegisterRequest {
   password: string;
   email: string;
   phone: string;
+  avatarUrl: string | null;
   companyName: string;
   contactName: string;
   description: string;

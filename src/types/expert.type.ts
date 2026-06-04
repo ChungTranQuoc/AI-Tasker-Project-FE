@@ -4,7 +4,7 @@ export interface ExpertRegisterRequest {
   email: string;
   fullName: string;
   phone: string;
-
+  avatarUrl: string | null;
   bio: string;
   category: string;
   skills: string;

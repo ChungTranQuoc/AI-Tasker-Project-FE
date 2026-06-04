@@ -48,7 +48,11 @@ function LoginForm() {
       }
 
       toast.success("Login Success");
-      navigate(ROUTES.USER_PAGE);
+      if(user.role === "CLIENT"){
+           navigate(`${ROUTES.CLIENT_PAGE}/${ROUTES.DASHBOARD_PAGE}`);
+      }else{
+        navigate(`${ROUTES.EXPERT_PAGE}/${ROUTES.DASHBOARD_PAGE}`);
+      }
     },
 
     onError: (error: any) => {

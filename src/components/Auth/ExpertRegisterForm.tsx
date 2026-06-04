@@ -22,7 +22,12 @@ import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "@/models/routePath";
 
-function ExpertRegisterForm() {
+// Nhận avatarUrl từ FormField (đã upload Supabase xong)
+type ExpertRegisterFormProps = {
+  avatarUrl?: string | null;
+};
+
+function ExpertRegisterForm({ avatarUrl }: ExpertRegisterFormProps) {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
@@ -44,17 +49,21 @@ function ExpertRegisterForm() {
   });
 
   const onSubmit = (data: ExpertRegisterFormValues) => {
+    console.log("[ExpertRegister] avatarUrl từ Supabase:", avatarUrl);
+
     const request: ExpertRegisterRequest = {
       username: data.user.username,
       password: data.user.password,
       email: data.user.email,
       fullName: data.user.fullName,
       phone: data.user.phone,
+      avatarUrl: avatarUrl ?? null, // lấy từ prop (FormField đã upload Supabase)
+
       category: data.category,
       bio: data.bio,
       skills: data.skills,
       yearsOfExperience: data.yearsOfExperience,
-      portfolioUrl: data.portfolioUrl || "", // nếu null thì gửi chuỗi rỗng
+      portfolioUrl: data.portfolioUrl || "",
     };
 
     expertRegister.mutate(request);

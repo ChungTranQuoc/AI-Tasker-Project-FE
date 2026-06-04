@@ -5,6 +5,9 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import ClientRegisterForm from "./ClientRegisterForm";
 import ExpertRegisterForm from "./ExpertRegisterForm";
+import { uploadAvatar } from "@/services/uploadAvatar";
+import { toast } from "react-toastify";
+
 
 function FormField() {
   const location = useLocation();
@@ -15,9 +18,44 @@ function FormField() {
   const isValidRole = role === "CLIENT" || role === "EXPERT";
 
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
+  // Lưu URL Supabase sau khi upload thành công — truyền xuống form để gửi BE
+  const [uploadedAvatarUrl, setUploadedAvatarUrl] = useState<string | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
 
   const handleRemoveAvatar = () => {
     setAvatarPreview(null);
+    setUploadedAvatarUrl(null);
+  };
+
+  // Xử lý khi user chọn file ảnh
+  const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]; // react lấy file đầu tien user chọn
+    if (!file) return; // nếu file rỗng trả null
+
+    // Hiển thị preview ngay lập tức(tạo ảnh preview tạm trên máy)
+    const previewUrl = URL.createObjectURL(file);
+    setAvatarPreview(previewUrl); // sau dòng này re-render
+    setUploadedAvatarUrl(null); // reset URL cũ trong lúc chờ upload
+
+    try {
+      setIsUploading(true);
+
+      //3 setState nằm trên await nên sẽ gom lại rồi render 1 lần
+      // Upload lên Supabase Storage → nhận publicUrl
+      const publicUrl = await uploadAvatar(file);
+      console.log("[FormField] Avatar uploaded, URL:", publicUrl);
+      setUploadedAvatarUrl(publicUrl); // sau khi upload thành công 
+      //setstate này và ở dưới finally react sẽ gom cả 2 chạy 1 lần thôi 
+
+      toast.success("Avatar uploaded!");
+    } catch (error) {
+      console.error("[FormField] Upload failed:", error);
+      toast.error("Failed to upload avatar. Please try again.");
+      setAvatarPreview(null);
+      setUploadedAvatarUrl(null);
+    } finally {
+      setIsUploading(false);
+    }
   };
 
   useEffect(() => {
@@ -42,22 +80,18 @@ function FormField() {
 
         <div className="flex-1 overflow-y-auto pr-2 mt-7">
           <div className="mb-3 flex flex-col items-center">
-            <label className="cursor-pointer">
+            <label className={`cursor-pointer ${isUploading ? "pointer-events-none opacity-60" : ""}`}>
               <input
                 type="file"
                 accept="image/*"
                 className="hidden"
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-
-                  if (file) {
-                    const previewUrl = URL.createObjectURL(file);
-                    setAvatarPreview(previewUrl);
-                  }
-                }}
+                onChange={handleAvatarChange}
               />
 
               <div className="flex h-30 w-30 items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-gray-300 bg-gray-50 text-xs text-gray-500 hover:border-black hover:text-black">
+                {/* lần đầu re-render:
+                - avatarPreview là null 
+                  - isUploading là false nên hiện "Upload" */}
                 {avatarPreview ? (
                   <img
                     src={avatarPreview}
@@ -65,7 +99,7 @@ function FormField() {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  "Upload"
+                  isUploading ? "Uploading..." : "Upload"
                 )}
               </div>
             </label>
@@ -91,9 +125,10 @@ function FormField() {
 
           <div>
             {role === "CLIENT" ? (
-              <ClientRegisterForm />
+              // lần đầu re-render là avatarUrl = null
+              <ClientRegisterForm avatarUrl={uploadedAvatarUrl} />
             ) : (
-              <ExpertRegisterForm />
+              <ExpertRegisterForm avatarUrl={uploadedAvatarUrl} />
             )}
           </div>
         </div>
