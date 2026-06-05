@@ -9,7 +9,7 @@ function Header() {
   const navigate = useNavigate();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-zinc-100 bg-white/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-zinc-100 bg-[#EFE9E3]/80 backdrop-blur-md">
       <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
         {/* Left: Logo */}
         <div className="flex-1 flex justify-start">
@@ -18,14 +18,14 @@ function Header() {
             className="flex items-center gap-2 text-zinc-950 hover:opacity-90 transition-opacity"
           >
             <svg
-              className="h-6 w-6 text-zinc-950"
+              className="h-12 w-12 text-zinc-950"
               viewBox="0 0 24 24"
               fill="currentColor"
             >
               <path d="M12 2L2 22h4.5l5.5-11 5.5 11H22L12 2zm0 6l3.5 7h-7L12 8z" />
             </svg>
-            
-            <span className="text-xl font-bold tracking-tight text-zinc-950">
+
+            <span className="text-4xl font-bold tracking-tight text-zinc-950">
               AITasker
             </span>
           </Link>
@@ -37,7 +37,7 @@ function Header() {
             <Link
               key={item.name}
               to={item.path}
-              className="text-[14px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
+              className="text-[18px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
             >
               {item.name}
             </Link>
@@ -48,18 +48,32 @@ function Header() {
         <div className="flex-1 hidden md:flex items-center justify-end gap-6">
           <Button
             onClick={() => navigate(`${ROUTES.AUTH_PAGE}/${ROUTES.LOGIN_PAGE}`)}
-            className=" h-10 px-5 rounded-lg text-[14px] font-medium bg-amber-500 text-zinc-50 transition-colors hover:text-zinc-950"
+            className="  h-10 px-5 rounded-lg text-[14px] font-medium bg-zinc-900 text-white border border-zinc-900 transition-all duration-500 hover:bg-[#C9B59C] hover:text-zinc-900 hover:scale-125 active:scale-95"
           >
             Sign In
           </Button>
-          <Button
-            className="h-10 rounded-lg bg-zinc-950 px-5 text-[14px] font-semibold text-white shadow-sm transition-colors hover:bg-zinc-800"
-            onClick={() =>
-              navigate(`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`)
-            }
-          >
-            Get Started
-          </Button>
+       <Button
+  className=" group relative overflow-hidden h-10 rounded-lg bg-[#BFC9D1] px-5 text-[14px] font-semibold text-black border-2 border-black shadow-sm transition-all duration-300 ease-out hover:scale-110 active:scale-95"
+  onClick={() => navigate(`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`) }>
+  <span
+    className="
+    absolute top-0 left-[-120%]
+    h-full w-1/3
+    bg-gradient-to-r
+    from-transparent
+    via-white/70
+    to-transparent
+    skew-x-12
+
+    transition-all duration-700
+    group-hover:left-[140%]
+    "
+  />
+
+  <span className="relative z-10">
+    Get Started
+  </span>
+</Button>
         </div>
 
         {/* Mobile menu button */}

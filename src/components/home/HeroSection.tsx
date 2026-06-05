@@ -26,7 +26,7 @@ function HeroSection() {
             </div> */}
 
           {/* Main Title */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-zinc-950 leading-[1.1] mb-6">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-zinc-950 leading-[1.1] mb-6">
             Build AI <br />
             Products With <br />
             Trusted Experts
@@ -58,7 +58,7 @@ function HeroSection() {
             </Button>
           </div>
 
-          {/* Social Proof & Stars */}
+          {/* Social Proof & Stars
           <div className="flex items-center gap-4">
             <div className="flex -space-x-3">
               <img
@@ -95,7 +95,7 @@ function HeroSection() {
                 Trusted by 10,000+ startups and teams
               </p>
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* Right Column: Interactive Dashboard Mockup */}
@@ -208,17 +208,17 @@ function HeroSection() {
                 </div>
 
                 {/* Welcome Back Message */}
-                <div>
+                {/* <div>
                   <h3 className="font-bold text-[13px] text-zinc-900">
                     Welcome back, Alex 👋
                   </h3>
                   <p className="text-[9px] text-zinc-400">
                     Here's what's happening with your projects today.
                   </p>
-                </div>
+                </div> */}
 
                 {/* Stats Grid */}
-                <div className="grid grid-cols-4 gap-2">
+                {/* <div className="grid grid-cols-4 gap-2">
                   <div className="border border-zinc-100 bg-zinc-50/30 rounded p-2">
                     <span className="text-[8px] text-zinc-400 block mb-0.5">
                       Active Projects
@@ -271,18 +271,18 @@ function HeroSection() {
                       </span>
                     </div>
                   </div>
-                </div>
+                </div> */}
 
                 {/* Recent Projects Table */}
-                <div className="flex flex-col gap-1.5 border border-zinc-100 rounded-lg p-2.5 bg-white">
+                {/* <div className="flex flex-col gap-1.5 border border-zinc-100 rounded-lg p-2.5 bg-white">
                   <div className="flex justify-between items-center pb-1 border-b border-zinc-50">
                     <span className="font-bold text-zinc-900">
                       Recent Projects
                     </span>
                   </div>
-                  <div className="flex flex-col gap-2 pt-1">
+                  <div className="flex flex-col gap-2 pt-1"> */}
                     {/* Row 1 */}
-                    <div className="flex items-center justify-between py-0.5">
+                    {/* <div className="flex items-center justify-between py-0.5">
                       <div className="flex items-center gap-1.5 w-1/3">
                         <div className="h-5 w-5 bg-zinc-100 rounded flex items-center justify-center font-bold text-[9px] text-zinc-600">
                           💬
@@ -307,9 +307,9 @@ function HeroSection() {
                       </div>
                       <span className="text-[8px] text-zinc-500">Due 7d</span>
                       <span className="font-bold text-zinc-900">$4,250</span>
-                    </div>
+                    </div> */}
                     {/* Row 2 */}
-                    <div className="flex items-center justify-between py-0.5">
+                    {/* <div className="flex items-center justify-between py-0.5">
                       <div className="flex items-center gap-1.5 w-1/3">
                         <div className="h-5 w-5 bg-zinc-100 rounded flex items-center justify-center font-bold text-[9px] text-zinc-600">
                           📄
@@ -334,9 +334,9 @@ function HeroSection() {
                       </div>
                       <span className="text-[8px] text-zinc-500">Due 4d</span>
                       <span className="font-bold text-zinc-900">$3,600</span>
-                    </div>
+                    </div> */}
                     {/* Row 3 */}
-                    <div className="flex items-center justify-between py-0.5">
+                    {/* <div className="flex items-center justify-between py-0.5">
                       <div className="flex items-center gap-1.5 w-1/3">
                         <div className="h-5 w-5 bg-zinc-100 rounded flex items-center justify-center font-bold text-[9px] text-zinc-600">
                           📈
@@ -371,10 +371,10 @@ function HeroSection() {
                   >
                     View all projects
                   </button>
-                </div>
+                </div> */}
 
                 {/* Recent Proposals */}
-                <div className="flex flex-col gap-1 border border-zinc-100 rounded-lg p-2.5 bg-white">
+                {/* <div className="flex flex-col gap-1 border border-zinc-100 rounded-lg p-2.5 bg-white">
                   <div className="flex justify-between items-center pb-0.5">
                     <span className="font-bold text-zinc-900">
                       Recent Proposals
@@ -409,7 +409,7 @@ function HeroSection() {
                       Match 96%
                     </span>
                   </div>
-                </div>
+                </div> */}
               </div>
 
               {/* Floating Card 1: Project Budget (Middle/Right overlap) */}
