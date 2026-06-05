@@ -1,6 +1,7 @@
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Save } from "lucide-react";
+import { useState } from "react";
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,34 +13,99 @@ import {
   type ExpertProfileFormValues,
 } from "@/validation/expert.profile";
 
+import { useSelector } from "react-redux";
+import type { RootState } from "@/redux/store";
+import { uploadAvatar } from "@/services/uploadAvatar";
+import { useAvatarPreview } from "@/hooks/useAvatarPreview";
+import { toast } from "react-toastify";
+import { useMutation } from "@tanstack/react-query";
+import { updateExpertProfileApi } from "@/services/expertApi";
+import type { UpdateExpertProfileRequest } from "@/types/expert.type";
+
 function ExpertProfileForm() {
+  const user = useSelector((state: RootState) => state.user);
+  const expertProfile = user?.expertProfile;
+  const initialAvatarUrl = user?.avatarUrl ?? null;
+
+  const { avatarFile, selectAvatar } = useAvatarPreview(initialAvatarUrl);
+
+  const [isSaving, setIsSaving] = useState(false);
+
+  const saveExpertProfileMutation = useMutation({
+    mutationFn: ({
+      id,
+      data,
+    }: {
+      id: number;
+      data: UpdateExpertProfileRequest;
+    }) => updateExpertProfileApi(id, data),
+
+    onSuccess: () => {
+      toast.success("Update profile successfully");
+    },
+
+    onError: () => {
+      toast.error("Update profile failed");
+    },
+  });
+
   const form = useForm<ExpertProfileFormValues>({
     resolver: zodResolver(expertProfileValidation),
     mode: "onBlur",
     defaultValues: {
-      userId: 1,
-      expertProfileId: 1,
+      userId: user?.userId ?? 0,
+      expertProfileId: expertProfile?.expertProfileId ?? 0,
 
-      avatarUrl: null,
+      avatarUrl: initialAvatarUrl,
 
-      fullName: "Le Minh Quang",
-      username: "quanglm",
-      phone: "0947750802",
-      email: "expert@gmail.com",
+      fullName: user?.fullName ?? "",
+      username: user?.username ?? "",
+      phone: user?.phone ?? "",
+      email: user?.email ?? "",
 
-      bio: "AI Automation Expert",
-      category: "Machine Learning",
-      skills: "Python, TensorFlow, React",
-      yearsOfExperience: 3,
-      portfolioUrl: "https://portfolio.com",
+      bio: expertProfile?.bio ?? "",
+      category: expertProfile?.category ?? "",
+      skills: expertProfile?.skills ?? "",
+      yearsOfExperience: expertProfile?.yearsOfExperience ?? 0,
+      portfolioUrl: expertProfile?.portfolioUrl ?? "",
 
-      rating: 4.8,
-      completedProjects: 25,
+      rating: expertProfile?.rating ?? 0,
+      completedProjects: expertProfile?.completedProjects ?? 0,
     },
   });
 
-  const onSubmit = (data: ExpertProfileFormValues) => {
-    console.log("Expert profile form data:", data);
+  const onSubmit = async (data: ExpertProfileFormValues) => {
+    try {
+      setIsSaving(true);
+
+      const uploadedAvatarUrl = avatarFile
+        ? await uploadAvatar(avatarFile)
+        : data.avatarUrl;
+
+      const updateExpertProfileRequest: UpdateExpertProfileRequest = {
+        fullName: data.fullName,
+        email: data.email,
+        phone: data.phone,
+        avatarUrl: uploadedAvatarUrl,
+
+        bio: data.bio,
+        category: data.category,
+        skills: data.skills,
+        yearsOfExperience: data.yearsOfExperience,
+        portfolioUrl: data.portfolioUrl,
+      };
+
+      form.setValue("avatarUrl", uploadedAvatarUrl ?? null);
+
+      saveExpertProfileMutation.mutate({
+        id: data.expertProfileId,
+        data: updateExpertProfileRequest,
+      });
+    } catch {
+      toast.error("Failed to upload avatar. Please try again.");
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const inputClass =
@@ -95,8 +161,9 @@ function ExpertProfileForm() {
 
                           if (!file) return;
 
-                          const previewUrl = URL.createObjectURL(file);
+                          const previewUrl = selectAvatar(file);
                           field.onChange(previewUrl);
+                          e.target.value = "";
                         }}
                       />
                     </Label>
@@ -235,7 +302,7 @@ function ExpertProfileForm() {
                       field.onChange(
                         e.target.value === ""
                           ? undefined
-                          : e.target.valueAsNumber
+                          : e.target.valueAsNumber,
                       );
                     }}
                     className={inputClass}
@@ -301,10 +368,13 @@ function ExpertProfileForm() {
           <div className="mt-auto flex justify-end pt-10">
             <Button
               type="submit"
+              disabled={isSaving || saveExpertProfileMutation.isPending}
               className="h-10 rounded-xl bg-[#0f4a3a] px-6 text-white hover:bg-[#0c3c30]"
             >
               <Save size={18} className="mr-2" />
-              Save changes
+              {isSaving || saveExpertProfileMutation.isPending
+                ? "Saving..."
+                : "Save changes"}
             </Button>
           </div>
         </div>

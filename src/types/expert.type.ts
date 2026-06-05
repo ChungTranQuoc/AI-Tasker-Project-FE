@@ -11,3 +11,16 @@ export interface ExpertRegisterRequest {
   yearsOfExperience: number;
   portfolioUrl: string;
 }
+
+export interface UpdateExpertProfileRequest {
+  fullName: string;
+  email: string;
+  phone: string;
+  avatarUrl: string | null | undefined;
+
+  bio: string;
+  category: string;
+  skills: string;
+  yearsOfExperience: number;
+  portfolioUrl: string| null | undefined;
+}

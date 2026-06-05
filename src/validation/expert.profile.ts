@@ -2,8 +2,9 @@ import { errorForms } from "@/components/error/errorForm";
 import z from "zod";
 
 export const expertProfileValidation = z.object({
-  userId: z.number().optional(),
-  expertProfileId: z.number().optional(),
+
+  userId: z.number(),
+  expertProfileId: z.number(),
 
   avatarUrl: z.string().url().nullable().optional(),
 

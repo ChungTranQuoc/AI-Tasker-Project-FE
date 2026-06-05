@@ -17,8 +17,9 @@ import type { RootState } from "@/redux/store";
 import { uploadAvatar } from "@/services/uploadAvatar";
 import { useAvatarPreview } from "@/hooks/useAvatarPreview";
 import { toast } from "react-toastify";
-
-
+import { updateClientProfileApi } from "@/services/clientApi";
+import { useMutation } from "@tanstack/react-query";
+import type { UpdateClientProfileRequest } from "@/types/client.type";
 
 function ClientProfileForm() {
   //useSelector dùng để lấy dữ liệu trong redux
@@ -46,8 +47,23 @@ function ClientProfileForm() {
 
   const [isSaving, setIsSaving] = useState(false);
 
+  const saveClientProfileMutation = useMutation({
+    mutationFn: ({
+      id,
+      data,
+    }: {
+      id: number;
+      data: UpdateClientProfileRequest;
+    }) => updateClientProfileApi(id, data),
 
+    onSuccess: () => {
+      toast.success("Update profile successfully");
+    },
 
+    onError: () => {
+      toast.error("Update profile failed");
+    },
+  });
 
   const form = useForm<ClientProfileFormValues>({
     resolver: zodResolver(clientProfileValidation),
@@ -78,16 +94,35 @@ function ClientProfileForm() {
         ? await uploadAvatar(avatarFile)
         : data.user.avatarUrl; //Thì giữ avatar cũ.
 
-      const payload = {
-        ...data,
-        user: {
-          ...data.user,
-          avatarUrl: uploadedAvatarUrl, //Nghĩa là thay blob: tạm bằng URL thật từ Supabase.
-        },
+      // const payload = {
+      //   ...data,
+      //   user: {
+      //     ...data.user,
+      //     avatarUrl: uploadedAvatarUrl, //Nghĩa là thay blob: tạm bằng URL thật từ Supabase.
+      //   },
+      // };
+      //   form.setValue("user.avatarUrl", uploadedAvatarUrl ?? null);
+      //   console.log("Client profile update:", payload);
+      // }
+      const updateClientProfileRequest: UpdateClientProfileRequest = {
+        fullName: data.user.fullName,
+        email: data.user.email,
+        phone: data.user.phone,
+        avatarUrl: uploadedAvatarUrl,
+
+        companyName: data.companyName,
+        contactName: data.contactName,
+        businessField: data.businessField,
+        address: data.address,
+        description: data.description,
       };
 
       form.setValue("user.avatarUrl", uploadedAvatarUrl ?? null);
-      console.log("Client profile update:", payload);
+
+      saveClientProfileMutation.mutate({
+        id: data.clientProfileId,
+        data: updateClientProfileRequest,
+      });
     } catch {
       toast.error("Failed to upload avatar. Please try again.");
     } finally {
@@ -151,10 +186,6 @@ function ClientProfileForm() {
                         }}
                       />
                     </Label>
-
-                    <p className="mt-3 text-sm text-gray-500">
-                      JPG, PNG or WebP image
-                    </p>
                   </div>
                 </div>
               </div>
@@ -315,11 +346,13 @@ function ClientProfileForm() {
           <div className="mt-auto flex justify-end pt-10">
             <Button
               type="submit"
-              disabled={isSaving}
+              // disabled={isSaving}
+              disabled={isSaving || saveClientProfileMutation.isPending}
               className="h-10 rounded-xl bg-[#0f4a3a] px-6 text-white hover:bg-[#0c3c30]"
             >
               <Save size={18} className="mr-2" />
-              {isSaving ? "Saving..." : "Save changes"}
+              {/* {isSaving ? "Saving..." : "Save changes"} */}
+              {isSaving || saveClientProfileMutation.isPending ? "Saving..." : "Save changes"}
             </Button>
           </div>
         </div>
@@ -329,7 +362,6 @@ function ClientProfileForm() {
 }
 
 export default ClientProfileForm;
-
 
 // 1. User chọn file
 // 2. input onChange chạy

@@ -14,3 +14,14 @@ export interface ClientRegisterRequest {
   address: string;
 }
 
+export interface UpdateClientProfileRequest {
+  fullName: string;
+  email: string;
+  phone: string;
+  avatarUrl: string | null | undefined;
+  companyName: string;
+  contactName: string;
+  description: string;
+  businessField: string;
+  address: string;
+}
