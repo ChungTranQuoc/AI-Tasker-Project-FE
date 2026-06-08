@@ -1,26 +1,17 @@
 import { errorForms } from "@/components/error/errorForm";
+import { userSchema } from "./auth";
 import z from "zod";
 
+
+
+const expertProfileUserSchema = userSchema.omit({
+  password: true,
+});
+
 export const expertProfileValidation = z.object({
+  user: expertProfileUserSchema,
 
-  userId: z.number(),
   expertProfileId: z.number(),
-
-  avatarUrl: z.string().url().nullable().optional(),
-
-  fullName: z
-    .string()
-    .min(5, errorForms.MIN("full name", 5))
-    .max(50, errorForms.MAX("full name", 50)),
-
-  username: z
-    .string()
-    .min(5, errorForms.MIN("username", 5))
-    .max(50, errorForms.MAX("username", 50)),
-
-  phone: z.string().regex(/^\d{10}$/, errorForms.INVALID("phone")),
-
-  email: z.string().email(errorForms.INVALID("your email")),
 
   bio: z
     .string()

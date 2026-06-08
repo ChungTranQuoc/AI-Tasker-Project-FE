@@ -49,64 +49,64 @@ function ExpertProfileForm() {
     },
   });
 
-  const form = useForm<ExpertProfileFormValues>({
-    resolver: zodResolver(expertProfileValidation),
-    mode: "onBlur",
-    defaultValues: {
-      userId: user?.userId ?? 0,
-      expertProfileId: expertProfile?.expertProfileId ?? 0,
-
-      avatarUrl: initialAvatarUrl,
-
-      fullName: user?.fullName ?? "",
+const form = useForm<ExpertProfileFormValues>({
+  resolver: zodResolver(expertProfileValidation),
+  mode: "onBlur",
+  defaultValues: {
+    user: {
       username: user?.username ?? "",
-      phone: user?.phone ?? "",
+      fullName: user?.fullName ?? "",
       email: user?.email ?? "",
-
-      bio: expertProfile?.bio ?? "",
-      category: expertProfile?.category ?? "",
-      skills: expertProfile?.skills ?? "",
-      yearsOfExperience: expertProfile?.yearsOfExperience ?? 0,
-      portfolioUrl: expertProfile?.portfolioUrl ?? "",
-
-      rating: expertProfile?.rating ?? 0,
-      completedProjects: expertProfile?.completedProjects ?? 0,
+      phone: user?.phone ?? "",
+      avatarUrl: initialAvatarUrl,
     },
-  });
 
-  const onSubmit = async (data: ExpertProfileFormValues) => {
-    try {
-      setIsSaving(true);
+    expertProfileId: expertProfile?.expertProfileId ?? 0,
 
-      const uploadedAvatarUrl = avatarFile
-        ? await uploadAvatar(avatarFile)
-        : data.avatarUrl;
+    bio: expertProfile?.bio ?? "",
+    category: expertProfile?.category ?? "",
+    skills: expertProfile?.skills ?? "",
+    yearsOfExperience: expertProfile?.yearsOfExperience ?? 0,
+    portfolioUrl: expertProfile?.portfolioUrl ?? "",
 
-      const updateExpertProfileRequest: UpdateExpertProfileRequest = {
-        fullName: data.fullName,
-        email: data.email,
-        phone: data.phone,
-        avatarUrl: uploadedAvatarUrl,
+    rating: expertProfile?.rating ?? 0,
+    completedProjects: expertProfile?.completedProjects ?? 0,
+  },
+});
 
-        bio: data.bio,
-        category: data.category,
-        skills: data.skills,
-        yearsOfExperience: data.yearsOfExperience,
-        portfolioUrl: data.portfolioUrl,
-      };
+const onSubmit = async (data: ExpertProfileFormValues) => {
+  try {
+    setIsSaving(true);
 
-      form.setValue("avatarUrl", uploadedAvatarUrl ?? null);
+    const uploadedAvatarUrl = avatarFile
+      ? await uploadAvatar(avatarFile)
+      : data.user.avatarUrl;
 
-      saveExpertProfileMutation.mutate({
-        id: data.expertProfileId,
-        data: updateExpertProfileRequest,
-      });
-    } catch {
-      toast.error("Failed to upload avatar. Please try again.");
-    } finally {
-      setIsSaving(false);
-    }
-  };
+    const updateExpertProfileRequest: UpdateExpertProfileRequest = {
+      fullName: data.user.fullName,
+      email: data.user.email,
+      phone: data.user.phone,
+      avatarUrl: uploadedAvatarUrl,
+
+      bio: data.bio,
+      category: data.category,
+      skills: data.skills,
+      yearsOfExperience: data.yearsOfExperience,
+      portfolioUrl: data.portfolioUrl,
+    };
+
+    form.setValue("user.avatarUrl", uploadedAvatarUrl ?? null);
+
+    saveExpertProfileMutation.mutate({
+      id: data.expertProfileId,
+      data: updateExpertProfileRequest,
+    });
+  } catch {
+    toast.error("Failed to upload avatar. Please try again.");
+  } finally {
+    setIsSaving(false);
+  }
+};
 
   const inputClass =
     "h-10 w-full rounded-xl border bg-white px-4 outline-none focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0";
@@ -124,7 +124,7 @@ function ExpertProfileForm() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 rounded-[32px] bg-gray-100 p-6 lg:grid-cols-[380px_1fr]">
         <div className="space-y-6">
           <Controller
-            name="avatarUrl"
+            name="user.avatarUrl"
             control={form.control}
             render={({ field }) => (
               <div className="rounded-[26px] bg-white p-6 shadow-sm">
@@ -188,7 +188,7 @@ function ExpertProfileForm() {
 
             <div className="space-y-4">
               <Controller
-                name="fullName"
+                name="user.fullName"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <div>
@@ -202,7 +202,7 @@ function ExpertProfileForm() {
               />
 
               <Controller
-                name="username"
+                name="user.username"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <div>
@@ -216,7 +216,7 @@ function ExpertProfileForm() {
               />
 
               <Controller
-                name="phone"
+                name="user.phone"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <div>
@@ -230,7 +230,7 @@ function ExpertProfileForm() {
               />
 
               <Controller
-                name="email"
+                name="user.email"
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <div>

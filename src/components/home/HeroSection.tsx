@@ -107,7 +107,7 @@ function HeroSection() {
               {/* Mockup Sidebar */}
               <div className="w-[125px] bg-zinc-50/70 border-r border-zinc-100 p-3 flex flex-col gap-4">
                 {/* Logo */}
-                <div className="flex items-center gap-1.5 px-1.5 py-0.5">
+                {/* <div className="flex items-center gap-1.5 px-1.5 py-0.5">
                   <svg
                     className="h-3.5 w-3.5 text-zinc-950"
                     viewBox="0 0 24 24"
@@ -121,10 +121,10 @@ function HeroSection() {
                   <span className="font-bold text-[11px] tracking-tight text-zinc-950">
                     AITasker
                   </span>
-                </div>
+                </div> */}
 
                 {/* Navigation items */}
-                <div className="flex flex-col gap-0.5">
+                {/* <div className="flex flex-col gap-0.5">
                   <div className="flex items-center gap-2 px-2 py-1 rounded bg-zinc-200/60 font-semibold text-zinc-900">
                     <svg
                       className="h-3 w-3"
@@ -181,13 +181,13 @@ function HeroSection() {
                     <Settings className="h-3 w-3" />
                     <span>Settings</span>
                   </div>
-                </div>
+                </div> */}
               </div>
 
               {/* Mockup Main pane */}
-              <div className="flex-1 bg-white p-3.5 flex flex-col gap-3.5">
+              {/* <div className="flex-1 bg-white p-3.5 flex flex-col gap-3.5"> */}
                 {/* Search Bar / Profile Header */}
-                <div className="flex items-center justify-between">
+                {/* <div className="flex items-center justify-between">
                   <div className="relative flex-1 max-w-[200px]">
                     <Search className="absolute left-2.5 top-1.5 h-2.5 w-2.5 text-zinc-400" />
                     <input
@@ -205,7 +205,7 @@ function HeroSection() {
                       alt="Alex profile"
                     />
                   </div>
-                </div>
+                </div> */}
 
                 {/* Welcome Back Message */}
                 {/* <div>
@@ -410,7 +410,7 @@ function HeroSection() {
                     </span>
                   </div>
                 </div> */}
-              </div>
+              {/* </div> */}
 
               {/* Floating Card 1: Project Budget (Middle/Right overlap) */}
               {/* <div className="hidden sm:flex flex-col gap-1.5 absolute top-[46%] -right-4 lg:-right-6 xl:-right-10 w-[170px] rounded-lg border border-zinc-200 bg-white p-3.5 shadow-xl z-20 animate-bounce duration-1000" style={{ animationDuration: '3s' }}>
@@ -450,6 +450,11 @@ function HeroSection() {
               {/* Close relative mockup wrapper */}
             </div>
           </div>
+
+
+
+
+
         </div>
       </div>
     </section>
