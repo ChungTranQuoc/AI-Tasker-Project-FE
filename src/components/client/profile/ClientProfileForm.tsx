@@ -12,7 +12,7 @@ import {
   type ClientProfileFormValues,
 } from "@/validation/client.profile";
 
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "@/redux/store";
 import { uploadAvatar } from "@/services/uploadAvatar";
 import { useAvatarPreview } from "@/hooks/useAvatarPreview";
@@ -20,6 +20,7 @@ import { toast } from "react-toastify";
 import { updateClientProfileApi } from "@/services/clientApi";
 import { useMutation } from "@tanstack/react-query";
 import type { UpdateClientProfileRequest } from "@/types/client.type";
+import { login } from "@/redux/features/userSlice";
 
 function ClientProfileForm() {
   //useSelector dùng để lấy dữ liệu trong redux
@@ -38,6 +39,7 @@ function ClientProfileForm() {
   // },
 
   const user = useSelector((state: RootState) => state.user);
+  const dispatch = useDispatch();
   const clientProfile = user?.clientProfile;
   const initialAvatarUrl = user?.avatarUrl ?? null;
   const { avatarFile, selectAvatar } = useAvatarPreview(initialAvatarUrl);
@@ -56,7 +58,8 @@ function ClientProfileForm() {
       data: UpdateClientProfileRequest;
     }) => updateClientProfileApi(id, data),
 
-    onSuccess: () => {
+    onSuccess: (data) => {
+      dispatch(login(data.user));
       toast.success("Update profile successfully");
     },
 
@@ -116,8 +119,6 @@ function ClientProfileForm() {
         address: data.address,
         description: data.description,
       };
-
-      form.setValue("user.avatarUrl", uploadedAvatarUrl ?? null);
 
       saveClientProfileMutation.mutate({
         id: data.clientProfileId,
