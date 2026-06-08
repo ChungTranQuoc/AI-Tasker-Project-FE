@@ -8,6 +8,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+
 import {
   expertProfileValidation,
   type ExpertProfileFormValues,
@@ -49,75 +51,64 @@ function ExpertProfileForm() {
     },
   });
 
-const form = useForm<ExpertProfileFormValues>({
-  resolver: zodResolver(expertProfileValidation),
-  mode: "onBlur",
-  defaultValues: {
-    user: {
-      username: user?.username ?? "",
-      fullName: user?.fullName ?? "",
-      email: user?.email ?? "",
-      phone: user?.phone ?? "",
-      avatarUrl: initialAvatarUrl,
+  const form = useForm<ExpertProfileFormValues>({
+    resolver: zodResolver(expertProfileValidation),
+    mode: "onBlur",
+    defaultValues: {
+      user: {
+        username: user?.username ?? "",
+        fullName: user?.fullName ?? "",
+        email: user?.email ?? "",
+        phone: user?.phone ?? "",
+        avatarUrl: initialAvatarUrl,
+      },
+
+      expertProfileId: expertProfile?.expertProfileId ?? 0,
+
+      bio: expertProfile?.bio ?? "",
+      category: expertProfile?.category ?? "",
+      skills: expertProfile?.skills ?? "",
+      yearsOfExperience: expertProfile?.yearsOfExperience ?? 0,
+      portfolioUrl: expertProfile?.portfolioUrl ?? "",
+
+      rating: expertProfile?.rating ?? 0,
+      completedProjects: expertProfile?.completedProjects ?? 0,
     },
+  });
 
-    expertProfileId: expertProfile?.expertProfileId ?? 0,
+  const onSubmit = async (data: ExpertProfileFormValues) => {
+    try {
+      setIsSaving(true);
 
-    bio: expertProfile?.bio ?? "",
-    category: expertProfile?.category ?? "",
-    skills: expertProfile?.skills ?? "",
-    yearsOfExperience: expertProfile?.yearsOfExperience ?? 0,
-    portfolioUrl: expertProfile?.portfolioUrl ?? "",
+      const uploadedAvatarUrl = avatarFile
+        ? await uploadAvatar(avatarFile)
+        : data.user.avatarUrl;
 
-    rating: expertProfile?.rating ?? 0,
-    completedProjects: expertProfile?.completedProjects ?? 0,
-  },
-});
+      const updateExpertProfileRequest: UpdateExpertProfileRequest = {
+        fullName: data.user.fullName,
+        email: data.user.email,
+        phone: data.user.phone,
+        avatarUrl: uploadedAvatarUrl,
 
-const onSubmit = async (data: ExpertProfileFormValues) => {
-  try {
-    setIsSaving(true);
+        bio: data.bio,
+        category: data.category,
+        skills: data.skills,
+        yearsOfExperience: data.yearsOfExperience,
+        portfolioUrl: data.portfolioUrl,
+      };
 
-    const uploadedAvatarUrl = avatarFile
-      ? await uploadAvatar(avatarFile)
-      : data.user.avatarUrl;
+      form.setValue("user.avatarUrl", uploadedAvatarUrl ?? null);
 
-    const updateExpertProfileRequest: UpdateExpertProfileRequest = {
-      fullName: data.user.fullName,
-      email: data.user.email,
-      phone: data.user.phone,
-      avatarUrl: uploadedAvatarUrl,
-
-      bio: data.bio,
-      category: data.category,
-      skills: data.skills,
-      yearsOfExperience: data.yearsOfExperience,
-      portfolioUrl: data.portfolioUrl,
-    };
-
-    form.setValue("user.avatarUrl", uploadedAvatarUrl ?? null);
-
-    saveExpertProfileMutation.mutate({
-      id: data.expertProfileId,
-      data: updateExpertProfileRequest,
-    });
-  } catch {
-    toast.error("Failed to upload avatar. Please try again.");
-  } finally {
-    setIsSaving(false);
-  }
-};
-
-  const inputClass =
-    "h-10 w-full rounded-xl border bg-white px-4 outline-none focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0";
-
-  const readOnlyInputClass =
-    "h-10 w-full cursor-not-allowed rounded-xl border bg-gray-100 px-4 text-gray-500 outline-none focus:border-gray-300 focus-visible:ring-0 focus-visible:ring-offset-0";
-
-  const textareaClass =
-    "w-full resize-none rounded-xl border bg-white px-4 py-3 outline-none focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0";
-
-  const errorClass = "mt-1 text-xs text-red-500";
+      saveExpertProfileMutation.mutate({
+        id: data.expertProfileId,
+        data: updateExpertProfileRequest,
+      });
+    } catch {
+      toast.error("Failed to upload avatar. Please try again.");
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -167,10 +158,6 @@ const onSubmit = async (data: ExpertProfileFormValues) => {
                         }}
                       />
                     </Label>
-
-                    <p className="mt-3 text-sm text-gray-500">
-                      JPG, PNG or WebP image
-                    </p>
                   </div>
                 </div>
               </div>
@@ -191,13 +178,19 @@ const onSubmit = async (data: ExpertProfileFormValues) => {
                 name="user.fullName"
                 control={form.control}
                 render={({ field, fieldState }) => (
-                  <div>
-                    <Label className="mb-1 block text-xs font-semibold">
-                      Full Name
-                    </Label>
-                    <Input {...field} className={inputClass} />
-                    <p className={errorClass}>{fieldState.error?.message}</p>
-                  </div>
+                  <Field>
+                    <FieldLabel>Full Name</FieldLabel>
+
+                    <Input
+                      {...field}
+                      value={field.value ?? ""}
+                      aria-invalid={fieldState.invalid}
+                    />
+
+                    {fieldState.error && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
                 )}
               />
 
@@ -205,13 +198,20 @@ const onSubmit = async (data: ExpertProfileFormValues) => {
                 name="user.username"
                 control={form.control}
                 render={({ field, fieldState }) => (
-                  <div>
-                    <Label className="mb-1 block text-xs font-semibold">
-                      Username
-                    </Label>
-                    <Input {...field} readOnly className={readOnlyInputClass} />
-                    <p className={errorClass}>{fieldState.error?.message}</p>
-                  </div>
+                  <Field>
+                    <FieldLabel>Username</FieldLabel>
+
+                    <Input
+                      {...field}
+                      readOnly
+                      value={field.value ?? ""}
+                      aria-invalid={fieldState.invalid}
+                    />
+
+                    {fieldState.error && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
                 )}
               />
 
@@ -219,13 +219,19 @@ const onSubmit = async (data: ExpertProfileFormValues) => {
                 name="user.phone"
                 control={form.control}
                 render={({ field, fieldState }) => (
-                  <div>
-                    <Label className="mb-1 block text-xs font-semibold">
-                      Phone
-                    </Label>
-                    <Input {...field} className={inputClass} />
-                    <p className={errorClass}>{fieldState.error?.message}</p>
-                  </div>
+                  <Field>
+                    <FieldLabel>Phone</FieldLabel>
+
+                    <Input
+                      {...field}
+                      value={field.value ?? ""}
+                      aria-invalid={fieldState.invalid}
+                    />
+
+                    {fieldState.error && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
                 )}
               />
 
@@ -233,13 +239,20 @@ const onSubmit = async (data: ExpertProfileFormValues) => {
                 name="user.email"
                 control={form.control}
                 render={({ field, fieldState }) => (
-                  <div>
-                    <Label className="mb-1 block text-xs font-semibold">
-                      Email
-                    </Label>
-                    <Input {...field} type="email" className={inputClass} />
-                    <p className={errorClass}>{fieldState.error?.message}</p>
-                  </div>
+                  <Field>
+                    <FieldLabel>Email</FieldLabel>
+
+                    <Input
+                      {...field}
+                      type="email"
+                      value={field.value ?? ""}
+                      aria-invalid={fieldState.invalid}
+                    />
+
+                    {fieldState.error && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
                 )}
               />
             </div>
@@ -276,13 +289,19 @@ const onSubmit = async (data: ExpertProfileFormValues) => {
               name="category"
               control={form.control}
               render={({ field, fieldState }) => (
-                <div>
-                  <Label className="mb-1 block text-xs font-semibold">
-                    Category
-                  </Label>
-                  <Input {...field} className={inputClass} />
-                  <p className={errorClass}>{fieldState.error?.message}</p>
-                </div>
+                <Field>
+                  <FieldLabel>Category</FieldLabel>
+
+                  <Input
+                    {...field}
+                    value={field.value ?? ""}
+                    aria-invalid={fieldState.invalid}
+                  />
+
+                  {fieldState.error && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
               )}
             />
 
@@ -290,14 +309,14 @@ const onSubmit = async (data: ExpertProfileFormValues) => {
               name="yearsOfExperience"
               control={form.control}
               render={({ field, fieldState }) => (
-                <div>
-                  <Label className="mb-1 block text-xs font-semibold">
-                    Years Of Experience
-                  </Label>
+                <Field>
+                  <FieldLabel>Years Of Experience</FieldLabel>
+
                   <Input
                     {...field}
                     type="number"
                     value={field.value ?? ""}
+                    aria-invalid={fieldState.invalid}
                     onChange={(e) => {
                       field.onChange(
                         e.target.value === ""
@@ -305,10 +324,12 @@ const onSubmit = async (data: ExpertProfileFormValues) => {
                           : e.target.valueAsNumber,
                       );
                     }}
-                    className={inputClass}
                   />
-                  <p className={errorClass}>{fieldState.error?.message}</p>
-                </div>
+
+                  {fieldState.error && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
               )}
             />
 
@@ -316,17 +337,19 @@ const onSubmit = async (data: ExpertProfileFormValues) => {
               name="portfolioUrl"
               control={form.control}
               render={({ field, fieldState }) => (
-                <div className="col-span-2">
-                  <Label className="mb-1 block text-xs font-semibold">
-                    Portfolio URL
-                  </Label>
+                <Field className="col-span-2">
+                  <FieldLabel>Portfolio URL</FieldLabel>
+
                   <Input
                     {...field}
                     value={field.value ?? ""}
-                    className={inputClass}
+                    aria-invalid={fieldState.invalid}
                   />
-                  <p className={errorClass}>{fieldState.error?.message}</p>
-                </div>
+
+                  {fieldState.error && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
               )}
             />
 
@@ -334,16 +357,20 @@ const onSubmit = async (data: ExpertProfileFormValues) => {
               name="skills"
               control={form.control}
               render={({ field, fieldState }) => (
-                <div className="col-span-2">
-                  <Label className="mb-1 block text-xs font-semibold">
-                    Skills
-                  </Label>
+                <Field className="col-span-2">
+                  <FieldLabel>Skills</FieldLabel>
+
                   <Textarea
                     {...field}
-                    className={`${textareaClass} min-h-24`}
+                    value={field.value ?? ""}
+                    className="min-h-24"
+                    aria-invalid={fieldState.invalid}
                   />
-                  <p className={errorClass}>{fieldState.error?.message}</p>
-                </div>
+
+                  {fieldState.error && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
               )}
             />
 
@@ -351,16 +378,20 @@ const onSubmit = async (data: ExpertProfileFormValues) => {
               name="bio"
               control={form.control}
               render={({ field, fieldState }) => (
-                <div className="col-span-2">
-                  <Label className="mb-1 block text-xs font-semibold">
-                    Bio
-                  </Label>
+                <Field className="col-span-2">
+                  <FieldLabel>Bio</FieldLabel>
+
                   <Textarea
                     {...field}
-                    className={`${textareaClass} min-h-40`}
+                    value={field.value ?? ""}
+                    className="min-h-40"
+                    aria-invalid={fieldState.invalid}
                   />
-                  <p className={errorClass}>{fieldState.error?.message}</p>
-                </div>
+
+                  {fieldState.error && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
               )}
             />
           </div>

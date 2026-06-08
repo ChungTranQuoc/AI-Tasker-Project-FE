@@ -12,10 +12,9 @@ import {
   FolderOpen,
   HelpCircle,
   LayoutDashboard,
-  LogOut,
+
   MessageSquare,
   Plus,
-  Settings,
   Wallet,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
@@ -26,7 +25,7 @@ const clientItems = [
   { title: "Proposals", url: "/client/proposals", icon: FileText },
   { title: "Messages", url: "/client/messages", icon: MessageSquare },
   { title: "Wallet", url: "/client/wallet", icon: Wallet },
-  { title: "Settings", url: "/client/settings", icon: Settings },
+  // { title: "Settings", url: "/client/settings", icon: Settings },
 ];
 
 function ClientSidebar() {
@@ -64,10 +63,10 @@ function ClientSidebar() {
             Help Center
           </div>
 
-          <div className="flex items-center gap-3">
+          {/* <div className="flex items-center gap-3">
             <LogOut size={18} />
-            Log Out
-          </div>
+            log Out
+          </div> */}
         </div>
       </SidebarFooter>
     </Sidebar>

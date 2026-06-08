@@ -7,6 +7,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+
 import {
   clientProfileValidation,
   type ClientProfileFormValues,
@@ -131,12 +133,6 @@ function ClientProfileForm() {
     }
   };
 
-  //=========== css khi nhấn vào ô input
-  const inputClass =
-    "h-10 w-full rounded-xl border bg-white px-4 outline-none focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0";
-
-  const errorClass = "mt-1 text-xs text-red-500";
-
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 rounded-[32px] bg-gray-100 p-6 lg:grid-cols-[380px_1fr]">
@@ -206,13 +202,19 @@ function ClientProfileForm() {
                 name="user.fullName"
                 control={form.control}
                 render={({ field, fieldState }) => (
-                  <div>
-                    <Label className="mb-1 block text-xs font-semibold">
-                      Full Name
-                    </Label>
-                    <Input {...field} className={inputClass} />
-                    <p className={errorClass}>{fieldState.error?.message}</p>
-                  </div>
+                  <Field>
+                    <FieldLabel>Full Name</FieldLabel>
+
+                    <Input
+                      {...field}
+                      value={field.value ?? ""}
+                      aria-invalid={fieldState.invalid}
+                    />
+
+                    {fieldState.error && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
                 )}
               />
 
@@ -220,13 +222,19 @@ function ClientProfileForm() {
                 name="user.username"
                 control={form.control}
                 render={({ field, fieldState }) => (
-                  <div>
-                    <Label className="mb-1 block text-xs font-semibold">
-                      Username
-                    </Label>
-                    <Input {...field} className={inputClass} />
-                    <p className={errorClass}>{fieldState.error?.message}</p>
-                  </div>
+                  <Field>
+                    <FieldLabel>Username</FieldLabel>
+
+                    <Input
+                      {...field}
+                      value={field.value ?? ""}
+                      aria-invalid={fieldState.invalid}
+                    />
+
+                    {fieldState.error && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
                 )}
               />
 
@@ -234,13 +242,19 @@ function ClientProfileForm() {
                 name="user.phone"
                 control={form.control}
                 render={({ field, fieldState }) => (
-                  <div>
-                    <Label className="mb-1 block text-xs font-semibold">
-                      Phone
-                    </Label>
-                    <Input {...field} className={inputClass} />
-                    <p className={errorClass}>{fieldState.error?.message}</p>
-                  </div>
+                  <Field>
+                    <FieldLabel>Phone</FieldLabel>
+
+                    <Input
+                      {...field}
+                      value={field.value ?? ""}
+                      aria-invalid={fieldState.invalid}
+                    />
+
+                    {fieldState.error && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
                 )}
               />
 
@@ -248,13 +262,20 @@ function ClientProfileForm() {
                 name="user.email"
                 control={form.control}
                 render={({ field, fieldState }) => (
-                  <div>
-                    <Label className="mb-1 block text-xs font-semibold">
-                      Email
-                    </Label>
-                    <Input {...field} type="email" className={inputClass} />
-                    <p className={errorClass}>{fieldState.error?.message}</p>
-                  </div>
+                  <Field>
+                    <FieldLabel>Email</FieldLabel>
+
+                    <Input
+                      {...field}
+                      type="email"
+                      value={field.value ?? ""}
+                      aria-invalid={fieldState.invalid}
+                    />
+
+                    {fieldState.error && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
                 )}
               />
             </div>
@@ -274,13 +295,19 @@ function ClientProfileForm() {
               name="companyName"
               control={form.control}
               render={({ field, fieldState }) => (
-                <div>
-                  <Label className="mb-1 block text-xs font-semibold">
-                    Company Name
-                  </Label>
-                  <Input {...field} className={inputClass} />
-                  <p className={errorClass}>{fieldState.error?.message}</p>
-                </div>
+                <Field>
+                  <FieldLabel>Company Name</FieldLabel>
+
+                  <Input
+                    {...field}
+                    value={field.value ?? ""}
+                    aria-invalid={fieldState.invalid}
+                  />
+
+                  {fieldState.error && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
               )}
             />
 
@@ -288,13 +315,19 @@ function ClientProfileForm() {
               name="contactName"
               control={form.control}
               render={({ field, fieldState }) => (
-                <div>
-                  <Label className="mb-1 block text-xs font-semibold">
-                    Contact Name
-                  </Label>
-                  <Input {...field} className={inputClass} />
-                  <p className={errorClass}>{fieldState.error?.message}</p>
-                </div>
+                <Field>
+                  <FieldLabel>Contact Name</FieldLabel>
+
+                  <Input
+                    {...field}
+                    value={field.value ?? ""}
+                    aria-invalid={fieldState.invalid}
+                  />
+
+                  {fieldState.error && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
               )}
             />
 
@@ -302,13 +335,19 @@ function ClientProfileForm() {
               name="businessField"
               control={form.control}
               render={({ field, fieldState }) => (
-                <div>
-                  <Label className="mb-1 block text-xs font-semibold">
-                    Business Field
-                  </Label>
-                  <Input {...field} className={inputClass} />
-                  <p className={errorClass}>{fieldState.error?.message}</p>
-                </div>
+                <Field>
+                  <FieldLabel>Business Field</FieldLabel>
+
+                  <Input
+                    {...field}
+                    value={field.value ?? ""}
+                    aria-invalid={fieldState.invalid}
+                  />
+
+                  {fieldState.error && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
               )}
             />
 
@@ -316,13 +355,19 @@ function ClientProfileForm() {
               name="address"
               control={form.control}
               render={({ field, fieldState }) => (
-                <div>
-                  <Label className="mb-1 block text-xs font-semibold">
-                    Address
-                  </Label>
-                  <Input {...field} className={inputClass} />
-                  <p className={errorClass}>{fieldState.error?.message}</p>
-                </div>
+                <Field>
+                  <FieldLabel>Address</FieldLabel>
+
+                  <Input
+                    {...field}
+                    value={field.value ?? ""}
+                    aria-invalid={fieldState.invalid}
+                  />
+
+                  {fieldState.error && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
               )}
             />
 
@@ -330,16 +375,20 @@ function ClientProfileForm() {
               name="description"
               control={form.control}
               render={({ field, fieldState }) => (
-                <div className="col-span-2">
-                  <Label className="mb-1 block text-xs font-semibold">
-                    Description
-                  </Label>
+                <Field className="col-span-2">
+                  <FieldLabel>Description</FieldLabel>
+
                   <Textarea
                     {...field}
-                    className="min-h-40 w-full resize-none rounded-xl border bg-white px-4 py-3 outline-none focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0"
+                    value={field.value ?? ""}
+                    className="min-h-40"
+                    aria-invalid={fieldState.invalid}
                   />
-                  <p className={errorClass}>{fieldState.error?.message}</p>
-                </div>
+
+                  {fieldState.error && (
+                    <FieldError errors={[fieldState.error]} />
+                  )}
+                </Field>
               )}
             />
           </div>
@@ -353,7 +402,9 @@ function ClientProfileForm() {
             >
               <Save size={18} className="mr-2" />
               {/* {isSaving ? "Saving..." : "Save changes"} */}
-              {isSaving || saveClientProfileMutation.isPending ? "Saving..." : "Save changes"}
+              {isSaving || saveClientProfileMutation.isPending
+                ? "Saving..."
+                : "Save changes"}
             </Button>
           </div>
         </div>
@@ -363,24 +414,3 @@ function ClientProfileForm() {
 }
 
 export default ClientProfileForm;
-
-// 1. User chọn file
-// 2. input onChange chạy
-// 3. selectAvatar(file) chạy
-// 4. Trong selectAvatar:
-//    - setAvatarFile(file)
-//    - setAvatarPreviewUrl(nextPreviewUrl)
-//    - return nextPreviewUrl
-// 5. field.onChange(previewUrl) chạy
-//    - react-hook-form cập nhật user.avatarUrl
-// 6. Event handler kết thúc
-// 7. React batch/gom các update lại
-// 8. ClientProfileForm và Controller re-render
-
-// State nằm trong hook file
-// Nhưng state thuộc về component gọi hook
-
-//========sau khi re-render-----
-// avatarFile = file thật mới chọn
-// selectAvatar = function để chọn ảnh lần sau\
-// khi submit vì avatarFile đã có data mới nên sẽ gọi superbase

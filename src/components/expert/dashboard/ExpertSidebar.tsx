@@ -63,10 +63,10 @@ function ExpertSidebar() {
             Help Center
           </div>
 
-          <div className="flex items-center gap-3">
+          {/* <div className="flex items-center gap-3">
             <LogOut size={18} />
-            
-          </div>
+            Log Out
+          </div> */}
         </div>
       </SidebarFooter>
     </Sidebar>

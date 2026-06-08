@@ -5,12 +5,12 @@ function Footer() {
   return (
     <footer className="w-full border-t border-zinc-300/70 bg-[#D9CFC7]">
       <div className="w-full px-6 py-12 sm:px-8 lg:px-10 xl:px-12">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-4 lg:gap-16">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-4 lg:gap-24">
           {/* Brand Info Column */}
-          <div className="flex flex-col items-start gap-4">
+          <div className="flex flex-col items-start gap-6">
             <Link to="/" className="flex items-center gap-3 text-zinc-950">
               <svg
-                className="h-6 w-6 text-zinc-950"
+                className="h-8 w-8 text-zinc-950"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -20,12 +20,12 @@ function Footer() {
                 <path d="M12 3v18" />
               </svg>
 
-              <span className="text-xl font-extrabold tracking-tight text-zinc-950">
+              <span className="text-2xl font-extrabold tracking-tight text-zinc-950">
                 AITasker
               </span>
             </Link>
 
-            <p className="max-w-sm text-[14px] font-medium leading-7 text-zinc-600">
+            <p className="max-w-md text-[18px] font-medium leading-9 text-zinc-600">
               The premier marketplace connecting forward-thinking businesses
               with vetted AI developers, Prompt Engineers, and Machine Learning
               experts.
@@ -33,17 +33,17 @@ function Footer() {
           </div>
 
           {/* Quick Links Column */}
-          <div className="flex flex-col gap-4">
-            <h5 className="text-40 font-extrabold uppercase tracking-wider text-zinc-950">
+          <div className="flex flex-col gap-6">
+            <h5 className="text-[22px] font-extrabold uppercase tracking-wider text-zinc-950">
               Navigation
             </h5>
 
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-5">
               {NAVIGATE_kEY.map((item) => (
                 <li key={item.name}>
                   <Link
                     to={item.path}
-                    className="text-[12px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
+                    className="text-[17px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
                   >
                     {item.name}
                   </Link>
@@ -53,16 +53,16 @@ function Footer() {
           </div>
 
           {/* Resources Column */}
-          <div className="flex flex-col gap-4">
-            <h5 className="text-20 font-extrabold uppercase tracking-wider text-zinc-950">
+          <div className="flex flex-col gap-6">
+            <h5 className="text-[22px] font-extrabold uppercase tracking-wider text-zinc-950">
               Resources
             </h5>
 
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-5">
               <li>
                 <Link
                   to="/about"
-                  className="text-[12px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
+                  className="text-[17px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
                 >
                   Documentation
                 </Link>
@@ -70,7 +70,7 @@ function Footer() {
               <li>
                 <Link
                   to="/about"
-                  className="text-[12px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
+                  className="text-[17px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
                 >
                   AI Integration Guide
                 </Link>
@@ -78,7 +78,7 @@ function Footer() {
               <li>
                 <Link
                   to="/about"
-                  className="text-[12px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
+                  className="text-[17px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
                 >
                   Escrow Security
                 </Link>
@@ -86,7 +86,7 @@ function Footer() {
               <li>
                 <Link
                   to="/about"
-                  className="text-[12px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
+                  className="text-[17px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
                 >
                   Success Stories
                 </Link>
@@ -95,16 +95,16 @@ function Footer() {
           </div>
 
           {/* Legal Column */}
-          <div className="flex flex-col gap-4">
-            <h5 className="text-20 font-extrabold uppercase tracking-wider text-zinc-950">
+          <div className="flex flex-col gap-6">
+            <h5 className="text-[22px] font-extrabold uppercase tracking-wider text-zinc-950">
               Legal
             </h5>
 
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-5">
               <li>
                 <Link
                   to="/about"
-                  className="text-[12px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
+                  className="text-[17px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
                 >
                   Privacy Policy
                 </Link>
@@ -112,7 +112,7 @@ function Footer() {
               <li>
                 <Link
                   to="/about"
-                  className="text-[12px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
+                  className="text-[17px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
                 >
                   Terms of Service
                 </Link>
@@ -120,7 +120,7 @@ function Footer() {
               <li>
                 <Link
                   to="/about"
-                  className="text-[12px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
+                  className="text-[17px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
                 >
                   Escrow Agreement
                 </Link>
@@ -128,7 +128,7 @@ function Footer() {
               <li>
                 <Link
                   to="/about"
-                  className="text-[12px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
+                  className="text-[17px] font-medium text-zinc-600 transition-colors hover:text-zinc-950"
                 >
                   Cookie Settings
                 </Link>

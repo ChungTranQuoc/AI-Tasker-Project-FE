@@ -3,8 +3,7 @@ import { ROUTES } from "@/models/routePath";
 import { ArrowLeftIcon } from "lucide-react";
 
 function LeftBradingPanel() {
-
-    const navigate = useNavigate();
+  const navigate = useNavigate();
   return (
     <section className="hidden lg:flex lg:w-[42%] bg-gradient-to-br from-[#123C2F] via-[#0F2F25] to-[#164B3A] text-white p-12 flex-col justify-between relative overflow-hidden select-none">
       {/* Subtle Decorative Radial Light Glow */}
@@ -13,7 +12,6 @@ function LeftBradingPanel() {
 
       {/* Top Header Logo */}
       <div className="flex items-center gap-2.5 z-10">
-      
         <ArrowLeftIcon onClick={() => navigate(ROUTES.HOME_PAGE)} />
         {/* <svg
           className="h-6 w-6 text-emerald-400"
@@ -40,7 +38,7 @@ function LeftBradingPanel() {
           vision with architectural precision.
         </p>
 
-        {/* Trusted users section */}
+        {/* Trusted users section
         <div className="flex items-center gap-4 mt-6">
           <div className="flex -space-x-3">
             <img
@@ -67,7 +65,7 @@ function LeftBradingPanel() {
           <div className="text-[10px] font-bold tracking-widest text-emerald-400 uppercase">
             JOIN 10,000+ VISIONARIES
           </div>
-        </div>
+        </div> */}
       </div>
 
       {/* Footer */}
