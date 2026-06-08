@@ -55,14 +55,14 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
     try {
       setIsUploadingAvatar(true);
 
-        //       getAvatarUrl ? 
-        // -> có function không?
-        // -> có
-        // -> await getAvatarUrl()
-        // -> chạy hàm ở FormField
-        // -> nếu avatarFile null thì return null
-        // -> nếu có avatarFile thì uploadAvatar(avatarFile)
-        // -> trả về publicUrl
+      //       getAvatarUrl ?
+      // -> có function không?
+      // -> có
+      // -> await getAvatarUrl()
+      // -> chạy hàm ở FormField
+      // -> nếu avatarFile null thì return null
+      // -> nếu có avatarFile thì uploadAvatar(avatarFile)
+      // -> trả về publicUrl
 
       const avatarUrl = getAvatarUrl ? await getAvatarUrl() : null;
       const request: ClientRegisterRequest = {
@@ -265,7 +265,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         control={formRegister.control}
         render={({ field, fieldState }) => (
           // chiếm 2 cột
-          <div className="col-span-2"> 
+          <div className="col-span-2">
             <Label className="mb-1 block text-xs font-semibold">Address</Label>
             <Input
               {...field}

@@ -100,13 +100,13 @@ function LoginForm() {
       <div className="w-full space-y-6">
         <Field className="w-full">
           <FieldLabel className="mb-1 text-[17px] font-bold text-[#333333]">
-            Email
+            Username
           </FieldLabel>
 
           <Input
             name="username"
             type="text"
-            placeholder="lmquang622005@gmail.com"
+            placeholder="Abc@gmail.com"
             className="h-10 w-full rounded-none border-0 border-b border-[#555555] bg-transparent px-0 pb-1 text-[17px] text-[#333333] shadow-none placeholder:text-[#555555] focus-visible:ring-0 focus-visible:ring-offset-0"
           />
         </Field>
