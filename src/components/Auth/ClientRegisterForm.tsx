@@ -1,26 +1,24 @@
 import { useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
+import { isAxiosError } from "axios";
+import { Eye, EyeOff } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { ROUTES } from "@/models/routePath";
+import type { clientProfile } from "@/models/clientProfile";
+import { clientRegisterApi } from "@/services/clientApi";
+import type { ClientRegisterRequest } from "@/types/client.type";
 import {
   clientRegisterValidation,
   type ClientRegisterFormValues,
 } from "@/validation/client.register";
-import { useMutation } from "@tanstack/react-query";
-import type { clientProfile } from "@/models/clientProfile";
-
-import { clientRegisterApi } from "@/services/clientApi";
-import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
-import type { ClientRegisterRequest } from "@/types/client.type";
-import { ROUTES } from "@/models/routePath";
-import { isAxiosError } from "axios";
 
 type ClientRegisterFormProps = {
   getAvatarUrl?: () => Promise<string | null>;
@@ -37,9 +35,8 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
     ClientRegisterRequest
   >({
     mutationFn: clientRegisterApi,
-    onSuccess: (data) => {
-      console.log("Login success full", data);
-      toast.success("Login Success");
+    onSuccess: () => {
+      toast.success("Register Success");
       navigate(ROUTES.HOME_PAGE);
     },
     onError: (error) => {
@@ -47,46 +44,9 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         ? error.response?.data?.message
         : undefined;
 
-      toast.error(message || "Login failed");
+      toast.error(message || "Register failed");
     },
   });
-
-  const onSubmit = async (data: ClientRegisterFormValues) => {
-    try {
-      setIsUploadingAvatar(true);
-
-        //       getAvatarUrl ? 
-        // -> có function không?
-        // -> có
-        // -> await getAvatarUrl()
-        // -> chạy hàm ở FormField
-        // -> nếu avatarFile null thì return null
-        // -> nếu có avatarFile thì uploadAvatar(avatarFile)
-        // -> trả về publicUrl
-
-      const avatarUrl = getAvatarUrl ? await getAvatarUrl() : null;
-      const request: ClientRegisterRequest = {
-        username: data.user.username,
-        password: data.user.password,
-        email: data.user.email,
-        fullName: data.user.fullName,
-        phone: data.user.phone,
-        avatarUrl,
-
-        companyName: data.companyName,
-        businessField: data.businessField,
-        address: data.address,
-        contactName: data.contactName,
-        description: data.description,
-      };
-
-      clientRegister.mutate(request);
-    } catch {
-      toast.error("Failed to upload avatar. Please try again.");
-    } finally {
-      setIsUploadingAvatar(false);
-    }
-  };
 
   const formRegister = useForm<ClientRegisterFormValues>({
     resolver: zodResolver(clientRegisterValidation),
@@ -108,33 +68,51 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
     },
   });
 
-  const inputClass =
-    "h-10 w-full rounded-xl border px-4 outline-none focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0";
+  const onSubmit = async (data: ClientRegisterFormValues) => {
+    try {
+      setIsUploadingAvatar(true);
+      const avatarUrl = getAvatarUrl ? await getAvatarUrl() : null;
 
-  const errorClass = "mt-1 text-xs text-red-500";
+      const request: ClientRegisterRequest = {
+        username: data.user.username,
+        password: data.user.password,
+        email: data.user.email,
+        fullName: data.user.fullName,
+        phone: data.user.phone,
+        avatarUrl,
+        companyName: data.companyName,
+        businessField: data.businessField,
+        address: data.address,
+        contactName: data.contactName,
+        description: data.description,
+      };
+
+      clientRegister.mutate(request);
+    } catch {
+      toast.error("Failed to upload avatar. Please try again.");
+    } finally {
+      setIsUploadingAvatar(false);
+    }
+  };
 
   return (
     <form
-      onSubmit={formRegister.handleSubmit(onSubmit, (errors) => {
-        console.log("Form validation errors:", errors);
-      })}
-      className="grid grid-cols-2 gap-x-5 gap-y-2.5"
+      onSubmit={formRegister.handleSubmit(onSubmit)}
+      className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2"
     >
       <Controller
         name="user.fullName"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div>
-            <Label className="mb-1 block text-xs font-semibold">
-              Full Name
-            </Label>
+          <Field>
+            <FieldLabel>Full Name</FieldLabel>
             <Input
               {...field}
-              className={inputClass}
               placeholder="Le Minh Quang"
+              aria-invalid={fieldState.invalid}
             />
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
@@ -142,11 +120,15 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="user.username"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div>
-            <Label className="mb-1 block text-xs font-semibold">Username</Label>
-            <Input {...field} className={inputClass} placeholder="quanglm" />
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+          <Field>
+            <FieldLabel>Username</FieldLabel>
+            <Input
+              {...field}
+              placeholder="quanglm"
+              aria-invalid={fieldState.invalid}
+            />
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
@@ -154,30 +136,33 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="user.password"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div>
-            <Label className="mb-1 block text-xs font-semibold">Password</Label>
-
+          <Field>
+            <FieldLabel>Password</FieldLabel>
             <div className="relative">
               <Input
                 {...field}
                 type={showPassword ? "text" : "password"}
-                className={`${inputClass} pr-12`}
                 placeholder="At least 8 characters"
+                aria-invalid={fieldState.invalid}
+                className="pr-10"
               />
-
               <Button
                 type="button"
                 variant="ghost"
-                size="icon"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-1 top-1/2 h-8 w-8 -translate-y-1/2 text-gray-500 hover:text-black"
+                size="icon-sm"
+                onClick={() => setShowPassword((value) => !value)}
+                className="absolute right-1 top-1/2 -translate-y-1/2"
               >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                {showPassword ? (
+                  <EyeOff className="size-4" />
+                ) : (
+                  <Eye className="size-4" />
+                )}
+                <span className="sr-only">Toggle password visibility</span>
               </Button>
             </div>
-
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
@@ -185,11 +170,15 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="user.phone"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div>
-            <Label className="mb-1 block text-xs font-semibold">Phone</Label>
-            <Input {...field} className={inputClass} placeholder="0947750802" />
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+          <Field>
+            <FieldLabel>Phone</FieldLabel>
+            <Input
+              {...field}
+              placeholder="0947750802"
+              aria-invalid={fieldState.invalid}
+            />
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
@@ -197,16 +186,16 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="user.email"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div>
-            <Label className="mb-1 block text-xs font-semibold">Email</Label>
+          <Field>
+            <FieldLabel>Email</FieldLabel>
             <Input
               {...field}
               type="email"
-              className={inputClass}
               placeholder="client@gmail.com"
+              aria-invalid={fieldState.invalid}
             />
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
@@ -214,17 +203,15 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="companyName"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div>
-            <Label className="mb-1 block text-xs font-semibold">
-              Company Name
-            </Label>
+          <Field>
+            <FieldLabel>Company Name</FieldLabel>
             <Input
               {...field}
-              className={inputClass}
               placeholder="AITasker Company"
+              aria-invalid={fieldState.invalid}
             />
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
@@ -232,13 +219,15 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="contactName"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div>
-            <Label className="mb-1 block text-xs font-semibold">
-              Contact Name
-            </Label>
-            <Input {...field} className={inputClass} placeholder="Mr. Quang" />
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+          <Field>
+            <FieldLabel>Contact Name</FieldLabel>
+            <Input
+              {...field}
+              placeholder="Mr. Quang"
+              aria-invalid={fieldState.invalid}
+            />
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
@@ -246,17 +235,15 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="businessField"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div>
-            <Label className="mb-1 block text-xs font-semibold">
-              Business Field
-            </Label>
+          <Field>
+            <FieldLabel>Business Field</FieldLabel>
             <Input
               {...field}
-              className={inputClass}
               placeholder="Technology, Education..."
+              aria-invalid={fieldState.invalid}
             />
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
@@ -264,16 +251,15 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="address"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          // chiếm 2 cột
-          <div className="col-span-2"> 
-            <Label className="mb-1 block text-xs font-semibold">Address</Label>
+          <Field className="sm:col-span-2">
+            <FieldLabel>Address</FieldLabel>
             <Input
               {...field}
-              className={inputClass}
               placeholder="Ho Chi Minh City"
+              aria-invalid={fieldState.invalid}
             />
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
@@ -281,23 +267,23 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="description"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div className="col-span-2">
-            <Label className="mb-1 block text-xs font-semibold">
-              Description
-            </Label>
+          <Field className="sm:col-span-2">
+            <FieldLabel>Description</FieldLabel>
             <Textarea
               {...field}
-              className="min-h-16 w-full resize-none rounded-xl border px-4 py-15 outline-none focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0"
               placeholder="Describe your company..."
+              aria-invalid={fieldState.invalid}
+              className="min-h-24 resize-none"
             />
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
+
       <Button
         type="submit"
         disabled={isUploadingAvatar || clientRegister.isPending}
-        className="col-span-2 mt-3 h-10 rounded-xl bg-gray-200 text-gray-700 hover:bg-gray-300"
+        className="mt-2 h-10 sm:col-span-2"
       >
         {isUploadingAvatar || clientRegister.isPending
           ? "Registering..."

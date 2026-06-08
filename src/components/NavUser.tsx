@@ -1,3 +1,7 @@
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { LogOut } from "lucide-react";
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,22 +17,16 @@ import type { User } from "@/models/user";
 import { clearProfile } from "@/redux/features/profileUserSlice";
 import { logout } from "@/redux/features/userSlice";
 import type { RootState } from "@/redux/store";
-import { LogOut } from "lucide-react";
-
-import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
 
 type AvatarDropdownProps = {
   avatarUrl?: string;
 };
 
-export function AvatarDropdown({
-  avatarUrl,
-}: AvatarDropdownProps) {
+export function AvatarDropdown({ avatarUrl }: AvatarDropdownProps) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
   const user = useSelector((state: RootState) => state.user as User | null);
+  const fallback = user?.fullName?.slice(0, 2).toUpperCase() || "AT";
 
   const handleLogout = () => {
     dispatch(logout());
@@ -50,28 +48,18 @@ export function AvatarDropdown({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="rounded-full">
-          <Avatar className="h-10 w-10">
-            <AvatarImage
-              src={avatarUrl ?? ""}
-              alt="avatar"
-            />
-            {/* src={avatarUrl ?? user?.avatarUrl ?? ""} alt="avatar" /> */}
-            {/* <img
-              src={avatarUrl}
-              alt="avatar"
-              className="h-10 w-10 rounded-full"
-            /> */}
-            <AvatarFallback>CN</AvatarFallback>
+          <Avatar className="size-10">
+            <AvatarImage src={avatarUrl || user?.avatarUrl || ""} alt="avatar" />
+            <AvatarFallback>{fallback}</AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent className="w-40">
+      <DropdownMenuContent className="w-40" align="end">
         <DropdownMenuGroup>
           <DropdownMenuItem onClick={handleNavigateProfile}>
             Profile
           </DropdownMenuItem>
-
           <DropdownMenuItem>Settings</DropdownMenuItem>
         </DropdownMenuGroup>
 
@@ -79,7 +67,7 @@ export function AvatarDropdown({
 
         <DropdownMenuGroup>
           <DropdownMenuItem variant="destructive" onClick={handleLogout}>
-            <LogOut size={18} />
+            <LogOut className="size-4" />
             Log out
           </DropdownMenuItem>
         </DropdownMenuGroup>

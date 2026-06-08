@@ -1,17 +1,27 @@
+import { Bot } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
 function ClientAIAssistant() {
   return (
-    <div className="rounded-xl bg-[#123f32] p-6 text-white">
-      <h2 className="text-xl font-bold">AI Assistant</h2>
+    <Card className="bg-primary text-primary-foreground">
+      <CardHeader className="flex-row items-center gap-3">
+        <Bot className="size-5" />
+        <CardTitle className="text-xl">AI Assistant</CardTitle>
+      </CardHeader>
 
-      <p className="mt-4 text-sm text-white/80">
-        I can help you clarify requirements, find suitable experts, and improve
-        your project brief.
-      </p>
+      <CardContent>
+        <p className="text-sm text-primary-foreground/80">
+          Clarify requirements, find suitable experts, and improve your project
+          brief.
+        </p>
 
-      <button className="mt-5 rounded-md bg-white px-4 py-2 text-sm font-semibold text-[#123f32]">
-        Start Assistant
-      </button>
-    </div>
+        <Button type="button" variant="secondary" className="mt-5">
+          Start Assistant
+        </Button>
+      </CardContent>
+    </Card>
   );
 }
 

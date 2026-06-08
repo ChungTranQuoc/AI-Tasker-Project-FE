@@ -1,0 +1,92 @@
+import { Link } from "react-router-dom";
+import { Menu } from "lucide-react";
+
+import AppLogo from "@/components/AppLogo";
+import { mainNavigationItems } from "@/components/navigation/navigationItems";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { ROUTES } from "@/models/routePath";
+
+function Header() {
+  const loginPath = `${ROUTES.AUTH_PAGE}/${ROUTES.LOGIN_PAGE}`;
+  const registerPath = `${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`;
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b bg-background/85 backdrop-blur-md">
+      <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
+        <div className="flex flex-1 justify-start">
+          <AppLogo iconClassName="size-10" textClassName="text-3xl" />
+        </div>
+
+        <nav className="hidden items-center gap-8 md:flex">
+          {mainNavigationItems.map((item) => (
+            <Link
+              key={item.name}
+              to={item.path}
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {item.name}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="hidden flex-1 items-center justify-end gap-3 md:flex">
+          <Button asChild variant="outline">
+            <Link to={loginPath}>Sign In</Link>
+          </Button>
+          <Button asChild>
+            <Link to={registerPath}>Get Started</Link>
+          </Button>
+        </div>
+
+        <div className="flex md:hidden">
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button type="button" variant="ghost" size="icon">
+                <Menu className="size-5" />
+                <span className="sr-only">Open main menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent>
+              <SheetHeader>
+                <SheetTitle>Navigation</SheetTitle>
+              </SheetHeader>
+
+              <div className="flex flex-col gap-2 px-4">
+                {mainNavigationItems.map((item) => (
+                  <SheetClose asChild key={item.name}>
+                    <Button asChild variant="ghost" className="justify-start">
+                      <Link to={item.path}>{item.name}</Link>
+                    </Button>
+                  </SheetClose>
+                ))}
+
+                <div className="mt-3 grid gap-2 border-t pt-4">
+                  <SheetClose asChild>
+                    <Button asChild variant="outline" className="w-full">
+                      <Link to={loginPath}>Sign In</Link>
+                    </Button>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <Button asChild className="w-full">
+                      <Link to={registerPath}>Get Started</Link>
+                    </Button>
+                  </SheetClose>
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export default Header;

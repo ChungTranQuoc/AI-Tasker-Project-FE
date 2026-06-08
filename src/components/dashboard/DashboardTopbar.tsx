@@ -1,31 +1,35 @@
-import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Bell, Search } from "lucide-react";
 import { useSelector } from "react-redux";
+
+import { AvatarDropdown } from "@/components/NavUser";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { SidebarTrigger } from "@/components/ui/sidebar";
 import type { User } from "@/models/user";
-import { AvatarDropdown } from "../NavUser";
 
 function DashboardTopbar() {
   const userInfo = useSelector((state: { user: User | null }) => state.user);
 
   return (
-    <header className="sticky top-0 z-50 flex h-[70px] items-center justify-between border-b bg-white px-6">
+    <header className="sticky top-0 z-50 flex h-[70px] items-center justify-between border-b bg-background px-6">
       <div className="flex items-center gap-4">
         <SidebarTrigger />
 
-        <div className="flex h-11 w-[360px] items-center gap-3 rounded-full border px-4">
-          <Search size={18} className="text-zinc-500" />
-          <input
-            className="w-full bg-transparent text-sm outline-none"
-            placeholder="Search  di tui tim kiem cho"
+        <div className="relative hidden w-[360px] md:block">
+          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            className="rounded-full pl-9"
+            placeholder="Search projects, experts, proposals..."
           />
         </div>
       </div>
 
-      <div className="flex items-center gap-4">
-        <Bell size={20} />
-        <div className="flex items-center gap-5 px-2">
-          <AvatarDropdown avatarUrl={userInfo?.avatarUrl ?? ""} />
-        </div>
+      <div className="flex items-center gap-3">
+        <Button type="button" variant="ghost" size="icon">
+          <Bell className="size-5" />
+          <span className="sr-only">Notifications</span>
+        </Button>
+        <AvatarDropdown avatarUrl={userInfo?.avatarUrl ?? ""} />
       </div>
     </header>
   );

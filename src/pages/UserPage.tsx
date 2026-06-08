@@ -1,9 +1,0 @@
-function UserPage() {
-  return (
-    <div>
-      bndsjcdpo
-    </div>
-  )
-}
-
-export default UserPage

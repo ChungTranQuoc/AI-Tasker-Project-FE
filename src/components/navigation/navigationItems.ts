@@ -1,0 +1,52 @@
+import {
+  FileText,
+  FolderOpen,
+  LayoutDashboard,
+  MessageSquare,
+  Search,
+  Settings,
+  Sparkles,
+  Wallet,
+  type LucideIcon,
+} from "lucide-react"
+
+import { NAVIGATION_ITEMS, ROUTES } from "@/models/routePath"
+
+type NavigationItem = {
+  title: string
+  url: string
+  icon: LucideIcon
+}
+
+export const mainNavigationItems = NAVIGATION_ITEMS
+
+const clientPath = (page: string) => `${ROUTES.CLIENT_PAGE}/${page}`
+const expertPath = (page: string) => `${ROUTES.EXPERT_PAGE}/${page}`
+
+export const clientNavigationItems: NavigationItem[] = [
+  {
+    title: "Dashboard",
+    url: clientPath(ROUTES.DASHBOARD_PAGE),
+    icon: LayoutDashboard,
+  },
+  { title: "Browse Jobs", url: clientPath("client-Browse-Jobs"),icon: Search },
+  { title: "Projects", url: clientPath("projects"), icon: FolderOpen },
+  { title: "Proposals", url: clientPath("proposals"), icon: FileText },
+  { title: "Messages", url: clientPath("messages"), icon: MessageSquare },
+  { title: "Wallet", url: clientPath("wallet"), icon: Wallet },
+];
+
+export const expertNavigationItems: NavigationItem[] = [
+  {
+    title: "Dashboard",
+    url: expertPath(ROUTES.DASHBOARD_PAGE),
+    icon: LayoutDashboard,
+  },
+  // { title: "Profile", url: expertPath(ROUTES.PROFILE_PAGE), icon: User },
+  { title: "Browse Jobs", url: expertPath("expert-Browse-Jobs"), icon: Search },
+  { title: "Projects", url: expertPath("projects"), icon: FolderOpen },
+  { title: "Proposals", url: expertPath("proposals"), icon: FileText },
+  { title: "Services", url: expertPath("services"), icon: Sparkles },
+  { title: "Wallet", url: expertPath("wallet"), icon: Wallet },
+  { title: "Settings", url: expertPath("settings"), icon: Settings },
+];

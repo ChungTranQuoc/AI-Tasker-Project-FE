@@ -3,12 +3,10 @@ import { Outlet } from "react-router-dom";
 
 function AuthLayout() {
   return (
-    <main className="h-screen w-full flex flex-col lg:flex-row overflow-hidden bg-[#FAFAF7]">
-      {/* Left Branding Panel */}
+    <main className="flex h-screen w-full flex-col overflow-hidden bg-background lg:flex-row">
       <LeftBradingPanel />
 
-      {/* Right Login Area */}
-      <section className="flex min-h-screen w-screen items-center justify-center bg-gray-100 px-6">
+      <section className="flex min-h-screen w-screen items-center justify-center bg-muted/50 px-6">
         <Outlet />
       </section>
     </main>

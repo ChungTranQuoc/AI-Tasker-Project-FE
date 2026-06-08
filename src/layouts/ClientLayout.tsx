@@ -1,4 +1,4 @@
-import ClientSidebar from "@/components/client/dasboard/ClientSidebar";
+import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import DashboardTopbar from "@/components/dashboard/DashboardTopbar";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { Outlet } from "react-router-dom";
@@ -6,9 +6,9 @@ import { Outlet } from "react-router-dom";
 function ClientLayout() {
   return (
     <SidebarProvider>
-      <ClientSidebar />
+      <DashboardSidebar role="CLIENT" />
 
-      <main className="min-h-screen w-full bg-[#FAFAF7]">
+      <main className="min-h-screen w-full bg-muted/40">
         <DashboardTopbar />
 
         <section className="p-6">

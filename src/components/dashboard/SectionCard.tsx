@@ -1,5 +1,13 @@
 import type { ReactNode } from "react";
 
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
 type SectionCardProps = {
   title: string;
   actionText?: string;
@@ -8,20 +16,19 @@ type SectionCardProps = {
 
 function SectionCard({ title, actionText, children }: SectionCardProps) {
   return (
-    // ô section: Active Projects, Recent Proposals, Spending Trends...
-    <div className="rounded-xl border bg-white">
-      <div className="flex items-center justify-between border-b p-6">
-        <h2 className="text-xl font-bold text-[#10251d]">{title}</h2>
+    <Card>
+      <CardHeader className="flex-row items-center justify-between border-b">
+        <CardTitle className="text-xl">{title}</CardTitle>
 
         {actionText && (
-          <button className="text-sm font-medium text-[#123f32]">
+          <Button type="button" variant="ghost" size="sm">
             {actionText}
-          </button>
+          </Button>
         )}
-      </div>
+      </CardHeader>
 
-      <div className="p-6">{children}</div>
-    </div>
+      <CardContent className="p-6">{children}</CardContent>
+    </Card>
   );
 }
 

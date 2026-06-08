@@ -1,31 +1,29 @@
+import ExpertCurrentProjects from "./ExpertCurrentProjects";
 import ExpertEarningsCard from "./ExpertEarningsCard";
 import ExpertInvitations from "./ExpertInvitations";
-import ExpertCurrentProjects from "./ExpertCurrentProjects";
 import ExpertServicePerformance from "./ExpertServicePerformance";
 
-
+import { Button } from "@/components/ui/button";
 
 function ExpertDashboard() {
   return (
     <div className="space-y-6">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-[#10251d]">
+          <h1 className="text-3xl font-bold text-foreground">
             Expert Dashboard
           </h1>
-          <p className="mt-2 text-zinc-600">
-            Good morning, Alex. Here's your performance for this month.
+          <p className="mt-2 text-muted-foreground">
+            Track your monthly performance and project pipeline.
           </p>
         </div>
 
         <div className="flex gap-3">
-          <button className="rounded-md border bg-white px-4 py-2 text-sm font-medium text-[#10251d]">
+          <Button type="button" variant="outline">
             Generate Report
-          </button>
+          </Button>
 
-          <button className="rounded-md bg-[#123f32] px-4 py-2 text-sm font-medium text-white">
-            Withdraw Funds
-          </button>
+          <Button type="button">Withdraw Funds</Button>
         </div>
       </div>
 

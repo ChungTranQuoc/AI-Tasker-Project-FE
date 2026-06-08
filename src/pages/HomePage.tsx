@@ -1,19 +1,11 @@
 import FeatureCardsSection from "@/components/home/FeatureCardsSection";
 import HeroSection from "@/components/home/HeroSection";
-import TrustedBySection from "@/components/home/TrustedBySection";
 
 function HomePage() {
   return (
-    <div className="w-full bg-[#FAFAFA] overflow-hidden">
-      {/* Hero Section */}
+    <div className="w-full overflow-hidden bg-background">
       <HeroSection />
-      {/* Trusted Companies Banner */}
-
-      {/* Feature Cards Section */}
-      <TrustedBySection />
-
       <FeatureCardsSection />
-      
     </div>
   );
 }

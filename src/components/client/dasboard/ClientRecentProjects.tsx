@@ -1,6 +1,7 @@
 import SectionCard from "@/components/dashboard/SectionCard";
+import { Badge } from "@/components/ui/badge";
 
-const projects = [
+const recentProjects = [
   {
     name: "AI Chatbot Development",
     description: "Conversational AI for SaaS platform",
@@ -22,19 +23,21 @@ function ClientRecentProjects() {
   return (
     <SectionCard title="Recent Projects" actionText="View all projects">
       <div className="space-y-5">
-        {projects.map((project) => (
+        {recentProjects.map((project) => (
           <div
             key={project.name}
             className="flex items-center justify-between rounded-lg border p-4"
           >
             <div>
-              <h3 className="font-semibold text-[#10251d]">{project.name}</h3>
-              <p className="text-sm text-zinc-500">{project.description}</p>
+              <h3 className="font-semibold text-foreground">
+                {project.name}
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                {project.description}
+              </p>
             </div>
 
-            <span className="rounded-full bg-zinc-100 px-3 py-1 text-sm">
-              {project.status}
-            </span>
+            <Badge variant="secondary">{project.status}</Badge>
           </div>
         ))}
       </div>

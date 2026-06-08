@@ -1,7 +1,6 @@
 import FormField from "@/components/Auth/FormField";
 import AuthLayout from "@/layouts/AuthLayout";
 import MainLayout from "@/layouts/MainLayout";
-import UserLayout from "@/layouts/UserLayout";
 import ClientLayout from "@/layouts/ClientLayout";
 import ExpertLayout from "@/layouts/ExpertLayout";
 import ClientPage from "@/pages/ClientPage";
@@ -12,11 +11,14 @@ import ExpertPage from "@/pages/ExpertPage";
 import HomePage from "@/pages/HomePage";
 import LoginPage from "@/pages/LoginPage";
 import RegisterPage from "@/pages/RegisterPage";
-import UserPage from "@/pages/UserPage";
 import { createBrowserRouter } from "react-router-dom";
 
 import ClientProfilePage from "@/pages/ClientProfilePage";
 import ExpertProfilePage from "@/pages/ExpertProfilePage";
+import JobPostPage from "@/pages/JobPostPage";
+import CreateJobPost from "@/components/client/createJobPost";
+import CreateAIService from "@/components/expert/CreateAIService";
+import ChooseModelForm from "@/components/client/ChooseModelForm";
 
 export const router = createBrowserRouter([
   {
@@ -48,16 +50,6 @@ export const router = createBrowserRouter([
     ],
   },
   {
-    path: ROUTES.USER_PAGE,
-    element: <UserLayout />,
-    children: [
-      {
-        path: ROUTES.USER_PAGE,
-        element: <UserPage />,
-      },
-    ],
-  },
-  {
     path: ROUTES.CLIENT_PAGE,
     element: <ClientLayout />,
     children: [
@@ -68,6 +60,14 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.PROFILE_PAGE,
         element: <ClientProfilePage />,
+      },
+      {
+        path: ROUTES.CLIENTBROWSEJOB,
+        element: <JobPostPage />,
+      },
+      {
+        path: ROUTES.CREATEJOBPOST,
+        element: <ChooseModelForm/>
       },
     ],
   },
@@ -82,6 +82,14 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.PROFILE_PAGE,
         element: <ExpertProfilePage />,
+      },
+      {
+        path: ROUTES.EXPERTBROWSEJOB,
+        element: <JobPostPage />,
+      },
+      {
+        path: ROUTES.CREATEAISERVICE,
+        element: <CreateAIService/>,
       },
     ],
   },

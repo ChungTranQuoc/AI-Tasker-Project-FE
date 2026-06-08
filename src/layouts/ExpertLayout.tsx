@@ -1,14 +1,14 @@
-import ExpertSidebar from "@/components/expert/dashboard/ExpertSidebar";
 import DashboardTopbar from "@/components/dashboard/DashboardTopbar";
+import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { Outlet } from "react-router-dom";
 
 function ExpertLayout() {
   return (
     <SidebarProvider>
-      <ExpertSidebar />
+      <DashboardSidebar role="EXPERT" />
 
-      <main className="min-h-screen w-full bg-[#FAFAF7]">
+      <main className="min-h-screen w-full bg-muted/40">
         <DashboardTopbar />
 
         <section className="p-6">

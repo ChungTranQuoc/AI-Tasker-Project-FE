@@ -1,12 +1,24 @@
-import { ROUTES } from "@/models/routePath";
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { ArrowLeft, Upload, X } from "lucide-react";
 
-import { ArrowLeft } from "lucide-react";
 import ClientRegisterForm from "./ClientRegisterForm";
 import ExpertRegisterForm from "./ExpertRegisterForm";
-import { uploadAvatar } from "@/services/uploadAvatar";
+
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
 import { useAvatarPreview } from "@/hooks/useAvatarPreview";
+import { ROUTES } from "@/models/routePath";
+import { uploadAvatar } from "@/services/uploadAvatar";
 
 function FormField() {
   const location = useLocation();
@@ -26,7 +38,6 @@ function FormField() {
     e.target.value = "";
   };
 
-  //funtion props qua cho th con
   const getAvatarUrl = async () => {
     if (!avatarFile) return null;
     return uploadAvatar(avatarFile);
@@ -34,75 +45,87 @@ function FormField() {
 
   useEffect(() => {
     if (!isValidRole) {
-      navigate(`${ROUTES.AUTH_PAGE}/${ROUTES.HOME_PAGE}`);
+      navigate(`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`);
     }
   }, [isValidRole, navigate]);
 
   return (
     <section className="flex min-h-screen items-center justify-center px-4 py-4">
-      <div className="flex h-[calc(100vh-32px)] w-full max-w-[560px] flex-col overflow-hidden rounded-3xl border bg-white px-8 py-4 shadow-sm">
-        <button
-          type="button"
-          onClick={() =>
-            navigate(`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`)
-          }
-          className="mb-3 flex shrink-0 items-center gap-2 self-start text-sm text-gray-500 hover:text-black"
-        >
-          <ArrowLeft size={18} />
-          Back to choose role
-        </button>
+      <Card className="flex h-[calc(100vh-32px)] w-full max-w-[640px] flex-col overflow-hidden">
+        <CardHeader className="shrink-0">
+          <Button
+            type="button"
+            variant="ghost"
+            className="mb-2 w-fit gap-2 px-0 text-muted-foreground hover:bg-transparent hover:text-foreground"
+            onClick={() =>
+              navigate(`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`)
+            }
+          >
+            <ArrowLeft className="size-4" />
+            Back to choose role
+          </Button>
 
-        <div className="mt-7 flex-1 overflow-y-auto pr-2">
-          <div className="mb-3 flex flex-col items-center">
-            <label className="cursor-pointer">
-              <input
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <CardTitle>Complete registration</CardTitle>
+              <CardDescription>
+                Add account details and continue as {role?.toLowerCase()}.
+              </CardDescription>
+            </div>
+            {role && <Badge variant="secondary">{role}</Badge>}
+          </div>
+        </CardHeader>
+
+        <CardContent className="flex-1 overflow-y-auto px-8 pb-8">
+          <div className="mb-6 flex flex-col items-center">
+            <Label className="cursor-pointer">
+              <Input
                 type="file"
                 accept="image/*"
                 className="hidden"
                 onChange={handleAvatarChange}
               />
 
-              <div className="flex h-30 w-30 items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-gray-300 bg-gray-50 text-xs text-gray-500 hover:border-black hover:text-black">
+              <div className="flex size-32 items-center justify-center overflow-hidden rounded-full border-2 border-dashed bg-muted text-xs text-muted-foreground transition-colors hover:border-foreground hover:text-foreground">
                 {avatarPreviewUrl ? (
                   <img
                     src={avatarPreviewUrl}
                     alt="Avatar preview"
-                    className="h-full w-full object-cover"
+                    className="size-full object-cover"
                   />
                 ) : (
-                  "Upload"
+                  <span className="flex items-center gap-2">
+                    <Upload className="size-4" />
+                    Upload
+                  </span>
                 )}
               </div>
-            </label>
+            </Label>
 
             {avatarPreviewUrl ? (
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                className="mt-2 gap-2 text-destructive hover:text-destructive"
                 onClick={clearAvatar}
-                className="mt-2 text-sm font-medium text-red-500 hover:text-red-700"
               >
+                <X className="size-4" />
                 Remove avatar
-              </button>
+              </Button>
             ) : (
-              <p className="mb-2 mt-2 text-xs font-bold uppercase text-gray-600">
-                Upload your profile avatar
+              <p className="mt-2 text-xs font-bold uppercase text-muted-foreground">
+                Change your profile picture
               </p>
             )}
           </div>
 
-          <p className="mb-3 text-sm font-bold uppercase text-gray-600">
-            Register as {role}
-          </p>
-
-          <div>
-            {role === "CLIENT" ? (
-              <ClientRegisterForm getAvatarUrl={getAvatarUrl} />
-            ) : (
-              <ExpertRegisterForm getAvatarUrl={getAvatarUrl} />
-            )}
-          </div>
-        </div>
-      </div>
+          {role === "CLIENT" ? (
+            <ClientRegisterForm getAvatarUrl={getAvatarUrl} />
+          ) : (
+            <ExpertRegisterForm getAvatarUrl={getAvatarUrl} />
+          )}
+        </CardContent>
+      </Card>
     </section>
   );
 }

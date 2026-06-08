@@ -1,11 +1,7 @@
 import ButtonChoose from "@/components/Auth/ButtonChoose";
 
 function RegisterPage() {
-  return (
-    <div className="min-h-screen w-full">
-      <ButtonChoose />
-    </div>
-  );
+  return <ButtonChoose />;
 }
 
 export default RegisterPage;

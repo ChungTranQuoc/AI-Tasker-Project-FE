@@ -10,9 +10,11 @@ export const ROUTES = {
   CLIENT_PAGE: "/client",
   EXPERT_PAGE: "/expert",
   DASHBOARD_PAGE: "dashboard",
-  USER_PAGE: "/userpage",
   PROFILE_PAGE: "profile",
-
+  CLIENTBROWSEJOB: "client-Browse-Jobs",
+  EXPERTBROWSEJOB: "expert-Browse-Jobs",
+  CREATEJOBPOST: "create-Job-Post",
+  CREATEAISERVICE: "create-AI-Service",
   PROJECTS_PAGE: "/projects",
   PRICING_PAGE: "/pricing",
   ABOUT_PAGE: "/about",
@@ -20,7 +22,7 @@ export const ROUTES = {
   NOTFOUND_PAGE: "*",
 };
 
-export const NAVIGATE_kEY = [
+export const NAVIGATION_ITEMS = [
   {
     name: "Marketplace",
     path: ROUTES.MARKETPLACE_PAGE,

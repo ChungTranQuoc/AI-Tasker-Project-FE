@@ -1,27 +1,24 @@
 import { useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
+import { isAxiosError } from "axios";
+import { Eye, EyeOff } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import type { ExpertProfile } from "@/models/expertProfile";
+import { ROUTES } from "@/models/routePath";
+import { expertRegisterApi } from "@/services/expertApi";
+import type { ExpertRegisterRequest } from "@/types/expert.type";
 import {
   expertRegisterValidation,
   type ExpertRegisterFormValues,
 } from "@/validation/expert.register";
-
-import { useMutation } from "@tanstack/react-query";
-import type { ExpertProfile } from "@/models/expertProfile";
-import { expertRegisterApi } from "@/services/expertApi";
-import type { ExpertRegisterRequest } from "@/types/expert.type";
-
-import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
-import { ROUTES } from "@/models/routePath";
-import { isAxiosError } from "axios";
 
 type ExpertRegisterFormProps = {
   getAvatarUrl?: () => Promise<string | null>;
@@ -38,8 +35,7 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
     ExpertRegisterRequest
   >({
     mutationFn: expertRegisterApi,
-    onSuccess: (data) => {
-      console.log("Expert register success", data);
+    onSuccess: () => {
       toast.success("Register Success");
       navigate(ROUTES.HOME_PAGE);
     },
@@ -51,34 +47,6 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
       toast.error(message || "Register failed");
     },
   });
-
-  const onSubmit = async (data: ExpertRegisterFormValues) => {
-    try {
-      setIsUploadingAvatar(true);
-      const avatarUrl = getAvatarUrl ? await getAvatarUrl() : null;
-
-      const request: ExpertRegisterRequest = {
-        username: data.user.username,
-        password: data.user.password,
-        email: data.user.email,
-        fullName: data.user.fullName,
-        phone: data.user.phone,
-        avatarUrl,
-
-        category: data.category,
-        bio: data.bio,
-        skills: data.skills,
-        yearsOfExperience: data.yearsOfExperience,
-        portfolioUrl: data.portfolioUrl || "",
-      };
-
-      expertRegister.mutate(request);
-    } catch {
-      toast.error("Failed to upload avatar. Please try again.");
-    } finally {
-      setIsUploadingAvatar(false);
-    }
-  };
 
   const formRegister = useForm<ExpertRegisterFormValues>({
     resolver: zodResolver(expertRegisterValidation),
@@ -100,33 +68,51 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
     },
   });
 
-  const inputClass =
-    "h-10 w-full rounded-xl border px-4 outline-none focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0";
+  const onSubmit = async (data: ExpertRegisterFormValues) => {
+    try {
+      setIsUploadingAvatar(true);
+      const avatarUrl = getAvatarUrl ? await getAvatarUrl() : null;
 
-  const errorClass = "mt-1 text-xs text-red-500";
+      const request: ExpertRegisterRequest = {
+        username: data.user.username,
+        password: data.user.password,
+        email: data.user.email,
+        fullName: data.user.fullName,
+        phone: data.user.phone,
+        avatarUrl,
+        category: data.category,
+        bio: data.bio,
+        skills: data.skills,
+        yearsOfExperience: data.yearsOfExperience,
+        portfolioUrl: data.portfolioUrl || "",
+      };
+
+      expertRegister.mutate(request);
+    } catch {
+      toast.error("Failed to upload avatar. Please try again.");
+    } finally {
+      setIsUploadingAvatar(false);
+    }
+  };
 
   return (
     <form
-      onSubmit={formRegister.handleSubmit(onSubmit, (errors) => {
-        console.log("Expert validation errors:", errors);
-      })}
-      className="grid grid-cols-2 gap-x-5 gap-y-2.5"
+      onSubmit={formRegister.handleSubmit(onSubmit)}
+      className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2"
     >
       <Controller
         name="user.fullName"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div>
-            <Label className="mb-1 block text-xs font-semibold">
-              Full Name
-            </Label>
+          <Field>
+            <FieldLabel>Full Name</FieldLabel>
             <Input
               {...field}
-              className={inputClass}
               placeholder="Le Minh Quang"
+              aria-invalid={fieldState.invalid}
             />
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
@@ -134,15 +120,15 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="user.username"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div>
-            <Label className="mb-1 block text-xs font-semibold">Username</Label>
+          <Field>
+            <FieldLabel>Username</FieldLabel>
             <Input
               {...field}
-              className={inputClass}
               placeholder="leminhquang"
+              aria-invalid={fieldState.invalid}
             />
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
@@ -150,30 +136,33 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="user.password"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div>
-            <Label className="mb-1 block text-xs font-semibold">Password</Label>
-
+          <Field>
+            <FieldLabel>Password</FieldLabel>
             <div className="relative">
               <Input
                 {...field}
                 type={showPassword ? "text" : "password"}
-                className={`${inputClass} pr-12`}
                 placeholder="At least 8 characters"
+                aria-invalid={fieldState.invalid}
+                className="pr-10"
               />
-
               <Button
                 type="button"
                 variant="ghost"
-                size="icon"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-1 top-1/2 h-8 w-8 -translate-y-1/2 text-gray-500 hover:text-black"
+                size="icon-sm"
+                onClick={() => setShowPassword((value) => !value)}
+                className="absolute right-1 top-1/2 -translate-y-1/2"
               >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                {showPassword ? (
+                  <EyeOff className="size-4" />
+                ) : (
+                  <Eye className="size-4" />
+                )}
+                <span className="sr-only">Toggle password visibility</span>
               </Button>
             </div>
-
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
@@ -181,11 +170,15 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="user.phone"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div>
-            <Label className="mb-1 block text-xs font-semibold">Phone</Label>
-            <Input {...field} className={inputClass} placeholder="0047750802" />
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+          <Field>
+            <FieldLabel>Phone</FieldLabel>
+            <Input
+              {...field}
+              placeholder="0047750802"
+              aria-invalid={fieldState.invalid}
+            />
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
@@ -193,16 +186,16 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="user.email"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div>
-            <Label className="mb-1 block text-xs font-semibold">Email</Label>
+          <Field>
+            <FieldLabel>Email</FieldLabel>
             <Input
               {...field}
               type="email"
-              className={inputClass}
               placeholder="expert@gmail.com"
+              aria-invalid={fieldState.invalid}
             />
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
@@ -210,15 +203,15 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="category"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div>
-            <Label className="mb-1 block text-xs font-semibold">Category</Label>
+          <Field>
+            <FieldLabel>Category</FieldLabel>
             <Input
               {...field}
-              className={inputClass}
               placeholder="AI Automation"
+              aria-invalid={fieldState.invalid}
             />
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
@@ -226,15 +219,16 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="bio"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div className="col-span-2">
-            <Label className="mb-1 block text-xs font-semibold">Bio</Label>
+          <Field className="sm:col-span-2">
+            <FieldLabel>Bio</FieldLabel>
             <Textarea
               {...field}
-              className="min-h-16 w-full resize-none rounded-xl border px-4 py-2 outline-none focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0"
               placeholder="Introduce yourself..."
+              aria-invalid={fieldState.invalid}
+              className="min-h-24 resize-none"
             />
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
@@ -242,15 +236,15 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="skills"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div>
-            <Label className="mb-1 block text-xs font-semibold">Skills</Label>
+          <Field>
+            <FieldLabel>Skills</FieldLabel>
             <Input
               {...field}
-              className={inputClass}
               placeholder="Chatbot, Python, Automation..."
+              aria-invalid={fieldState.invalid}
             />
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
@@ -258,10 +252,8 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="yearsOfExperience"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div>
-            <Label className="mb-1 block text-xs font-semibold">
-              Years Of Experience
-            </Label>
+          <Field>
+            <FieldLabel>Years Of Experience</FieldLabel>
             <Input
               {...field}
               type="number"
@@ -271,11 +263,11 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
                 );
               }}
               value={field.value ?? ""}
-              className={inputClass}
               placeholder="0"
+              aria-invalid={fieldState.invalid}
             />
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
@@ -283,25 +275,23 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="portfolioUrl"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <div className="col-span-2">
-            <Label className="mb-1 block text-xs font-semibold">
-              Portfolio URL
-            </Label>
+          <Field className="sm:col-span-2">
+            <FieldLabel>Portfolio URL</FieldLabel>
             <Input
               {...field}
-              value={field.value || ""} // đảm bảo luôn là chuỗi
-              className={inputClass}
+              value={field.value || ""}
               placeholder="https://portfolio.com"
+              aria-invalid={fieldState.invalid}
             />
-            <p className={errorClass}>{fieldState.error?.message}</p>
-          </div>
+            <FieldError errors={[fieldState.error]} />
+          </Field>
         )}
       />
 
       <Button
         type="submit"
         disabled={isUploadingAvatar || expertRegister.isPending}
-        className="col-span-2 mt-3 h-10 rounded-xl bg-gray-200 text-gray-900 hover:bg-gray-300"
+        className="mt-2 h-10 sm:col-span-2"
       >
         {isUploadingAvatar || expertRegister.isPending
           ? "Registering..."

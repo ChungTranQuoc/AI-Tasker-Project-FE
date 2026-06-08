@@ -1,71 +1,66 @@
-
-import { Button } from "../ui/button";
-import { Briefcase, UserRound } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { Briefcase, UserRound } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { ROUTES } from "@/models/routePath";
+
+const registrationRoles = [
+  {
+    label: "Client",
+    value: "CLIENT",
+    description: "Post projects, review proposals, and manage delivery.",
+    icon: Briefcase,
+  },
+  {
+    label: "Expert",
+    value: "EXPERT",
+    description: "Offer AI services, receive invitations, and track earnings.",
+    icon: UserRound,
+  },
+];
 
 function ButtonChoose() {
   const navigate = useNavigate();
 
-
   return (
-    <section className="min-h-screen bg-[#FAFAF7] px-6 py-12 flex items-center justify-center">
-      <div className="w-full max-w-4xl min-h-[660px] rounded-3xl border bg-white px-10 shadow-sm">
-        <div className="flex h-full min-h-[500px] flex-col justify-between">
-          <div className="text-center">
-            <h1 className="text-6xl font-bold tracking-tight mt-18">
-              Create your account
-            </h1>
-            <p className="mt-3 text-xl text-muted-foreground">
-              Choose the type of account you want to create.
-            </p>
-          </div>
+    <section className="flex min-h-screen items-center justify-center bg-background px-6 py-12">
+      <Card className="w-full max-w-4xl">
+        <CardHeader className="text-center">
+          <CardTitle className="text-4xl">Create your account</CardTitle>
+          <CardDescription>
+            Choose the account type that matches how you use AITasker.
+          </CardDescription>
+        </CardHeader>
 
-
-
-
-          <div className="mt-20 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <CardContent className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          {registrationRoles.map((role) => (
             <Button
+              key={role.value}
               type="button"
               variant="outline"
-              className="h-62 flex-col gap-3 rounded-2xl text-3xl"
+              className="h-56 flex-col gap-4 p-6 text-center"
               onClick={() =>
                 navigate(`${ROUTES.AUTH_PAGE}/${ROUTES.FORM_FIELD}`, {
-                  state: { role: "CLIENT" },
+                  state: { role: role.value },
                 })
               }
             >
-              {/*  [&_svg] */}
-              <Briefcase className="!h-20 !w-20" />
-              Client
+              <role.icon className="!size-14" />
+              <span className="text-2xl font-semibold">{role.label}</span>
+              <span className="whitespace-normal text-sm font-normal text-muted-foreground">
+                {role.description}
+              </span>
             </Button>
-
-            <Button
-              type="button"
-              variant="outline"
-              className="h-62 flex-col gap-3 rounded-2xl text-3xl"
-              onClick={() =>
-                navigate(`${ROUTES.AUTH_PAGE}/${ROUTES.FORM_FIELD}`, {
-                  state: { role: "EXPERT" }, //state này là của react-router-dom ,
-                  //state túi dữ liệu React Router gửi qua trang khác
-                  // // role là tên biến mình tự đặt có kiểu dữ liệu là String
-                })
-              }
-            >
-              <UserRound className="!h-20 !w-20" />
-              Expert
-            </Button>
-          </div>
-
-
-
-
-
-          <p className="mt-10 text-center text-lg text-muted-foreground">
-            Select a role to continue registration.
-          </p>
-        </div>
-      </div>
+          ))}
+        </CardContent>
+      </Card>
     </section>
   );
 }

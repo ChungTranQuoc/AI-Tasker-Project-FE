@@ -1,6 +1,6 @@
 import SectionCard from "@/components/dashboard/SectionCard";
 
-const proposals = [
+const recentProposals = [
   {
     name: "Sarah Johnson",
     role: "AI & ML Engineer",
@@ -19,10 +19,10 @@ function ClientRecentProposals() {
   return (
     <SectionCard title="Recent Proposals">
       <div className="space-y-5">
-        {proposals.map((proposal) => (
+        {recentProposals.map((proposal) => (
           <div key={proposal.name}>
-            <h3 className="font-semibold text-[#10251d]">{proposal.name}</h3>
-            <p className="text-sm text-zinc-500">{proposal.role}</p>
+            <h3 className="font-semibold text-foreground">{proposal.name}</h3>
+            <p className="text-sm text-muted-foreground">{proposal.role}</p>
           </div>
         ))}
       </div>
