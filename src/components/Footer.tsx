@@ -34,7 +34,7 @@ function Footer() {
 
           {/* Quick Links Column */}
           <div className="flex flex-col gap-4">
-            <h5 className="text-20 font-extrabold uppercase tracking-wider text-zinc-950">
+            <h5 className="text-40 font-extrabold uppercase tracking-wider text-zinc-950">
               Navigation
             </h5>
 
