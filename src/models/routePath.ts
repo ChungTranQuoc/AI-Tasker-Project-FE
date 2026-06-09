@@ -14,6 +14,8 @@ export const ROUTES = {
   CLIENTBROWSEJOB: "client-Browse-Jobs",
   EXPERTBROWSEJOB: "expert-Browse-Jobs",
   CREATEJOBPOST: "create-Job-Post",
+  FORMCREATEJOBPOST: "form-Create-Job-Post",
+
   CREATEAISERVICE: "create-AI-Service",
   PROJECTS_PAGE: "/projects",
   PRICING_PAGE: "/pricing",

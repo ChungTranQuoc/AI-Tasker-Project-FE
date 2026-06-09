@@ -1,6 +1,6 @@
-import { BrainCircuit } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import { cn } from "@/lib/utils";
 import { ROUTES } from "@/models/routePath";
 
 type AppLogoProps = {
@@ -20,9 +20,10 @@ function AppLogo({
       aria-label="AITasker home"
       className={`inline-flex items-center gap-2 transition-opacity hover:opacity-85 ${className}`}
     >
-      <BrainCircuit
-        className={`size-8 shrink-0 ${iconClassName}`}
-        strokeWidth={2.6}
+      <img
+        src="/ai-logo.png"
+        alt=""
+        className={cn("size-8 shrink-0 rounded-md object-contain", iconClassName)}
       />
       <span
         className={`font-heading text-2xl font-extrabold leading-none ${textClassName}`}

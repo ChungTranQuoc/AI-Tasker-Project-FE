@@ -16,9 +16,10 @@ import { createBrowserRouter } from "react-router-dom";
 import ClientProfilePage from "@/pages/ClientProfilePage";
 import ExpertProfilePage from "@/pages/ExpertProfilePage";
 import JobPostPage from "@/pages/JobPostPage";
-import CreateJobPost from "@/components/client/createJobPost";
+
 import CreateAIService from "@/components/expert/CreateAIService";
 import ChooseModelForm from "@/components/client/ChooseModelForm";
+import CreateJobPost from "@/components/client/CreateJobPost";
 
 export const router = createBrowserRouter([
   {
@@ -68,6 +69,10 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.CREATEJOBPOST,
         element: <ChooseModelForm/>
+      },
+      {
+        path: ROUTES.FORMCREATEJOBPOST,
+        element: <CreateJobPost/>
       },
     ],
   },

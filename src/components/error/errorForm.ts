@@ -5,6 +5,6 @@ export const errorForms = {
     `${field} must be at least ${min} characters long`,
   MAX: (field: string, max: number) =>
     `${field} must have a maximum of ${max} characters`,
-  INVALID : (field : string) => `${field} invalid`,
-
+  INVALID: (field: string) => `${field} invalid`,
+  GEATER: (field: string, number: number) => `${field} must be greater than ${number}`,
 };

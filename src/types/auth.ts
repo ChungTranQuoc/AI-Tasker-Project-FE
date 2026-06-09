@@ -4,7 +4,7 @@ export interface LoginRequest {
     password: string
 }
 
-export interface APIReponse<T>{
+export interface APIResponse<T>{
 
     code: number,
     message: string,
