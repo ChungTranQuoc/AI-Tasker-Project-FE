@@ -158,6 +158,7 @@ function ClientProfileForm() {
             </CardHeader>
 
             <CardContent className="space-y-4">
+              
               <Controller
                 name="user.fullName"
                 control={form.control}
@@ -166,6 +167,7 @@ function ClientProfileForm() {
                     <FieldLabel>Full Name</FieldLabel>
                     <Input
                       {...field}
+                      readOnly
                       value={field.value ?? ""}
                       aria-invalid={fieldState.invalid}
                     />
@@ -199,6 +201,7 @@ function ClientProfileForm() {
                     <FieldLabel>Phone</FieldLabel>
                     <Input
                       {...field}
+                      readOnly
                       value={field.value ?? ""}
                       aria-invalid={fieldState.invalid}
                     />
@@ -216,6 +219,7 @@ function ClientProfileForm() {
                     <Input
                       {...field}
                       type="email"
+                      readOnly
                       value={field.value ?? ""}
                       aria-invalid={fieldState.invalid}
                     />
