@@ -166,6 +166,7 @@ function ClientProfileForm() {
                     <FieldLabel>Full Name</FieldLabel>
                     <Input
                       {...field}
+                      readOnly
                       value={field.value ?? ""}
                       aria-invalid={fieldState.invalid}
                     />
@@ -199,6 +200,7 @@ function ClientProfileForm() {
                     <FieldLabel>Phone</FieldLabel>
                     <Input
                       {...field}
+                      readOnly
                       value={field.value ?? ""}
                       aria-invalid={fieldState.invalid}
                     />
@@ -215,6 +217,7 @@ function ClientProfileForm() {
                     <FieldLabel>Email</FieldLabel>
                     <Input
                       {...field}
+                      readOnly
                       type="email"
                       value={field.value ?? ""}
                       aria-invalid={fieldState.invalid}

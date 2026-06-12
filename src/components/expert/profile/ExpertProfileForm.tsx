@@ -3,7 +3,7 @@ import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { Save } from "lucide-react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -20,6 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useAvatarPreview } from "@/hooks/useAvatarPreview";
+import { login } from "@/redux/features/userSlice";
 import type { RootState } from "@/redux/store";
 import { updateExpertProfileApi } from "@/services/expertApi";
 import { uploadAvatar } from "@/services/uploadAvatar";
@@ -31,6 +32,7 @@ import {
 
 function ExpertProfileForm() {
   const user = useSelector((state: RootState) => state.user);
+  const dispatch = useDispatch();
   const expertProfile = user?.expertProfile;
   const initialAvatarUrl = user?.avatarUrl ?? null;
   const { avatarFile, selectAvatar } = useAvatarPreview(initialAvatarUrl);
@@ -44,7 +46,8 @@ function ExpertProfileForm() {
       id: number;
       data: UpdateExpertProfileRequest;
     }) => updateExpertProfileApi(id, data),
-    onSuccess: () => {
+    onSuccess: (data) => {
+      dispatch(login(data.user));
       toast.success("Update profile successfully");
     },
     onError: () => {
@@ -170,6 +173,7 @@ function ExpertProfileForm() {
                     <FieldLabel>Full Name</FieldLabel>
                     <Input
                       {...field}
+                      readOnly
                       value={field.value ?? ""}
                       aria-invalid={fieldState.invalid}
                     />
@@ -203,6 +207,7 @@ function ExpertProfileForm() {
                     <FieldLabel>Phone</FieldLabel>
                     <Input
                       {...field}
+                      readOnly
                       value={field.value ?? ""}
                       aria-invalid={fieldState.invalid}
                     />
@@ -219,6 +224,7 @@ function ExpertProfileForm() {
                     <FieldLabel>Email</FieldLabel>
                     <Input
                       {...field}
+                      readOnly
                       type="email"
                       value={field.value ?? ""}
                       aria-invalid={fieldState.invalid}
