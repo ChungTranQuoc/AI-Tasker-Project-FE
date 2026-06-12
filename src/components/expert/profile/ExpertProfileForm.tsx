@@ -97,7 +97,7 @@ function ExpertProfileForm() {
         portfolioUrl: data.portfolioUrl,
       };
 
-      form.setValue("user.avatarUrl", uploadedAvatarUrl ?? null);
+      // form.setValue("user.avatarUrl", uploadedAvatarUrl ?? null);
 
       saveExpertProfileMutation.mutate({
         id: data.expertProfileId,

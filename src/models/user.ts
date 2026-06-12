@@ -7,6 +7,7 @@ export interface User {
   avatarUrl: string;
   role: "CLIENT" | "EXPERT";
   accessToken: string;
+  refreshToken: string,
   clientProfile : clientProfile,
   expertProfile: expertProfile
 }

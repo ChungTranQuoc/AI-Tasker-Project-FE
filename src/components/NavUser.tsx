@@ -32,6 +32,7 @@ export function AvatarDropdown({ avatarUrl }: AvatarDropdownProps) {
     dispatch(logout());
     dispatch(clearProfile());
     localStorage.removeItem("accessToken");
+    localStorage.removeItem("refreshToken");
     navigate(ROUTES.HOME_PAGE);
   };
 

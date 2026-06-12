@@ -29,6 +29,7 @@ function LoginForm() {
     mutationFn: authLogin,
     onSuccess: (data) => {
       localStorage.setItem("accessToken", data.accessToken);
+      localStorage.setItem("refreshToken", data.refreshToken);
       dispatch(login(data));
       toast.success("Login Success");
 
