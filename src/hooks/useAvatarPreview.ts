@@ -15,6 +15,7 @@ const revokePreviewUrl = (url: string | null) => {
 export function useAvatarPreview(initialUrl?: string | null) {
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
   const [avatarPreviewUrl, setAvatarPreviewUrl] = useState<string | null>(
+    //> hook useAvatarPreview được gọi lại react lấy state mới nhất bỏ qua bên th cha
     initialUrl ?? null,
   );
 
@@ -39,7 +40,7 @@ export function useAvatarPreview(initialUrl?: string | null) {
     setAvatarFile(null);
     setAvatarPreviewUrl(null);
   };
-
+  // chạy khi th cha mount và unmount thôi
   useEffect(() => {
     return () => {
       revokePreviewUrl(previewUrlRef.current);

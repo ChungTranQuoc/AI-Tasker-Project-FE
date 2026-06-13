@@ -15,26 +15,27 @@ import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ROUTES } from "@/models/routePath";
-import type { User } from "@/models/user";
-import { login } from "@/redux/features/userSlice";
+import { setAuth } from "@/redux/features/authSlice";
+import { setCurrentUser } from "@/redux/features/currentUserSlice";
 import { authLogin } from "@/services/authService";
-import type { LoginRequest } from "@/types/auth";
+import type { AuthenticationResponse, LoginRequest } from "@/types/auth";
 
 function LoginForm() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
 
-  const loginMutation = useMutation<User, Error, LoginRequest>({
+  const loginMutation = useMutation<AuthenticationResponse, Error, LoginRequest>({
     mutationFn: authLogin,
     onSuccess: (data) => {
-      localStorage.setItem("accessToken", data.accessToken);
-      localStorage.setItem("refreshToken", data.refreshToken);
-      dispatch(login(data));
+      localStorage.setItem("accessToken", data.auth.accessToken);
+      localStorage.setItem("refreshToken", data.auth.refreshToken);
+      dispatch(setAuth(data.auth));
+      dispatch(setCurrentUser(data.currentUser));
       toast.success("Login Success");
 
       const dashboardPath =
-        data.role === "CLIENT"
+        data.currentUser.role === "CLIENT"
           ? `${ROUTES.CLIENT_PAGE}/${ROUTES.DASHBOARD_PAGE}`
           : `${ROUTES.EXPERT_PAGE}/${ROUTES.DASHBOARD_PAGE}`;
 

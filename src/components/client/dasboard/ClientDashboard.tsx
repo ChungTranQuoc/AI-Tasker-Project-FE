@@ -14,7 +14,7 @@ const statCards = [
 ];
 
 function ClientDashboard() {
-  const user = useSelector((state: RootState) => state.user);
+  const user = useSelector((state: RootState) => state.currentUser);
   const displayName = user?.fullName || user?.username || "Client";
 
   return (

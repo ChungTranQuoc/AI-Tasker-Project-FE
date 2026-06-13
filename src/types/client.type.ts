@@ -18,6 +18,7 @@ export interface UpdateClientProfileRequest {
   fullName: string;
   email: string;
   phone: string;
+  role: string,
   avatarUrl: string | null | undefined;
   companyName: string;
   contactName: string;

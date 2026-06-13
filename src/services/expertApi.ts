@@ -1,5 +1,6 @@
 import api from "@/configs/api";
 import type { ExpertProfile } from "@/models/expertProfile";
+import type { User } from "@/models/user";
 import type { APIResponse } from "@/types/auth";
 import type { ExpertRegisterRequest, UpdateExpertProfileRequest } from "@/types/expert.type";
 
@@ -17,7 +18,7 @@ export const updateExpertProfileApi = async (
   id: number,
   data: UpdateExpertProfileRequest,
 ) => {
-  const response = await api.put<APIResponse<ExpertProfile>>(
+  const response = await api.put<APIResponse<User>>(
     `/expert-profiles/${id}`,
     data,
   );

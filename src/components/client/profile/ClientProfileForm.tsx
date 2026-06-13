@@ -20,7 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useAvatarPreview } from "@/hooks/useAvatarPreview";
-import { login } from "@/redux/features/userSlice";
+import { setCurrentUser } from "@/redux/features/currentUserSlice";
 import type { RootState } from "@/redux/store";
 import { updateClientProfileApi } from "@/services/clientApi";
 import { uploadAvatar } from "@/services/uploadAvatar";
@@ -31,7 +31,7 @@ import {
 } from "@/validation/client.profile";
 
 function ClientProfileForm() {
-  const user = useSelector((state: RootState) => state.user);
+  const user = useSelector((state: RootState) => state.currentUser);
   const dispatch = useDispatch();
   const clientProfile = user?.clientProfile;
   const initialAvatarUrl = user?.avatarUrl ?? null;
@@ -47,11 +47,11 @@ function ClientProfileForm() {
       data: UpdateClientProfileRequest;
     }) => updateClientProfileApi(id, data),
     onSuccess: (data) => {
-      dispatch(login(data.user));
+      dispatch(setCurrentUser(data));
       toast.success("Update profile successfully");
     },
-    onError: () => {
-      toast.error("Update profile failed");
+    onError: (error: any) => {
+      toast.error(error.response?.data?.messages);
     },
   });
 
@@ -63,6 +63,7 @@ function ClientProfileForm() {
         username: user?.username ?? "",
         email: user?.email ?? "",
         fullName: user?.fullName ?? "",
+        role: user?.role ?? "",
         phone: user?.phone ?? "",
         avatarUrl: initialAvatarUrl,
       },
@@ -87,6 +88,7 @@ function ClientProfileForm() {
         fullName: data.user.fullName,
         email: data.user.email,
         phone: data.user.phone,
+        role: data.user.role,
         avatarUrl: uploadedAvatarUrl,
         companyName: data.companyName,
         contactName: data.contactName,
@@ -94,7 +96,7 @@ function ClientProfileForm() {
         address: data.address,
         description: data.description,
       };
-
+      console.log("data to update", updateClientProfileRequest);
       saveClientProfileMutation.mutate({
         id: data.clientProfileId,
         data: updateClientProfileRequest,

@@ -8,6 +8,7 @@ export const userSchema = z.object({
     .max(50, errorForms.MAX("username", 50)),
 
   password: z.string(),
+  role: z.string(),
 
   email: z.string().email(errorForms.INVALID("your email")),
 

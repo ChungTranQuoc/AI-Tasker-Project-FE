@@ -1,11 +1,11 @@
 import { combineReducers } from "@reduxjs/toolkit";
-import { userSlice } from "./features/userSlice";
-import { profileSlice } from "./features/profileUserSlice";
+import { authSlice } from "./features/authSlice";
+import { currentUserSlice } from "./features/currentUserSlice";
 
 
 const rootReducer = combineReducers({
-  user: userSlice.reducer,
-  profileUser: profileSlice.reducer,
+  auth: authSlice.reducer,
+  currentUser: currentUserSlice.reducer,
 });
 
 export default rootReducer;

@@ -4,12 +4,11 @@ export interface User {
   fullName: string;
   email: string;
   phone: string;
-  avatarUrl: string;
+  avatarUrl: string | null;
   role: "CLIENT" | "EXPERT";
-  accessToken: string;
-  refreshToken: string,
-  clientProfile : clientProfile,
-  expertProfile: expertProfile
+  userStatus?: string;
+  clientProfile?: clientProfile | null;
+  expertProfile?: expertProfile | null;
 }
 
 export interface clientProfile {

@@ -1,12 +1,25 @@
+import type { User } from "@/models/user";
+
 export interface LoginRequest {
 
     username: string,
     password: string
 }
 
+export interface AuthResponse {
+    accessToken: string,
+    refreshToken: string
+}
+
+export interface AuthenticationResponse {
+    auth: AuthResponse,
+    currentUser: User
+}
+
 export interface APIResponse<T>{
 
     code: number,
-    message: string,
+    message?: string,
+    messages?: string,
     result: T,
 }

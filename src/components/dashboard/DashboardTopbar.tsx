@@ -5,10 +5,10 @@ import { AvatarDropdown } from "@/components/NavUser";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import type { User } from "@/models/user";
+import type { RootState } from "@/redux/store";
 
 function DashboardTopbar() {
-  const userInfo = useSelector((state: { user: User | null }) => state.user);
+  const userInfo = useSelector((state: RootState) => state.currentUser);
 
   return (
     <header className="sticky top-0 z-50 flex h-[70px] items-center justify-between border-b bg-background px-6">

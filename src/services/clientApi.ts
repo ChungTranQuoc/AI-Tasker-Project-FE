@@ -1,5 +1,6 @@
 import api from "@/configs/api";
 import type { clientProfile } from "@/models/clientProfile";
+import type { User } from "@/models/user";
 import type { APIResponse } from "@/types/auth";
 import type { ClientRegisterRequest, UpdateClientProfileRequest } from "@/types/client.type";
 
@@ -19,7 +20,7 @@ export const updateClientProfileApi = async (
   id: number,
   data: UpdateClientProfileRequest,
 ) => {
-  const response = await api.put<APIResponse<clientProfile>>(
+  const response = await api.put<APIResponse<User>>(
     `/client-profiles/${id}`,
     data,
   );

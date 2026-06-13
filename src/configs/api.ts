@@ -75,7 +75,7 @@ api.interceptors.response.use(
           },
         );
 
-        const { token: newToken, refreshToken: newRefreshToken } =
+        const { accessToken: newToken, refreshToken: newRefreshToken } =
           res.data.result;
 
         //lưu lại token mới

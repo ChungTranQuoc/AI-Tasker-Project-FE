@@ -20,7 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useAvatarPreview } from "@/hooks/useAvatarPreview";
-import { login } from "@/redux/features/userSlice";
+import { setCurrentUser } from "@/redux/features/currentUserSlice";
 import type { RootState } from "@/redux/store";
 import { updateExpertProfileApi } from "@/services/expertApi";
 import { uploadAvatar } from "@/services/uploadAvatar";
@@ -31,7 +31,7 @@ import {
 } from "@/validation/expert.profile";
 
 function ExpertProfileForm() {
-  const user = useSelector((state: RootState) => state.user);
+  const user = useSelector((state: RootState) => state.currentUser);
   const dispatch = useDispatch();
   const expertProfile = user?.expertProfile;
   const initialAvatarUrl = user?.avatarUrl ?? null;
@@ -47,7 +47,7 @@ function ExpertProfileForm() {
       data: UpdateExpertProfileRequest;
     }) => updateExpertProfileApi(id, data),
     onSuccess: (data) => {
-      dispatch(login(data.user));
+      dispatch(setCurrentUser(data));
       toast.success("Update profile successfully");
     },
     onError: () => {

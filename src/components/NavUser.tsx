@@ -13,9 +13,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ROUTES } from "@/models/routePath";
-import type { User } from "@/models/user";
-import { clearProfile } from "@/redux/features/profileUserSlice";
-import { logout } from "@/redux/features/userSlice";
+import { clearAuth } from "@/redux/features/authSlice";
+import { clearCurrentUser } from "@/redux/features/currentUserSlice";
 import type { RootState } from "@/redux/store";
 
 type AvatarDropdownProps = {
@@ -25,18 +24,19 @@ type AvatarDropdownProps = {
 export function AvatarDropdown({ avatarUrl }: AvatarDropdownProps) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const user = useSelector((state: RootState) => state.user as User | null);
+  const user = useSelector((state: RootState) => state.currentUser);
   const fallback = user?.fullName?.slice(0, 2).toUpperCase() || "AT";
 
   const handleLogout = () => {
-    dispatch(logout());
-    dispatch(clearProfile());
+    dispatch(clearAuth());
+    dispatch(clearCurrentUser());
     localStorage.removeItem("accessToken");
     localStorage.removeItem("refreshToken");
     navigate(ROUTES.HOME_PAGE);
   };
 
   const handleNavigateProfile = () => {
+
     const profilePath =
       user?.role === "CLIENT"
         ? `${ROUTES.CLIENT_PAGE}/${ROUTES.PROFILE_PAGE}`
