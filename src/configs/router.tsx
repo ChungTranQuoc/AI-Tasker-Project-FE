@@ -23,7 +23,7 @@ import ClientProfilePage from "@/pages/ClientProfilePage";
 import ExpertProfilePage from "@/pages/ExpertProfilePage";
 import JobPostPage from "@/pages/JobPostPage";
 
-import CreateAIService from "@/components/expert/CreateAIService";
+import CreateAIService from "@/components/expert/create-service/CreateAIService";
 import ChooseModelForm from "@/components/client/ChooseModelForm";
 import CreateJobPost from "@/components/client/CreateJobPost";
 

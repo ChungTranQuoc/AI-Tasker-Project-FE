@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -9,10 +9,6 @@ import CreateAIServiceHeader from "@/components/expert/create-service/CreateAISe
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/models/routePath";
 import { aiServiceApi } from "@/services/aiServiceApi";
-import { categoryApi } from "@/services/categoryApi";
-import { skillApi } from "@/services/skillApi";
-import type { Category } from "@/types/category";
-import type { Skill } from "@/types/skill";
 import {
   createAIServiceSchema,
   type CreateAIServiceFormValues,
@@ -21,26 +17,9 @@ import {
 function CreateAIService() {
   const navigate = useNavigate();
 
-  const {
-    data: skills = [],
-    isError: isSkillError,
-    isLoading: isLoadingSkills,
-  } = useQuery<Skill[]>({
-    queryKey: ["skills"],
-    queryFn: skillApi.getSkills,
-  });
-
-  const {
-    data: categories = [],
-    isError: isCategoryError,
-    isLoading: isLoadingCategories,
-  } = useQuery<Category[]>({
-    queryKey: ["categories"],
-    queryFn: categoryApi.getCategories,
-  });
-
   const form = useForm<CreateAIServiceFormValues>({
     resolver: zodResolver(createAIServiceSchema),
+    mode: "onBlur",
     defaultValues: {
       serviceName: "",
       serviceDescription: "",
@@ -76,15 +55,7 @@ function CreateAIService() {
         onSubmit={form.handleSubmit(onSubmit)}
         className="rounded-xl border bg-white p-10 shadow-sm"
       >
-        <CreateAIServiceFields
-          categories={categories}
-          control={form.control}
-          isCategoryError={isCategoryError}
-          isLoadingCategories={isLoadingCategories}
-          isSkillError={isSkillError}
-          isLoadingSkills={isLoadingSkills}
-          skills={skills}
-        />
+        <CreateAIServiceFields control={form.control} />
 
         <div className="mt-8 flex justify-end gap-3 border-t pt-6">
           <Button type="button" variant="outline" onClick={() => navigate(-1)}>

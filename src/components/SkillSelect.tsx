@@ -1,5 +1,10 @@
 import { Check, ChevronsUpDown, X } from "lucide-react";
-import { Controller, type Control } from "react-hook-form";
+import {
+  Controller,
+  type Control,
+  type FieldValues,
+  type Path,
+} from "react-hook-form";
 import { useQuery } from "@tanstack/react-query";
 
 import { cn } from "@/lib/utils";
@@ -19,16 +24,18 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import type { CreateJobPostFormValues } from "@/validation/createJobPost";
 import type { Skill } from "@/types/skill";
 
 //định nghĩa comonent nhận props gì
-type SkillSelectProps = {
-  control: Control<CreateJobPostFormValues>; // control này phải thuộc form có kiểu dữ liệu như này
-  name: "selectedSkillIds"; // tên field
+type SkillSelectProps<TFormValues extends FieldValues> = {
+  control: Control<TFormValues>; // control này phải thuộc form có kiểu dữ liệu như này
+  name: Path<TFormValues>; // tên field
 };
 
-function SkillSelect({ control, name }: SkillSelectProps) {
+function SkillSelect<TFormValues extends FieldValues>({
+  control,
+  name,
+}: SkillSelectProps<TFormValues>) {
   // Lấy data ra, nhưng đổi tên data thành skills.
   // Nếu data chưa có thì mặc định skills = [].
   // Lấy thêm isLoading.
@@ -44,7 +51,9 @@ function SkillSelect({ control, name }: SkillSelectProps) {
       name={name}
       control={control}
       render={({ field, fieldState }) => {
-        const selectedIds: number[] = field.value ?? []; // lấy giá trị của selectedSkillIds
+        const selectedIds: number[] = Array.isArray(field.value)
+          ? field.value
+          : []; // lấy giá trị của selectedSkillIds
 
         // Lọc trong danh sách skills,
         // chỉ lấy những skill nào có skillId nằm trong selectedIds.
