@@ -19,18 +19,25 @@ import {
 } from "@/components/ui/popover";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import type { Category } from "@/types/category";
 import type { Skill } from "@/types/skill";
 import type { CreateAIServiceFormValues } from "@/validation/createAIService";
 
 type CreateAIServiceFieldsProps = {
+  categories: Category[];
   control: Control<CreateAIServiceFormValues>;
+  isCategoryError: boolean;
+  isLoadingCategories: boolean;
   isSkillError: boolean;
   isLoadingSkills: boolean;
   skills: Skill[];
 };
 
 function CreateAIServiceFields({
+  categories,
   control,
+  isCategoryError,
+  isLoadingCategories,
   isSkillError,
   isLoadingSkills,
   skills,
@@ -71,7 +78,7 @@ function CreateAIServiceFields({
 
         <div className="mt-6 space-y-2">
           <label className="text-base font-semibold text-zinc-950">
-            Category ID
+            Category
           </label>
 
           <Controller
@@ -79,11 +86,9 @@ function CreateAIServiceFields({
             control={control}
             render={({ field, fieldState }) => (
               <>
-                <Input
+                <select
                   name={field.name}
                   ref={field.ref}
-                  type="number"
-                  min={0}
                   value={field.value || ""}
                   onBlur={field.onBlur}
                   onChange={(event) =>
@@ -94,9 +99,35 @@ function CreateAIServiceFields({
                     )
                   }
                   aria-invalid={fieldState.invalid}
-                  placeholder="chua bt ghi j"
-                  className="h-14 border-zinc-200 bg-white text-base text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
-                />
+                  disabled={isLoadingCategories}
+                  className="
+                    h-14 w-full appearance-none rounded-md border border-zinc-200 bg-white px-4 py-2
+                    text-base text-zinc-950 ring-offset-background
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600
+                    disabled:cursor-not-allowed disabled:opacity-60
+                    aria-invalid:border-destructive aria-invalid:ring-destructive/20
+                  "
+                >
+                  <option value="">
+                    {isLoadingCategories
+                      ? "Loading categories..."
+                      : "Select category..."}
+                  </option>
+                  {categories.map((category) => (
+                    <option
+                      key={category.categoryId}
+                      value={category.categoryId}
+                    >
+                      {category.categoryName}
+                    </option>
+                  ))}
+                </select>
+
+                {isCategoryError && (
+                  <p className="text-sm text-destructive">
+                    Cannot load categories. Please check the /category API.
+                  </p>
+                )}
 
                 {fieldState.error && (
                   <p className="text-sm text-destructive">

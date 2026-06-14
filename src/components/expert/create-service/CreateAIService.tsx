@@ -9,7 +9,9 @@ import CreateAIServiceHeader from "@/components/expert/create-service/CreateAISe
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/models/routePath";
 import { aiServiceApi } from "@/services/aiServiceApi";
+import { categoryApi } from "@/services/categoryApi";
 import { skillApi } from "@/services/skillApi";
+import type { Category } from "@/types/category";
 import type { Skill } from "@/types/skill";
 import {
   createAIServiceSchema,
@@ -27,6 +29,15 @@ function CreateAIService() {
     queryKey: ["skills"],
     queryFn: skillApi.getSkills,
   }); // Api call to get all skills 
+
+  const {
+    data: categories = [],
+    isError: isCategoryError,
+    isLoading: isLoadingCategories,
+  } = useQuery<Category[]>({
+    queryKey: ["categories"],
+    queryFn: categoryApi.getCategories,
+  });
 
   const form = useForm<CreateAIServiceFormValues>({
     resolver: zodResolver(createAIServiceSchema),
@@ -66,7 +77,10 @@ function CreateAIService() {
         className="rounded-xl border bg-white p-10 shadow-sm"
       >
         <CreateAIServiceFields
+          categories={categories}
           control={form.control}
+          isCategoryError={isCategoryError}
+          isLoadingCategories={isLoadingCategories}
           isSkillError={isSkillError}
           isLoadingSkills={isLoadingSkills}
           skills={skills}

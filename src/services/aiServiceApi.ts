@@ -20,12 +20,14 @@ export type AIServiceResponse = {
 };
 
 export const aiServiceApi = {
-  createAIService: async (payload: CreateAIServiceFormValues) => {
+  createAIService: async (
+    payload: CreateAIServiceFormValues,
+  ): Promise<AIServiceResponse> => {
     const res = await api.post<APIResponse<AIServiceResponse>>(
       "/expert-Service/Creatservice",
       payload,
     );
 
-    return res.data;
+    return res.data.result;
   },
 };
