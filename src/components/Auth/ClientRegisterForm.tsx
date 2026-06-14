@@ -40,8 +40,8 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
       navigate(ROUTES.HOME_PAGE);
     },
     onError: (error) => {
-      const message = isAxiosError<{ message?: string }>(error)
-        ? error.response?.data?.message
+      const message = isAxiosError<{ messages?: string }>(error)
+        ? error.response?.data?.messages
         : undefined;
 
       toast.error(message || "Register failed");
@@ -50,7 +50,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
 
   const formRegister = useForm<ClientRegisterFormValues>({
     resolver: zodResolver(clientRegisterValidation),
-    mode: "onBlur",
+    mode: "onBlur", // bắt lỗi ngap lập tức 
     defaultValues: {
       user: {
         fullName: "",
@@ -104,14 +104,14 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="user.fullName"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field>
+          <Field data-invalid={fieldState.invalid}>
             <FieldLabel>Full Name</FieldLabel>
             <Input
               {...field}
               placeholder="Le Minh Quang"
-              aria-invalid={fieldState.invalid}
+              aria-invalid={fieldState.invalid} // báo lỗi cho controller
             />
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -120,14 +120,14 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="user.username"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field>
+          <Field data-invalid={fieldState.invalid}>
             <FieldLabel>Username</FieldLabel>
             <Input
               {...field}
               placeholder="quanglm"
-              aria-invalid={fieldState.invalid}
+              aria-invalid={fieldState.invalid} // báo lỗi cho controller
             />
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -136,7 +136,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="user.password"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field>
+          <Field data-invalid={fieldState.invalid}>
             <FieldLabel>Password</FieldLabel>
             <div className="relative">
               <Input
@@ -161,7 +161,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
                 <span className="sr-only">Toggle password visibility</span>
               </Button>
             </div>
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -170,14 +170,14 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="user.phone"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field>
+          <Field data-invalid={fieldState.invalid}>
             <FieldLabel>Phone</FieldLabel>
             <Input
               {...field}
               placeholder="0947750802"
               aria-invalid={fieldState.invalid}
             />
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -186,7 +186,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="user.email"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field>
+          <Field data-invalid={fieldState.invalid}>
             <FieldLabel>Email</FieldLabel>
             <Input
               {...field}
@@ -194,7 +194,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
               placeholder="client@gmail.com"
               aria-invalid={fieldState.invalid}
             />
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -203,14 +203,14 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="companyName"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field>
+          <Field data-invalid={fieldState.invalid}>
             <FieldLabel>Company Name</FieldLabel>
             <Input
               {...field}
               placeholder="AITasker Company"
               aria-invalid={fieldState.invalid}
             />
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -219,14 +219,14 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="contactName"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field>
+          <Field data-invalid={fieldState.invalid}>
             <FieldLabel>Contact Name</FieldLabel>
             <Input
               {...field}
               placeholder="Mr. Quang"
               aria-invalid={fieldState.invalid}
             />
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -235,14 +235,14 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="businessField"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field>
+          <Field data-invalid={fieldState.invalid}>
             <FieldLabel>Business Field</FieldLabel>
             <Input
               {...field}
               placeholder="Technology, Education..."
               aria-invalid={fieldState.invalid}
             />
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -251,14 +251,14 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="address"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field className="sm:col-span-2">
+          <Field className="sm:col-span-2" data-invalid={fieldState.invalid}>
             <FieldLabel>Address</FieldLabel>
             <Input
               {...field}
               placeholder="Ho Chi Minh City"
               aria-invalid={fieldState.invalid}
             />
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -267,7 +267,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="description"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field className="sm:col-span-2">
+          <Field className="sm:col-span-2" data-invalid={fieldState.invalid}>
             <FieldLabel>Description</FieldLabel>
             <Textarea
               {...field}
@@ -275,7 +275,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
               aria-invalid={fieldState.invalid}
               className="min-h-24 resize-none"
             />
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />

@@ -40,8 +40,8 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
       navigate(ROUTES.HOME_PAGE);
     },
     onError: (error) => {
-      const message = isAxiosError<{ message?: string }>(error)
-        ? error.response?.data?.message
+      const message = isAxiosError<{ messages?: string }>(error)
+        ? error.response?.data?.messages
         : undefined;
 
       toast.error(message || "Register failed");
@@ -104,14 +104,14 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="user.fullName"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field>
+          <Field data-invalid={fieldState.invalid}>
             <FieldLabel>Full Name</FieldLabel>
             <Input
               {...field}
               placeholder="Le Minh Quang"
               aria-invalid={fieldState.invalid}
             />
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -120,14 +120,14 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="user.username"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field>
+          <Field data-invalid={fieldState.invalid}>
             <FieldLabel>Username</FieldLabel>
             <Input
               {...field}
               placeholder="leminhquang"
               aria-invalid={fieldState.invalid}
             />
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -136,7 +136,7 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="user.password"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field>
+          <Field data-invalid={fieldState.invalid}>
             <FieldLabel>Password</FieldLabel>
             <div className="relative">
               <Input
@@ -161,7 +161,7 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
                 <span className="sr-only">Toggle password visibility</span>
               </Button>
             </div>
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -170,14 +170,14 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="user.phone"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field>
+          <Field data-invalid={fieldState.invalid}>
             <FieldLabel>Phone</FieldLabel>
             <Input
               {...field}
               placeholder="0047750802"
               aria-invalid={fieldState.invalid}
             />
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -186,7 +186,7 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="user.email"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field>
+          <Field data-invalid={fieldState.invalid}>
             <FieldLabel>Email</FieldLabel>
             <Input
               {...field}
@@ -194,7 +194,7 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
               placeholder="expert@gmail.com"
               aria-invalid={fieldState.invalid}
             />
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -203,14 +203,14 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="category"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field>
+          <Field data-invalid={fieldState.invalid}>
             <FieldLabel>Category</FieldLabel>
             <Input
               {...field}
               placeholder="AI Automation"
               aria-invalid={fieldState.invalid}
             />
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -219,7 +219,7 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="bio"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field className="sm:col-span-2">
+          <Field className="sm:col-span-2" data-invalid={fieldState.invalid}>
             <FieldLabel>Bio</FieldLabel>
             <Textarea
               {...field}
@@ -227,7 +227,7 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
               aria-invalid={fieldState.invalid}
               className="min-h-24 resize-none"
             />
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -236,14 +236,14 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="skills"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field>
+          <Field data-invalid={fieldState.error}>
             <FieldLabel>Skills</FieldLabel>
             <Input
               {...field}
               placeholder="Chatbot, Python, Automation..."
               aria-invalid={fieldState.invalid}
             />
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
@@ -252,21 +252,21 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="yearsOfExperience"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field>
+          <Field data-invalid={fieldState.invalid}>
             <FieldLabel>Years Of Experience</FieldLabel>
             <Input
               {...field}
               type="number"
               onChange={(e) => {
                 field.onChange(
-                  e.target.value === "" ? undefined : e.target.valueAsNumber
+                  e.target.value === "" ? undefined : e.target.valueAsNumber,
                 );
               }}
               value={field.value ?? ""}
               placeholder="0"
               aria-invalid={fieldState.invalid}
             />
-            <FieldError errors={[fieldState.error]} />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />

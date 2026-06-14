@@ -42,8 +42,8 @@ function LoginForm() {
       navigate(dashboardPath);
     },
     onError: (error) => {
-      const message = isAxiosError<{ message?: string }>(error)
-        ? error.response?.data?.message
+      const message = isAxiosError<{ messages?: string }>(error)
+        ? error.response?.data?.messages
         : undefined;
 
       toast.error(message || "Login Failed");

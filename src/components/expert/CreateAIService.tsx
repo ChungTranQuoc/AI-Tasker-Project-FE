@@ -1,9 +1,1 @@
-function CreateAIService() {
-  return (
-    <div>
-      
-    </div>
-  )
-}
-
-export default CreateAIService
+export { default } from "@/components/expert/create-service/CreateAIService";

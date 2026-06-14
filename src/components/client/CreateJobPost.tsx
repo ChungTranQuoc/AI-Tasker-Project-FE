@@ -234,10 +234,10 @@ function CreateJobPost() {
         <div className="my-8 border-t" />
         {
           /* truyền form cho component con để nó quản lý field selectedSkillIds*/
-          
         }
- 
         <SkillSelect control={form.control} name="selectedSkillIds" />
+
+
         <div className="my-8 border-t" />
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-2">
