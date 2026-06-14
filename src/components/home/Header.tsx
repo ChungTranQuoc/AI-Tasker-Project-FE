@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link, NavLink } from "react-router-dom";
 import { Menu } from "lucide-react";
 
 import AppLogo from "@/components/AppLogo";
@@ -12,6 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 import { ROUTES } from "@/models/routePath";
 
 function Header() {
@@ -27,13 +28,20 @@ function Header() {
 
         <nav className="hidden items-center gap-8 md:flex">
           {mainNavigationItems.map((item) => (
-            <Link
+            <NavLink
               key={item.name}
               to={item.path}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className={({ isActive }) =>
+                cn(
+                  "text-sm transition-colors hover:text-foreground",
+                  isActive
+                    ? "font-bold text-foreground"
+                    : "font-medium text-muted-foreground",
+                )
+              }
             >
               {item.name}
-            </Link>
+            </NavLink>
           ))}
         </nav>
 
@@ -63,7 +71,7 @@ function Header() {
                 {mainNavigationItems.map((item) => (
                   <SheetClose asChild key={item.name}>
                     <Button asChild variant="ghost" className="justify-start">
-                      <Link to={item.path}>{item.name}</Link>
+                      <NavLink to={item.path}>{item.name}</NavLink>
                     </Button>
                   </SheetClose>
                 ))}

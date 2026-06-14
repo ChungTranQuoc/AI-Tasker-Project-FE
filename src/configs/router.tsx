@@ -1,25 +1,27 @@
-import FormField from "@/components/Auth/FormField";
-import AuthLayout from "@/layouts/AuthLayout";
-import MainLayout from "@/layouts/MainLayout";
-import ClientLayout from "@/layouts/ClientLayout";
-import ExpertLayout from "@/layouts/ExpertLayout";
-import ClientPage from "@/pages/ClientPage";
-
-
-import { ROUTES } from "@/models/routePath";
-import ExpertPage from "@/pages/ExpertPage";
-import HomePage from "@/pages/HomePage";
-import LoginPage from "@/pages/LoginPage";
-import RegisterPage from "@/pages/RegisterPage";
-import { createBrowserRouter } from "react-router-dom";
-
-import ClientProfilePage from "@/pages/ClientProfilePage";
-import ExpertProfilePage from "@/pages/ExpertProfilePage";
-import JobPostPage from "@/pages/JobPostPage";
-
-import CreateAIService from "@/components/expert/CreateAIService";
+﻿import FormField from "@/components/Auth/FormField";
 import ChooseModelForm from "@/components/client/ChooseModelForm";
 import CreateJobPost from "@/components/client/CreateJobPost";
+import CreateAIService from "@/components/expert/create-service/CreateAIService";
+import AuthLayout from "@/layouts/AuthLayout";
+import ClientLayout from "@/layouts/ClientLayout";
+import ExpertLayout from "@/layouts/ExpertLayout";
+import MainLayout from "@/layouts/MainLayout";
+import { ROUTES } from "@/models/routePath";
+import ClientPage from "@/pages/ClientPage";
+import ClientProfilePage from "@/pages/ClientProfilePage";
+import ExpertPage from "@/pages/ExpertPage";
+import ExpertProfilePage from "@/pages/ExpertProfilePage";
+import HomePage from "@/pages/HomePage";
+import JobPostPage from "@/pages/JobPostPage";
+import LoginPage from "@/pages/LoginPage";
+import AboutHomePage from "@/pages/public/AboutHomePage";
+import ClientsHomePage from "@/pages/public/ClientsHomePage";
+import ExpertsHomePage from "@/pages/public/ExpertsHomePage";
+import MarketplaceHomePage from "@/pages/public/MarketplaceHomePage";
+import PricingHomePage from "@/pages/public/PricingHomePage";
+import ProjectsHomePage from "@/pages/public/ProjectsHomePage";
+import RegisterPage from "@/pages/RegisterPage";
+import { createBrowserRouter } from "react-router-dom";
 
 export const router = createBrowserRouter([
   {
@@ -29,6 +31,30 @@ export const router = createBrowserRouter([
       {
         path: "",
         element: <HomePage />,
+      },
+      {
+        path: ROUTES.MARKETPLACE_PAGE,
+        element: <MarketplaceHomePage />,
+      },
+      {
+        path: ROUTES.CLIENTS_PUBLIC_PAGE,
+        element: <ClientsHomePage />,
+      },
+      {
+        path: ROUTES.EXPERTS_PUBLIC_PAGE,
+        element: <ExpertsHomePage />,
+      },
+      {
+        path: ROUTES.PROJECTS_PAGE,
+        element: <ProjectsHomePage />,
+      },
+      {
+        path: ROUTES.PRICING_PAGE,
+        element: <PricingHomePage />,
+      },
+      {
+        path: ROUTES.ABOUT_PAGE,
+        element: <AboutHomePage />,
       },
     ],
   },
@@ -68,11 +94,11 @@ export const router = createBrowserRouter([
       },
       {
         path: ROUTES.CREATEJOBPOST,
-        element: <ChooseModelForm/>
+        element: <ChooseModelForm />,
       },
       {
         path: ROUTES.FORMCREATEJOBPOST,
-        element: <CreateJobPost/>
+        element: <CreateJobPost />,
       },
     ],
   },
@@ -94,7 +120,7 @@ export const router = createBrowserRouter([
       },
       {
         path: ROUTES.CREATEAISERVICE,
-        element: <CreateAIService/>,
+        element: <CreateAIService />,
       },
     ],
   },
