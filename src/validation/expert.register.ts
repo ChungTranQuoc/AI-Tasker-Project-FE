@@ -2,8 +2,12 @@ import * as z from "zod";
 import { userSchema } from "./auth";
 import { errorForms } from "@/components/error/errorForm";
 
+const expertRegisterUserSchema = userSchema.omit({
+  role: true,
+});
+
 export const expertRegisterValidation = z.object({
-  user: userSchema,
+  user: expertRegisterUserSchema,
 
   bio: z
     .string()

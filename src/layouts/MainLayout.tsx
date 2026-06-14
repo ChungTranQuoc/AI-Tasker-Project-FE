@@ -1,15 +1,15 @@
-import Footer from "@/components/home/Footer";
-import Header from "@/components/home/Header";
+﻿import PublicFooter from "@/components/public/common/PublicFooter";
+import PublicNavbar from "@/components/public/common/PublicNavbar";
 import { Outlet } from "react-router-dom";
 
 function MainLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground antialiased selection:bg-muted">
-      <Header />
+      <PublicNavbar />
       <main className="w-full flex-1">
         <Outlet />
       </main>
-      <Footer />
+      <PublicFooter />
     </div>
   );
 }

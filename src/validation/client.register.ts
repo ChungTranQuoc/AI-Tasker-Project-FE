@@ -2,8 +2,12 @@ import * as z from "zod";
 import { userSchema } from "./auth";
 import { errorForms } from "@/components/error/errorForm";
 
+const clientRegisterUserSchema = userSchema.omit({
+  role: true,
+});
+
 export const clientRegisterValidation = z.object({
-  user: userSchema,
+  user: clientRegisterUserSchema,
   companyName: z
     .string()
     .min(5, errorForms.MIN("company name", 5))

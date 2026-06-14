@@ -6,6 +6,8 @@ export const ROUTES = {
   FORM_FIELD: "form",
 
   MARKETPLACE_PAGE: "/marketplace",
+  CLIENTS_PUBLIC_PAGE: "/clients",
+  EXPERTS_PUBLIC_PAGE: "/experts",
 
   CLIENT_PAGE: "/client",
   EXPERT_PAGE: "/expert",
@@ -31,11 +33,11 @@ export const NAVIGATION_ITEMS = [
   },
   {
     name: "Clients",
-    path: ROUTES.CLIENT_PAGE,
+    path: ROUTES.CLIENTS_PUBLIC_PAGE,
   },
   {
     name: "Experts",
-    path: ROUTES.EXPERT_PAGE,
+    path: ROUTES.EXPERTS_PUBLIC_PAGE,
   },
   {
     name: "Projects",

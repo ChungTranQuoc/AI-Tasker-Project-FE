@@ -11,8 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import type { ClientProfile } from "@/models/clientProfile";
 import { ROUTES } from "@/models/routePath";
-import type { clientProfile } from "@/models/clientProfile";
 import { clientRegisterApi } from "@/services/clientApi";
 import type { ClientRegisterRequest } from "@/types/client.type";
 import {
@@ -30,7 +30,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
   const navigate = useNavigate();
 
   const clientRegister = useMutation<
-    clientProfile,
+    ClientProfile,
     Error,
     ClientRegisterRequest
   >({

@@ -146,7 +146,6 @@ function CreateJobPost() {
             )}
           />
         </div>
-
         <div className="mt-5 space-y-2">
           <div className="flex items-center justify-between">
             <label className="text-sm font-semibold text-zinc-950">
@@ -179,7 +178,6 @@ function CreateJobPost() {
             )}
           />
         </div>
-
         <div className="mt-5 space-y-2">
           <label className="text-sm font-semibold text-zinc-950">
             Business goal
@@ -206,7 +204,6 @@ function CreateJobPost() {
             )}
           />
         </div>
-
         <div className="mt-5 space-y-2">
           <label className="text-sm font-semibold text-zinc-950">
             Main features
@@ -234,14 +231,14 @@ function CreateJobPost() {
             )}
           />
         </div>
-
         <div className="my-8 border-t" />
-
-        {/* truyền form cho component con để nó quản lý field selectedSkillIds*/}
+        {
+          /* truyền form cho component con để nó quản lý field selectedSkillIds*/
+          
+        }
+ 
         <SkillSelect control={form.control} name="selectedSkillIds" />
-
         <div className="my-8 border-t" />
-
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-2">
             <label className="text-sm font-semibold text-zinc-950">
@@ -324,9 +321,7 @@ function CreateJobPost() {
             />
           </div>
         </div>
-
         <div className="my-8 border-t" />
-
         <div className="flex justify-end gap-3">
           <Button type="button" variant="ghost" onClick={() => navigate(-1)}>
             Cancel

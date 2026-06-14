@@ -7,9 +7,15 @@ import ClientPage from "@/pages/ClientPage";
 
 
 import { ROUTES } from "@/models/routePath";
+import AboutHomePage from "@/pages/home/AboutHomePage";
+import ClientsHomePage from "@/pages/home/ClientsHomePage";
 import ExpertPage from "@/pages/ExpertPage";
-import HomePage from "@/pages/HomePage";
+import ExpertsHomePage from "@/pages/home/ExpertsHomePage";
+import HomePage from "@/pages/home/HomePage";
 import LoginPage from "@/pages/LoginPage";
+import MarketplaceHomePage from "@/pages/home/MarketplaceHomePage";
+import PricingHomePage from "@/pages/home/PricingHomePage";
+import ProjectsHomePage from "@/pages/home/ProjectsHomePage";
 import RegisterPage from "@/pages/RegisterPage";
 import { createBrowserRouter } from "react-router-dom";
 
@@ -29,6 +35,30 @@ export const router = createBrowserRouter([
       {
         path: "",
         element: <HomePage />,
+      },
+      {
+        path: ROUTES.MARKETPLACE_PAGE,
+        element: <MarketplaceHomePage />,
+      },
+      {
+        path: ROUTES.CLIENTS_PUBLIC_PAGE,
+        element: <ClientsHomePage />,
+      },
+      {
+        path: ROUTES.EXPERTS_PUBLIC_PAGE,
+        element: <ExpertsHomePage />,
+      },
+      {
+        path: ROUTES.PROJECTS_PAGE,
+        element: <ProjectsHomePage />,
+      },
+      {
+        path: ROUTES.PRICING_PAGE,
+        element: <PricingHomePage />,
+      },
+      {
+        path: ROUTES.ABOUT_PAGE,
+        element: <AboutHomePage />,
       },
     ],
   },
@@ -68,11 +98,11 @@ export const router = createBrowserRouter([
       },
       {
         path: ROUTES.CREATEJOBPOST,
-        element: <ChooseModelForm/>
+        element: <ChooseModelForm />,
       },
       {
         path: ROUTES.FORMCREATEJOBPOST,
-        element: <CreateJobPost/>
+        element: <CreateJobPost />,
       },
     ],
   },
@@ -94,7 +124,7 @@ export const router = createBrowserRouter([
       },
       {
         path: ROUTES.CREATEAISERVICE,
-        element: <CreateAIService/>,
+        element: <CreateAIService />,
       },
     ],
   },

@@ -6,6 +6,7 @@ import z from "zod";
 
 const expertProfileUserSchema = userSchema.omit({
   password: true,
+  role: true,
 });
 
 export const expertProfileValidation = z.object({
@@ -34,7 +35,6 @@ export const expertProfileValidation = z.object({
 
   portfolioUrl: z
     .string()
-    .url(errorForms.INVALID("portfolio url"))
     .nullable()
     .optional(),
 
