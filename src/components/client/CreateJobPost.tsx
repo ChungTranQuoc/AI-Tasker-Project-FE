@@ -7,6 +7,7 @@ import { toast } from "react-toastify";
 
 import SkillSelect from "@/components/SkillSelect";
 import { Button } from "@/components/ui/button";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ROUTES } from "@/models/routePath";
@@ -25,6 +26,7 @@ function CreateJobPost() {
 
   const form = useForm<CreateJobPostFormValues>({
     resolver: zodResolver(createJobPostSchema), //form sẽ validate theo schema này
+    mode: "onBlur",
     defaultValues: {
       //giá trị bạn đầu của form
       title: "",
@@ -120,206 +122,159 @@ function CreateJobPost() {
         onSubmit={form.handleSubmit(onSubmit)}
         className="rounded-xl border bg-white p-8 shadow-sm"
       >
-        <div className="space-y-2">
-          <label className="text-sm font-semibold text-zinc-950">
-            Job title
-          </label>
+        <Controller
+          name="title"
+          control={form.control} //cho controller biết control này thuộc form nào
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel>Job title</FieldLabel>
 
-          <Controller
-            name="title"
-            control={form.control} //cho controller biết control này thuộc form nào
-            render={({ field, fieldState }) => (
-              <>
-                <Input
-                  {...field} // <=> name, value, onChange, onBlur, ref
-                  aria-invalid={fieldState.invalid} // hiện ra Ui form này có đang bị lỗi hay không?
-                  placeholder="e.g. Fine-tune LLaMA 3 for Customer Support"
-                  className="h-11 border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
-                />
+              <Input
+                {...field} // <=> name, value, onChange, onBlur, ref
+                aria-invalid={fieldState.invalid} // hiện ra Ui form này có đang bị lỗi hay không?
+                placeholder="e.g. Fine-tune LLaMA 3 for Customer Support"
+                className="h-11 border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
+              />
 
-                {fieldState.error && (
-                  <p className="text-sm text-destructive">
-                    {fieldState.error.message}
-                  </p>
-                )}
-              </>
-            )}
-          />
-        </div>
-        <div className="mt-5 space-y-2">
-          <div className="flex items-center justify-between">
-            <label className="text-sm font-semibold text-zinc-950">
-              Requirement description
-            </label>
+              {fieldState.error && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
 
-            <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-700">
-              Markdown supported
-            </span>
-          </div>
+        <Controller
+          name="requirementDescription"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field className="mt-5" data-invalid={fieldState.invalid}>
+              <div className="flex items-center justify-between">
+                <FieldLabel>Requirement description</FieldLabel>
 
-          <Controller
-            name="requirementDescription"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <>
-                <Textarea
-                  {...field}
-                  aria-invalid={fieldState.invalid}
-                  placeholder="Describe the problem, data available, and expected deliverables..."
-                  className="resize-none border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
-                />
+                <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-700">
+                  Markdown supported
+                </span>
+              </div>
 
-                {fieldState.error && (
-                  <p className="text-sm text-destructive">
-                    {fieldState.error.message}
-                  </p>
-                )}
-              </>
-            )}
-          />
-        </div>
-        <div className="mt-5 space-y-2">
-          <label className="text-sm font-semibold text-zinc-950">
-            Business goal
-          </label>
+              <Textarea
+                {...field}
+                aria-invalid={fieldState.invalid}
+                placeholder="Describe the problem, data available, and expected deliverables..."
+                className="resize-none border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
+              />
 
-          <Controller
-            name="businessGoal"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <>
-                <Textarea
-                  {...field}
-                  aria-invalid={fieldState.invalid}
-                  placeholder="e.g. Improve customer experience and increase sales..."
-                  className="resize-none border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
-                />
+              {fieldState.error && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
 
-                {fieldState.error && (
-                  <p className="text-sm text-destructive">
-                    {fieldState.error.message}
-                  </p>
-                )}
-              </>
-            )}
-          />
-        </div>
-        <div className="mt-5 space-y-2">
-          <label className="text-sm font-semibold text-zinc-950">
-            Main features
-          </label>
+        <Controller
+          name="businessGoal"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field className="mt-5" data-invalid={fieldState.invalid}>
+              <FieldLabel>Business goal</FieldLabel>
 
-          <Controller
-            name="mainFeatures"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <>
-                <Textarea
-                  {...field}
-                  aria-invalid={fieldState.invalid}
-                  rows={3}
-                  placeholder="e.g. AI chatbot, product recommendation, order tracking..."
-                  className="resize-none border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
-                />
+              <Textarea
+                {...field}
+                aria-invalid={fieldState.invalid}
+                placeholder="e.g. Improve customer experience and increase sales..."
+                className="resize-none border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
+              />
 
-                {fieldState.error && (
-                  <p className="text-sm text-destructive">
-                    {fieldState.error.message}
-                  </p>
-                )}
-              </>
-            )}
-          />
-        </div>
+              {fieldState.error && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+
+        <Controller
+          name="mainFeatures"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field className="mt-5" data-invalid={fieldState.invalid}>
+              <FieldLabel>Main features</FieldLabel>
+
+              <Textarea
+                {...field}
+                aria-invalid={fieldState.invalid}
+                rows={3}
+                placeholder="e.g. AI chatbot, product recommendation, order tracking..."
+                className="resize-none border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
+              />
+
+              {fieldState.error && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+
         <div className="my-8 border-t" />
-        {
-          /* truyền form cho component con để nó quản lý field selectedSkillIds*/
-        }
+        {/* truyền form cho component con để nó quản lý field selectedSkillIds*/}
         <SkillSelect control={form.control} name="selectedSkillIds" />
-
 
         <div className="my-8 border-t" />
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="space-y-2">
-            <label className="text-sm font-semibold text-zinc-950">
-              Budget (USD)
-            </label>
+          <Controller
+            name="budgets"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel>Budget (USD)</FieldLabel>
 
-            <Controller
-              name="budgets"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <>
-                  <Input
-                    name={field.name}
-                    ref={field.ref}
-                    type="number"
-                    min={0}
-                    value={field.value || ""}
-                    onBlur={field.onBlur}
-                    onChange={(event) =>
-                      field.onChange(
-                        event.target.value === ""
-                          ? 0
-                          : Number(event.target.value),
-                      )
-                    }
+                <Input
+                  name={field.name}
+                  ref={field.ref}
+                  type="number"
+                  min={0}
+                  value={field.value || ""}
+                  onBlur={field.onBlur}
+                  onChange={(event) =>
+                    field.onChange(
+                      event.target.value === ""
+                        ? 0
+                        : Number(event.target.value),
+                    )
+                  }
+                  aria-invalid={fieldState.invalid}
+                  placeholder="e.g. 5000"
+                  className="h-11 border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
+                />
+
+                {fieldState.error && <FieldError errors={[fieldState.error]} />}
+              </Field>
+            )}
+          />
+
+          <Controller
+            name="timeLine"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel>Timeline</FieldLabel>
+
+                <div className="relative">
+                  <select
+                    {...field}
                     aria-invalid={fieldState.invalid}
-                    placeholder="e.g. 5000"
-                    className="h-11 border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
-                  />
+                    className="
+                      h-11 w-full appearance-none rounded-md border border-zinc-200 bg-white px-3 py-2
+                      text-sm text-zinc-950 ring-offset-background
+                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600
+                      aria-invalid:border-destructive aria-invalid:ring-destructive/20
+                    "
+                  >
+                    <option value="">Select duration...</option>
+                    <option value="1 tuần">1 tuần</option>
+                    <option value="2 tuần">2 tuần</option>
+                    <option value="1 tháng">1 tháng</option>
+                    <option value="3 tháng">3 tháng</option>
+                    <option value="6 tháng">6 tháng</option>
+                  </select>
 
-                  {fieldState.error && (
-                    <p className="text-sm text-destructive">
-                      {fieldState.error.message}
-                    </p>
-                  )}
-                </>
-              )}
-            />
-          </div>
+                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                </div>
 
-          <div className="space-y-2">
-            <label className="text-sm font-semibold text-zinc-950">
-              Timeline
-            </label>
-
-            <Controller
-              name="timeLine"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <>
-                  <div className="relative">
-                    <select
-                      {...field}
-                      aria-invalid={fieldState.invalid}
-                      className="
-                        h-11 w-full appearance-none rounded-md border border-zinc-200 bg-white px-3 py-2
-                        text-sm text-zinc-950 ring-offset-background
-                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600
-                        aria-invalid:border-destructive aria-invalid:ring-destructive/20
-                      "
-                    >
-                      <option value="">Select duration...</option>
-                      <option value="1 tuần">1 tuần</option>
-                      <option value="2 tuần">2 tuần</option>
-                      <option value="1 tháng">1 tháng</option>
-                      <option value="3 tháng">3 tháng</option>
-                      <option value="6 tháng">6 tháng</option>
-                    </select>
-
-                    <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                  </div>
-
-                  {fieldState.error && (
-                    <p className="text-sm text-destructive">
-                      {fieldState.error.message}
-                    </p>
-                  )}
-                </>
-              )}
-            />
-          </div>
+                {fieldState.error && <FieldError errors={[fieldState.error]} />}
+              </Field>
+            )}
+          />
         </div>
         <div className="my-8 border-t" />
         <div className="flex justify-end gap-3">
