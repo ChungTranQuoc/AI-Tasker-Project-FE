@@ -9,7 +9,6 @@ export interface ExpertRegisterRequest {
   category: string;
   skills: string;
   yearsOfExperience: number;
-  portfolioUrl: string;
 }
 
 export interface UpdateExpertProfileRequest {
@@ -22,5 +21,4 @@ export interface UpdateExpertProfileRequest {
   category: string;
   skills: string;
   yearsOfExperience: number;
-  portfolioUrl: string| null | undefined;
 }

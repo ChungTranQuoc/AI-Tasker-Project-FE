@@ -71,7 +71,6 @@ function ExpertProfileForm() {
       category: expertProfile?.category ?? "",
       skills: expertProfile?.skills ?? "",
       yearsOfExperience: expertProfile?.yearsOfExperience ?? 0,
-      portfolioUrl: expertProfile?.portfolioUrl ?? "",
       rating: expertProfile?.rating ?? 0,
       completedProjects: expertProfile?.completedProjects ?? 0,
     },
@@ -97,7 +96,6 @@ function ExpertProfileForm() {
         category: data.category,
         skills: data.skills,
         yearsOfExperience: data.yearsOfExperience,
-        portfolioUrl: data.portfolioUrl,
       };
 
       // form.setValue("user.avatarUrl", uploadedAvatarUrl ?? null);
@@ -299,22 +297,6 @@ function ExpertProfileForm() {
                             : e.target.valueAsNumber
                         );
                       }}
-                    />
-                    <FieldError errors={[fieldState.error]} />
-                  </Field>
-                )}
-              />
-
-              <Controller
-                name="portfolioUrl"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field className="sm:col-span-2">
-                    <FieldLabel>Portfolio URL</FieldLabel>
-                    <Input
-                      {...field}
-                      value={field.value ?? ""}
-                      aria-invalid={fieldState.invalid}
                     />
                     <FieldError errors={[fieldState.error]} />
                   </Field>

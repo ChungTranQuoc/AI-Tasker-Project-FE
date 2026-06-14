@@ -4,7 +4,6 @@ export interface ExpertProfile {
   category: string;
   skills: string;
   yearsOfExperience: number;
-  portfolioUrl: string;
   rating: number;
   completedProjects: number;
   createAt?: string;

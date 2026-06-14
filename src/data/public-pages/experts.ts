@@ -29,7 +29,7 @@ export const expertCategories = [
 export const expertFeatures = [
   {
     title: "Show skills",
-    description: "Present your AI tools, experience, and portfolio.",
+    description: "Present your AI tools, experience, and profile.",
     href: ROUTES.ABOUT_PAGE,
     action: "Learn More",
     icon: BadgeCheck,
@@ -51,7 +51,7 @@ export const expertFeatures = [
 ];
 
 export const expertSteps = [
-  { title: "Create profile", description: "Add skills, experience, bio, and portfolio." },
+  { title: "Create profile", description: "Add skills, experience, and bio." },
   { title: "Offer services", description: "Describe what AI solutions you can deliver." },
   { title: "Work with clients", description: "Manage projects, milestones, and earnings." },
 ];

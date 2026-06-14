@@ -64,7 +64,6 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
       bio: "",
       skills: "",
       yearsOfExperience: 0,
-      portfolioUrl: null,
     },
   });
 
@@ -84,7 +83,6 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         bio: data.bio,
         skills: data.skills,
         yearsOfExperience: data.yearsOfExperience,
-        portfolioUrl: data.portfolioUrl || "",
       };
 
       expertRegister.mutate(request);
@@ -264,23 +262,6 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
               }}
               value={field.value ?? ""}
               placeholder="0"
-              aria-invalid={fieldState.invalid}
-            />
-            <FieldError errors={[fieldState.error]} />
-          </Field>
-        )}
-      />
-
-      <Controller
-        name="portfolioUrl"
-        control={formRegister.control}
-        render={({ field, fieldState }) => (
-          <Field className="sm:col-span-2">
-            <FieldLabel>Portfolio URL</FieldLabel>
-            <Input
-              {...field}
-              value={field.value || ""}
-              placeholder="https://portfolio.com"
               aria-invalid={fieldState.invalid}
             />
             <FieldError errors={[fieldState.error]} />

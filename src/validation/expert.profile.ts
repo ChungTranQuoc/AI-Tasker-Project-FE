@@ -2,8 +2,6 @@ import { errorForms } from "@/components/error/errorForm";
 import { userSchema } from "./auth";
 import z from "zod";
 
-
-
 const expertProfileUserSchema = userSchema.omit({
   password: true,
   role: true,
@@ -32,11 +30,6 @@ export const expertProfileValidation = z.object({
   yearsOfExperience: z
     .number()
     .min(0, "years of experience must be at least 0"),
-
-  portfolioUrl: z
-    .string()
-    .nullable()
-    .optional(),
 
   rating: z.number().optional(),
   completedProjects: z.number().optional(),
