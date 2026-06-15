@@ -1,9 +1,9 @@
-import { Bell, Search } from "lucide-react";
+import { Bell } from "lucide-react";
 import { useSelector } from "react-redux";
 
 import { AvatarDropdown } from "@/components/NavUser";
+import SearchInput from "@/components/common/SearchInput";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import type { RootState } from "@/redux/store";
 
@@ -15,13 +15,11 @@ function DashboardTopbar() {
       <div className="flex items-center gap-4">
         <SidebarTrigger />
 
-        <div className="relative hidden w-[360px] md:block">
-          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            className="rounded-full pl-9"
-            placeholder="Search projects, experts, proposals..."
-          />
-        </div>
+        <SearchInput
+          containerClassName="hidden w-[360px] md:block"
+          className="rounded-full"
+          placeholder="Search projects, experts, proposals..."
+        />
       </div>
 
       <div className="flex items-center gap-3">

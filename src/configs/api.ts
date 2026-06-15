@@ -46,7 +46,7 @@ api.interceptors.response.use(
     //kiểm tra token hết hạn (401 + message "Expired token!")
     if (
       error.response?.data?.code === 401 &&
-      error.response?.data?.message === "Expired token!" &&
+      error.response?.data?.messages === " " &&
       !originalRequest._retry //chặn việc refresh token lặp vô hạn. //undefine
     ) {
       if (isRefreshing) {

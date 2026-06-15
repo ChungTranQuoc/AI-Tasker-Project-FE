@@ -1,0 +1,161 @@
+import { useQuery } from "@tanstack/react-query";
+import { Check, ChevronsUpDown, X } from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import { skillApi } from "@/services/skillApi";
+import type { Skill } from "@/types/skill";
+
+//
+type SkillMultiSelectProps = {
+  value?: number[];
+  onValueChange: (skillIds: number[]) => void;
+  label?: string;
+  placeholder?: string;
+  searchPlaceholder?: string;
+  emptyMessage?: string;
+  disabled?: boolean;
+  error?: string;
+  triggerClassName?: string;
+};
+
+function SkillMultiSelect({
+  value = [],
+  onValueChange,
+  label = "Required skills",
+  placeholder = "Select skills...",
+  searchPlaceholder = "Search skills...",
+  emptyMessage = "No skill found.",
+  disabled = false,
+  error,
+  triggerClassName,
+}: SkillMultiSelectProps) {
+  // data đặt tên là skills
+  const { data: skills = [], isLoading } = useQuery<Skill[]>({
+    queryKey: ["skills"],
+    queryFn: skillApi.getSkills,
+  });
+
+  const selectedIds = Array.isArray(value) ? value : [];
+  const selectedSkills = skills.filter((skill) =>
+    selectedIds.includes(skill.skillId),
+  );
+
+  const toggleSkill = (skillId: number) => {
+    if (selectedIds.includes(skillId)) {
+      onValueChange(selectedIds.filter((id) => id !== skillId));
+      return;
+    }
+
+    onValueChange([...selectedIds, skillId]);
+  };
+
+  const removeSkill = (skillId: number) => {
+    onValueChange(selectedIds.filter((id) => id !== skillId));
+  };
+
+  return (
+    <div className="space-y-2">
+      {label && (
+        <label className="text-sm font-semibold text-zinc-950">{label}</label>
+      )}
+
+      <Popover>
+        <PopoverTrigger asChild>
+          <Button
+            type="button"
+            variant="outline"
+            className={cn(
+              "min-h-11 w-full justify-between rounded-md bg-white px-3 text-left font-normal",
+              triggerClassName,
+            )}
+            disabled={disabled || isLoading}
+          >
+            <div className="flex flex-wrap gap-2">
+              {selectedSkills.length > 0 ? (
+                selectedSkills.map((skill) => (
+                  <Badge
+                    key={skill.skillId}
+                    variant="secondary"
+                    className="gap-1"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      removeSkill(skill.skillId);
+                    }}
+                  >
+                    {skill.skillName}
+                    <X className="size-3" />
+                  </Badge>
+                ))
+              ) : (
+                <span className="text-muted-foreground">
+                  {isLoading ? "Loading skills..." : placeholder}
+                </span>
+              )}
+            </div>
+
+            <ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" />
+          </Button>
+        </PopoverTrigger>
+
+        <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
+          <Command>
+            <CommandInput placeholder={searchPlaceholder} />
+
+            <CommandList>
+              <CommandEmpty>{emptyMessage}</CommandEmpty>
+
+              <CommandGroup>
+                {skills.map((skill) => {
+                  const checked = selectedIds.includes(skill.skillId);
+
+                  return (
+                    <CommandItem
+                      key={skill.skillId}
+                      value={skill.skillName}
+                      onSelect={() => toggleSkill(skill.skillId)}
+                    >
+                      <Check
+                        className={cn(
+                          "mr-2 size-4",
+                          checked ? "opacity-100" : "opacity-0",
+                        )}
+                      />
+                      <div>
+                        <p className="font-medium">{skill.skillName}</p>
+                        {skill.description && (
+                          <p className="text-xs text-muted-foreground">
+                            {skill.description}
+                          </p>
+                        )}
+                      </div>
+                    </CommandItem>
+                  );
+                })}
+              </CommandGroup>
+            </CommandList>
+          </Command>
+        </PopoverContent>
+      </Popover>
+
+      {error && <p className="text-sm text-destructive">{error}</p>}
+    </div>
+  );
+}
+
+export default SkillMultiSelect;
