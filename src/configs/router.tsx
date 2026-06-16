@@ -26,6 +26,7 @@ import JobPostPage from "@/pages/JobPostPage";
 import CreateAIService from "@/components/expert/CreateAIService";
 import ChooseModelForm from "@/components/client/ChooseModelForm";
 import CreateJobPost from "@/components/client/CreateJobPost";
+import CreateProposal from "@/components/CreateProposal";
 
 export const router = createBrowserRouter([
   {
@@ -125,6 +126,10 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.CREATEAISERVICE,
         element: <CreateAIService />,
+      },
+      {
+        path: ROUTES.CREATEPROPOSAL,
+        element: <CreateProposal />,
       },
     ],
   },
