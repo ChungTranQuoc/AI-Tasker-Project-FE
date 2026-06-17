@@ -1,6 +1,8 @@
 import { ROUTES } from "@/models/routePath";
+import { clearAuth } from "@/redux/features/authSlice";
+import { clearCurrentUser } from "@/redux/features/currentUserSlice";
+import { persistor, store } from "@/redux/store";
 import axios, { type AxiosError, type AxiosRequestConfig } from "axios";
-import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 const api = axios.create({
@@ -36,6 +38,16 @@ const processQueue = (error: any, token: string | null) => {
   failedQueue = [];
 };
 
+const redirectToLogin = async () => {
+  store.dispatch(clearAuth());
+  store.dispatch(clearCurrentUser());
+  localStorage.removeItem("accessToken");
+  localStorage.removeItem("refreshToken");
+  delete api.defaults.headers.common["Authorization"];
+  await persistor.flush();
+  window.location.replace(`${ROUTES.AUTH_PAGE}/${ROUTES.LOGIN_PAGE}`);
+};
+
 api.interceptors.response.use(
   (response) => response,
   async (error: AxiosError<any>) => {
@@ -46,7 +58,7 @@ api.interceptors.response.use(
     //kiểm tra token hết hạn (401 + message "Expired token!")
     if (
       error.response?.data?.code === 401 &&
-      error.response?.data?.messages === " " &&
+      error.response?.data?.messages === "Expired token!" &&
       !originalRequest._retry //chặn việc refresh token lặp vô hạn. //undefine
     ) {
       if (isRefreshing) {
@@ -92,10 +104,11 @@ api.interceptors.response.use(
         return api(originalRequest);
 
         //nếu có lỗi thì cho đăng nhập lại
-      } catch {
-        const navigate = useNavigate();
+      } catch (refreshError) {
+        processQueue(refreshError, null);
         toast.error("Phiên đã hết hạn, vui lòng đăng nhập lại");
-        navigate(`${ROUTES.AUTH_PAGE}/${ROUTES.LOGIN_PAGE}`);
+        await redirectToLogin();
+        return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;
       }

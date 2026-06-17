@@ -1,0 +1,87 @@
+import type { User } from "@/models/user";
+import type { JobPost } from "@/types/jobpost.type";
+import { useCallback } from "react";
+import { Spinner } from "../ui/spinner";
+import { Card, CardContent } from "../ui/card";
+import JobPostCard from "./JobPostCard";
+import InfiniteScrollSentinel from "../common/InfiniteScrollSentinel";
+
+type JobPostListProps = {
+  jobPosts: JobPost[];
+  viewerRole: User["role"];
+  isLoading: boolean;
+  isFetchingNextPage: boolean;
+  hasNextPage: boolean;
+  fetchNextPage: () => void;
+  onViewDetail: (JobPostId: number) => void;
+  onSendProposal: (jobPostId: number) => void;
+};
+
+function JobPostList({
+  jobPosts,
+  viewerRole,
+  isLoading,
+  isFetchingNextPage,
+  hasNextPage,
+  fetchNextPage,
+  onViewDetail,
+  onSendProposal,
+}: JobPostListProps) {
+  const loadMore = useCallback(() => {
+    if (!hasNextPage || isFetchingNextPage) return;
+    fetchNextPage();
+  }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center py-10">
+        <Spinner />
+      </div>
+    );
+  }
+
+  if (jobPosts.length === 0) {
+    return (
+      <Card>
+        <CardContent className="p-8 text-center text-sm text-muted-foreground">
+          No jobs found
+        </CardContent>
+      </Card>
+    );
+  }
+
+  return (
+    <section className="space-y-4">
+      <p>{jobPosts.length} jobs loaded</p>
+
+      {jobPosts.map((jobPost) => (
+        <JobPostCard
+          key={jobPost.jobPostId}
+          jobPost={jobPost}
+          viewerRole={viewerRole}
+          onViewDetail={onViewDetail}
+          onSendProposal={onSendProposal}
+        />
+      ))}
+
+      {isFetchingNextPage && (
+        <div className="flex justify-center py-4">
+          <Spinner />
+        </div>
+      )}
+
+      <InfiniteScrollSentinel
+        disabled={!hasNextPage || isFetchingNextPage}
+        onIntersect={loadMore}
+      />
+
+      {!hasNextPage && (
+        <p className="py-6 text-center text-sm text-muted-foreground">
+          You have reached the end
+        </p>
+      )}
+    </section>
+  );
+}
+
+export default JobPostList;

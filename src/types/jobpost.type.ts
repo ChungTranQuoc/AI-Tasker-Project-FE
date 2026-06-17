@@ -1,25 +1,29 @@
 import type { Skill } from "./skill";
  
+
+export type JobPostStatus = "OPEN" | "CLOSED" | "CANCELLED" | "DRAFT";
+
+export type SortDirection = "ASCENDING" | "DESCENDING";
+
 //map theo response BE
 export type JobPost = {
-    jobPostId: number;
-    clientId: number;
-    title: string;  
-    requirementDescription: string;
-    businessGoal: string;
-    mainFeatures: string;
-    budgets: number;
-    timeLine: string;
-    jobpostStatus: string;
-    skills : Skill[];
-}
+  jobPostId: number;
+  clientId: number;
+  title: string;
+  requirementDescription: string;
+  businessGoal: string;
+  mainFeatures: string;
+  budgets: number;
+  timeLine: string;
+  jobPostStatus: JobPostStatus;
+  skills: Skill[];
+};
 
 // form filter
 export type JobPostFilter = {
-    categoryId?: number;
     skillIds: number[];
-    feeForm: number;
-    feeTo: number;
+    budgetFrom: number;
+    budgetTo: number;
 }
 
 
@@ -28,7 +32,7 @@ export type JobPostFilterRequest = {
     page: number; // be là 0 , fe là 1  
     size: number;
     sortBy: string;
-    sortDirection: "ASCENDING" | "DESCENDING";
+    sortDirection: SortDirection;
     search: string;
     filter: JobPostFilter;
 }
