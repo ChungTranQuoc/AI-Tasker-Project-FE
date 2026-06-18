@@ -14,6 +14,7 @@ export const ROUTES = {
   DASHBOARD_PAGE: "dashboard",
   PROFILE_PAGE: "profile",
   CLIENTBROWSEJOB: "client-Browse-Jobs",
+  CLIENTMYJOBPOST: "my-job-posts",
   EXPERTBROWSEJOB: "expert-Browse-Jobs",
   CREATEJOBPOST: "create-Job-Post",
   FORMCREATEJOBPOST: "form-Create-Job-Post",
