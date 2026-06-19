@@ -1,0 +1,57 @@
+import z from "zod";
+
+//Validate form Apply for Job Post
+export const applicationSchema = z.object({
+  expectedPrice: z
+    .number()
+    .min(0, "Expected price must be greater than or equal to 0"),
+
+  estimatedTimeline: z
+    .string()
+    .trim()
+    .min(1, "Estimated timeline is required")
+    .max(100, "Estimated timeline is too long"),
+
+  shortMessage: z
+    .string()
+    .max(1000, "Message must not exceed 1000 characters")
+    .optional(),
+});
+export type ApplicationFormValues = z.infer<typeof applicationSchema>;
+
+//Form Proposal lưu technologies dưới dạng array để render tag
+export const proposalSchema = z.object({
+  title: z
+    .string()
+    .trim()
+    .min(3, "Proposal title must contain at least 3 characters")
+    .max(200, "Proposal title must not exceed 200 characters"),
+
+  technologies: z
+    .array(z.string())
+    .max(20, "You can enter a maximum of 20 technologies"),
+
+  //textarea => html
+  detailContent: z
+    .string()
+    .trim()
+    .min(20, "Solution detail must contain at least 20 characters"),
+
+  priceToUnlock: z
+    .number()
+    .min(0, "Unlock price must be greater than or equal to 0"),
+});
+export type ProposalFormValues = z.infer<typeof proposalSchema>;
+
+export const defaultApplicationValues: ApplicationFormValues = {
+  expectedPrice: 0,
+  estimatedTimeline: "",
+  shortMessage: "",
+};
+
+export const defaultProposalValues: ProposalFormValues = {
+  title: "",
+  technologies: [],
+  detailContent: "",
+  priceToUnlock: 0,
+};

@@ -1,4 +1,5 @@
 import SearchInput from "@/components/common/SearchInput";
+import JobApplicationDialog from "@/components/job-applications/JobApplicationDialog";
 import JobPostFilters from "@/components/job-posts/JobPostFilters";
 import JobPostList from "@/components/job-posts/JobPostList";
 import {
@@ -40,6 +41,9 @@ function JobPostPage() {
     });
 
   const jobPosts = data?.pages.flatMap((page) => page.content) ?? [];
+
+const [selectedJobPostId, setSelectedJobPostId] = useState<number | null>(null);
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -90,10 +94,21 @@ function JobPostPage() {
             console.log("view Detail", jobPostId);
           }}
           onSendProposal={(jobPostId) => {
-            console.log("Send proposal", jobPostId);
+            // Chọn job sẽ làm dialog mở ra.
+            setSelectedJobPostId(jobPostId);
           }}
         />
       </div>
+      <JobApplicationDialog
+        jobPostId={selectedJobPostId}
+        open={selectedJobPostId !== null}
+        onOpenChange={(nextOpen) => {
+          // Khi dialog đóng, bỏ jobPostId đang chọn.
+          if (!nextOpen) {
+            setSelectedJobPostId(null);
+          }
+        }}
+      />
     </div>
   );
 }
