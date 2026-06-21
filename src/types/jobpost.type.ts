@@ -17,6 +17,8 @@ export type JobPost = {
   timeLine: string;
   jobPostStatus: JobPostStatus;
   skills: Skill[];
+  createdAt?: string;
+  updatedAt?: string;
 };
 
 // form filter
