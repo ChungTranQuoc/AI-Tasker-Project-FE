@@ -88,7 +88,7 @@ function JobPostFilters({ value, onChange }: JobPostFiltersProps) {
           <Separator />
 
           <section className="space-y-3">
-            <h2 className="text-sm font-medium">Budget Range</h2>
+            <h2 className="text-sm font-medium">Budget Range (VND)</h2>
 
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
               <Input

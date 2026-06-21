@@ -1,3 +1,4 @@
+import { formatBudget } from "@/lib/myJobPostFormat";
 import type { JobPost } from "@/types/jobpost.type";
 
 import {
@@ -70,7 +71,7 @@ function JobPostCard({
                 Budget
               </p>
               <p className="mt-1 text-lg font-bold text-primary">
-                ${jobPost.budgets}
+                {formatBudget(jobPost.budgets)}
               </p>
             </div>
 

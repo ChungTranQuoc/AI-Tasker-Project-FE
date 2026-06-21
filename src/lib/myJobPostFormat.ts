@@ -10,11 +10,11 @@ export function formatStatus(status: string) {
 } // Ham nay dung de doi status tu dang BE tra ve thanh dang de doc tren UI.
 
 export function formatBudget(value?: number) {
-  if (typeof value !== "number") return "Not set";
+  if (typeof value !== "number") return "Chưa đặt";
 
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat("vi-VN", {
     style: "currency",
-    currency: "USD",
+    currency: "VND",
     maximumFractionDigits: 0,
   }).format(value);
 }
