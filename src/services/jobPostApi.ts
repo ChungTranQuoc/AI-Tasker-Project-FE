@@ -1,17 +1,17 @@
 import api from "@/configs/api";
 import type { APIResponse } from "@/types/auth";
-import type { JobPost, JobPostFilterRequest} from "@/types/jobpost.type";
+import type {
+  CreateJobPostPayload,
+  JobPost,
+  JobPostDraft,
+  JobPostFilterRequest,
+} from "@/types/jobpost.type";
 import type { PaginationResult } from "@/types/pagination.type";
-import type { CreateJobPostFormValues } from "@/validation/createJobPost";
-
-export type JobPostDraft = CreateJobPostFormValues & {
-  skills?: Array<{ skillId: number }>;
-};
 
 type JobPostDraftResponse = APIResponse<JobPostDraft> | JobPostDraft;
 
 export const jobPostApi = {
-  createJobPost: async (payload: CreateJobPostFormValues) => {
+  createJobPost: async (payload: CreateJobPostPayload) => {
     const res = await api.post<APIResponse<unknown>>(
       "/job-posts/client/draft",
       payload,
@@ -20,7 +20,7 @@ export const jobPostApi = {
   },
 
   createJobPostByAIDraft: async (
-    payload: CreateJobPostFormValues,
+    payload: CreateJobPostPayload,
   ): Promise<JobPostDraftResponse> => {
     const res = await api.post<APIResponse<JobPostDraft>>(
       "/job-posts/ai/draft",

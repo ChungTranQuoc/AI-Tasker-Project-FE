@@ -4,6 +4,7 @@ import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
 import { CheckCircle2, FileText, Send, Trash2 } from "lucide-react";
 import { Button } from "../ui/button";
+import TimelineInput from "@/components/common/TimelineInput";
 import type { ApplicationFormValues, ProposalFormValues } from "@/validation/jobApplication";
 
 type ApplicationFormProps = {
@@ -73,25 +74,23 @@ function ApplicationForm({
         />
 
         <Controller
-          name="estimatedTimeline"
+          name="estimatedTimelineValue"
           control={form.control}
-          render={({ field, fieldState }) => (
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Estimated timeline</label>
-
-              <Input
-                {...field}
-                aria-invalid={fieldState.invalid}
-                placeholder="Example: 2 weeks"
-                className="h-11"
-              />
-
-              {fieldState.error && (
-                <p className="text-sm text-destructive">
-                  {fieldState.error.message}
-                </p>
+          render={({ field: valueField, fieldState: valueState }) => (
+            <Controller
+              name="estimatedTimelineUnit"
+              control={form.control}
+              render={({ field: unitField, fieldState: unitState }) => (
+                <TimelineInput
+                  value={valueField.value}
+                  unit={unitField.value}
+                  onValueChange={valueField.onChange}
+                  onUnitChange={unitField.onChange}
+                  valueError={valueState.error?.message}
+                  unitError={unitState.error?.message}
+                />
               )}
-            </div>
+            />
           )}
         />
       </div>

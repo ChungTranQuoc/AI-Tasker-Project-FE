@@ -3,6 +3,7 @@ import { FileText } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { normalizeTimelineLabel } from "@/utils/timeline";
 
 const invitations = [
   {
@@ -38,7 +39,7 @@ function ExpertInvitations() {
                   {item.title}
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  {item.budget} - {item.timeline}
+                  {item.budget} - {normalizeTimelineLabel(item.timeline)}
                 </p>
               </div>
             </div>

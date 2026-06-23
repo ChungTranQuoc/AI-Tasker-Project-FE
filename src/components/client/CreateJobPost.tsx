@@ -1,17 +1,21 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Bot, ChevronDown } from "lucide-react";
+import { Bot } from "lucide-react";
+import { useRef } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 
 import SkillSelect from "@/components/SkillSelect";
+import TimelineInput from "@/components/common/TimelineInput";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ROUTES } from "@/models/routePath";
 import { jobPostApi } from "@/services/jobPostApi";
+import { buildCreateJobPostPayload } from "@/utils/jobPostForm.utils";
+import { parseTimeline } from "@/utils/timeline";
 import {
   createJobPostSchema,
   type CreateJobPostFormValues,
@@ -19,6 +23,8 @@ import {
 
 function CreateJobPost() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const isSubmittingRef = useRef(false);
   const [searchParams] = useSearchParams(); //dùng để lấy parameter trên url
 
   const mode = searchParams.get("mode") ?? "manual";
@@ -34,19 +40,32 @@ function CreateJobPost() {
       businessGoal: "",
       mainFeatures: "",
       budgets: 0,
-      timeLine: "",
+      timeLineValue: 1,
+      timeLineUnit: "WEEK",
       selectedSkillIds: [],
     },
   });
 
   const createJobPostMutation = useMutation({
     mutationFn: jobPostApi.createJobPost,
-    onSuccess: () => {
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ["job-posts"],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ["my-job-posts"],
+        }),
+      ]);
+
       toast.success("Create job post successfully");
       navigate(ROUTES.CLIENT_PAGE);
     },
     onError: () => {
       toast.error("Create job post failed");
+    },
+    onSettled: () => {
+      isSubmittingRef.current = false;
     },
   });
 
@@ -54,6 +73,7 @@ function CreateJobPost() {
     mutationFn: jobPostApi.createJobPostByAIDraft,
     onSuccess: (response) => {
       const result = "result" in response ? response.result : response; //lấy data ra
+      const timeline = parseTimeline(result.timeLine);
 
       form.reset({
         title: result.title ?? "",
@@ -61,7 +81,8 @@ function CreateJobPost() {
         businessGoal: result.businessGoal ?? "",
         mainFeatures: result.mainFeatures ?? "",
         budgets: result.budgets ?? 0,
-        timeLine: result.timeLine ?? "",
+        timeLineValue: timeline.value,
+        timeLineUnit: timeline.unit,
         selectedSkillIds:
           result.skills?.map((skill) => skill.skillId) ??
           result.selectedSkillIds ??
@@ -83,11 +104,14 @@ function CreateJobPost() {
       return;
     }
 
-    aiDraftMutation.mutate(form.getValues());
+    aiDraftMutation.mutate(buildCreateJobPostPayload(form.getValues()));
   };
 
   const onSubmit = (values: CreateJobPostFormValues) => {
-    createJobPostMutation.mutate(values);
+    if (isSubmittingRef.current) return;
+
+    isSubmittingRef.current = true;
+    createJobPostMutation.mutate(buildCreateJobPostPayload(values));
   };
 
   return (
@@ -243,36 +267,23 @@ function CreateJobPost() {
           />
 
           <Controller
-            name="timeLine"
+            name="timeLineValue"
             control={form.control}
-            render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
-                <FieldLabel>Timeline</FieldLabel>
-
-                <div className="relative">
-                  <select
-                    {...field}
-                    aria-invalid={fieldState.invalid}
-                    className="
-                      h-11 w-full appearance-none rounded-md border border-zinc-200 bg-white px-3 py-2
-                      text-sm text-zinc-950 ring-offset-background
-                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600
-                      aria-invalid:border-destructive aria-invalid:ring-destructive/20
-                    "
-                  >
-                    <option value="">Select duration...</option>
-                    <option value="1 tuần">1 tuần</option>
-                    <option value="2 tuần">2 tuần</option>
-                    <option value="1 tháng">1 tháng</option>
-                    <option value="3 tháng">3 tháng</option>
-                    <option value="6 tháng">6 tháng</option>
-                  </select>
-
-                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                </div>
-
-                {fieldState.error && <FieldError errors={[fieldState.error]} />}
-              </Field>
+            render={({ field: valueField, fieldState: valueState }) => (
+              <Controller
+                name="timeLineUnit"
+                control={form.control}
+                render={({ field: unitField, fieldState: unitState }) => (
+                  <TimelineInput
+                    value={valueField.value}
+                    unit={unitField.value}
+                    onValueChange={valueField.onChange}
+                    onUnitChange={unitField.onChange}
+                    valueError={valueState.error?.message}
+                    unitError={unitState.error?.message}
+                  />
+                )}
+              />
             )}
           />
         </div>
@@ -280,10 +291,6 @@ function CreateJobPost() {
         <div className="flex justify-end gap-3">
           <Button type="button" variant="ghost" onClick={() => navigate(-1)}>
             Cancel
-          </Button>
-
-          <Button type="button" variant="outline">
-            Save Draft
           </Button>
 
           <Button

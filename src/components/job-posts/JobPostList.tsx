@@ -13,7 +13,6 @@ type JobPostListProps = {
   isFetchingNextPage: boolean;
   hasNextPage: boolean;
   fetchNextPage: () => void;
-  onViewDetail: (JobPostId: number) => void;
   onSendProposal: (jobPostId: number) => void;
 };
 
@@ -24,7 +23,6 @@ function JobPostList({
   isFetchingNextPage,
   hasNextPage,
   fetchNextPage,
-  onViewDetail,
   onSendProposal,
 }: JobPostListProps) {
   const loadMore = useCallback(() => {
@@ -59,7 +57,6 @@ function JobPostList({
           key={jobPost.jobPostId}
           jobPost={jobPost}
           viewerRole={viewerRole}
-          onViewDetail={onViewDetail}
           onSendProposal={onSendProposal}
         />
       ))}

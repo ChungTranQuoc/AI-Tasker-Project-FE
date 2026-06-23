@@ -1,7 +1,8 @@
+import { useState, type KeyboardEvent } from "react";
 import { X } from "lucide-react";
-import { useState } from "react";
-import { Badge } from "../ui/badge";
-import { Input } from "../ui/input";
+
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 
 type TechnologyTagInputProps = {
   value: string[];
@@ -9,6 +10,9 @@ type TechnologyTagInputProps = {
   error?: string;
 };
 
+/**
+ * Input cho phép nhập nhiều technology dưới dạng tag.
+ */
 function TechnologyTagInput({
   value,
   onChange,
@@ -16,25 +20,25 @@ function TechnologyTagInput({
 }: TechnologyTagInputProps) {
   const [inputValue, setInputValue] = useState("");
 
+  /**
+   * Chuẩn hóa chuỗi người dùng nhập, loại tag trùng và cập nhật form cha.
+   */
   const addTechnologies = (rawValue: string) => {
-    // Cho phép nhập "React, Spring Boot" cùng một lúc.
     const newTechnologies = rawValue
       .split(",")
       .map((technology) => technology.trim())
       .filter(Boolean);
 
-    if (newTechnologies.length === 0) {
-      return;
-    }
+    if (newTechnologies.length === 0) return;
 
     const nextTechnologies = [...value];
 
     newTechnologies.forEach((technology) => {
-      const existed = nextTechnologies.some(
+      const alreadyExists = nextTechnologies.some(
         (item) => item.toLowerCase() === technology.toLowerCase(),
       );
 
-      if (!existed) {
+      if (!alreadyExists) {
         nextTechnologies.push(technology);
       }
     });
@@ -43,10 +47,16 @@ function TechnologyTagInput({
     setInputValue("");
   };
 
+  /**
+   * Xóa một technology khỏi danh sách hiện tại.
+   */
   const removeTechnology = (technology: string) => {
     onChange(value.filter((item) => item !== technology));
   };
 
+  /**
+   * Tạo tag bằng Enter/dấu phẩy và hỗ trợ Backspace xóa tag cuối.
+   */
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter" || event.key === ",") {
       // Ngăn Enter submit toàn bộ Proposal Form.
@@ -54,7 +64,6 @@ function TechnologyTagInput({
       addTechnologies(inputValue);
     }
 
-    // Nhấn Backspace khi input rỗng để xóa tag cuối.
     if (event.key === "Backspace" && !inputValue && value.length > 0) {
       onChange(value.slice(0, -1));
     }

@@ -6,11 +6,12 @@ export const applicationSchema = z.object({
     .number()
     .min(0, "Expected price must be greater than or equal to 0"),
 
-  estimatedTimeline: z
-    .string()
-    .trim()
-    .min(1, "Estimated timeline is required")
-    .max(100, "Estimated timeline is too long"),
+  estimatedTimelineValue: z
+    .number()
+    .int("Timeline must be a whole number")
+    .min(1, "Timeline must be greater than 0"),
+
+  estimatedTimelineUnit: z.enum(["DAY", "WEEK", "MONTH"]),
 
   shortMessage: z
     .string()
@@ -45,7 +46,8 @@ export type ProposalFormValues = z.infer<typeof proposalSchema>;
 
 export const defaultApplicationValues: ApplicationFormValues = {
   expectedPrice: 0,
-  estimatedTimeline: "",
+  estimatedTimelineValue: 1,
+  estimatedTimelineUnit: "WEEK",
   shortMessage: "",
 };
 

@@ -1,33 +1,37 @@
-
-
-//Payload Proposal chính xác theo DTO ExpertProposalRequest của backend
-
+/**
+ * Payload proposal gửi tới ExpertProposalRequest của backend.
+ */
 export interface ExpertProposalRequest {
   title: string;
 
-  //backend nhận String, không nhận string[]
+  // Backend nhận một chuỗi phân tách bằng dấu phẩy, không nhận string[].
   technologies: string | null;
 
-  //đây là HTML string
+  // Nội dung từ rich text editor được gửi dưới dạng HTML string.
   detailContent: string;
 
   priceToUnlock: number;
 }
 
-//Payload gửi lên endpoint submit application
-
+/**
+ * Payload expert gửi khi apply vào một job post.
+ */
 export interface ExpertApplicationRequest {
   expectedPrice: number;
   estimatedTimeline: string;
   shortMessage: string | null;
 
-  //Proposal có thể không tồn tại
+  // Expert có thể apply mà không đính kèm proposal.
   proposal?: ExpertProposalRequest | null;
 
   createAt?: string | null;
   updateAt?: string | null;
 }
 
+/**
+ * Proposal backend trả về cho client hoặc expert.
+ * detailContent có thể null khi client chưa mở khóa proposal.
+ */
 export interface ExpertProposalResponse {
   proposalId?: number | null;
   applicationId?: number | null;
@@ -40,6 +44,9 @@ export interface ExpertProposalResponse {
   updateAt?: string | null;
 }
 
+/**
+ * Một application hoàn chỉnh backend trả về.
+ */
 export interface ExpertApplicationResponse {
   applicationId?: number | null;
   jobPostId?: number | null;
@@ -56,10 +63,29 @@ export interface ExpertApplicationResponse {
   updateAt?: string | null;
 }
 
-// kiểu dữ liệu mutation cần
-// - jobPostId dùng trên URL
-// - payload dùng trên request body
+/**
+ * Biến đầu vào của mutation submit:
+ * jobPostId đi trên URL, payload đi trong request body.
+ */
 export interface SubmitJobApplicationVariables {
-    jobPostId: number;
-    payload: ExpertApplicationRequest;
+  jobPostId: number;
+  payload: ExpertApplicationRequest;
 }
+
+/**
+ * Response của GET /applications/job-posts/{jobPostId}/applications.
+ */
+export type JobPostApplicationsResponse = ExpertApplicationResponse[];
+
+/**
+ * Dữ liệu tối thiểu dialog cần từ một job post.
+ */
+export type JobPostBasicInfo = {
+  jobPostId: number;
+  title: string;
+  requirementDescription: string;
+  businessGoal: string;
+  mainFeatures: string;
+  budgets: number;
+  timeLine: string;
+};

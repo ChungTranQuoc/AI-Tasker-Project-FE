@@ -90,9 +90,6 @@ const [selectedJobPostId, setSelectedJobPostId] = useState<number | null>(null);
           isFetchingNextPage={isFetchingNextPage}
           hasNextPage={Boolean(hasNextPage)}
           fetchNextPage={fetchNextPage}
-          onViewDetail={(jobPostId) => {
-            console.log("view Detail", jobPostId);
-          }}
           onSendProposal={(jobPostId) => {
             // Chọn job sẽ làm dialog mở ra.
             setSelectedJobPostId(jobPostId);

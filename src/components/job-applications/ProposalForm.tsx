@@ -1,4 +1,4 @@
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import TechnologyTagInput from "./TechnologyTagInput";
 import { Input } from "../ui/input";
 import { DialogDescription, DialogHeader, DialogTitle } from "../ui/dialog";
@@ -34,8 +34,16 @@ function ProposalForm({
     defaultValues: initialValues ?? defaultProposalValues,
   });
 
-  // watch giúp preview thay đổi ngay khi người dùng nhập.
-  const previewValues = form.watch();
+  // useWatch chỉ re-render preview khi giá trị form thay đổi.
+  const watchedValues = useWatch({
+    control: form.control,
+  });
+  const previewValues: ProposalFormValues = {
+    title: watchedValues.title ?? "",
+    technologies: watchedValues.technologies ?? [],
+    detailContent: watchedValues.detailContent ?? "",
+    priceToUnlock: watchedValues.priceToUnlock ?? 0,
+  };
 
   return (
     <form onSubmit={form.handleSubmit(onSubmitProposal)} className="p-6">

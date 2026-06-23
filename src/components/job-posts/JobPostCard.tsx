@@ -12,19 +12,18 @@ import {
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import type { User } from "@/models/user";
+import { normalizeTimelineLabel } from "@/utils/timeline";
 
 //định nghĩa type props khi truyền vào component
 type JobPostCardProps = {
   jobPost: JobPost;
   viewerRole?: User["role"];
-  onViewDetail: (jobPostId: number) => void;
   onSendProposal?: (jobPostId: number) => void;
 };
 
 function JobPostCard({
   jobPost,
   viewerRole,
-  onViewDetail,
   onSendProposal,
 }: JobPostCardProps) {
   return (
@@ -77,7 +76,9 @@ function JobPostCard({
 
             <div>
                 <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Timeline</p>
-                <p className="mt-1 text-lg font-bold text-foreground">{jobPost.timeLine}</p>
+                <p className="mt-1 text-lg font-bold text-foreground">
+                  {normalizeTimelineLabel(jobPost.timeLine)}
+                </p>
             </div>
           </div>
 
@@ -89,24 +90,16 @@ function JobPostCard({
         </div>
       </CardContent>
 
-      <CardFooter className="justify-end gap-3 border-t pt-5">
+      {viewerRole === "EXPERT" && (
+        <CardFooter className="justify-end border-t pt-5">
           <Button
-          type="button"
-          variant="outline"
-          onClick={() => onViewDetail(jobPost.jobPostId)}
-          >
-            View Detail
-          </Button>
-          
-          {viewerRole === "EXPERT" && (
-            <Button
             type="button"
             onClick={() => onSendProposal?.(jobPost.jobPostId)}
-            >
-                send Proposal
-            </Button>
-          )}
-      </CardFooter>
+          >
+            Send Proposal
+          </Button>
+        </CardFooter>
+      )}
     </Card>
   );
 }

@@ -5,6 +5,20 @@ export type JobPostStatus = "OPEN" | "CLOSED" | "CANCELLED" | "DRAFT";
 
 export type SortDirection = "ASCENDING" | "DESCENDING";
 
+export type CreateJobPostPayload = {
+  title: string;
+  requirementDescription: string;
+  businessGoal: string;
+  mainFeatures: string;
+  budgets: number;
+  timeLine: string;
+  selectedSkillIds: number[];
+};
+
+export type JobPostDraft = CreateJobPostPayload & {
+  skills?: Array<{ skillId: number }>;
+};
+
 //map theo response BE
 export type JobPost = {
   jobPostId: number;
