@@ -1,7 +1,4 @@
-import { Link } from "react-router-dom";
-
 import { cn } from "@/lib/utils";
-import { ROUTES } from "@/models/routePath";
 
 type AppLogoProps = {
   className?: string;
@@ -15,10 +12,8 @@ function AppLogo({
   textClassName = "",
 }: AppLogoProps) {
   return (
-    <Link
-      to={ROUTES.HOME_PAGE}
-      aria-label="AITasker home"
-      className={`inline-flex items-center gap-2 transition-opacity hover:opacity-85 ${className}`}
+    <div
+      className={`inline-flex items-center gap-2 ${className}`}
     >
       <img
         src="/ai-logo.png"
@@ -30,7 +25,7 @@ function AppLogo({
       >
         AITasker
       </span>
-    </Link>
+    </div>
   );
 }
 

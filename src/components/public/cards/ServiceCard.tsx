@@ -39,7 +39,7 @@ function ServiceCard({ title, description, tags, icon: Icon, href, action }: Ser
         {href && action && (
           <Link
             to={href}
-            className="inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-foreground transition-colors hover:text-primary"
+            className="hidden"
           >
             {action}
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />

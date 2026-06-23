@@ -25,7 +25,7 @@ function PricingCard({ name, price, description, features, actionHref }: Pricing
             <li key={feature}>{feature}</li>
           ))}
         </ul>
-        <Button asChild className="mt-6 w-full">
+        <Button asChild className="hidden">
           <Link to={actionHref}>Choose Plan</Link>
         </Button>
       </CardContent>

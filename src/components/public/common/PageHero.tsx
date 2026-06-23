@@ -40,7 +40,7 @@ function PageHero({
             {description}
           </p>
           {(primaryAction || secondaryAction) && (
-            <div className="flex w-full flex-wrap gap-4 sm:w-auto">
+            <div className="hidden">
               {primaryAction && (
                 <Button asChild size="lg" className="h-12 px-6">
                   <Link to={primaryAction.href}>{primaryAction.label}</Link>

@@ -31,6 +31,10 @@ export const ROUTES = {
 
 export const NAVIGATION_ITEMS = [
   {
+    name: "Home",
+    path: ROUTES.HOME_PAGE,
+  },
+  {
     name: "Marketplace",
     path: ROUTES.MARKETPLACE_PAGE,
   },
