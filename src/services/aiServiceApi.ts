@@ -1,4 +1,5 @@
 import api from "@/configs/api";
+import type { AIService } from "@/types/aiService.type";
 import type { APIResponse } from "@/types/auth";
 import type { Category } from "@/types/category";
 import type { Skill } from "@/types/skill";
@@ -26,5 +27,21 @@ export const aiServiceApi = {
     );
 
     return res.data.result;
+  },
+
+  getPublicAIServices: async (): Promise<AIService[]> => {
+    const res = await api.get<APIResponse<AIService[]>>(
+      "/expert-Service/public",
+    );
+
+    return res.data.result ?? [];
+  },
+
+  getMyAIServices: async (): Promise<AIService[]> => {
+    const res = await api.get<APIResponse<AIService[]>>(
+      "/expert-Service/my",
+    );
+
+    return res.data.result ?? [];
   },
 };

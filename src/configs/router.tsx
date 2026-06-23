@@ -19,9 +19,11 @@ import ProjectsHomePage from "@/pages/home/ProjectsHomePage";
 import RegisterPage from "@/pages/RegisterPage";
 import { createBrowserRouter } from "react-router-dom";
 
+import AIServiceMarketplacePage from "@/pages/AIServiceMarketplacePage";
 import ClientProfilePage from "@/pages/ClientProfilePage";
 import ExpertProfilePage from "@/pages/ExpertProfilePage";
 import JobPostPage from "@/pages/JobPostPage";
+import MyAIServicesPage from "@/pages/MyAIServicesPage";
 import MyJobPostsPage from "@/pages/MyJobPostsPage";
 
 import CreateAIService from "@/components/expert/CreateAIService";
@@ -102,6 +104,10 @@ export const router = createBrowserRouter([
         element: <MyJobPostsPage />,
       },
       {
+        path: ROUTES.AISERVICES,
+        element: <AIServiceMarketplacePage />,
+      },
+      {
         path: ROUTES.CREATEJOBPOST,
         element: <ChooseModelForm />,
       },
@@ -126,6 +132,14 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.EXPERTBROWSEJOB,
         element: <JobPostPage />,
+      },
+      {
+        path: ROUTES.AISERVICES,
+        element: <AIServiceMarketplacePage />,
+      },
+      {
+        path: ROUTES.MYAISERVICES,
+        element: <MyAIServicesPage />,
       },
       {
         path: ROUTES.CREATEAISERVICE,

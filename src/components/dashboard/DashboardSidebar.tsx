@@ -144,17 +144,25 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
           "
         >
           <Button
-            type="button"
+            asChild
             className="
-              h-11 w-full justify-start gap-2 rounded-lg px-3
+              h-11 w-full rounded-lg p-0
+              transition-transform duration-200
+              hover:scale-[1.02]
+              active:scale-[0.98]
 
               group-data-[collapsible=icon]:h-10
               group-data-[collapsible=icon]:w-10
-              group-data-[collapsible=icon]:justify-center
               group-data-[collapsible=icon]:p-0
             "
           >
-            <NavLink to={actionUrl}>
+            <NavLink
+              to={actionUrl}
+              className="
+                flex size-full items-center justify-center gap-2 px-3
+                group-data-[collapsible=icon]:px-0
+              "
+            >
               <Plus className="size-4 group-data-[collapsible=icon]:size-5" />
               <span className="group-data-[collapsible=icon]:hidden">
                 {actionLabel}
