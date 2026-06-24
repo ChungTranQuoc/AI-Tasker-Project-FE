@@ -6,6 +6,7 @@ import {
   X,
 } from "lucide-react";
 
+import AIServiceVideoDemoButton from "@/components/ai-services/AIServiceVideoDemoButton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -68,6 +69,7 @@ function MyAIServiceCard({ service }: { service: AIService }) {
       </div>
 
       <div className="flex flex-wrap justify-end gap-2 border-t p-5">
+        <AIServiceVideoDemoButton videoDemo={service.videoDemo} />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button type="button" variant="ghost">

@@ -1,5 +1,6 @@
 import { Bot, ExternalLink } from "lucide-react";
 
+import AIServiceVideoDemoButton from "@/components/ai-services/AIServiceVideoDemoButton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -61,7 +62,8 @@ function AIServiceCard({ service, actionLabel }: AIServiceCardProps) {
             ))}
           </div>
 
-          <div className="mt-auto flex justify-end pt-5">
+          <div className="mt-auto flex flex-wrap justify-end gap-2 pt-5">
+            <AIServiceVideoDemoButton videoDemo={service.videoDemo} />
             <Button type="button" variant="outline">
               {actionLabel}
               <ExternalLink className="size-4" />

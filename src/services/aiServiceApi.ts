@@ -4,6 +4,8 @@ import type { APIResponse } from "@/types/auth";
 import type { Category } from "@/types/category";
 import type { Skill } from "@/types/skill";
 import type { CreateAIServiceFormValues } from "@/validation/createAIService";
+import { uploadServiceImage } from "@/services/uploadServiceImage";
+import { uploadServiceVideo } from "@/services/uploadServiceVideo";
 
 export type AIServiceResponse = {
   serviceName: string;
@@ -17,13 +19,48 @@ export type AIServiceResponse = {
   skills: Skill[];
 };
 
+
 export const aiServiceApi = {
   createAIService: async (
     payload: CreateAIServiceFormValues,
-  ): Promise<AIServiceResponse> => {
-    const res = await api.post<APIResponse<AIServiceResponse>>(
+  ): Promise<AIService> => {
+    const formData = new FormData();
+    formData.append("serviceName", payload.serviceName);
+    formData.append("serviceDescription", payload.serviceDescription);
+    formData.append("serviceFee", String(payload.serviceFee));
+
+    if (payload.serviceImage) {
+      const imageUrl = await uploadServiceImage(payload.serviceImage);
+      formData.append("serviceImage", imageUrl);
+    }
+
+    if (payload.videoDemo) {
+      const videoUrl = await uploadServiceVideo(payload.videoDemo);
+      formData.append("videoDemo", videoUrl);
+    }
+
+    if (payload.selectedCategoryId > 0) {
+      formData.append(
+        "selectedCategoryId",
+        String(payload.selectedCategoryId),
+      );
+    }
+
+    payload.selectedSkillIds.forEach((skillId) => {
+      formData.append("selectedSkillIds", String(skillId));
+    });
+
+    if (payload.docFile) {
+      formData.append("docFile", payload.docFile);
+    }
+
+    if (payload.sourceFile) {
+      formData.append("sourceFile", payload.sourceFile);
+    }
+
+    const res = await api.post<APIResponse<AIService>>(
       "/expert-Service/Creatservice",
-      payload,
+      formData,
     );
 
     return res.data.result;
