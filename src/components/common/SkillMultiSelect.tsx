@@ -36,8 +36,8 @@ type SkillMultiSelectProps = {
 function SkillMultiSelect({
   value = [],
   onValueChange,
-  label = "Required skills",
-  placeholder = "Select skills...",
+  label = "Required skills (choose one or more)",
+  placeholder = "Select one or more skills...",
   searchPlaceholder = "Search skills...",
   emptyMessage = "No skill found.",
   disabled = false,
@@ -152,6 +152,13 @@ function SkillMultiSelect({
           </Command>
         </PopoverContent>
       </Popover>
+
+      {!error && selectedSkills.length > 0 && (
+        <p className="text-xs text-muted-foreground">
+          {selectedSkills.length} skill
+          {selectedSkills.length > 1 ? "s" : ""} selected. You can choose multiple skills.
+        </p>
+      )}
 
       {error && <p className="text-sm text-destructive">{error}</p>}
     </div>

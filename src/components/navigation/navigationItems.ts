@@ -7,6 +7,7 @@ import {
   Search,
   Settings,
   Sparkles,
+  Store,
   Wallet,
   type LucideIcon,
 } from "lucide-react"
@@ -31,6 +32,7 @@ export const clientNavigationItems: NavigationItem[] = [
     icon: LayoutDashboard,
   },
   { title: "Browse Jobs", url: clientPath("client-Browse-Jobs"),icon: Search },
+  { title: "AI Services", url: clientPath(ROUTES.AISERVICES), icon: Store },
   {
     title: "My Job Posts",
     url: clientPath(ROUTES.CLIENTMYJOBPOST),
@@ -50,13 +52,14 @@ export const expertNavigationItems: NavigationItem[] = [
   },
   // { title: "Profile", url: expertPath(ROUTES.PROFILE_PAGE), icon: User },
   { title: "Browse Jobs", url: expertPath("expert-Browse-Jobs"), icon: Search },
+  { title: "AI Services", url: expertPath(ROUTES.AISERVICES), icon: Store },
+  { title: "My AI Services", url: expertPath(ROUTES.MYAISERVICES), icon: Sparkles },
   { title: "Projects", url: expertPath("projects"), icon: FolderOpen },
   {
     title: "Invitations",
-    url: expertPath("expertInvitations"),
+    url: expertPath(ROUTES.EXPERTINVITATIONS),
     icon: FileText,
   },
-  { title: "Services", url: expertPath("services"), icon: Sparkles },
   { title: "Wallet", url: expertPath("wallet"), icon: Wallet },
   { title: "Settings", url: expertPath("settings"), icon: Settings },
 ];

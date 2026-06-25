@@ -16,10 +16,14 @@ export const ROUTES = {
   CLIENTBROWSEJOB: "client-Browse-Jobs",
   CLIENTMYJOBPOST: "my-job-posts",
   EXPERTBROWSEJOB: "expert-Browse-Jobs",
+  AISERVICES: "ai-services",
+  MYAISERVICES: "my-ai-services",
   CREATEJOBPOST: "create-Job-Post",
   FORMCREATEJOBPOST: "form-Create-Job-Post",
   EXPERTINVITATIONS: "expertInvitations",
   CREATEAISERVICE: "create-AI-Service",
+  EDITAISERVICE: "my-ai-services/:serviceId/edit",
+  AISERVICE_DETAIL: "ai-services/:serviceId",
   PROJECTS_PAGE: "/projects",
   PRICING_PAGE: "/pricing",
   ABOUT_PAGE: "/about",
@@ -28,6 +32,10 @@ export const ROUTES = {
 };
 
 export const NAVIGATION_ITEMS = [
+  {
+    name: "Home",
+    path: ROUTES.HOME_PAGE,
+  },
   {
     name: "Marketplace",
     path: ROUTES.MARKETPLACE_PAGE,

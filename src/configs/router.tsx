@@ -19,12 +19,16 @@ import ProjectsHomePage from "@/pages/home/ProjectsHomePage";
 import RegisterPage from "@/pages/RegisterPage";
 import { createBrowserRouter } from "react-router-dom";
 
+import AIServiceMarketplacePage from "@/pages/AIServiceMarketplacePage";
+import AIServiceDetailPage from "@/pages/AIServiceDetailPage";
 import ClientProfilePage from "@/pages/ClientProfilePage";
 import ExpertProfilePage from "@/pages/ExpertProfilePage";
 import JobPostPage from "@/pages/JobPostPage";
+import MyAIServicesPage from "@/pages/MyAIServicesPage";
 import MyJobPostsPage from "@/pages/MyJobPostsPage";
 
-import CreateAIService from "@/components/expert/CreateAIService";
+import UpdateAIService from "@/components/expert/update-service/UpdateAIService";
+import CreateAIService from "@/components/expert/create-service/CreateAIService";
 import ChooseModelForm from "@/components/client/ChooseModelForm";
 import CreateJobPost from "@/components/client/CreateJobPost";
 import ExpertInvitations from "@/pages/ExpertInvitations";
@@ -105,6 +109,14 @@ export const router = createBrowserRouter([
         element: <MyJobPostsPage />,
       },
       {
+        path: ROUTES.AISERVICES,
+        element: <AIServiceMarketplacePage />,
+      },
+      {
+        path: ROUTES.AISERVICE_DETAIL,
+        element: <AIServiceDetailPage />,
+      },
+      {
         path: ROUTES.CREATEJOBPOST,
         element: <ChooseModelForm />,
       },
@@ -131,12 +143,29 @@ export const router = createBrowserRouter([
         element: <JobPostPage />,
       },
       {
+        path: ROUTES.AISERVICES,
+        element: <AIServiceMarketplacePage />,
+      },
+      {
+        path: ROUTES.MYAISERVICES,
+        element: <MyAIServicesPage />,
+      },
+      {
         path: ROUTES.CREATEAISERVICE,
         element: <CreateAIService />,
-      },{
-        path:ROUTES.EXPERTINVITATIONS,
-        element: <ExpertInvitations/>,
-      }
+      },
+      {
+        path: ROUTES.EXPERTINVITATIONS,
+        element: <ExpertInvitations />,
+      },
+      {
+        path: ROUTES.EDITAISERVICE,
+        element: <UpdateAIService />,
+      },
+      {
+        path: ROUTES.AISERVICE_DETAIL,
+        element: <AIServiceDetailPage />,
+      },
     ],
   },
 ]);

@@ -24,7 +24,7 @@ function ValueCard({ title, description, icon: Icon, href, action }: ValueCardPr
           <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
         </div>
         {href && action && (
-          <Link to={href} className="inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-foreground transition-colors hover:text-primary">
+          <Link to={href} className="hidden">
             {action}
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </Link>

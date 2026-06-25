@@ -35,7 +35,7 @@ type CategoryComboboxProps = {
 function CategoryCombobox({
   value = 0,
   onValueChange,
-  label = "Category",
+  label = "Category (choose one)",
   placeholder = "Select category...",
   searchPlaceholder = "Search categories...",
   emptyMessage = "No category found.",

@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -16,6 +16,7 @@ import {
 
 function CreateAIService() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   const form = useForm<CreateAIServiceFormValues>({
     resolver: zodResolver(createAIServiceSchema),
@@ -24,21 +25,38 @@ function CreateAIService() {
       serviceName: "",
       serviceDescription: "",
       serviceFee: 0,
-      serviceImage: "",
-      videoDemo: "",
+      serviceImage: undefined,
+      videoDemo: undefined,
       selectedCategoryId: 0,
       selectedSkillIds: [],
+      docFile: undefined,
+      sourceFile: undefined,
     },
   });
+
+  const getErrorMessage = (error: unknown) => {
+    if (error instanceof Error) return error.message;
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "message" in error &&
+      typeof error.message === "string"
+    ) return error.message;
+    return "Create AI service failed";
+  };
 
   const createServiceMutation = useMutation({
     mutationFn: aiServiceApi.createAIService,
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["my-ai-services"] });
+      queryClient.invalidateQueries({ queryKey: ["ai-services"] });
       toast.success("Create AI service successfully");
-      navigate(`${ROUTES.EXPERT_PAGE}/${ROUTES.DASHBOARD_PAGE}`);
+      navigate(`${ROUTES.EXPERT_PAGE}/${ROUTES.MYAISERVICES}`);
     },
-    onError: () => {
-      toast.error("Create AI service failed");
+    onError: (error) => {
+      const message = getErrorMessage(error);
+      console.error("Create AI service failed:", error);
+      toast.error(message);
     },
   });
 
