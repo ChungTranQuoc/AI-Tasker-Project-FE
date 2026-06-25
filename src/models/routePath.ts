@@ -22,6 +22,8 @@ export const ROUTES = {
   FORMCREATEJOBPOST: "form-Create-Job-Post",
 
   CREATEAISERVICE: "create-AI-Service",
+  EDITAISERVICE: "my-ai-services/:serviceId/edit",
+  AISERVICE_DETAIL: "ai-services/:serviceId",
   PROJECTS_PAGE: "/projects",
   PRICING_PAGE: "/pricing",
   ABOUT_PAGE: "/about",

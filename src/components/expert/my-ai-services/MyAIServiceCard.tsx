@@ -5,6 +5,7 @@ import {
   Pencil,
   X,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 import AIServiceVideoDemoButton from "@/components/ai-services/AIServiceVideoDemoButton";
 import { Badge } from "@/components/ui/badge";
@@ -16,15 +17,23 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { ROUTES } from "@/models/routePath";
 import {
   formatAIServiceStatus,
   formatServiceFee,
   getAIServiceText,
 } from "@/lib/aiServiceFormat";
+import { toast } from "react-toastify";
 import type { AIService } from "@/types/aiService.type";
 import MyAIServiceOrderRequests from "./MyAIServiceOrderRequests";
 
 function MyAIServiceCard({ service }: { service: AIService }) {
+  const navigate = useNavigate();
+
+  const handleEditService = () => {
+    navigate(`${ROUTES.EXPERT_PAGE}/${ROUTES.MYAISERVICES}/${service.serviceId}/edit`);
+  };
+
   return (
     <Card className="overflow-hidden shadow-none">
       <div className="grid min-h-56 md:grid-cols-[220px_minmax(0,1fr)]">
@@ -77,10 +86,10 @@ function MyAIServiceCard({ service }: { service: AIService }) {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={() => toast.info("Edit status coming soon")}>
               <Pencil className="size-4" /> Edit status
             </DropdownMenuItem>
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={handleEditService}>
               <FilePenLine className="size-4" /> Edit service
             </DropdownMenuItem>
           </DropdownMenuContent>

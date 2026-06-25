@@ -121,7 +121,17 @@ function AIServiceVideoDemoButton({
   const normalizedVideoDemo = videoDemo?.trim();
 
   if (!normalizedVideoDemo) {
-    return null;
+    return (
+      <Button
+        type="button"
+        variant="secondary"
+        disabled
+        className="cursor-not-allowed opacity-70"
+      >
+        <PlayCircle className="size-4" />
+        No Demo
+      </Button>
+    );
   }
 
   return (

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useLocation } from "react-router-dom";
 
 import AIServiceList from "@/components/ai-services/AIServiceList";
 import SearchInput from "@/components/common/SearchInput";
@@ -13,17 +12,11 @@ import {
 } from "@/components/ui/select";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useInfiniteAIServices } from "@/hooks/useInfiniteAIServices";
-import { ROUTES } from "@/models/routePath";
 import type { JobPostFilter, SortDirection } from "@/types/jobpost.type";
 
 function AIServiceMarketplacePage() {
-  const { pathname } = useLocation();
-  const viewerRole = pathname.startsWith(ROUTES.CLIENT_PAGE)
-    ? "CLIENT"
-    : "EXPERT";
   const [search, setSearch] = useState("");
-  const [sortDirection, setSortDirection] =
-    useState<SortDirection>("DESCENDING");
+  const [sortDirection, setSortDirection] = useState<SortDirection>("DESCENDING");
   const [filter, setFilter] = useState<JobPostFilter>({
     skillIds: [],
     budgetFrom: 0,
@@ -81,7 +74,6 @@ function AIServiceMarketplacePage() {
         <JobPostFilters value={filter} onChange={setFilter} />
         <AIServiceList
           services={services}
-          viewerRole={viewerRole}
           isLoading={isLoading}
           isError={isError}
           hasNextPage={hasNextPage}

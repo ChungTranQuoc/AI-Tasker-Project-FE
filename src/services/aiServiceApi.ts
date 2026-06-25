@@ -74,6 +74,14 @@ export const aiServiceApi = {
     return res.data.result ?? [];
   },
 
+  getPublicAIServiceDetail: async (serviceId: number): Promise<AIService> => {
+    const res = await api.get<APIResponse<AIService>>(
+      `/expert-Service/public/${serviceId}`,
+    );
+
+    return res.data.result;
+  },
+
   getMyAIServices: async (): Promise<AIService[]> => {
     const res = await api.get<APIResponse<AIService[]>>(
       "/expert-Service/my",

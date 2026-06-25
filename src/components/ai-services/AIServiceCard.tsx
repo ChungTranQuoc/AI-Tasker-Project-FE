@@ -1,9 +1,12 @@
-import { Bot, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import { useLocation } from "react-router-dom";
 
 import AIServiceVideoDemoButton from "@/components/ai-services/AIServiceVideoDemoButton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { ROUTES } from "@/models/routePath";
+import { useNavigate } from "react-router-dom";
 import {
   formatAIServiceStatus,
   formatServiceFee,
@@ -11,12 +14,18 @@ import {
 } from "@/lib/aiServiceFormat";
 import type { AIService } from "@/types/aiService.type";
 
-type AIServiceCardProps = {
-  service: AIService;
-  actionLabel: string;
-};
+function AIServiceCard({ service }: { service: AIService }) {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const viewerRole = pathname.startsWith(ROUTES.EXPERT_PAGE) ? "EXPERT" : "CLIENT";
 
-function AIServiceCard({ service, actionLabel }: AIServiceCardProps) {
+  const handlePrimary = () => {
+    const basePath =
+      viewerRole === "EXPERT" ? ROUTES.EXPERT_PAGE : ROUTES.CLIENT_PAGE;
+
+    navigate(`${basePath}/${ROUTES.AISERVICES}/${service.serviceId}`);
+  };
+
   return (
     <Card className="overflow-hidden shadow-none">
       <div className="grid min-h-56 md:grid-cols-[220px_minmax(0,1fr)]">
@@ -24,11 +33,13 @@ function AIServiceCard({ service, actionLabel }: AIServiceCardProps) {
           {service.serviceImage ? (
             <img
               src={service.serviceImage}
-              alt=""
+              alt={service.serviceName}
               className="size-full object-cover"
             />
           ) : (
-            <Bot className="size-14 text-muted-foreground" />
+            <div className="flex size-full items-center justify-center text-xs text-muted-foreground">
+              No image
+            </div>
           )}
         </div>
 
@@ -64,8 +75,8 @@ function AIServiceCard({ service, actionLabel }: AIServiceCardProps) {
 
           <div className="mt-auto flex flex-wrap justify-end gap-2 pt-5">
             <AIServiceVideoDemoButton videoDemo={service.videoDemo} />
-            <Button type="button" variant="outline">
-              {actionLabel}
+            <Button type="button" variant="outline" onClick={handlePrimary}>
+              {viewerRole === "CLIENT" ? "Buy Service" : "View Details"}
               <ExternalLink className="size-4" />
             </Button>
           </div>

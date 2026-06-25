@@ -32,12 +32,12 @@ export const clientNavigationItems: NavigationItem[] = [
     icon: LayoutDashboard,
   },
   { title: "Browse Jobs", url: clientPath("client-Browse-Jobs"),icon: Search },
+  { title: "AI Services", url: clientPath(ROUTES.AISERVICES), icon: Store },
   {
     title: "My Job Posts",
     url: clientPath(ROUTES.CLIENTMYJOBPOST),
     icon: Newspaper,
   },
-  { title: "AI Services", url: clientPath(ROUTES.AISERVICES), icon: Store },
   { title: "Projects", url: clientPath("projects"), icon: FolderOpen },
   { title: "Proposals", url: clientPath("proposals"), icon: FileText },
   { title: "Messages", url: clientPath("messages"), icon: MessageSquare },

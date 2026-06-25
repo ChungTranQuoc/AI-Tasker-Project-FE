@@ -7,12 +7,10 @@ import {
   AIServiceLoading,
 } from "@/components/ai-services/AIServiceStates";
 import InfiniteScrollSentinel from "@/components/common/InfiniteScrollSentinel";
-import type { User } from "@/models/user";
 import type { AIService } from "@/types/aiService.type";
 
 type Props = {
   services: AIService[];
-  viewerRole: User["role"];
   isLoading: boolean;
   isError: boolean;
   hasNextPage: boolean;
@@ -22,7 +20,6 @@ type Props = {
 
 function AIServiceList({
   services,
-  viewerRole,
   isLoading,
   isError,
   hasNextPage,
@@ -43,11 +40,7 @@ function AIServiceList({
         {services.length} services loaded
       </p>
       {services.map((service) => (
-        <AIServiceCard
-          key={service.serviceId}
-          service={service}
-          actionLabel={viewerRole === "CLIENT" ? "Buy Service" : "View Details"}
-        />
+        <AIServiceCard key={service.serviceId} service={service} />
       ))}
       <InfiniteScrollSentinel
         disabled={!hasNextPage}
