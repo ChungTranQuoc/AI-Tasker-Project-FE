@@ -28,6 +28,11 @@ export const ROUTES = {
   PRICING_PAGE: "/pricing",
   ABOUT_PAGE: "/about",
 
+  PAYMENT_SUCCESS_PAGE: "/payment/success",
+  PAYMENT_CANCEL_PAGE: "/payment/cancel",
+  PAYMENT_ERROR_PAGE: "/payment/error",
+
+  
   NOTFOUND_PAGE: "*",
 };
 
@@ -61,3 +66,4 @@ export const NAVIGATION_ITEMS = [
     path: ROUTES.ABOUT_PAGE,
   },
 ];
+

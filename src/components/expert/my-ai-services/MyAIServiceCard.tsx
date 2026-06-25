@@ -1,10 +1,4 @@
-import {
-  Bot,
-  FilePenLine,
-  MessageCircle,
-  Pencil,
-  X,
-} from "lucide-react";
+﻿import { Bot, FilePenLine, MessageCircle, Pencil, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import AIServiceVideoDemoButton from "@/components/ai-services/AIServiceVideoDemoButton";
@@ -18,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ROUTES } from "@/models/routePath";
+import { useDeleteAIService } from "@/hooks/useDeleteAIService";
 import {
   formatAIServiceStatus,
   formatServiceFee,
@@ -29,9 +24,29 @@ import MyAIServiceOrderRequests from "./MyAIServiceOrderRequests";
 
 function MyAIServiceCard({ service }: { service: AIService }) {
   const navigate = useNavigate();
+  const deleteAIServiceMutation = useDeleteAIService();
 
   const handleEditService = () => {
-    navigate(`${ROUTES.EXPERT_PAGE}/${ROUTES.MYAISERVICES}/${service.serviceId}/edit`);
+    navigate(
+      `${ROUTES.EXPERT_PAGE}/${ROUTES.MYAISERVICES}/${service.serviceId}/edit`,
+    );
+  };
+
+  const handleDeleteService = () => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this AI service?",
+    );
+
+    if (!confirmed) return;
+
+    deleteAIServiceMutation.mutate(service.serviceId, {
+      onSuccess: () => {
+        toast.success("AI service deleted successfully");
+      },
+      onError: () => {
+        toast.error("Delete AI service failed");
+      },
+    });
   };
 
   return (
@@ -39,7 +54,11 @@ function MyAIServiceCard({ service }: { service: AIService }) {
       <div className="grid min-h-56 md:grid-cols-[220px_minmax(0,1fr)]">
         <div className="flex min-h-48 items-center justify-center bg-muted">
           {service.serviceImage ? (
-            <img src={service.serviceImage} alt="" className="size-full object-cover" />
+            <img
+              src={service.serviceImage}
+              alt=""
+              className="size-full object-cover"
+            />
           ) : (
             <Bot className="size-14 text-muted-foreground" />
           )}
@@ -86,7 +105,9 @@ function MyAIServiceCard({ service }: { service: AIService }) {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={() => toast.info("Edit status coming soon")}>
+            <DropdownMenuItem
+              onClick={() => toast.info("Edit status coming soon")}
+            >
               <Pencil className="size-4" /> Edit status
             </DropdownMenuItem>
             <DropdownMenuItem onClick={handleEditService}>
@@ -94,11 +115,16 @@ function MyAIServiceCard({ service }: { service: AIService }) {
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
-        <Button type="button" variant="outline">
-          <MessageCircle className="size-4" /> Comment
-        </Button>
-        <Button type="button" variant="ghost" className="text-red-600 hover:text-red-700">
-          <X className="size-4" /> Delete
+
+        <Button
+          type="button"
+          variant="ghost"
+          className="text-red-600 hover:text-red-700"
+          disabled={deleteAIServiceMutation.isPending}
+          onClick={handleDeleteService}
+        >
+          <X className="size-4" />
+          {deleteAIServiceMutation.isPending ? "Deleting..." : "Delete"}
         </Button>
       </div>
     </Card>

@@ -17,6 +17,10 @@ import MarketplaceHomePage from "@/pages/home/MarketplaceHomePage";
 import PricingHomePage from "@/pages/home/PricingHomePage";
 import ProjectsHomePage from "@/pages/home/ProjectsHomePage";
 import RegisterPage from "@/pages/RegisterPage";
+import NotFoundPage from "@/pages/NotFoundPage";
+import PaymentSuccessPage from "@/pages/Notification/PaymentSuccessPage";
+import PaymentCancelPage from "@/pages/Notification/PaymentCancelPage";
+import PaymentErrorPage from "@/pages/Notification/PaymentErrorPage";
 import { createBrowserRouter } from "react-router-dom";
 
 import AIServiceMarketplacePage from "@/pages/AIServiceMarketplacePage";
@@ -168,4 +172,25 @@ export const router = createBrowserRouter([
       },
     ],
   },
+  {
+    path: ROUTES.PAYMENT_SUCCESS_PAGE,
+    element: <PaymentSuccessPage />,
+  },
+  {
+    path: ROUTES.PAYMENT_CANCEL_PAGE,
+    element: <PaymentCancelPage />,
+  },
+  {
+    path: ROUTES.PAYMENT_ERROR_PAGE,
+    element: <PaymentErrorPage />,
+  },
+  {
+    path: ROUTES.NOTFOUND_PAGE,
+    element: <NotFoundPage />,
+  },
 ]);
+
+
+
+
+
