@@ -1,0 +1,75 @@
+import type {
+  InvitationResponse,
+  InvitationStatus,
+} from "@/types/invitation.type";
+
+export const statusStyles: Record<InvitationStatus, string> = {
+  PENDING: "border-amber-200 bg-amber-100 text-amber-700",
+  ACCEPTED: "border-emerald-200 bg-emerald-100 text-emerald-700",
+  REJECTED: "border-rose-200 bg-rose-100 text-rose-700",
+  EXPIRED: "border-slate-300 bg-slate-200 text-slate-700",
+};
+
+const timelineUnitLabels = {
+  DAY: ["day", "days"],
+  WEEK: ["week", "weeks"],
+  MONTH: ["month", "months"],
+} as const;
+
+const dateFormatter = new Intl.DateTimeFormat("en-GB", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+});
+
+export const formatDate = (value?: string | null): string => {
+  if (!value) return "N/A";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "N/A";
+
+  return dateFormatter.format(date);
+};
+
+export const formatMoney = (value?: number | null): string => {
+  return `${new Intl.NumberFormat("vi-VN").format(value ?? 0)} VND`;
+};
+
+export const isTimelineUnit = (
+  unit: string | null | undefined,
+): unit is keyof typeof timelineUnitLabels => {
+  return Boolean(unit && unit in timelineUnitLabels);
+};
+
+export const formatTimeLine = (invitation: InvitationResponse): string => {
+  if (invitation.finalTimeline?.trim()) {
+    return invitation.finalTimeline.trim();
+  }
+
+  const value = invitation.finalTimelineValue;
+  const unit = invitation.finalTimelineUnit;
+
+  if (!value || !isTimelineUnit(unit)) return "Not set";
+
+  const [singular, plural] = timelineUnitLabels[unit];
+  return `${value} ${value === 1 ? singular : plural}`;
+};
+
+export const getClientLabel = (invitation: InvitationResponse): string => {
+  const companyName = invitation.companyName?.trim();
+  const contactName = invitation.contactName?.trim();
+
+  if (companyName && contactName) return `${companyName} · ${contactName}`;
+  return companyName || contactName || "Unknown client";
+};
+
+export const splitInvitationDetailText = (
+  value: string | null | undefined,
+): string[] => {
+  if (!value?.trim()) return [];
+
+  return value
+    .split(/\r?\n|[;,]/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+};

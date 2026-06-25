@@ -1,3 +1,6 @@
+import type { TimelineUnit } from "@/types/timeline.type";
+
+//InvitationStatus chỉ được nhận 4 giá trị này
 export type InvitationStatus =
   | "PENDING"
   | "ACCEPTED"
@@ -14,8 +17,13 @@ export type InvitationCreateRequest = {
   expectedOutput: string;
   acceptanceCriteria: string;
   finalOfferedPrice: number;
-  finalTimeline: string;
+  finalTimelineValue: number;
+  finalTimelineUnit: TimelineUnit;
   clientAcceptedTerms: true;
+};
+
+export type InvitationAcceptRequest = {
+  expertAcceptedTerms: true;
 };
 
 export type InvitationResponse = {
@@ -33,6 +41,8 @@ export type InvitationResponse = {
   expectedOutput: string;
   acceptanceCriteria: string;
   finalOfferedPrice: number;
+  finalTimelineValue: number;
+  finalTimelineUnit: TimelineUnit;
   finalTimeline: string;
   clientAcceptedTerms: boolean;
   expertAcceptedTerms: boolean;

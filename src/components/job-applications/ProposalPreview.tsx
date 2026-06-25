@@ -1,12 +1,19 @@
+import { useMemo } from "react";
 import { Eye } from "lucide-react";
 import { Badge } from "../ui/badge";
 import type { ProposalFormValues } from "@/validation/jobApplication";
+import { sanitizeProposalHtml } from "@/utils/jobPostApplications.utils";
 
 type ProposalPreviewProps = {
   proposal: ProposalFormValues;
 };
 
 function ProposalPreview({ proposal }: ProposalPreviewProps) {
+  const safeDetailContent = useMemo(
+    () => sanitizeProposalHtml(proposal.detailContent),
+    [proposal.detailContent],
+  );
+
   return (
     <aside className="space-y-4">
       <div className="rounded-xl border bg-muted/30 p-4">
@@ -32,15 +39,28 @@ function ProposalPreview({ proposal }: ProposalPreviewProps) {
           )}
         </div>
 
-        {/*
-          Không dùng dangerouslySetInnerHTML ở đây.
-
-          Preview hiển thị text trực tiếp nên React tự escape HTML,
-          tránh nguy cơ XSS.
-        */}
-        <p className="mt-4 whitespace-pre-wrap text-sm leading-6 text-muted-foreground">
-          {proposal.detailContent || "Your detailed solution will appear here."}
-        </p>
+        {safeDetailContent ? (
+          <div
+            className={[
+              "mt-4 text-sm leading-6 text-muted-foreground",
+              "[&_p]:my-2",
+              "[&_h2]:my-3 [&_h2]:text-lg [&_h2]:font-semibold",
+              "[&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5",
+              "[&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5",
+              "[&_li]:my-1",
+              "[&_blockquote]:my-3 [&_blockquote]:border-l-4",
+              "[&_blockquote]:border-border [&_blockquote]:pl-3",
+              "[&_pre]:my-3 [&_pre]:overflow-x-auto",
+              "[&_pre]:rounded-md [&_pre]:bg-muted [&_pre]:p-3",
+              "[&_code]:font-mono",
+            ].join(" ")}
+            dangerouslySetInnerHTML={{ __html: safeDetailContent }}
+          />
+        ) : (
+          <p className="mt-4 text-sm text-muted-foreground">
+            Your detailed solution will appear here.
+          </p>
+        )}
 
         <div className="mt-4 border-t pt-4">
           <p className="text-xs text-muted-foreground">Unlock price</p>

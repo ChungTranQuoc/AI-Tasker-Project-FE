@@ -1,0 +1,60 @@
+import { invitationApi } from "@/services/invitationApi";
+import type { ApiError } from "@/types/ApiError.type";
+import type { InvitationResponse } from "@/types/invitation.type";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "react-toastify";
+
+export const expertInvitationsQueryKey = ["expert-invitations", "my"] as const;
+
+export const useExpertInvitations = () => {
+  return useQuery({
+    queryKey: expertInvitationsQueryKey,
+    queryFn: invitationApi.getMyExpertInvitations,
+  });
+};
+
+function getInvitationErrorMessage(error: ApiError, fallback: string) {
+  return (
+    error.response?.data?.messages ??
+    error.response?.data?.message ??
+    fallback
+  );
+}
+
+export const useAcceptInvitation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation<InvitationResponse, ApiError, number>({
+    mutationFn: invitationApi.acceptInvitation,
+    onSuccess: async () => {
+      toast.success("Invitation accepted successfully");
+      await queryClient.invalidateQueries({
+        queryKey: expertInvitationsQueryKey,
+      });
+    },
+    onError: (error) => {
+      toast.error(
+        getInvitationErrorMessage(error, "Failed to accept invitation"),
+      );
+    },
+  });
+};
+
+export const useRejectInvitation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation<InvitationResponse, ApiError, number>({
+    mutationFn: invitationApi.rejectInvitation,
+    onSuccess: async () => {
+      toast.success("Invitation rejected successfully");
+      await queryClient.invalidateQueries({
+        queryKey: expertInvitationsQueryKey,
+      });
+    },
+    onError: (error) => {
+      toast.error(
+        getInvitationErrorMessage(error, "Failed to reject invitation"),
+      );
+    },
+  });
+};

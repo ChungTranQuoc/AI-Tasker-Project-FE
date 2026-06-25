@@ -1,5 +1,5 @@
 import type { ExpertApplicationRequest } from "@/types/application.type";
-import { plainTextToHtml, serializeTechnologies } from "@/utils/proposalContent";
+import { serializeTechnologies } from "@/utils/proposalContent";
 import type {
   ApplicationFormValues,
   ProposalFormValues,
@@ -29,7 +29,7 @@ export function buildApplicationPayload(
       ? {
           title: attachedProposal.title.trim(),
           technologies: serializeTechnologies(attachedProposal.technologies),
-          detailContent: plainTextToHtml(attachedProposal.detailContent),
+          detailContent: attachedProposal.detailContent,
           priceToUnlock: attachedProposal.priceToUnlock,
         }
       : undefined,

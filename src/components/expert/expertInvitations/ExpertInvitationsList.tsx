@@ -1,0 +1,280 @@
+import { useState } from "react";
+import {
+  Building2,
+  CalendarDays,
+  FileText,
+  Inbox,
+  RefreshCcw,
+} from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  useAcceptInvitation,
+  useExpertInvitations,
+  useRejectInvitation,
+} from "@/hooks/useInvitations";
+import { cn } from "@/lib/utils";
+import type { InvitationResponse } from "@/types/invitation.type";
+
+import {
+  formatDate,
+  formatMoney,
+  formatTimeLine,
+  getClientLabel,
+  statusStyles,
+} from "./ExpertInvitationsHelperCode";
+import InvitationDetailDialog from "./InvitationDetailDialog";
+import InvitationRowsSkeleton from "./InvitationRowsSkeleton";
+
+function ExpertInvitationsList() {
+  const [selectedInvitation, setSelectedInvitation] =
+    useState<InvitationResponse | null>(null);
+  const [detailOpen, setDetailOpen] = useState(false);
+
+  const {
+    data: invitations = [],
+    isLoading,
+    isFetching,
+    isError,
+    refetch,
+  } = useExpertInvitations();
+  const acceptInvitation = useAcceptInvitation();
+  const rejectInvitation = useRejectInvitation();
+
+  const isResponding =
+    acceptInvitation.isPending || rejectInvitation.isPending;
+
+  const isRespondingInvitation = (invitationId: number) => {
+    return (
+      (acceptInvitation.isPending &&
+        acceptInvitation.variables === invitationId) ||
+      (rejectInvitation.isPending &&
+        rejectInvitation.variables === invitationId)
+    );
+  };
+
+  const openDetail = (invitation: InvitationResponse) => {
+    setSelectedInvitation(invitation);
+    setDetailOpen(true);
+  };
+
+  const handleAccept = (invitation: InvitationResponse) => {
+    acceptInvitation.mutate(invitation.invitationId, {
+      onSuccess: (updatedInvitation) => {
+        setSelectedInvitation((current) =>
+          current?.invitationId === updatedInvitation.invitationId
+            ? updatedInvitation
+            : current,
+        );
+      },
+    });
+  };
+
+  const handleReject = (invitation: InvitationResponse) => {
+    rejectInvitation.mutate(invitation.invitationId, {
+      onSuccess: (updatedInvitation) => {
+        setSelectedInvitation((current) =>
+          current?.invitationId === updatedInvitation.invitationId
+            ? updatedInvitation
+            : current,
+        );
+      },
+    });
+  };
+
+  return (
+    <section className="space-y-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">
+            Expert Invitations
+          </h1>
+          <p className="mt-1 text-muted-foreground">
+            Review and manage private project invitations from clients.
+          </p>
+        </div>
+
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => void refetch()}
+          disabled={isFetching}
+        >
+          <RefreshCcw className={cn("size-4", isFetching && "animate-spin")} />
+          Refresh
+        </Button>
+      </div>
+
+      {isError && (
+        <Card className="border-destructive/30 bg-destructive/5">
+          <CardContent className="p-4 text-sm text-destructive">
+            Failed to load invitations. Please refresh and try again.
+          </CardContent>
+        </Card>
+      )}
+
+      <Card className="overflow-hidden">
+        <CardContent className="p-0">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[1060px] text-sm">
+              <thead className="bg-muted/50">
+                <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <th className="px-6 py-4">Project & Client</th>
+                  <th className="px-6 py-4">Budget & Timeline</th>
+                  <th className="px-6 py-4">Status</th>
+                  <th className="px-6 py-4">Dates</th>
+                  <th className="px-6 py-4 text-right">Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {isLoading && <InvitationRowsSkeleton />}
+
+                {!isLoading &&
+                  invitations.map((invitation) => {
+                    const canRespond =
+                      invitation.invitationStatus === "PENDING";
+                    const currentResponding = isRespondingInvitation(
+                      invitation.invitationId,
+                    );
+
+                    return (
+                      <tr
+                        key={invitation.invitationId}
+                        className="border-t transition-colors hover:bg-muted/30"
+                      >
+                        <td className="px-6 py-5">
+                          <div className="font-semibold text-foreground">
+                            {invitation.projectTitle}
+                          </div>
+                          <div className="mt-2 flex items-center gap-2 text-muted-foreground">
+                            <Building2 className="size-4" />
+                            <span>{getClientLabel(invitation)}</span>
+                          </div>
+                        </td>
+
+                        <td className="px-6 py-5">
+                          <div className="font-semibold text-primary">
+                            {formatMoney(invitation.finalOfferedPrice)}
+                          </div>
+                          <div className="mt-2 flex items-center gap-2 text-muted-foreground">
+                            <FileText className="size-4" />
+                            <span>{formatTimeLine(invitation)}</span>
+                          </div>
+                        </td>
+
+                        <td className="px-6 py-5">
+                          <Badge
+                            variant="secondary"
+                            className={cn(
+                              "border uppercase",
+                              statusStyles[invitation.invitationStatus],
+                            )}
+                          >
+                            {invitation.invitationStatus}
+                          </Badge>
+                        </td>
+
+                        <td className="px-6 py-5 text-xs text-muted-foreground">
+                          <div className="flex items-center gap-2">
+                            <CalendarDays className="size-4" />
+                            <span>
+                              Created: {formatDate(invitation.createAt)}
+                            </span>
+                          </div>
+                          <div className="mt-2">
+                            Expires: {formatDate(invitation.expiresAt)}
+                          </div>
+                        </td>
+
+                        <td className="px-6 py-5">
+                          <div className="flex justify-end gap-2">
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              onClick={() => openDetail(invitation)}
+                            >
+                              Detail
+                            </Button>
+
+                            {canRespond && (
+                              <>
+                                <Button
+                                  type="button"
+                                  variant="outline"
+                                  size="sm"
+                                  disabled={isResponding}
+                                  onClick={() => handleReject(invitation)}
+                                >
+                                  {currentResponding &&
+                                  rejectInvitation.isPending
+                                    ? "Rejecting..."
+                                    : "Reject"}
+                                </Button>
+
+                                <Button
+                                  type="button"
+                                  size="sm"
+                                  disabled={isResponding}
+                                  onClick={() => handleAccept(invitation)}
+                                >
+                                  {currentResponding &&
+                                  acceptInvitation.isPending
+                                    ? "Accepting..."
+                                    : "Accept"}
+                                </Button>
+                              </>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+
+                {!isLoading && invitations.length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="px-6 py-16">
+                      <div className="flex flex-col items-center justify-center text-center">
+                        <div className="flex size-12 items-center justify-center rounded-full bg-muted">
+                          <Inbox className="size-6 text-muted-foreground" />
+                        </div>
+                        <h3 className="mt-4 font-semibold">
+                          No invitations yet
+                        </h3>
+                        <p className="mt-1 max-w-sm text-sm text-muted-foreground">
+                          Client invitations will appear here when they invite
+                          you to a private project.
+                        </p>
+                      </div>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+
+          {!isLoading && invitations.length > 0 && (
+            <div className="border-t px-6 py-4 text-xs text-muted-foreground">
+              Showing {invitations.length} invitation
+              {invitations.length === 1 ? "" : "s"}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <InvitationDetailDialog
+        invitation={selectedInvitation}
+        open={detailOpen}
+        onOpenChange={setDetailOpen}
+        isResponding={isResponding}
+        onAccept={handleAccept}
+        onReject={handleReject}
+      />
+    </section>
+  );
+}
+
+export default ExpertInvitationsList;

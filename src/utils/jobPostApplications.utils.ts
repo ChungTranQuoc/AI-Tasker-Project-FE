@@ -9,6 +9,7 @@ const ALLOWED_PROPOSAL_TAGS = new Set([
   "B",
   "EM",
   "I",
+  "S",
   "U",
   "UL",
   "OL",
@@ -20,6 +21,7 @@ const ALLOWED_PROPOSAL_TAGS = new Set([
   "BLOCKQUOTE",
   "CODE",
   "PRE",
+  "HR",
 ]);
 
 const DANGEROUS_PROPOSAL_TAGS = new Set([

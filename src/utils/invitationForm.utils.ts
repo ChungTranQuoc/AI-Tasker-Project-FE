@@ -3,7 +3,7 @@ import type {
   JobPostBasicInfo,
 } from "@/types/application.type";
 import type { InvitationCreateRequest } from "@/types/invitation.type";
-import { formatTimeline, parseTimeline } from "@/utils/timeline";
+import { parseTimeline } from "@/utils/timeline";
 import type { InvitationFormValues } from "@/validation/invitation";
 
 /**
@@ -50,10 +50,8 @@ export function buildInvitationPayload(
     expectedOutput: values.expectedOutput.trim(),
     acceptanceCriteria: values.acceptanceCriteria.trim(),
     finalOfferedPrice: values.finalOfferedPrice,
-    finalTimeline: formatTimeline(
-      values.finalTimelineValue,
-      values.finalTimelineUnit,
-    ),
+    finalTimelineValue: values.finalTimelineValue,
+    finalTimelineUnit: values.finalTimelineUnit,
     // Schema đã bắt buộc true trước khi hàm này được gọi.
     clientAcceptedTerms: true,
   };

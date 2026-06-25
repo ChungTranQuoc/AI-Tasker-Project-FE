@@ -51,7 +51,11 @@ export const expertNavigationItems: NavigationItem[] = [
   // { title: "Profile", url: expertPath(ROUTES.PROFILE_PAGE), icon: User },
   { title: "Browse Jobs", url: expertPath("expert-Browse-Jobs"), icon: Search },
   { title: "Projects", url: expertPath("projects"), icon: FolderOpen },
-  { title: "Proposals", url: expertPath("proposals"), icon: FileText },
+  {
+    title: "Invitations",
+    url: expertPath("expertInvitations"),
+    icon: FileText,
+  },
   { title: "Services", url: expertPath("services"), icon: Sparkles },
   { title: "Wallet", url: expertPath("wallet"), icon: Wallet },
   { title: "Settings", url: expertPath("settings"), icon: Settings },

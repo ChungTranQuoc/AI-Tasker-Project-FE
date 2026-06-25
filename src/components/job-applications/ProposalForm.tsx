@@ -6,8 +6,8 @@ import { Button } from "../ui/button";
 import { ArrowLeft, Send } from "lucide-react";
 import { defaultProposalValues, proposalSchema, type ProposalFormValues } from "@/validation/jobApplication";
 import { zodResolver } from "@hookform/resolvers/zod";
-import ProposalRichTextEditor from "./ProposalRichTextEditor";
 import ProposalPreview from "./ProposalPreview";
+import ProposalTiptapEditor from "./ProposalTiptapEditor";
 
 type ProposalFormProps = {
   initialValues?: ProposalFormValues;
@@ -110,12 +110,21 @@ function ProposalForm({
             name="detailContent"
             control={form.control}
             render={({ field, fieldState }) => (
-              <ProposalRichTextEditor
-                value={field.value}
-                onChange={field.onChange}
-                onBlur={field.onBlur}
-                error={fieldState.error?.message}
-              />
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Detailed solution</label>
+
+                <ProposalTiptapEditor
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  error={fieldState.error?.message}
+                />
+                {fieldState.error && (
+                  <p className="text-sm text-destructive">
+                    {fieldState.error.message}
+                  </p>
+                )}
+              </div>
             )}
           />
 
