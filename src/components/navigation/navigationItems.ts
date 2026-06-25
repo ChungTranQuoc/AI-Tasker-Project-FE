@@ -55,11 +55,13 @@ export const expertNavigationItems: NavigationItem[] = [
   { title: "AI Services", url: expertPath(ROUTES.AISERVICES), icon: Store },
   { title: "My AI Services", url: expertPath(ROUTES.MYAISERVICES), icon: Sparkles },
   { title: "Projects", url: expertPath("projects"), icon: FolderOpen },
+
   {
     title: "Invitations",
     url: expertPath(ROUTES.EXPERTINVITATIONS),
     icon: FileText,
   },
+  
   { title: "Wallet", url: expertPath("wallet"), icon: Wallet },
   { title: "Settings", url: expertPath("settings"), icon: Settings },
 ];
