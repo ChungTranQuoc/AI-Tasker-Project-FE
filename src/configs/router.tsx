@@ -18,9 +18,9 @@ import PricingHomePage from "@/pages/home/PricingHomePage";
 import ProjectsHomePage from "@/pages/home/ProjectsHomePage";
 import RegisterPage from "@/pages/RegisterPage";
 import NotFoundPage from "@/pages/NotFoundPage";
-import PaymentSuccessPage from "@/pages/Notification/PaymentSuccessPage";
-import PaymentCancelPage from "@/pages/Notification/PaymentCancelPage";
-import PaymentErrorPage from "@/pages/Notification/PaymentErrorPage";
+import PaymentSuccessPage from "@/pages/payment-notification/PaymentSuccessPage";
+import PaymentCancelPage from "@/pages/payment-notification/PaymentCancelPage";
+import PaymentErrorPage from "@/pages/payment-notification/PaymentErrorPage";
 import { createBrowserRouter } from "react-router-dom";
 
 import AIServiceMarketplacePage from "@/pages/AIServiceMarketplacePage";
@@ -36,6 +36,7 @@ import CreateAIService from "@/components/expert/create-service/CreateAIService"
 import ChooseModelForm from "@/components/client/ChooseModelForm";
 import CreateJobPost from "@/components/client/CreateJobPost";
 import ExpertInvitations from "@/pages/ExpertInvitations";
+import SepayPage from "@/pages/home/SepayPage";
 
 
 
@@ -183,6 +184,10 @@ export const router = createBrowserRouter([
   {
     path: ROUTES.PAYMENT_ERROR_PAGE,
     element: <PaymentErrorPage />,
+  },
+  {
+    path: ROUTES.SEPAY_PAYMENT_SANDBOX_PAGE,
+    element: <SepayPage/>
   },
   {
     path: ROUTES.NOTFOUND_PAGE,

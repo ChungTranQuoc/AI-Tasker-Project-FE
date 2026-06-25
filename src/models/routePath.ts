@@ -27,6 +27,7 @@ export const ROUTES = {
   PROJECTS_PAGE: "/projects",
   PRICING_PAGE: "/pricing",
   ABOUT_PAGE: "/about",
+  SEPAY_PAYMENT_SANDBOX_PAGE:"sepay-payment-sandbox-page",
 
   PAYMENT_SUCCESS_PAGE: "/payment/success",
   PAYMENT_CANCEL_PAGE: "/payment/cancel",
