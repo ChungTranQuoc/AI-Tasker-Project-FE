@@ -37,6 +37,8 @@ import ChooseModelForm from "@/components/client/ChooseModelForm";
 import CreateJobPost from "@/components/client/CreateJobPost";
 import ExpertInvitations from "@/pages/ExpertInvitations";
 import SepayPage from "@/pages/home/SepayPage";
+import MessagesPage from "@/pages/MessagesPage";
+import WalletPage from "@/pages/WalletPage";
 
 
 
@@ -128,7 +130,13 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.FORMCREATEJOBPOST,
         element: <CreateJobPost />,
-      },
+      },{
+        path: ROUTES.MESSAGES,
+        element: <MessagesPage/>
+      },{
+        path: ROUTES.WALLET,
+        element: <WalletPage/>
+      }
     ],
   },
   {

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Send } from "lucide-react";
+import { MessageSquare, Send } from "lucide-react";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -76,6 +76,16 @@ function JobPostApplicationItem({
       <ProposalContent application={application} onUnlock={onUnlock} />
 
       <div className="mt-4 flex justify-end border-t pt-4">
+
+        <Button
+        type="button"
+        variant={"outline"}
+        disabled={application.applicationId == null}//
+        >
+          <MessageSquare className="size-4"/>
+          Message
+        </Button>
+
         <Button
           type="button"
           disabled={application.applicationId == null}

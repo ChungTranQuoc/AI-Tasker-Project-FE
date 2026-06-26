@@ -4,11 +4,9 @@ export const ROUTES = {
   LOGIN_PAGE: "login",
   REGISTER_PAGE: "register",
   FORM_FIELD: "form",
-
   MARKETPLACE_PAGE: "/marketplace",
   CLIENTS_PUBLIC_PAGE: "/clients",
   EXPERTS_PUBLIC_PAGE: "/experts",
-
   CLIENT_PAGE: "/client",
   EXPERT_PAGE: "/expert",
   DASHBOARD_PAGE: "dashboard",
@@ -28,11 +26,12 @@ export const ROUTES = {
   PRICING_PAGE: "/pricing",
   ABOUT_PAGE: "/about",
   SEPAY_PAYMENT_SANDBOX_PAGE:"sepay-payment-sandbox-page",
-
+  MESSAGES: "messages",
+  MESSAGES_DETAIL: "messages/:conversationId",
   PAYMENT_SUCCESS_PAGE: "/payment/success",
   PAYMENT_CANCEL_PAGE: "/payment/cancel",
   PAYMENT_ERROR_PAGE: "/payment/error",
-
+  WALLET: "wallet",
   
   NOTFOUND_PAGE: "*",
 };
