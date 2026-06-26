@@ -26,7 +26,12 @@ function MyAIServiceOrderRequests({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button type="button" variant="outline" size="icon" className="relative">
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          className="relative"
+        >
           <Bell className="size-4" />
           {requests.length > 0 && (
             <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-red-600 text-[10px] font-semibold text-white">
@@ -84,7 +89,12 @@ function MyAIServiceOrderRequests({
                   >
                     Reject
                   </Button>
-                  <Button type="button" size="sm" variant="outline" className="h-8">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    className="h-8"
+                  >
                     View client
                   </Button>
                 </div>

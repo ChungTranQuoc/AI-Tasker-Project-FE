@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import {
   CalendarDays,
   FilePenLine,
@@ -17,12 +17,15 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { formatBudget, formatDate, getText } from "@/lib/myJobPostFormat";
+import { useUpdateJobPostStatus } from "@/hooks/useUpdateJobPostStatus";
+import { toast } from "react-toastify";
 import type { MyJobPost } from "@/types/myJobPost.type";
 import { normalizeTimelineLabel } from "@/utils/timeline";
 
 import JobPostApplicationsDialog from "./job-post-applications/JobPostApplicationsDialog";
 import MyJobPostProposalRequests from "./MyJobPostProposalRequests";
 import MyJobPostStatus from "./MyJobPostStatus";
+import MyJobPostStatusMenu from "./MyJobPostStatusMenu";
 
 type MyJobPostCardProps = {
   jobPost: MyJobPost;
@@ -31,6 +34,24 @@ type MyJobPostCardProps = {
 function MyJobPostCard({ jobPost }: MyJobPostCardProps) {
   // State mo/khong modal hien thi danh sach don ung cu
   const [isApplicationsModalOpen, setIsApplicationsModalOpen] = useState(false);
+  const updateStatusMutation = useUpdateJobPostStatus();
+
+  const handleHideJobPost = () => {
+    const confirmed = window.confirm(
+      "Are you sure you want to hide this job post?",
+    );
+
+    if (!confirmed) return;
+
+    updateStatusMutation.mutate(jobPost.jobPostId, {
+      onSuccess: () => {
+        toast.success("Job post hidden successfully");
+      },
+      onError: () => {
+        toast.error("Hide job post failed");
+      },
+    });
+  };
 
   return (
     <>
@@ -117,11 +138,11 @@ function MyJobPostCard({ jobPost }: MyJobPostCardProps) {
                   Edit
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-44">
-                <DropdownMenuItem>
-                  <Pencil className="size-4" />
-                  Edit status
-                </DropdownMenuItem>
+              <DropdownMenuContent align="end" className="min-w-44">
+                <MyJobPostStatusMenu
+                  isPending={updateStatusMutation.isPending}
+                  onHideJobPost={handleHideJobPost}
+                />
                 <DropdownMenuItem>
                   <FilePenLine className="size-4" />
                   Edit bai dang
@@ -170,3 +191,4 @@ function MyJobPostCard({ jobPost }: MyJobPostCardProps) {
 }
 
 export default MyJobPostCard;
+

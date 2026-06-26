@@ -1,4 +1,4 @@
-﻿import { Bot, FilePenLine, MessageCircle, Pencil, X } from "lucide-react";
+﻿import { Bot, FilePenLine, Pencil, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import AIServiceVideoDemoButton from "@/components/ai-services/AIServiceVideoDemoButton";
@@ -13,22 +13,47 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ROUTES } from "@/models/routePath";
 import { useDeleteAIService } from "@/hooks/useDeleteAIService";
+import { useUpdateAIServiceStatus } from "@/hooks/useUpdateAIServiceStatus";
+import type { EditableAIServiceStatus } from "@/services/updateAIServiceStatusApi";
 import {
   formatAIServiceStatus,
   formatServiceFee,
+  getAIServiceStatusBadgeClassName,
   getAIServiceText,
 } from "@/lib/aiServiceFormat";
 import { toast } from "react-toastify";
 import type { AIService } from "@/types/aiService.type";
-import MyAIServiceOrderRequests from "./MyAIServiceOrderRequests";
-
+import MyAIServiceStatusMenu from "./MyAIServiceStatusMenu";
 function MyAIServiceCard({ service }: { service: AIService }) {
   const navigate = useNavigate();
   const deleteAIServiceMutation = useDeleteAIService();
+  const updateStatusMutation = useUpdateAIServiceStatus();
 
   const handleEditService = () => {
     navigate(
       `${ROUTES.EXPERT_PAGE}/${ROUTES.MYAISERVICES}/${service.serviceId}/edit`,
+    );
+  };
+
+  const handleUpdateStatus = (serviceStatus: EditableAIServiceStatus) => {
+    if (serviceStatus === "DELETED") {
+      const confirmed = window.confirm(
+        "Are you sure you want to mark this AI service as deleted?",
+      );
+
+      if (!confirmed) return;
+    }
+
+    updateStatusMutation.mutate(
+      { serviceId: service.serviceId, serviceStatus },
+      {
+        onSuccess: () => {
+          toast.success("AI service status updated successfully");
+        },
+        onError: () => {
+          toast.error("Update AI service status failed");
+        },
+      },
     );
   };
 
@@ -67,10 +92,12 @@ function MyAIServiceCard({ service }: { service: AIService }) {
         <div className="flex min-w-0 flex-col p-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
-              <MyAIServiceOrderRequests />
               <h2 className="text-xl font-bold">{service.serviceName}</h2>
               {service.serviceStatus && (
-                <Badge variant="outline">
+                <Badge
+                  variant="outline"
+                  className={getAIServiceStatusBadgeClassName(service.serviceStatus)}
+                >
                   {formatAIServiceStatus(service.serviceStatus)}
                 </Badge>
               )}
@@ -104,12 +131,12 @@ function MyAIServiceCard({ service }: { service: AIService }) {
               <Pencil className="size-4" /> Edit
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem
-              onClick={() => toast.info("Edit status coming soon")}
-            >
-              <Pencil className="size-4" /> Edit status
-            </DropdownMenuItem>
+          <DropdownMenuContent align="end" className="min-w-40">
+            <MyAIServiceStatusMenu
+              currentStatus={service.serviceStatus}
+              isPending={updateStatusMutation.isPending}
+              onStatusChange={handleUpdateStatus}
+            />
             <DropdownMenuItem onClick={handleEditService}>
               <FilePenLine className="size-4" /> Edit service
             </DropdownMenuItem>
@@ -132,3 +159,10 @@ function MyAIServiceCard({ service }: { service: AIService }) {
 }
 
 export default MyAIServiceCard;
+
+
+
+
+
+
+
