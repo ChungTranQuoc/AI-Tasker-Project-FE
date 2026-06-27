@@ -26,11 +26,22 @@ export const useAcceptInvitation = () => {
 
   return useMutation<InvitationResponse, ApiError, number>({
     mutationFn: invitationApi.acceptInvitation,
-    onSuccess: async () => {
+    onSuccess: async (invitation) => {
       toast.success("Invitation accepted successfully");
-      await queryClient.invalidateQueries({
-        queryKey: expertInvitationsQueryKey,
-      });
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: expertInvitationsQueryKey,
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ["job-posts"],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ["my-job-posts"],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ["job-post-applications", invitation.jobPostId],
+        }),
+      ]);
     },
     onError: (error) => {
       toast.error(

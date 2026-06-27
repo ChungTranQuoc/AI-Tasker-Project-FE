@@ -1,4 +1,4 @@
-﻿import { Bot, FilePenLine, MessageCircle, Pencil, X } from "lucide-react";
+import { Bot, FilePenLine, Pencil, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import AIServiceVideoDemoButton from "@/components/ai-services/AIServiceVideoDemoButton";

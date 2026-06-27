@@ -6,6 +6,9 @@ import path from 'path';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  define: {
+    global: "globalThis", // sockjs-client
+  },
 
   resolve: {
     alias: {
@@ -13,5 +16,3 @@ export default defineConfig({
     },
   },
 });
-
-

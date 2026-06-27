@@ -1,7 +1,13 @@
 import type { Skill } from "./skill";
  
 
-export type JobPostStatus = "OPEN" | "CLOSED" | "CANCELLED" | "DRAFT";
+export type JobPostStatus =
+  | "DRAFT"
+  | "OPEN"
+  | "HIDDEN"
+  | "CLOSED"
+  | "CANCELED"
+  | "CANCELLED";
 
 export type SortDirection = "ASCENDING" | "DESCENDING";
 

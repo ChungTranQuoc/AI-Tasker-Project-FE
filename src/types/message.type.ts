@@ -30,7 +30,7 @@ export type MessageResponse = {
 export type ConversationStartResponse = {
 
     conversation: ConversationResponse;
-    fristMessage: MessageResponse;
+    firstMessage: MessageResponse;
 }
 
 export type ReadReceiptResponse = {

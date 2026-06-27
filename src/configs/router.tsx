@@ -134,6 +134,9 @@ export const router = createBrowserRouter([
         path: ROUTES.MESSAGES,
         element: <MessagesPage/>
       },{
+        path: ROUTES.MESSAGES_DETAIL,
+        element: <MessagesPage/>
+      },{
         path: ROUTES.WALLET,
         element: <WalletPage/>
       }
@@ -178,7 +181,13 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.AISERVICE_DETAIL,
         element: <AIServiceDetailPage />,
-      },
+      },{
+        path: ROUTES.MESSAGES,
+        element: <MessagesPage/>
+      },{
+        path: ROUTES.MESSAGES_DETAIL,
+        element: <MessagesPage/>
+      }
     ],
   },
   {

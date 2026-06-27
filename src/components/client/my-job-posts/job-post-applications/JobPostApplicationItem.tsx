@@ -17,6 +17,7 @@ import {
 } from "../../../../utils/jobPostApplications.utils";
 import InvitationDialog from "./invitation/InvitationDialog";
 import ProposalContent from "./ProposalContent";
+import { useOpenApplicationConversation } from "@/hooks/useOpenApplicationConversation";
 
 type JobPostApplicationItemProps = {
   jobPost: JobPostBasicInfo;
@@ -36,6 +37,17 @@ function JobPostApplicationItem({
   const [isInvitationOpen, setIsInvitationOpen] = useState(false);
   const { expertName, expectedPrice, estimatedTimeline, shortMessage } =
     application;
+
+    const { isOpeningMessage, openApplicationConversation } =
+      useOpenApplicationConversation();
+
+    const handleOpenMessage = () => {
+      openApplicationConversation({
+        applicationId: application.applicationId,
+        expertName: application.expertName,
+        jobPostTitle: jobPost.title,
+      });
+    };
 
   return (
     <Card className="rounded-lg border bg-background p-4 shadow-none">
@@ -76,13 +88,13 @@ function JobPostApplicationItem({
       <ProposalContent application={application} onUnlock={onUnlock} />
 
       <div className="mt-4 flex justify-end border-t pt-4">
-
         <Button
-        type="button"
-        variant={"outline"}
-        disabled={application.applicationId == null}//
+          type="button"
+          variant="outline"
+          disabled={application.applicationId == null || isOpeningMessage}
+          onClick={handleOpenMessage}
         >
-          <MessageSquare className="size-4"/>
+          <MessageSquare className="size-4" />
           Message
         </Button>
 

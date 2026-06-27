@@ -4,7 +4,7 @@ export const getOtherName = (
   conversation: ConversationResponse,
   currentUserId?: number,
 ) => {
-  return conversation.applicationId === currentUserId
+  return conversation.clientId === currentUserId
     ? conversation.expertName
     : conversation.clientName;
 };

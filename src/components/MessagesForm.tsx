@@ -1,11 +1,273 @@
-
+import { MessageSquare, Search, Send } from "lucide-react";
+import { Card } from "./ui/card";
+import { Input } from "./ui/input";
+import { NavLink, useNavigate, useParams } from "react-router-dom";
+import { useSelector } from "react-redux";
+import type { RootState } from "@/redux/store";
+import { useConversations } from "@/hooks/useConversations";
+import {
+  type FormEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import type {
+  MessageResponse,
+  ReadReceiptResponse,
+} from "@/types/message.type";
+import { useConversationMessages } from "@/hooks/useConversationMessages";
+import { getOtherName } from "@/utils/getOthername";
+import { ROUTES } from "@/models/routePath";
+import { Avatar, AvatarFallback } from "./ui/avatar";
+import { getFallBack } from "@/utils/getFallBack";
+import { useStompConversation } from "@/hooks/useStompConversationOptions";
+import { Button } from "./ui/button";
 
 function MessagesForm() {
+  const { conversationId } = useParams();
+  const navigate = useNavigate();
+  const currentUser = useSelector((state: RootState) => state.currentUser);
+
+  const selectedConversationId = conversationId
+    ? Number(conversationId)
+    : undefined;
+
+  const { data: conversations = [], isLoading } = useConversations();
+  //lấy lich sử chat của conversation đang chọn
+  const { data: historyMessages = [] } = useConversationMessages(
+    selectedConversationId,
+  );
+
+  const [text, setText] = useState("");
+  const [receipt, setReceipt] = useState<ReadReceiptResponse | null>(null);
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+
+
+
+
+  const messagesRoot =
+    currentUser?.role === "EXPERT"
+      ? `${ROUTES.EXPERT_PAGE}/${ROUTES.MESSAGES}`
+      : `${ROUTES.CLIENT_PAGE}/${ROUTES.MESSAGES}`;
+
+  const selectedConversation = useMemo(
+    () =>
+      conversations.find(
+        (item) => item.conversationId === selectedConversationId,
+      ),
+    [conversations, selectedConversationId],
+  );
+
+  useEffect(() => {
+    if (!selectedConversationId && conversations.length > 0)
+      navigate(`${messagesRoot}/${conversations[0].conversationId}`, {
+        replace: true, //nghĩa là thay URL hiện tại, không thêm lịch sử mới vào nút Back.
+      });
+  }, [conversations, messagesRoot, navigate, selectedConversationId]);
+
+  //tin nhắn mới nhận từ websocket => khi có tin nhắn mới realtime thì lưu vào state này
+  const [liveMessages, setLiveMessages] = useState<MessageResponse[]>([]);
+
+  //spread operator gom tin nhắn cũ và tin nhắn mới thành 1 mảng
+  const currentMessages = [
+    ...historyMessages,
+    ...liveMessages.filter(
+      (message) => message.conversationId === selectedConversationId,
+    ),
+  ];
+
+  //lấy tin nhắn cuối cùng của user đang login gửi
+  const lastownMessage = [...currentMessages]
+    .reverse()
+    .find((item) => item.senderId === currentUser?.userId);
+
+  const shouldShowSeen =
+    !!lastownMessage &&
+    !!receipt &&
+    receipt.conversationId === selectedConversationId &&
+    receipt.readerId !== currentUser?.userId &&
+    new Date(receipt.readAt).getTime() >=
+      new Date(lastownMessage.sendAt).getTime();
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "end",
+    });
+  }, [currentMessages.length, shouldShowSeen]);
+
+  //hàm xử lý khi websocket gửi về tin nhắn mới
+  //nó kiểm tra tin nhắn đã có chưa nếu có rồi thì thì không thêm nữa
+  const handleIncomingMessage = useCallback((message: MessageResponse) => {
+    setLiveMessages((prev) => {
+      const existed = prev.some((item) => item.messageId === message.messageId);
+      return existed ? prev : [...prev, message];
+    });
+  }, []);
+
+  //xử lý trạng thái đã xem
+  const handleReadReceipt = useCallback((nextReceipt: ReadReceiptResponse) => {
+    setReceipt(nextReceipt);
+  }, []);
+
+  const { isConnected, sendMessage } = useStompConversation({
+    conversationId: selectedConversationId,
+    onMessage: handleIncomingMessage,
+    onReadReceipt: handleReadReceipt,
+  });
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const content = text.trim();
+    if (!content) return;
+
+    setReceipt(null);
+    sendMessage(content);
+    setText("");
+  };
+
   return (
-    <div>
-      
-    </div>
-  )
+    <Card className="grid h-[calc(100vh-120px)] min-h-0 overflow-hidden lg:grid-cols-[340px_1fr]">
+      <aside className="border-r bg-muted/20">
+        <div className="border-b p-4">
+          <h1 className="text-xl font-bold">Messenger</h1>
+
+          <div className="mt-4 flex items-center gap-2 rounded-lg border bg-background px-3">
+            <Search className="size-4 text-muted-foreground" />
+            <Input
+              placeholder="Search conversations"
+              className="border-0 px-0 shadow-none focus-visible:ring-0"
+            />
+          </div>
+        </div>
+
+        <div className="h-full overflow-y-auto p-3">
+          {isLoading ? (
+            <p className="p-3 text-sm text-muted-foreground">Loading...</p>
+          ) : conversations.length === 0 ? (
+            <p className="p-3 text-sm text-muted-foreground">
+              No conversations yet
+            </p>
+          ) : (
+            conversations.map((item) => {
+              const name = getOtherName(item, currentUser?.userId);
+
+              return (
+                <NavLink
+                  key={item.conversationId}
+                  to={`${messagesRoot}/${item.conversationId}`}
+                  className={({ isActive }) =>
+                    [
+                      "flex gap-3 rounded-lg p-3 transition",
+                      isActive ? "bg-muted" : "hover:bg-muted/70",
+                    ].join(" ")
+                  }
+                >
+                  <Avatar size="lg"
+                  >
+                    <AvatarFallback>{getFallBack(name)}</AvatarFallback>
+                  </Avatar>
+
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold">{name}</p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {item.conversationType}
+                    </p>
+                  </div>
+                </NavLink>
+              );
+            })
+          )}
+        </div>
+      </aside>
+
+      <section className="flex min-h-0 min-w-0 flex-col">
+        {selectedConversation ? (
+          <>
+            <header className="flex items-center gap-3 border-b p-4">
+              <Avatar size="lg">
+                <AvatarFallback>
+                  {getFallBack(
+                    getOtherName(selectedConversation, currentUser?.userId),
+                  )}
+                </AvatarFallback>
+              </Avatar>
+
+              <div>
+                <p className="font-semibold">
+                  {getOtherName(selectedConversation, currentUser?.userId)}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {isConnected ? "Active now" : "Connecting..."}
+                </p>
+              </div>
+            </header>
+            <div className="min-h-0 flex-1 overflow-y-auto p-6">
+              <div className="mx-auto flex max-w-8xl flex-col gap-4">
+                {currentMessages.map((item) => {
+                  const isMine = item.senderId === currentUser?.userId;
+
+                  return (
+                    <div
+                      key={item.messageId}
+                      className={
+                        isMine ? "flex justify-end" : "flex justify-start"
+                      }
+                    >
+                      <div
+                        className={[
+                          "max-w-[75%] rounded-lg px-4 py-3 text-sm leading-6",
+                          isMine
+                            ? "bg-black text-white"
+                            : "border bg-muted/40 text-foreground",
+                        ].join(" ")}
+                      >
+                        {item.content}
+                      </div>
+                    </div>
+                  );
+                })}
+
+                {shouldShowSeen && (
+                  <p className="text-right text-xs text-muted-foreground">
+                    Seen
+                  </p>
+                )}
+                <div ref={messagesEndRef}/>
+              </div>
+            </div>
+
+            <form onSubmit={handleSubmit} className="flex gap-3 border-t p-4">
+              <Input
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                placeholder="Type a message..."
+                disabled={!isConnected}
+                className="h-11 rounded-full"
+              />
+
+              <Button
+                type="submit"
+                size="icon"
+                disabled={!text.trim() || !isConnected}
+                className="size-11 rounded-full"
+              >
+                <Send className="size-4" />
+              </Button>
+            </form>
+          </>
+        ) : (
+          <div className="flex flex-1 flex-col items-center justify-center text-muted-foreground">
+            <MessageSquare className="mb-3 size-10" />
+            <p>Select a conversation to start mesaging</p>
+          </div>
+        )}
+      </section>
+    </Card>
+  );
 }
 
-export default MessagesForm
+export default MessagesForm;
