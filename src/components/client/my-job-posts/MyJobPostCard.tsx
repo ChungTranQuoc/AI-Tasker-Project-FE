@@ -1,4 +1,5 @@
 ﻿import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   CalendarDays,
   FilePenLine,
@@ -17,6 +18,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { formatBudget, formatDate, getText } from "@/lib/myJobPostFormat";
+import { ROUTES } from "@/models/routePath";
 import { useUpdateJobPostStatus } from "@/hooks/useUpdateJobPostStatus";
 import { toast } from "react-toastify";
 import type { MyJobPost } from "@/types/myJobPost.type";
@@ -34,7 +36,15 @@ type MyJobPostCardProps = {
 function MyJobPostCard({ jobPost }: MyJobPostCardProps) {
   // State mo/khong modal hien thi danh sach don ung cu
   const [isApplicationsModalOpen, setIsApplicationsModalOpen] = useState(false);
+  const navigate = useNavigate();
   const updateStatusMutation = useUpdateJobPostStatus();
+
+  const handleEditJobPost = () => {
+    navigate(
+      `${ROUTES.CLIENT_PAGE}/${ROUTES.CLIENTMYJOBPOST}/${jobPost.jobPostId}/edit`,
+      { state: { jobPost } },
+    );
+  };
 
   const handleHideJobPost = () => {
     const confirmed = window.confirm(
@@ -143,9 +153,9 @@ function MyJobPostCard({ jobPost }: MyJobPostCardProps) {
                   isPending={updateStatusMutation.isPending}
                   onHideJobPost={handleHideJobPost}
                 />
-                <DropdownMenuItem>
+                <DropdownMenuItem onClick={handleEditJobPost}>
                   <FilePenLine className="size-4" />
-                  Edit bai dang
+                  Edit JobPost
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -191,4 +201,3 @@ function MyJobPostCard({ jobPost }: MyJobPostCardProps) {
 }
 
 export default MyJobPostCard;
-

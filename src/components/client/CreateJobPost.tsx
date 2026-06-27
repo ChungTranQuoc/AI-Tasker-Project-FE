@@ -1,4 +1,4 @@
-import { zodResolver } from "@hookform/resolvers/zod";
+﻿import { zodResolver } from "@hookform/resolvers/zod";
 import { Bot } from "lucide-react";
 import { useRef } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -25,16 +25,18 @@ function CreateJobPost() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const isSubmittingRef = useRef(false);
-  const [searchParams] = useSearchParams(); //dùng để lấy parameter trên url
+  // Lay mode tren URL de biet dang tao job post thu cong hay bang AI.
+  const [searchParams] = useSearchParams();
 
   const mode = searchParams.get("mode") ?? "manual";
-  const isAiMode = mode === "ai"; //true
+  const isAiMode = mode === "ai";
 
+  // Form validate theo schema createJobPostSchema.
   const form = useForm<CreateJobPostFormValues>({
-    resolver: zodResolver(createJobPostSchema), //form sẽ validate theo schema này
+    resolver: zodResolver(createJobPostSchema),
     mode: "onBlur",
     defaultValues: {
-      //giá trị bạn đầu của form
+      // Gia tri mac dinh ban dau cua form.
       title: "",
       requirementDescription: "",
       businessGoal: "",
@@ -46,6 +48,7 @@ function CreateJobPost() {
     },
   });
 
+  // Mutation tao job post that su sau khi user bam Post Job.
   const createJobPostMutation = useMutation({
     mutationFn: jobPostApi.createJobPost,
     onSuccess: async () => {
@@ -69,10 +72,12 @@ function CreateJobPost() {
     },
   });
 
+  // Mutation goi AI tao ban nhap, sau do fill nguoc du lieu vao form.
   const aiDraftMutation = useMutation({
     mutationFn: jobPostApi.createJobPostByAIDraft,
     onSuccess: (response) => {
-      const result = "result" in response ? response.result : response; //lấy data ra
+      // BE co the tra truc tiep draft hoac boc trong field result.
+      const result = "result" in response ? response.result : response;
       const timeline = parseTimeline(result.timeLine);
 
       form.reset({
@@ -97,7 +102,8 @@ function CreateJobPost() {
   });
 
   const handleUseAI = async () => {
-    const isValid = await form.trigger(); //React Hook Form kiểm tra validate toàn bộ form ngay tại thời điểm đó.
+    // Kiem tra validate toan bo form truoc khi cho AI tao draft.
+    const isValid = await form.trigger();
 
     if (!isValid) {
       toast.error("Please fill all required fields before using AI");
@@ -108,6 +114,7 @@ function CreateJobPost() {
   };
 
   const onSubmit = (values: CreateJobPostFormValues) => {
+    // Chan submit trung bang ref nhu luong ban dau.
     if (isSubmittingRef.current) return;
 
     isSubmittingRef.current = true;
@@ -129,14 +136,12 @@ function CreateJobPost() {
 
         {isAiMode && (
           <Button
-            type="button" // nếu kh ghi type là submit cả form
+            type="button"
             onClick={handleUseAI}
-            disabled={aiDraftMutation.isPending} // nếu thấy đang call API ai thì ẩn nút
+            disabled={aiDraftMutation.isPending}
             className="gap-2 bg-emerald-400 text-emerald-950 hover:bg-emerald-500"
           >
-            {/*  */}
             <Bot className="size-4" />
-            {/* true or false */}
             {aiDraftMutation.isPending ? "Analyzing..." : "Use AI Assistant"}
           </Button>
         )}
@@ -148,14 +153,14 @@ function CreateJobPost() {
       >
         <Controller
           name="title"
-          control={form.control} //cho controller biết control này thuộc form nào
+          control={form.control} // Gan Controller nay voi form cua React Hook Form.
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <FieldLabel>Job title</FieldLabel>
 
               <Input
-                {...field} // <=> name, value, onChange, onBlur, ref
-                aria-invalid={fieldState.invalid} // hiện ra Ui form này có đang bị lỗi hay không?
+                {...field} // Gom name, value, onChange, onBlur, ref.
+                aria-invalid={fieldState.invalid}
                 placeholder="e.g. Fine-tune LLaMA 3 for Customer Support"
                 className="h-11 border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
               />
@@ -179,7 +184,7 @@ function CreateJobPost() {
               </div>
 
               <Textarea
-                {...field}
+                {...field} // Gom name, value, onChange, onBlur, ref.
                 aria-invalid={fieldState.invalid}
                 placeholder="Describe the problem, data available, and expected deliverables..."
                 className="resize-none border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
@@ -198,7 +203,7 @@ function CreateJobPost() {
               <FieldLabel>Business goal</FieldLabel>
 
               <Textarea
-                {...field}
+                {...field} // Gom name, value, onChange, onBlur, ref.
                 aria-invalid={fieldState.invalid}
                 placeholder="e.g. Improve customer experience and increase sales..."
                 className="resize-none border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
@@ -217,7 +222,7 @@ function CreateJobPost() {
               <FieldLabel>Main features</FieldLabel>
 
               <Textarea
-                {...field}
+                {...field} // Gom name, value, onChange, onBlur, ref.
                 aria-invalid={fieldState.invalid}
                 rows={3}
                 placeholder="e.g. AI chatbot, product recommendation, order tracking..."
@@ -230,7 +235,7 @@ function CreateJobPost() {
         />
 
         <div className="my-8 border-t" />
-        {/* truyền form cho component con để nó quản lý field selectedSkillIds*/}
+        {/* truyá»n form cho component con Ä‘á»ƒ nÃ³ quáº£n lÃ½ field selectedSkillIds*/}
         <SkillSelect control={form.control} name="selectedSkillIds" />
 
         <div className="my-8 border-t" />
@@ -307,3 +312,7 @@ function CreateJobPost() {
 }
 
 export default CreateJobPost;
+
+
+
+

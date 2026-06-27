@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+﻿import { useMemo, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { toast } from "react-toastify";
 
@@ -29,7 +29,7 @@ function ClientBuyPanel({ service, isSubmitting, onSubmit }: { service: AIServic
     const skills = service.skills ?? [];
     return [service.serviceName, service.category?.categoryName, ...skills.map((item) => item.skillName)]
       .filter(Boolean)
-      .join(" • ");
+      .join(" â€¢ ");
   }, [service]);
 
   return (
@@ -69,7 +69,7 @@ function AIServiceDetailActions({ service, isExpert, onBuy }: AIServiceDetailAct
       await new Promise((resolve) => setTimeout(resolve, 600));
       toast.success("Purchase request created. Payment flow will be added soon.");
       onBuy?.();
-    } catch (error) {
+    } catch {
       toast.error("Purchase request failed");
     } finally {
       setIsSubmitting(false);
@@ -84,3 +84,4 @@ function AIServiceDetailActions({ service, isExpert, onBuy }: AIServiceDetailAct
 }
 
 export default AIServiceDetailActions;
+

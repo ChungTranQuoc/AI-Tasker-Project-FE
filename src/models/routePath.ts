@@ -1,4 +1,4 @@
-export const ROUTES = {
+﻿export const ROUTES = {
   HOME_PAGE: "/",
   AUTH_PAGE: "/auth",
   LOGIN_PAGE: "login",
@@ -15,6 +15,7 @@ export const ROUTES = {
   PROFILE_PAGE: "profile",
   CLIENTBROWSEJOB: "client-Browse-Jobs",
   CLIENTMYJOBPOST: "my-job-posts",
+  EDITJOBPOST: "my-job-posts/:jobPostId/edit",
   EXPERTBROWSEJOB: "expert-Browse-Jobs",
   AISERVICES: "ai-services",
   MYAISERVICES: "my-ai-services",
@@ -66,4 +67,5 @@ export const NAVIGATION_ITEMS = [
     path: ROUTES.ABOUT_PAGE,
   },
 ];
+
 

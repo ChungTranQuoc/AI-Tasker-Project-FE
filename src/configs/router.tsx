@@ -1,4 +1,4 @@
-import FormField from "@/components/Auth/FormField";
+﻿import FormField from "@/components/Auth/FormField";
 import AuthLayout from "@/layouts/AuthLayout";
 import MainLayout from "@/layouts/MainLayout";
 import ClientLayout from "@/layouts/ClientLayout";
@@ -35,6 +35,7 @@ import UpdateAIService from "@/components/expert/update-service/UpdateAIService"
 import CreateAIService from "@/components/expert/create-service/CreateAIService";
 import ChooseModelForm from "@/components/client/ChooseModelForm";
 import CreateJobPost from "@/components/client/CreateJobPost";
+import UpdateJobPost from "@/components/client/update-job-post/UpdateJobPost";
 import ExpertInvitations from "@/pages/ExpertInvitations";
 
 
@@ -113,6 +114,10 @@ export const router = createBrowserRouter([
         element: <MyJobPostsPage />,
       },
       {
+        path: ROUTES.EDITJOBPOST,
+        element: <UpdateJobPost />,
+      },
+      {
         path: ROUTES.AISERVICES,
         element: <AIServiceMarketplacePage />,
       },
@@ -189,6 +194,7 @@ export const router = createBrowserRouter([
     element: <NotFoundPage />,
   },
 ]);
+
 
 
 
