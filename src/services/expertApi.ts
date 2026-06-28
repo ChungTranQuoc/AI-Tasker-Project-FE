@@ -14,6 +14,13 @@ export const expertRegisterApi = async (data: ExpertRegisterRequest) => {
 };
 
 
+export const getExpertProfileApi = async (id: number) => {
+  const response = await api.get<APIResponse<ExpertProfile>>(
+    `/expert-profiles/${id}`,
+  );
+
+  return response.data.result;
+};
 export const updateExpertProfileApi = async (
   id: number,
   data: UpdateExpertProfileRequest,

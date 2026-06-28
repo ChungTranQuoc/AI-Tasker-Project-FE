@@ -3,7 +3,8 @@ export interface ExpertProfile {
   bio: string;
   category: string;
   skills: string;
-  yearsOfExperience: number;
+  yearsOfExperience?: number;
+  yearOfExperience?: number;
   portfolioUrl: string;
   rating: number;
   completedProjects: number;

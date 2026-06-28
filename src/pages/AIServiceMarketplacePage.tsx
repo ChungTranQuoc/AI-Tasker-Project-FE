@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import AIServiceList from "@/components/ai-services/AIServiceList";
 import SearchInput from "@/components/common/SearchInput";
-import JobPostFilters from "@/components/job-posts/JobPostFilters";
+import AIServiceFilters from "@/components/ai-services/AIServiceFilters";
 import {
   Select,
   SelectContent,
@@ -12,15 +12,17 @@ import {
 } from "@/components/ui/select";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useInfiniteAIServices } from "@/hooks/useInfiniteAIServices";
-import type { JobPostFilter, SortDirection } from "@/types/jobpost.type";
+import type { AIServiceFilter } from "@/types/aiService.type";
+import type { SortDirection } from "@/types/jobpost.type";
 
 function AIServiceMarketplacePage() {
   const [search, setSearch] = useState("");
   const [sortDirection, setSortDirection] = useState<SortDirection>("DESCENDING");
-  const [filter, setFilter] = useState<JobPostFilter>({
+  const [filter, setFilter] = useState<AIServiceFilter>({
+    categoryId: 0,
     skillIds: [],
-    budgetFrom: 0,
-    budgetTo: 0,
+    feeFrom: 0,
+    feeTo: 0,
   });
   const debouncedSearch = useDebouncedValue(search);
   const {
@@ -71,12 +73,12 @@ function AIServiceMarketplacePage() {
       />
 
       <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
-        <JobPostFilters value={filter} onChange={setFilter} />
+        <AIServiceFilters value={filter} onChange={setFilter} />
         <AIServiceList
           services={services}
           isLoading={isLoading}
           isError={isError}
-          hasNextPage={hasNextPage}
+          hasNextPage={Boolean(hasNextPage)}
           fetchNextPage={fetchNextPage}
           refetch={refetch}
         />

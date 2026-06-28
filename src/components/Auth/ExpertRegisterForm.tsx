@@ -83,6 +83,7 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         category: data.category,
         bio: data.bio,
         skills: data.skills,
+        yearOfExperience: data.yearsOfExperience,
         yearsOfExperience: data.yearsOfExperience,
         portfolioUrl: data.portfolioUrl || "",
       };
@@ -259,10 +260,10 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
               type="number"
               onChange={(e) => {
                 field.onChange(
-                  e.target.value === "" ? undefined : e.target.valueAsNumber,
+                  e.target.value === "" ? 0 : e.target.valueAsNumber,
                 );
               }}
-              value={field.value ?? ""}
+              value={field.value === 0 ? "" : field.value}
               placeholder="0"
               aria-invalid={fieldState.invalid}
             />
