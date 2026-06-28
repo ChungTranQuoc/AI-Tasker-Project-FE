@@ -5,7 +5,6 @@ import ClientLayout from "@/layouts/ClientLayout";
 import ExpertLayout from "@/layouts/ExpertLayout";
 import ClientPage from "@/pages/ClientPage";
 
-
 import { ROUTES } from "@/models/routePath";
 import AboutHomePage from "@/pages/home/AboutHomePage";
 import ClientsHomePage from "@/pages/home/ClientsHomePage";
@@ -30,6 +29,7 @@ import ExpertProfilePage from "@/pages/ExpertProfilePage";
 import JobPostPage from "@/pages/JobPostPage";
 import MyAIServicesPage from "@/pages/MyAIServicesPage";
 import MyJobPostsPage from "@/pages/MyJobPostsPage";
+import ProjectsPage from "@/pages/ProjectsPage";
 
 import UpdateAIService from "@/components/expert/update-service/UpdateAIService";
 import CreateAIService from "@/components/expert/create-service/CreateAIService";
@@ -39,8 +39,6 @@ import ExpertInvitations from "@/pages/ExpertInvitations";
 import SepayPage from "@/pages/home/SepayPage";
 import MessagesPage from "@/pages/MessagesPage";
 import WalletPage from "@/pages/WalletPage";
-
-
 
 export const router = createBrowserRouter([
   {
@@ -116,6 +114,10 @@ export const router = createBrowserRouter([
         element: <MyJobPostsPage />,
       },
       {
+        path: "projects",
+        element: <ProjectsPage />,
+      },
+      {
         path: ROUTES.AISERVICES,
         element: <AIServiceMarketplacePage />,
       },
@@ -130,16 +132,19 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.FORMCREATEJOBPOST,
         element: <CreateJobPost />,
-      },{
+      },
+      {
         path: ROUTES.MESSAGES,
-        element: <MessagesPage/>
-      },{
+        element: <MessagesPage />,
+      },
+      {
         path: ROUTES.MESSAGES_DETAIL,
-        element: <MessagesPage/>
-      },{
+        element: <MessagesPage />,
+      },
+      {
         path: ROUTES.WALLET,
-        element: <WalletPage/>
-      }
+        element: <WalletPage />,
+      },
     ],
   },
   {
@@ -167,6 +172,10 @@ export const router = createBrowserRouter([
         element: <MyAIServicesPage />,
       },
       {
+        path: "projects",
+        element: <ProjectsPage />,
+      },
+      {
         path: ROUTES.CREATEAISERVICE,
         element: <CreateAIService />,
       },
@@ -181,13 +190,15 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.AISERVICE_DETAIL,
         element: <AIServiceDetailPage />,
-      },{
+      },
+      {
         path: ROUTES.MESSAGES,
-        element: <MessagesPage/>
-      },{
+        element: <MessagesPage />,
+      },
+      {
         path: ROUTES.MESSAGES_DETAIL,
-        element: <MessagesPage/>
-      }
+        element: <MessagesPage />,
+      },
     ],
   },
   {
@@ -204,15 +215,10 @@ export const router = createBrowserRouter([
   },
   {
     path: ROUTES.SEPAY_PAYMENT_SANDBOX_PAGE,
-    element: <SepayPage/>
+    element: <SepayPage />,
   },
   {
     path: ROUTES.NOTFOUND_PAGE,
     element: <NotFoundPage />,
   },
 ]);
-
-
-
-
-

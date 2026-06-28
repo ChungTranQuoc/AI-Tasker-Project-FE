@@ -1,0 +1,65 @@
+export type ProjectStatus = "WAITING_ESCROW" | "ACTIVE" | "COMPLETED" | "CANCELED";
+
+export type InvitationStatus =
+  | "PENDING"
+  | "ACCEPTED"
+  | "PAYMENT_EXPIRED"
+  | "REJECTED"
+  | "EXPIRED";
+
+export type ProjectWorkflowStatus =
+  | ProjectStatus
+  | "WAITING_EXPERT_ACCEPT"
+  | "PAYMENT_EXPIRED"
+  | "REJECTED"
+  | "EXPIRED";
+
+export type ProjectSourceType = "PROJECT" | "INVITATION";
+
+export type ProjectStepStatus = "DONE" | "CURRENT" | "LOCKED";
+
+export type ProjectStep = {
+  code: string;
+  label: string;
+  status: ProjectStepStatus;
+};
+
+export type ProjectCard = {
+  projectId?: number | null;
+  invitationId: number;
+  applicationId: number;
+  jobPostId: number;
+  currentUserRole: "CLIENT" | "EXPERT";
+  sourceType?: ProjectSourceType | null;
+  workflowStatus?: ProjectWorkflowStatus | string | null;
+  title: string;
+  description?: string | null;
+  expectedOutput?: string | null;
+  acceptanceCriteria?: string | null;
+  projectStatus?: ProjectStatus | null;
+  invitationStatus?: InvitationStatus | null;
+  escrowStatus?: string | null;
+  paymentStatus?: string | null;
+  clientName?: string | null;
+  companyName?: string | null;
+  expertName?: string | null;
+  budget?: number | null;
+  timeline?: string | null;
+  deadlineAt?: string | null;
+  paymentDeadlineAt?: string | null;
+  currentStepCode?: string | null;
+  currentStepTitle?: string | null;
+  currentStepDescription?: string | null;
+  milestoneStatus?: string | null;
+  canPayWithSepay: boolean;
+  canOpenWorkspace: boolean;
+  canViewPaymentStatus: boolean;
+  canViewDetails: boolean;
+  canViewSummary: boolean;
+  canDownloadReceipt: boolean;
+  steps?: ProjectStep[] | null;
+  startAt?: string | null;
+  completedAt?: string | null;
+  createAt?: string | null;
+  updateAt?: string | null;
+};

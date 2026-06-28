@@ -8,6 +8,7 @@ export const statusStyles: Record<InvitationStatus, string> = {
   ACCEPTED: "border-emerald-200 bg-emerald-100 text-emerald-700",
   REJECTED: "border-rose-200 bg-rose-100 text-rose-700",
   EXPIRED: "border-slate-300 bg-slate-200 text-slate-700",
+  PAYMENT_EXPIRED: "border-red-200 bg-red-100 text-red-700",
 };
 
 const timelineUnitLabels = {
@@ -59,7 +60,7 @@ export const getClientLabel = (invitation: InvitationResponse): string => {
   const companyName = invitation.companyName?.trim();
   const contactName = invitation.contactName?.trim();
 
-  if (companyName && contactName) return `${companyName} · ${contactName}`;
+  if (companyName && contactName) return `${companyName} - ${contactName}`;
   return companyName || contactName || "Unknown client";
 };
 

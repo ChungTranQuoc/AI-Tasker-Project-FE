@@ -1,0 +1,433 @@
+import { useMemo, useState } from "react";
+import {
+  Check,
+  Circle,
+  CreditCard,
+  Download,
+  ExternalLink,
+  FileText,
+  Lock,
+  ReceiptText,
+  Search,
+} from "lucide-react";
+import { toast } from "react-toastify";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Spinner } from "@/components/ui/spinner";
+import { useCreateSepayInvitationPaymet } from "@/hooks/useCreateSepayInvitationPayment";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
+import { useMyProjects } from "@/hooks/useMyProjects";
+import { cn } from "@/lib/utils";
+import type { ProjectCard, ProjectStep } from "@/types/project.type";
+import { submitSepayCheckoutForm } from "@/utils/sepaySubmitForm";
+
+const statusStyles: Record<string, string> = {
+  WAITING_EXPERT_ACCEPT: "border-amber-200 bg-amber-100 text-amber-700",
+  WAITING_ESCROW: "border-orange-200 bg-orange-100 text-orange-700",
+  ACTIVE: "border-blue-200 bg-blue-100 text-blue-700",
+  COMPLETED: "border-emerald-200 bg-emerald-100 text-emerald-700",
+  CANCELED: "border-red-200 bg-red-100 text-red-700",
+  PAYMENT_EXPIRED: "border-red-200 bg-red-100 text-red-700",
+  REJECTED: "border-red-200 bg-red-100 text-red-700",
+  EXPIRED: "border-red-200 bg-red-100 text-red-700",
+};
+
+const escrowStyles: Record<string, string> = {
+  UNPAID: "border-red-200 bg-red-100 text-red-700",
+  HELD: "border-cyan-200 bg-cyan-100 text-cyan-700",
+  RELEASED: "border-emerald-200 bg-emerald-100 text-emerald-700",
+  CANCELED: "border-red-200 bg-red-100 text-red-700",
+};
+
+function formatMoney(value?: number | null) {
+  if (value == null) return "N/A";
+
+  return `${value.toLocaleString("vi-VN")} VND`;
+}
+
+function formatDate(value?: string | null) {
+  if (!value) return "N/A";
+
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }).format(new Date(value));
+}
+
+function formatStatus(status: string) {
+  return status.replaceAll("_", " ");
+}
+
+function getDisplayDeadline(project: ProjectCard) {
+  return project.deadlineAt ?? project.paymentDeadlineAt ?? null;
+}
+
+function getWorkflowStatus(project: ProjectCard) {
+  return (
+    project.workflowStatus ??
+    project.projectStatus ??
+    project.invitationStatus ??
+    "UNKNOWN"
+  );
+}
+
+function ProjectsDashboard() {
+  const [search, setSearch] = useState("");
+  const debouncedSearch = useDebouncedValue(search, 350);
+  const { data: projects = [], isError, isLoading, refetch } =
+    useMyProjects(debouncedSearch);
+
+  const paymentMutation = useCreateSepayInvitationPaymet((payment) => {
+    submitSepayCheckoutForm(payment.checkoutForm);
+  });
+
+  const projectCountLabel = useMemo(() => {
+    if (!projects.length) return "No projects";
+    return `${projects.length} project${projects.length > 1 ? "s" : ""}`;
+  }, [projects.length]);
+
+  const handlePay = (project: ProjectCard) => {
+    paymentMutation.mutate(project.invitationId);
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <h1 className="text-3xl font-bold text-foreground">Projects</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            View and manage active, pending, and completed projects.
+          </p>
+        </div>
+
+        <div className="text-sm font-medium text-muted-foreground">
+          {projectCountLabel}
+        </div>
+      </div>
+
+      <div className="relative max-w-xl">
+        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Input
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="Search projects..."
+          className="pl-9"
+        />
+      </div>
+
+      {isLoading ? (
+        <ProjectsLoading />
+      ) : isError ? (
+        <ProjectsError onRetry={refetch} />
+      ) : projects.length ? (
+        <div className="space-y-4">
+          {projects.map((project) => (
+            <ProjectCardItem
+              key={`${project.sourceType ?? "PROJECT"}-${project.projectId ?? project.invitationId}`}
+              project={project}
+              isPaying={
+                paymentMutation.isPending &&
+                paymentMutation.variables === project.invitationId
+              }
+              onPay={() => handlePay(project)}
+            />
+          ))}
+        </div>
+      ) : (
+        <ProjectsEmpty />
+      )}
+    </div>
+  );
+}
+
+type ProjectCardItemProps = {
+  project: ProjectCard;
+  isPaying: boolean;
+  onPay: () => void;
+};
+
+function ProjectCardItem({ project, isPaying, onPay }: ProjectCardItemProps) {
+  const workflowStatus = getWorkflowStatus(project);
+
+  return (
+    <article className="rounded-lg border bg-background p-5 shadow-sm">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_180px]">
+        <div className="min-w-0 space-y-4">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-lg font-bold text-foreground">
+                {project.title}
+              </h2>
+              <Badge
+                className={cn(
+                  "border",
+                  statusStyles[workflowStatus] ??
+                    "border-border bg-muted text-muted-foreground",
+                )}
+              >
+                {formatStatus(workflowStatus)}
+              </Badge>
+              {project.escrowStatus && (
+                <Badge
+                  className={cn(
+                    "border",
+                    escrowStyles[project.escrowStatus] ??
+                      "border-border bg-muted text-muted-foreground",
+                  )}
+                >
+                  Escrow: {formatStatus(project.escrowStatus)}
+                </Badge>
+              )}
+            </div>
+
+            <p className="line-clamp-2 text-sm leading-6 text-muted-foreground">
+              {project.description || project.expectedOutput || "No project description"}
+            </p>
+          </div>
+
+          <div className="grid gap-4 border-t pt-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
+            <ProjectMeta label="Client" value={project.clientName ?? project.companyName} />
+            <ProjectMeta label="Expert" value={project.expertName} />
+            <ProjectMeta label="Budget" value={formatMoney(project.budget)} />
+            <ProjectMeta label="Deadline" value={formatDate(getDisplayDeadline(project))} />
+          </div>
+
+          <ProjectProgress project={project} />
+        </div>
+
+        <ProjectActions project={project} isPaying={isPaying} onPay={onPay} />
+      </div>
+    </article>
+  );
+}
+
+function ProjectMeta({ label, value }: { label: string; value?: string | null }) {
+  return (
+    <div className="min-w-0">
+      <p className="text-xs font-bold uppercase text-muted-foreground">{label}</p>
+      <p className="mt-1 truncate font-semibold text-foreground">
+        {value || "N/A"}
+      </p>
+    </div>
+  );
+}
+
+function ProjectProgress({ project }: { project: ProjectCard }) {
+  const steps = project.steps ?? [];
+  const workflowStatus = getWorkflowStatus(project);
+  const isPendingFlow = [
+    "WAITING_EXPERT_ACCEPT",
+    "WAITING_ESCROW",
+    "PAYMENT_EXPIRED",
+  ].includes(workflowStatus);
+
+  if (isPendingFlow) {
+    const isExpired = workflowStatus === "PAYMENT_EXPIRED";
+
+    return (
+      <div
+        className={cn(
+          "rounded-lg border p-4 text-sm",
+          isExpired
+            ? "border-red-200 bg-red-50 text-red-700"
+            : "border-orange-200 bg-orange-50 text-orange-700",
+        )}
+      >
+        <div className="flex items-start gap-2">
+          <Circle
+            className={cn(
+              "mt-0.5 size-4 fill-current",
+              isExpired ? "text-red-500" : "text-orange-500",
+            )}
+          />
+          <div>
+            <p className="font-semibold">
+              Current step: {project.currentStepTitle ?? formatStatus(workflowStatus)}
+            </p>
+            {project.currentStepDescription && (
+              <p className="mt-1 text-xs leading-5">
+                {project.currentStepDescription}
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="rounded-lg bg-muted/50 p-4">
+      {project.currentStepTitle && (
+        <p className="mb-3 text-xs font-semibold text-primary">
+          Current step: {project.currentStepTitle}
+        </p>
+      )}
+
+      <div className="grid grid-cols-3 gap-3">
+        {steps.map((step) => (
+          <MilestoneStepView key={step.code} step={step} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MilestoneStepView({ step }: { step: ProjectStep }) {
+  const isDone = step.status === "DONE";
+  const isCurrent = step.status === "CURRENT";
+
+  return (
+    <div className="min-w-0 text-center">
+      <div
+        className={cn(
+          "mx-auto flex size-8 items-center justify-center rounded-full border text-xs",
+          isDone && "border-emerald-500 bg-emerald-500 text-white",
+          isCurrent && "border-foreground bg-foreground text-background",
+          step.status === "LOCKED" && "border-border bg-background text-muted-foreground",
+        )}
+      >
+        {isDone ? (
+          <Check className="size-4" />
+        ) : step.status === "LOCKED" ? (
+          <Lock className="size-3.5" />
+        ) : (
+          <Circle className="size-3 fill-current" />
+        )}
+      </div>
+      <p
+        className={cn(
+          "mt-2 truncate text-xs font-semibold",
+          isDone && "text-emerald-700",
+          isCurrent && "text-foreground",
+          step.status === "LOCKED" && "text-muted-foreground",
+        )}
+        title={step.label}
+      >
+        {step.label}
+      </p>
+    </div>
+  );
+}
+
+function ProjectActions({
+  project,
+  isPaying,
+  onPay,
+}: ProjectCardItemProps) {
+  if (project.canPayWithSepay) {
+    return (
+      <div className="flex flex-col justify-center gap-2 lg:items-stretch">
+        <Button type="button" onClick={onPay} disabled={isPaying}>
+          {isPaying ? <Spinner /> : <CreditCard className="size-4" />}
+          Pay with SePay
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => toast.info("Payment status view is not connected yet")}
+        >
+          View Details
+        </Button>
+      </div>
+    );
+  }
+
+  if (project.canOpenWorkspace) {
+    return (
+      <div className="flex flex-col justify-center gap-2 lg:items-stretch">
+        <Button
+          type="button"
+          onClick={() => toast.info("Workspace page is not connected yet")}
+        >
+          <ExternalLink className="size-4" />
+          Open Workspace
+        </Button>
+        {project.canViewPaymentStatus && (
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => toast.info("Payment status view is not connected yet")}
+          >
+            View Payment Status
+          </Button>
+        )}
+      </div>
+    );
+  }
+
+  if (project.canViewSummary || project.canDownloadReceipt) {
+    return (
+      <div className="flex flex-col justify-center gap-2 lg:items-stretch">
+        {project.canViewSummary && (
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => toast.info("Project summary is not connected yet")}
+          >
+            <FileText className="size-4" />
+            View Summary
+          </Button>
+        )}
+        {project.canDownloadReceipt && (
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => toast.info("Receipt download is not connected yet")}
+          >
+            <Download className="size-4" />
+            Download Receipt
+          </Button>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col justify-center gap-2 lg:items-stretch">
+      <Button
+        type="button"
+        variant="outline"
+        onClick={() => toast.info("Project details page is not connected yet")}
+      >
+        <ReceiptText className="size-4" />
+        View Details
+      </Button>
+    </div>
+  );
+}
+
+function ProjectsLoading() {
+  return (
+    <div className="flex items-center gap-2 rounded-lg border bg-background p-6 text-sm text-muted-foreground">
+      <Spinner />
+      Loading projects...
+    </div>
+  );
+}
+
+function ProjectsError({ onRetry }: { onRetry: () => void }) {
+  return (
+    <div className="rounded-lg border bg-background p-6">
+      <p className="text-sm text-muted-foreground">Failed to load projects.</p>
+      <Button type="button" className="mt-4" onClick={onRetry}>
+        Retry
+      </Button>
+    </div>
+  );
+}
+
+function ProjectsEmpty() {
+  return (
+    <div className="rounded-lg border bg-background p-10 text-center">
+      <p className="font-semibold text-foreground">No projects found</p>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Invited and accepted projects will appear here after a client sends an invitation.
+      </p>
+    </div>
+  );
+}
+
+export default ProjectsDashboard;

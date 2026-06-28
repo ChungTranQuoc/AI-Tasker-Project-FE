@@ -7,9 +7,6 @@ import type {
 } from "@/types/invitation.type";
 
 export const invitationApi = {
-  /**
-   * Gửi lời mời hợp tác từ client tới expert đã apply.
-   */
   createInvitation: async (
     payload: InvitationCreateRequest,
   ): Promise<InvitationResponse> => {
@@ -21,10 +18,19 @@ export const invitationApi = {
     return response.data.result;
   },
 
+  getMyClientInvitations: async (): Promise<InvitationResponse[]> => {
+    const response = await api.get<APIResponse<InvitationResponse[]>>(
+      "/invitations/client/my",
+    );
+
+    return response.data.result ?? [];
+  },
+
   getMyExpertInvitations: async (): Promise<InvitationResponse[]> => {
     const response = await api.get<APIResponse<InvitationResponse[]>>(
       "/invitations/expert/my",
     );
+
     return response.data.result ?? [];
   },
 

@@ -4,7 +4,15 @@ import type { InvitationResponse } from "@/types/invitation.type";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 
+export const clientInvitationsQueryKey = ["client-invitations", "my"] as const;
 export const expertInvitationsQueryKey = ["expert-invitations", "my"] as const;
+
+export const useClientInvitations = () => {
+  return useQuery({
+    queryKey: clientInvitationsQueryKey,
+    queryFn: invitationApi.getMyClientInvitations,
+  });
+};
 
 export const useExpertInvitations = () => {
   return useQuery({
@@ -33,6 +41,9 @@ export const useAcceptInvitation = () => {
           queryKey: expertInvitationsQueryKey,
         }),
         queryClient.invalidateQueries({
+          queryKey: clientInvitationsQueryKey,
+        }),
+        queryClient.invalidateQueries({
           queryKey: ["job-posts"],
         }),
         queryClient.invalidateQueries({
@@ -58,9 +69,14 @@ export const useRejectInvitation = () => {
     mutationFn: invitationApi.rejectInvitation,
     onSuccess: async () => {
       toast.success("Invitation rejected successfully");
-      await queryClient.invalidateQueries({
-        queryKey: expertInvitationsQueryKey,
-      });
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: expertInvitationsQueryKey,
+        }),
+        queryClient.invalidateQueries({
+          queryKey: clientInvitationsQueryKey,
+        }),
+      ]);
     },
     onError: (error) => {
       toast.error(

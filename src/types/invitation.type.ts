@@ -1,15 +1,12 @@
 import type { TimelineUnit } from "@/types/timeline.type";
 
-//InvitationStatus chỉ được nhận 4 giá trị này
 export type InvitationStatus =
   | "PENDING"
   | "ACCEPTED"
   | "REJECTED"
-  | "EXPIRED";
+  | "EXPIRED"
+  | "PAYMENT_EXPIRED";
 
-/**
- * Payload gửi tới POST /api/invitations.
- */
 export type InvitationCreateRequest = {
   applicationId: number;
   projectTitle: string;
