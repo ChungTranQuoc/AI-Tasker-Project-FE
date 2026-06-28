@@ -1,9 +1,8 @@
-import { Bell } from "lucide-react";
 import { useSelector } from "react-redux";
 
 import { AvatarDropdown } from "@/components/NavUser";
 import SearchInput from "@/components/common/SearchInput";
-import { Button } from "@/components/ui/button";
+import NotificationBell from "@/components/notifications/NotificationBell";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import type { RootState } from "@/redux/store";
 
@@ -23,10 +22,7 @@ function DashboardTopbar() {
       </div>
 
       <div className="flex items-center gap-3">
-        <Button type="button" variant="ghost" size="icon">
-          <Bell className="size-5" />
-          <span className="sr-only">Notifications</span>
-        </Button>
+        <NotificationBell />
         <AvatarDropdown avatarUrl={userInfo?.avatarUrl ?? ""} />
       </div>
     </header>

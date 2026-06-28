@@ -17,6 +17,8 @@
   EXPERTBROWSEJOB: "expert-Browse-Jobs",
   AISERVICES: "ai-services",
   MYAISERVICES: "my-ai-services",
+  PROJECTS_DASHBOARD: "projects",
+  PROJECT_WORKSPACE: "projects/:projectId/workspace",
   CREATEJOBPOST: "create-Job-Post",
   FORMCREATEJOBPOST: "form-Create-Job-Post",
   EXPERTINVITATIONS: "expertInvitations",

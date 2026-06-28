@@ -18,6 +18,17 @@ export type ProjectSourceType = "PROJECT" | "INVITATION";
 
 export type ProjectStepStatus = "DONE" | "CURRENT" | "LOCKED";
 
+export type MilestoneStep =
+  | "DOCUMENT"
+  | "SOURCE_CODE"
+  | "FINAL_CONFIRMATION";
+
+export type MilestoneStatus =
+  | "WAITING_EXPERT_SUBMIT"
+  | "WAITING_CLIENT_REVIEW"
+  | "REVISION_REQUESTED"
+  | "COMPLETED";
+
 export type ProjectStep = {
   code: string;
   label: string;
@@ -62,4 +73,35 @@ export type ProjectCard = {
   completedAt?: string | null;
   createAt?: string | null;
   updateAt?: string | null;
+};
+
+export type ProjectMilestone = {
+  projectId: number;
+  milestoneId: number;
+  currentStep: MilestoneStep;
+  currentStepTitle: string;
+  status: MilestoneStatus;
+  step1ApprovedAt?: string | null;
+  step2ApprovedAt?: string | null;
+  finalApprovedAt?: string | null;
+};
+
+export type ProjectServiceFile = {
+  serviceFileId: number;
+  fileContent?: string | null;
+  productType?: string | null;
+  productFile?: string | null;
+  isActive?: boolean | null;
+};
+
+export type ProjectDeliverable = {
+  deliverableId: number;
+  projectId: number;
+  milestoneId: number;
+  expertId: number;
+  step: MilestoneStep;
+  version: number;
+  submittedAt?: string | null;
+  reviewedAt?: string | null;
+  files?: ProjectServiceFile[] | null;
 };

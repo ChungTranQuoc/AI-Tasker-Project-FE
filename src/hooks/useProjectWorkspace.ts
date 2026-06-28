@@ -1,0 +1,95 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "react-toastify";
+
+import { myProjectsQueryKey } from "@/hooks/useMyProjects";
+import { projectApi } from "@/services/projectApi";
+import type { ApiError } from "@/types/ApiError.type";
+import type { ProjectMilestone } from "@/types/project.type";
+
+export const projectMilestoneQueryKey = (projectId: number) =>
+  ["project-milestone", projectId] as const;
+
+export const projectDeliverablesQueryKey = (projectId: number) =>
+  ["project-deliverables", projectId] as const;
+
+function getWorkspaceErrorMessage(error: ApiError, fallback: string) {
+  return (
+    error.response?.data?.messages ??
+    error.response?.data?.message ??
+    fallback
+  );
+}
+
+export function useProjectMilestone(projectId?: number) {
+  return useQuery({
+    queryKey: projectId ? projectMilestoneQueryKey(projectId) : ["project-milestone"],
+    queryFn: () => projectApi.getProjectMilestone(projectId as number),
+    enabled: Boolean(projectId),
+  });
+}
+
+export function useProjectDeliverables(projectId?: number) {
+  return useQuery({
+    queryKey: projectId
+      ? projectDeliverablesQueryKey(projectId)
+      : ["project-deliverables"],
+    queryFn: () => projectApi.getProjectDeliverables(projectId as number),
+    enabled: Boolean(projectId),
+  });
+}
+
+export function useSubmitProjectMilestone(projectId: number) {
+  const queryClient = useQueryClient();
+
+  return useMutation<ProjectMilestone, ApiError, File>({
+    mutationFn: (file) => projectApi.submitProjectMilestone({ projectId, file }),
+    onSuccess: async () => {
+      toast.success("Deliverable submitted");
+      await invalidateWorkspaceQueries(queryClient, projectId);
+    },
+    onError: (error) => {
+      toast.error(getWorkspaceErrorMessage(error, "Submit deliverable failed"));
+    },
+  });
+}
+
+export function useApproveProjectMilestone(projectId: number) {
+  const queryClient = useQueryClient();
+
+  return useMutation<ProjectMilestone, ApiError, void>({
+    mutationFn: () => projectApi.approveProjectMilestone(projectId),
+    onSuccess: async () => {
+      toast.success("Milestone approved");
+      await invalidateWorkspaceQueries(queryClient, projectId);
+    },
+    onError: (error) => {
+      toast.error(getWorkspaceErrorMessage(error, "Approve milestone failed"));
+    },
+  });
+}
+
+export function useRequestProjectRevision(projectId: number) {
+  const queryClient = useQueryClient();
+
+  return useMutation<ProjectMilestone, ApiError, void>({
+    mutationFn: () => projectApi.requestProjectRevision(projectId),
+    onSuccess: async () => {
+      toast.success("Revision requested");
+      await invalidateWorkspaceQueries(queryClient, projectId);
+    },
+    onError: (error) => {
+      toast.error(getWorkspaceErrorMessage(error, "Request revision failed"));
+    },
+  });
+}
+
+async function invalidateWorkspaceQueries(
+  queryClient: ReturnType<typeof useQueryClient>,
+  projectId: number,
+) {
+  await Promise.all([
+    queryClient.invalidateQueries({ queryKey: projectMilestoneQueryKey(projectId) }),
+    queryClient.invalidateQueries({ queryKey: projectDeliverablesQueryKey(projectId) }),
+    queryClient.invalidateQueries({ queryKey: myProjectsQueryKey }),
+  ]);
+}

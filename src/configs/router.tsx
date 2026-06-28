@@ -30,6 +30,7 @@ import JobPostPage from "@/pages/JobPostPage";
 import MyAIServicesPage from "@/pages/MyAIServicesPage";
 import MyJobPostsPage from "@/pages/MyJobPostsPage";
 import ProjectsPage from "@/pages/ProjectsPage";
+import ProjectWorkspacePage from "@/pages/ProjectWorkspacePage";
 
 import UpdateAIService from "@/components/expert/update-service/UpdateAIService";
 import CreateAIService from "@/components/expert/create-service/CreateAIService";
@@ -115,6 +116,14 @@ export const router = createBrowserRouter([
         element: <MyJobPostsPage />,
       },
       {
+        path: ROUTES.PROJECTS_DASHBOARD,
+        element: <ProjectsPage />,
+      },
+      {
+        path: ROUTES.PROJECT_WORKSPACE,
+        element: <ProjectWorkspacePage />,
+      },
+      {
         path: ROUTES.EDITJOBPOST,
         element: <UpdateJobPost />,
       },
@@ -173,8 +182,12 @@ export const router = createBrowserRouter([
         element: <MyAIServicesPage />,
       },
       {
-        path: "projects",
+        path: ROUTES.PROJECTS_DASHBOARD,
         element: <ProjectsPage />,
+      },
+      {
+        path: ROUTES.PROJECT_WORKSPACE,
+        element: <ProjectWorkspacePage />,
       },
       {
         path: ROUTES.CREATEAISERVICE,

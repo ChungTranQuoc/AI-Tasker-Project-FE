@@ -38,7 +38,7 @@ export const clientNavigationItems: NavigationItem[] = [
     url: clientPath(ROUTES.CLIENTMYJOBPOST),
     icon: Newspaper,
   },
-  { title: "Projects", url: clientPath("projects"), icon: FolderOpen },
+  { title: "Projects", url: clientPath(ROUTES.PROJECTS_DASHBOARD), icon: FolderOpen },
   { title: "Proposals", url: clientPath("proposals"), icon: FileText },
   { title: "Messages", url: clientPath("messages"), icon: MessageSquare },
   { title: "Wallet", url: clientPath("wallet"), icon: Wallet },
@@ -58,7 +58,7 @@ export const expertNavigationItems: NavigationItem[] = [
     url: expertPath(ROUTES.MYAISERVICES),
     icon: Sparkles,
   },
-  { title: "Projects", url: expertPath("projects"), icon: FolderOpen },
+  { title: "Projects", url: expertPath(ROUTES.PROJECTS_DASHBOARD), icon: FolderOpen },
   {
     title: "Invitations",
     url: expertPath(ROUTES.EXPERTINVITATIONS),

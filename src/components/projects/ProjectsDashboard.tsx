@@ -10,6 +10,7 @@ import {
   ReceiptText,
   Search,
 } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import { Badge } from "@/components/ui/badge";
@@ -20,6 +21,7 @@ import { useCreateSepayInvitationPaymet } from "@/hooks/useCreateSepayInvitation
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useMyProjects } from "@/hooks/useMyProjects";
 import { cn } from "@/lib/utils";
+import { ROUTES } from "@/models/routePath";
 import type { ProjectCard, ProjectStep } from "@/types/project.type";
 import { submitSepayCheckoutForm } from "@/utils/sepaySubmitForm";
 
@@ -76,6 +78,8 @@ function getWorkflowStatus(project: ProjectCard) {
 
 function ProjectsDashboard() {
   const [search, setSearch] = useState("");
+  const location = useLocation();
+  const navigate = useNavigate();
   const debouncedSearch = useDebouncedValue(search, 350);
   const { data: projects = [], isError, isLoading, refetch } =
     useMyProjects(debouncedSearch);
@@ -91,6 +95,22 @@ function ProjectsDashboard() {
 
   const handlePay = (project: ProjectCard) => {
     paymentMutation.mutate(project.invitationId);
+  };
+
+  const handleOpenWorkspace = (project: ProjectCard) => {
+    if (!project.projectId) {
+      toast.error("Project workspace is not available yet");
+      return;
+    }
+
+    const basePath = location.pathname.startsWith(ROUTES.EXPERT_PAGE)
+      ? ROUTES.EXPERT_PAGE
+      : ROUTES.CLIENT_PAGE;
+
+    navigate(
+      `${basePath}/${ROUTES.PROJECTS_DASHBOARD}/${project.projectId}/workspace`,
+      { state: { project } },
+    );
   };
 
   return (
@@ -133,6 +153,7 @@ function ProjectsDashboard() {
                 paymentMutation.variables === project.invitationId
               }
               onPay={() => handlePay(project)}
+              onOpenWorkspace={() => handleOpenWorkspace(project)}
             />
           ))}
         </div>
@@ -147,9 +168,15 @@ type ProjectCardItemProps = {
   project: ProjectCard;
   isPaying: boolean;
   onPay: () => void;
+  onOpenWorkspace: () => void;
 };
 
-function ProjectCardItem({ project, isPaying, onPay }: ProjectCardItemProps) {
+function ProjectCardItem({
+  project,
+  isPaying,
+  onPay,
+  onOpenWorkspace,
+}: ProjectCardItemProps) {
   const workflowStatus = getWorkflowStatus(project);
 
   return (
@@ -198,7 +225,12 @@ function ProjectCardItem({ project, isPaying, onPay }: ProjectCardItemProps) {
           <ProjectProgress project={project} />
         </div>
 
-        <ProjectActions project={project} isPaying={isPaying} onPay={onPay} />
+        <ProjectActions
+          project={project}
+          isPaying={isPaying}
+          onPay={onPay}
+          onOpenWorkspace={onOpenWorkspace}
+        />
       </div>
     </article>
   );
@@ -316,6 +348,7 @@ function ProjectActions({
   project,
   isPaying,
   onPay,
+  onOpenWorkspace,
 }: ProjectCardItemProps) {
   if (project.canPayWithSepay) {
     return (
@@ -340,7 +373,7 @@ function ProjectActions({
       <div className="flex flex-col justify-center gap-2 lg:items-stretch">
         <Button
           type="button"
-          onClick={() => toast.info("Workspace page is not connected yet")}
+          onClick={onOpenWorkspace}
         >
           <ExternalLink className="size-4" />
           Open Workspace
