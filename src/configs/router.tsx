@@ -186,10 +186,16 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.AISERVICE_DETAIL,
         element: <AIServiceDetailPage />,
-      },{
+      },
+      {
+        path: ROUTES.WALLET,
+        element: <WalletPage />,
+      },
+      {
         path: ROUTES.MESSAGES,
         element: <MessagesPage/>
-      },{
+      },
+      {
         path: ROUTES.MESSAGES_DETAIL,
         element: <MessagesPage/>
       }

@@ -59,15 +59,15 @@ function PageHero({
           )}
         </div>
 
-        <div className="min-h-[320px] overflow-hidden rounded-2xl border bg-muted/40 shadow-xl">
+        <div className="h-[300px] w-full self-center overflow-hidden rounded-2xl border bg-muted/40 shadow-xl sm:h-[360px] lg:h-[420px] xl:h-[460px]">
           {imageUrl ? (
             <img
               src={imageUrl}
               alt={imageAlt || title}
-              className="h-full min-h-[320px] w-full object-cover"
+              className="h-full w-full object-cover"
             />
           ) : (
-            <div className="min-h-[320px] p-6">{children}</div>
+            <div className="h-full p-6">{children}</div>
           )}
         </div>
       </div>
@@ -76,3 +76,4 @@ function PageHero({
 }
 
 export default PageHero;
+
