@@ -1,7 +1,4 @@
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-
-import { Card, CardContent } from "@/components/ui/card";
+﻿import { Card, CardContent } from "@/components/ui/card";
 import { homeFeatures } from "@/data/home";
 
 function FeatureCardsSection() {
@@ -14,7 +11,7 @@ function FeatureCardsSection() {
           return (
             <Card
               key={feature.title}
-              className="group flex flex-col justify-between overflow-hidden transition-all hover:shadow-lg"
+              className="flex flex-col justify-between overflow-hidden transition-all hover:shadow-lg"
             >
               <CardContent className="flex flex-col gap-5 p-7">
                 <div className="flex size-10 items-center justify-center rounded-lg border bg-muted text-foreground">
@@ -29,14 +26,6 @@ function FeatureCardsSection() {
                     {feature.description}
                   </p>
                 </div>
-
-                <Link
-                  to={feature.href}
-                  className="inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-foreground transition-colors hover:text-primary"
-                >
-                  {feature.action}
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                </Link>
               </CardContent>
             </Card>
           );

@@ -1,4 +1,4 @@
-import ServiceCard from "@/components/public/cards/ServiceCard";
+﻿import ServiceCard from "@/components/public/cards/ServiceCard";
 import { marketplaceServices } from "@/data/public-pages/marketplace";
 
 function MarketplaceServicesSection() {
@@ -14,4 +14,5 @@ function MarketplaceServicesSection() {
 }
 
 export default MarketplaceServicesSection;
+
 

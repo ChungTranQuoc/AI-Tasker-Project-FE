@@ -1,7 +1,7 @@
-import type { Category } from "@/types/category";
+﻿import type { Category } from "@/types/category";
 import type { Skill } from "@/types/skill";
 
-export type AIServiceStatus = "DRAFT" | "OPEN" | "CLOSED" | "INACTIVE";
+export type AIServiceStatus = "DRAFT" | "OPEN" | "CLOSED" | "INACTIVE" | "DELETED";
 
 export type ServiceFileResponse = {
   serviceFileId: number;
@@ -24,3 +24,4 @@ export type AIService = {
   skills: Skill[];
   serviceFileResponse?: ServiceFileResponse;
 };
+

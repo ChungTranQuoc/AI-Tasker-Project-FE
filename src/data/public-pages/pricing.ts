@@ -1,30 +1,40 @@
-﻿import { ROUTES } from "@/models/routePath";
-
-export const pricingPlans = [
+﻿export const pricingPlans = [
   {
-    name: "Starter",
-    price: "Free",
-    description: "For students and first-time users.",
-    features: ["Browse pages", "View project examples", "Create account"],
-    actionHref: `${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`,
+    name: "Clear for Clients",
+    description: "Clients can understand what they are requesting before starting an AI project.",
+    highlights: [
+      "Project scope is shown clearly",
+      "Requirements, budget, and timeline are easier to compare",
+      "Proposal expectations are transparent before working with experts",
+    ],
   },
   {
-    name: "Pro",
-    price: "5%",
-    description: "For active clients and experts.",
-    features: ["Project workflow", "Expert marketplace", "Milestone support"],
-    actionHref: `${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`,
+    name: "Fair for Experts",
+    description: "Experts can present their skills and services with clear expectations from clients.",
+    highlights: [
+      "Service details are easier to explain",
+      "Client requirements are visible before discussion",
+      "Work expectations are more organized and professional",
+    ],
   },
   {
-    name: "Business",
-    price: "Custom",
-    description: "For teams managing multiple projects.",
-    features: ["Team workspace", "Advanced support", "Custom workflows"],
-    actionHref: `${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`,
+    name: "Transparent Workflow",
+    description: "AITasker focuses on trust, clarity, and a cleaner process between both sides.",
+    highlights: [
+      "Client and expert roles are separated clearly",
+      "Project information is kept structured",
+      "The platform is ready for payment and milestone logic later",
+    ],
   },
 ];
 
 export const pricingFaqs = [
-  { question: "Is pricing final?", answer: "This is placeholder content for the public pricing page." },
-  { question: "Can clients register now?", answer: "Users can start from the registration flow already in the app." },
+  {
+    question: "Does AITasker show fixed service packages?",
+    answer: "No. Each AI project or service can be different, so the platform focuses on clear information between clients and experts.",
+  },
+  {
+    question: "Why is transparency important?",
+    answer: "Clients need to understand what they are buying, and experts need clear requirements before they can deliver good work.",
+  },
 ];

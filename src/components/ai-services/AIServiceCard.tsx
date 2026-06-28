@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+﻿import { ExternalLink } from "lucide-react";
 import { useLocation } from "react-router-dom";
 
 import AIServiceVideoDemoButton from "@/components/ai-services/AIServiceVideoDemoButton";
@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom";
 import {
   formatAIServiceStatus,
   formatServiceFee,
+  getAIServiceStatusBadgeClassName,
   getAIServiceText,
 } from "@/lib/aiServiceFormat";
 import type { AIService } from "@/types/aiService.type";
@@ -48,7 +49,10 @@ function AIServiceCard({ service }: { service: AIService }) {
             <div className="flex flex-wrap items-center gap-3">
               <h2 className="text-xl font-bold">{service.serviceName}</h2>
               {service.serviceStatus && (
-                <Badge variant="outline">
+                <Badge
+                  variant="outline"
+                  className={getAIServiceStatusBadgeClassName(service.serviceStatus)}
+                >
                   {formatAIServiceStatus(service.serviceStatus)}
                 </Badge>
               )}
@@ -87,3 +91,4 @@ function AIServiceCard({ service }: { service: AIService }) {
 }
 
 export default AIServiceCard;
+
