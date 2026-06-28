@@ -22,3 +22,4 @@ function StatsSection({ stats }: StatsSectionProps) {
 }
 
 export default StatsSection;
+

@@ -1,6 +1,5 @@
-import ExpertCategoryCard from "@/components/public/cards/ExpertCategoryCard";
-import PageHero from "@/components/public/common/PageHero";
-import { expertCategories } from "@/data/public-pages/experts";
+﻿import PageHero from "@/components/public/common/PageHero";
+import { publicHeroImages } from "@/data/public-pages/heroImages";
 import { ROUTES } from "@/models/routePath";
 
 function ExpertsHeroSection() {
@@ -11,15 +10,10 @@ function ExpertsHeroSection() {
       description="Create a profile, offer AI services, and receive project opportunities from clients."
       primaryAction={{ label: "Start as Expert", href: `${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}` }}
       secondaryAction={{ label: "View Projects", href: ROUTES.PROJECTS_PAGE }}
-    >
-      <div className="grid gap-4">
-        {expertCategories.map((item) => (
-          <ExpertCategoryCard key={item.title} {...item} />
-        ))}
-      </div>
-    </PageHero>
+      imageUrl={publicHeroImages.experts}
+      imageAlt="AI experts building projects"
+    />
   );
 }
 
 export default ExpertsHeroSection;
-

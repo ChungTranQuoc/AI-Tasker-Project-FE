@@ -15,6 +15,8 @@ type PageHeroProps = {
   description: string;
   primaryAction?: HeroAction;
   secondaryAction?: HeroAction;
+  imageUrl?: string;
+  imageAlt?: string;
   children?: ReactNode;
 };
 
@@ -24,6 +26,8 @@ function PageHero({
   description,
   primaryAction,
   secondaryAction,
+  imageUrl,
+  imageAlt,
   children,
 }: PageHeroProps) {
   return (
@@ -55,8 +59,16 @@ function PageHero({
           )}
         </div>
 
-        <div className="min-h-[320px] rounded-2xl border bg-muted/40 p-6 shadow-xl">
-          {children}
+        <div className="h-[300px] w-full self-center overflow-hidden rounded-2xl border bg-muted/40 shadow-xl sm:h-[360px] lg:h-[420px] xl:h-[460px]">
+          {imageUrl ? (
+            <img
+              src={imageUrl}
+              alt={imageAlt || title}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <div className="h-full p-6">{children}</div>
+          )}
         </div>
       </div>
     </section>
@@ -64,3 +76,4 @@ function PageHero({
 }
 
 export default PageHero;
+

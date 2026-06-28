@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+﻿import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { Badge } from "@/components/ui/badge";
@@ -32,13 +32,13 @@ function HeroSection() {
 
           <div className="flex w-full flex-wrap gap-4 sm:w-auto">
             <Button asChild size="lg" className="group h-12 px-6">
-              <Link to={ROUTES.PROJECTS_PAGE}>
+              <Link to={`${ROUTES.AUTH_PAGE}/${ROUTES.LOGIN_PAGE}`}>
                 Start a Project
                 <ArrowUpRight className="ml-1 size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="h-12 px-6">
-              <Link to={ROUTES.EXPERT_PAGE}>Explore Experts</Link>
+              <Link to={`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`}>Create Account</Link>
             </Button>
           </div>
         </div>
