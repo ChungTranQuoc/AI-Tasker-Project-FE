@@ -1,6 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Bot } from "lucide-react";
-import { useRef } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -24,7 +23,6 @@ import {
 function CreateJobPost() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const isSubmittingRef = useRef(false);
   const [searchParams] = useSearchParams(); //dùng để lấy parameter trên url
 
   const mode = searchParams.get("mode") ?? "manual";
@@ -63,9 +61,6 @@ function CreateJobPost() {
     },
     onError: () => {
       toast.error("Create job post failed");
-    },
-    onSettled: () => {
-      isSubmittingRef.current = false;
     },
   });
 
@@ -108,9 +103,8 @@ function CreateJobPost() {
   };
 
   const onSubmit = (values: CreateJobPostFormValues) => {
-    if (isSubmittingRef.current) return;
+    if (createJobPostMutation.isPending) return;
 
-    isSubmittingRef.current = true;
     createJobPostMutation.mutate(buildCreateJobPostPayload(values));
   };
 

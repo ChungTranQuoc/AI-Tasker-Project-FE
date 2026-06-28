@@ -69,7 +69,7 @@ function AIServiceDetailActions({ service, isExpert, onBuy }: AIServiceDetailAct
       await new Promise((resolve) => setTimeout(resolve, 600));
       toast.success("Purchase request created. Payment flow will be added soon.");
       onBuy?.();
-    } catch (error) {
+    } catch {
       toast.error("Purchase request failed");
     } finally {
       setIsSubmitting(false);

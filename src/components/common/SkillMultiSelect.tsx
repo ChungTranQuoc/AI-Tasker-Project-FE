@@ -44,7 +44,7 @@ function SkillMultiSelect({
   error,
   triggerClassName,
 }: SkillMultiSelectProps) {
-  // data Ä‘áº·t tÃªn lÃ  skills
+  // The loaded option list is named skills.
   const { data: skills = [], isLoading } = useQuery<Skill[]>({
     queryKey: ["skills"],
     queryFn: skillApi.getSkills,
