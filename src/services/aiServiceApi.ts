@@ -1,8 +1,9 @@
 import api from "@/configs/api";
-import type { AIService } from "@/types/aiService.type";
+import type { AIService, AIServiceFilterRequest } from "@/types/aiService.type";
 import type { APIResponse } from "@/types/auth";
 import type { Category } from "@/types/category";
 import type { Skill } from "@/types/skill";
+import type { PaginationResult } from "@/types/pagination.type";
 import type { CreateAIServiceFormValues } from "@/validation/createAIService";
 import { uploadServiceImage } from "@/services/uploadServiceImage";
 import { uploadServiceVideo } from "@/services/uploadServiceVideo";
@@ -74,6 +75,17 @@ export const aiServiceApi = {
     return res.data.result ?? [];
   },
 
+
+  filterPublicAIServices: async (
+    payload: AIServiceFilterRequest,
+  ): Promise<PaginationResult<AIService>> => {
+    const res = await api.post<APIResponse<PaginationResult<AIService>>>(
+      "/expert-Service/public/filter",
+      payload,
+    );
+
+    return res.data.result;
+  },
   getPublicAIServiceDetail: async (serviceId: number): Promise<AIService> => {
     const res = await api.get<APIResponse<AIService>>(
       `/expert-Service/public/${serviceId}`,

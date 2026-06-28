@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { Save } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
@@ -22,7 +22,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { useAvatarPreview } from "@/hooks/useAvatarPreview";
 import { setCurrentUser } from "@/redux/features/currentUserSlice";
 import type { RootState } from "@/redux/store";
-import { updateExpertProfileApi } from "@/services/expertApi";
+import {
+  getExpertProfileApi,
+  updateExpertProfileApi,
+} from "@/services/expertApi";
 import { uploadAvatar } from "@/services/uploadAvatar";
 import type { UpdateExpertProfileRequest } from "@/types/expert.type";
 import {
@@ -30,10 +33,33 @@ import {
   type ExpertProfileFormValues,
 } from "@/validation/expert.profile";
 
+function getProfileFormValues(user: RootState["currentUser"]) {
+  const expertProfile = user?.expertProfile;
+
+  return {
+    user: {
+      username: user?.username ?? "",
+      fullName: user?.fullName ?? "",
+      email: user?.email ?? "",
+      phone: user?.phone ?? "",
+      avatarUrl: user?.avatarUrl ?? null,
+    },
+    expertProfileId: expertProfile?.expertProfileId ?? 0,
+    bio: expertProfile?.bio ?? "",
+    category: expertProfile?.category ?? "",
+    skills: expertProfile?.skills ?? "",
+    yearsOfExperience:
+      expertProfile?.yearsOfExperience ?? expertProfile?.yearOfExperience ?? 0,
+    portfolioUrl: expertProfile?.portfolioUrl ?? "",
+    rating: expertProfile?.rating ?? 0,
+    completedProjects: expertProfile?.completedProjects ?? 0,
+  };
+}
+
 function ExpertProfileForm() {
   const user = useSelector((state: RootState) => state.currentUser);
   const dispatch = useDispatch();
-  const expertProfile = user?.expertProfile;
+  const expertProfileId = user?.expertProfile?.expertProfileId;
   const initialAvatarUrl = user?.avatarUrl ?? null;
   const { avatarFile, selectAvatar } = useAvatarPreview(initialAvatarUrl);
   const [isSaving, setIsSaving] = useState(false);
@@ -46,8 +72,18 @@ function ExpertProfileForm() {
       id: number;
       data: UpdateExpertProfileRequest;
     }) => updateExpertProfileApi(id, data),
-    onSuccess: (data) => {
-      dispatch(setCurrentUser(data));
+    onSuccess: (data, variables) => {
+      const updatedUser = {
+        ...data,
+        expertProfile: data.expertProfile
+          ? {
+              ...data.expertProfile,
+              yearsOfExperience: variables.data.yearOfExperience,
+            }
+          : data.expertProfile,
+      };
+      dispatch(setCurrentUser(updatedUser));
+      form.reset(getProfileFormValues(updatedUser));
       toast.success("Update profile successfully");
     },
     onError: () => {
@@ -58,24 +94,36 @@ function ExpertProfileForm() {
   const form = useForm<ExpertProfileFormValues>({
     resolver: zodResolver(expertProfileValidation),
     mode: "onBlur",
-    defaultValues: {
-      user: {
-        username: user?.username ?? "",
-        fullName: user?.fullName ?? "",
-        email: user?.email ?? "",
-        phone: user?.phone ?? "",
-        avatarUrl: initialAvatarUrl,
-      },
-      expertProfileId: expertProfile?.expertProfileId ?? 0,
-      bio: expertProfile?.bio ?? "",
-      category: expertProfile?.category ?? "",
-      skills: expertProfile?.skills ?? "",
-      yearsOfExperience: expertProfile?.yearsOfExperience ?? 0,
-      portfolioUrl: expertProfile?.portfolioUrl ?? "",
-      rating: expertProfile?.rating ?? 0,
-      completedProjects: expertProfile?.completedProjects ?? 0,
-    },
+    defaultValues: getProfileFormValues(user),
   });
+  const expertProfileQuery = useQuery({
+    queryKey: ["expert-profile", expertProfileId],
+    queryFn: () => getExpertProfileApi(expertProfileId ?? 0),
+    enabled: Boolean(expertProfileId),
+  });
+
+  useEffect(() => {
+    form.reset(getProfileFormValues(user));
+  }, [form, user]);
+
+  useEffect(() => {
+    if (!expertProfileQuery.data || !user) return;
+
+    const updatedUser = {
+      ...user,
+      expertProfile: {
+        ...expertProfileQuery.data,
+        yearsOfExperience:
+          expertProfileQuery.data.yearsOfExperience ??
+          expertProfileQuery.data.yearOfExperience ??
+          0,
+      },
+    };
+
+    dispatch(setCurrentUser(updatedUser));
+    form.reset(getProfileFormValues(updatedUser));
+  }, [dispatch, expertProfileQuery.data, form, user?.userId]);
+
   const rating = useWatch({ control: form.control, name: "rating" }) ?? 0;
   const completedProjects =
     useWatch({ control: form.control, name: "completedProjects" }) ?? 0;
@@ -96,6 +144,7 @@ function ExpertProfileForm() {
         bio: data.bio,
         category: data.category,
         skills: data.skills,
+        yearOfExperience: data.yearsOfExperience,
         yearsOfExperience: data.yearsOfExperience,
         portfolioUrl: data.portfolioUrl,
       };
@@ -290,12 +339,12 @@ function ExpertProfileForm() {
                     <Input
                       {...field}
                       type="number"
-                      value={field.value ?? ""}
+                      value={field.value ?? 0}
                       aria-invalid={fieldState.invalid}
                       onChange={(e) => {
                         field.onChange(
                           e.target.value === ""
-                            ? undefined
+                            ? 0
                             : e.target.valueAsNumber
                         );
                       }}

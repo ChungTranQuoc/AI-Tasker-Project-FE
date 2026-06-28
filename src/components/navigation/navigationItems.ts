@@ -1,11 +1,10 @@
-import {
+﻿import {
   FileText,
   FolderOpen,
   LayoutDashboard,
   MessageSquare,
   Newspaper,
   Search,
-  Settings,
   Sparkles,
   Store,
   Wallet,
@@ -66,5 +65,5 @@ export const expertNavigationItems: NavigationItem[] = [
   },
   { title: "Messages", url: clientPath("messages"), icon: MessageSquare },
   { title: "Wallet", url: expertPath("wallet"), icon: Wallet },
-  { title: "Settings", url: expertPath("settings"), icon: Settings },
 ];
+

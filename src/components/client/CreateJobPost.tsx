@@ -170,13 +170,7 @@ function CreateJobPost() {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field className="mt-5" data-invalid={fieldState.invalid}>
-              <div className="flex items-center justify-between">
-                <FieldLabel>Requirement description</FieldLabel>
-
-                <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-700">
-                  Markdown supported
-                </span>
-              </div>
+              <FieldLabel>Requirement description</FieldLabel>
 
               <Textarea
                 {...field}

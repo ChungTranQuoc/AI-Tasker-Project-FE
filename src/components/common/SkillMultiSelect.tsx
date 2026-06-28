@@ -44,7 +44,7 @@ function SkillMultiSelect({
   error,
   triggerClassName,
 }: SkillMultiSelectProps) {
-  // data đặt tên là skills
+  // data Ä‘áº·t tÃªn lÃ  skills
   const { data: skills = [], isLoading } = useQuery<Skill[]>({
     queryKey: ["skills"],
     queryFn: skillApi.getSkills,
@@ -80,26 +80,26 @@ function SkillMultiSelect({
             type="button"
             variant="outline"
             className={cn(
-              "min-h-11 w-full justify-between rounded-md bg-white px-3 text-left font-normal",
+              "h-auto min-h-11 w-full items-start justify-between rounded-md bg-white px-3 py-2 text-left font-normal",
               triggerClassName,
             )}
             disabled={disabled || isLoading}
           >
-            <div className="flex flex-wrap gap-2">
+            <div className="flex max-h-32 min-w-0 flex-1 flex-wrap gap-2 overflow-y-auto pr-1">
               {selectedSkills.length > 0 ? (
                 selectedSkills.map((skill) => (
                   <Badge
                     key={skill.skillId}
                     variant="secondary"
-                    className="gap-1"
+                    className="max-w-full shrink-0 gap-1"
                     onClick={(event) => {
                       event.preventDefault();
                       event.stopPropagation();
                       removeSkill(skill.skillId);
                     }}
                   >
-                    {skill.skillName}
-                    <X className="size-3" />
+                    <span className="max-w-40 truncate leading-5">{skill.skillName}</span>
+                    <X className="size-3 shrink-0" />
                   </Badge>
                 ))
               ) : (
@@ -109,7 +109,7 @@ function SkillMultiSelect({
               )}
             </div>
 
-            <ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" />
+            <ChevronsUpDown className="ml-2 mt-1 size-4 shrink-0 opacity-50" />
           </Button>
         </PopoverTrigger>
 
@@ -166,3 +166,4 @@ function SkillMultiSelect({
 }
 
 export default SkillMultiSelect;
+

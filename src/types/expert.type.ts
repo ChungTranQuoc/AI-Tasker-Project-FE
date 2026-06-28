@@ -8,7 +8,8 @@ export interface ExpertRegisterRequest {
   bio: string;
   category: string;
   skills: string;
-  yearsOfExperience: number;
+  yearOfExperience: number;
+  yearsOfExperience?: number;
   portfolioUrl: string;
 }
 
@@ -21,6 +22,7 @@ export interface UpdateExpertProfileRequest {
   bio: string;
   category: string;
   skills: string;
-  yearsOfExperience: number;
+  yearOfExperience: number;
+  yearsOfExperience?: number;
   portfolioUrl: string| null | undefined;
 }

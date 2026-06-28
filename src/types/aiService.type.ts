@@ -1,5 +1,6 @@
-﻿import type { Category } from "@/types/category";
+import type { Category } from "@/types/category";
 import type { Skill } from "@/types/skill";
+import type { SortDirection } from "./jobpost.type";
 
 export type AIServiceStatus = "DRAFT" | "OPEN" | "CLOSED" | "INACTIVE" | "DELETED";
 
@@ -25,3 +26,23 @@ export type AIService = {
   serviceFileResponse?: ServiceFileResponse;
 };
 
+export type AIServiceFilter = {
+  categoryId: number;
+  skillIds: number[];
+  feeFrom: number;
+  feeTo: number;
+};
+
+export type AIServiceFilterRequest = {
+  page: number;
+  size: number;
+  sortBy: string;
+  sortDirection: SortDirection;
+  search: string;
+  filter: {
+    categoryId: number | null;
+    skillIds: number[];
+    feeFrom: number | null;
+    feeTo: number | null;
+  };
+};
