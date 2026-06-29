@@ -12,18 +12,16 @@ function AppLogo({
   textClassName = "",
 }: AppLogoProps) {
   return (
-    <div
-      className={`inline-flex items-center gap-2 ${className}`}
-    >
+    <div className={`inline-flex items-center gap-3 ${className}`}>
       <img
         src="/ai-logo.png"
         alt=""
-        className={cn("size-8 shrink-0 rounded-md object-contain", iconClassName)}
+        className={cn("size-9 shrink-0 rounded-md object-contain", iconClassName)}
       />
       <span
-        className={`font-heading text-2xl font-extrabold leading-none ${textClassName}`}
+        className={`whitespace-nowrap font-heading text-2xl font-extrabold leading-none tracking-normal ${textClassName}`}
       >
-        AITasker
+        AI - Tasker
       </span>
     </div>
   );

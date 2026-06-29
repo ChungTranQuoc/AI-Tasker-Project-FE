@@ -39,7 +39,6 @@ export const clientNavigationItems: NavigationItem[] = [
     icon: Newspaper,
   },
   { title: "Projects", url: clientPath(ROUTES.PROJECTS_DASHBOARD), icon: FolderOpen },
-  { title: "Proposals", url: clientPath("proposals"), icon: FileText },
   { title: "Messages", url: clientPath("messages"), icon: MessageSquare },
   { title: "Wallet", url: clientPath("wallet"), icon: Wallet },
 ];

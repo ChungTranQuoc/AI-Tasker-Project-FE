@@ -157,7 +157,7 @@ function NotificationBell() {
         );
       }
 
-      toast.info(notification.title, {
+      toast.info(`${notification.title}: ${notification.content}`, {
         toastId: `notification-${notification.notificationId}`,
       });
     },

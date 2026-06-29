@@ -7,6 +7,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "./configs/queryclient.ts";
 // import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 function App() {
   return (
     <div>
@@ -15,16 +16,18 @@ function App() {
           <PersistGate loading={null} persistor={persistor}>
             <RouterProvider router={router} />
             <ToastContainer
-            position="top-right"
-            autoClose={2500}
-            hideProgressBar
-            newestOnTop
-            closeOnClick
-            pauseOnFocusLoss={false}
-            draggable
-            pauseOnHover
-            theme="colored"
-          />
+              position="top-right"
+              autoClose={3500}
+              hideProgressBar={false}
+              newestOnTop
+              closeOnClick
+              pauseOnFocusLoss={false}
+              draggable
+              pauseOnHover
+              theme="colored"
+              className="app-toast-container"
+              toastClassName="app-toast"
+            />
           </PersistGate>
 
           {/* Chỉ hiển thị devtools ở môi trường development */}

@@ -57,7 +57,7 @@ function CreateJobPost() {
       ]);
 
       toast.success("Create job post successfully");
-      navigate(ROUTES.CLIENT_PAGE);
+      navigate(`${ROUTES.CLIENT_PAGE}/${ROUTES.CLIENTBROWSEJOB}`);
     },
     onError: () => {
       toast.error("Create job post failed");

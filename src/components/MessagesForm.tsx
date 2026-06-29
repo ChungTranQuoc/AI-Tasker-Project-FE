@@ -25,6 +25,7 @@ import { Avatar, AvatarFallback } from "./ui/avatar";
 import { getFallBack } from "@/utils/getFallBack";
 import { useStompConversation } from "@/hooks/useStompConversationOptions";
 import { Button } from "./ui/button";
+import { toast } from "react-toastify";
 
 type ConversationGroup = {
   conversationId: number;
@@ -135,12 +136,19 @@ function MessagesForm() {
   const [liveMessages, setLiveMessages] = useState<MessageResponse[]>([]);
 
   //spread operator gom tin nhắn cũ và tin nhắn mới thành 1 mảng
-  const currentMessages = [
-    ...historyMessages,
-    ...liveMessages.filter(
-      (message) => message.conversationId === selectedConversationId,
-    ),
-  ];
+  const currentMessages = useMemo(() => {
+    const messagesById = new Map<number, MessageResponse>();
+
+    [...historyMessages, ...liveMessages]
+      .filter((message) => message.conversationId === selectedConversationId)
+      .forEach((message) => {
+        messagesById.set(message.messageId, message);
+      });
+
+    return [...messagesById.values()].sort(
+      (a, b) => new Date(a.sendAt).getTime() - new Date(b.sendAt).getTime(),
+    );
+  }, [historyMessages, liveMessages, selectedConversationId]);
 
   //lấy tin nhắn cuối cùng của user đang login gửi
   const lastownMessage = [...currentMessages]
@@ -164,12 +172,23 @@ function MessagesForm() {
 
   //hàm xử lý khi websocket gửi về tin nhắn mới
   //nó kiểm tra tin nhắn đã có chưa nếu có rồi thì thì không thêm nữa
-  const handleIncomingMessage = useCallback((message: MessageResponse) => {
-    setLiveMessages((prev) => {
-      const existed = prev.some((item) => item.messageId === message.messageId);
-      return existed ? prev : [...prev, message];
-    });
-  }, []);
+  const handleIncomingMessage = useCallback(
+    (message: MessageResponse) => {
+      setLiveMessages((prev) => {
+        const existed = prev.some(
+          (item) => item.messageId === message.messageId,
+        );
+        return existed ? prev : [...prev, message];
+      });
+
+      if (message.senderId !== currentUser?.userId) {
+        toast.info(`New message from ${message.senderName}: ${message.content}`, {
+          toastId: `message-${message.messageId}`,
+        });
+      }
+    },
+    [currentUser?.userId],
+  );
 
   //xử lý trạng thái đã xem
   const handleReadReceipt = useCallback((nextReceipt: ReadReceiptResponse) => {

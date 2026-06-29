@@ -139,3 +139,15 @@ input[type="number"] {
   appearance: textfield;
   -moz-appearance: textfield;
 }
+
+.app-toast-container {
+  z-index: 99999;
+  width: min(420px, calc(100vw - 32px));
+}
+
+.app-toast {
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgb(15 23 42 / 0.22);
+  font-weight: 700;
+  letter-spacing: 0;
+}

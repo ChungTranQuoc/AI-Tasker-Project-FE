@@ -1,11 +1,13 @@
 import { Client } from "@stomp/stompjs";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
+import { toast } from "react-toastify";
 import SockJS from "sockjs-client";
 
 import { myProjectsQueryKey } from "@/hooks/useMyProjects";
 import { walletQueryKeys } from "@/hooks/useWalletDashboard";
 import type { MessageResponse } from "@/types/message.type";
+import type { NotificationResponse } from "@/types/notification.type";
 import type { ProjectCard } from "@/types/project.type";
 
 const getSocketUrl = () => {
@@ -44,6 +46,9 @@ export const useDashboardRealtime = ({
           queryClient.invalidateQueries({
             queryKey: ["conversation-messages", message.conversationId],
           });
+          toast.info(`New message from ${message.senderName}: ${message.content}`, {
+            toastId: `message-${message.messageId}`,
+          });
         });
 
         stomp.subscribe(`/topic/users/${userId}/projects`, () => {
@@ -53,8 +58,30 @@ export const useDashboardRealtime = ({
           queryClient.invalidateQueries({ queryKey: ["my-job-posts"] });
         });
 
-        stomp.subscribe(`/topic/users/${userId}/notifications`, () => {
-          queryClient.invalidateQueries({ queryKey: ["notifications"] });
+        stomp.subscribe(`/topic/users/${userId}/notifications`, (frame) => {
+          const notification = JSON.parse(
+            frame.body,
+          ) as NotificationResponse;
+
+          queryClient.invalidateQueries({
+            queryKey: ["notifications", "my", userId],
+          });
+          queryClient.invalidateQueries({
+            queryKey: ["notifications", "my", "unread-count", userId],
+          });
+          queryClient.invalidateQueries({
+            queryKey: ["notifications", "my", "unread-count", "sidebar"],
+          });
+
+          if (notification.referenceType === "CONVERSATION") {
+            queryClient.invalidateQueries({ queryKey: ["conversations"] });
+            if (notification.referenceId) {
+              queryClient.invalidateQueries({
+                queryKey: ["conversation-messages", notification.referenceId],
+              });
+            }
+          }
+
           queryClient.invalidateQueries({ queryKey: ["conversations"] });
           queryClient.invalidateQueries({ queryKey: myProjectsQueryKey });
           queryClient.invalidateQueries({ queryKey: walletQueryKeys.myWallet });

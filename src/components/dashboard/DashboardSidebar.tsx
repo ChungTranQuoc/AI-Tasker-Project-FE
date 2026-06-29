@@ -122,14 +122,14 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
               group-data-[collapsible=icon]:size-7
             "
             textClassName="
-              text-xl font-bold
+              text-2xl font-extrabold
               group-data-[collapsible=icon]:hidden
             "
           />
 
           <SidebarGroupLabel
             className="
-              mt-1 px-0 text-xs text-muted-foreground
+              mt-2 px-0 text-sm font-semibold text-muted-foreground
               group-data-[collapsible=icon]:hidden
             "
           >
