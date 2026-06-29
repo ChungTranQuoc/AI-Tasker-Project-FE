@@ -8,6 +8,11 @@ export const expertRegisterApi = async (data: ExpertRegisterRequest) => {
   const response = await api.post<APIResponse<ExpertProfile>>(
     "/auth/register/expert",
     data,
+    {
+      headers: {
+        Authorization: undefined,
+      },
+    },
   );
 
   return response.data.result;

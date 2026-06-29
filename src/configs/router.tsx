@@ -132,6 +132,10 @@ export const router = createBrowserRouter([
         element: <AIServiceMarketplacePage />,
       },
       {
+        path: ROUTES.MYAISERVICES,
+        element: <MyAIServicesPage />,
+      },
+      {
         path: ROUTES.AISERVICE_DETAIL,
         element: <AIServiceDetailPage />,
       },

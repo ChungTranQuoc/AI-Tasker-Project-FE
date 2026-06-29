@@ -1,16 +1,46 @@
-﻿import WalletBalanceCard from "@/components/wallet/WalletBalanceCard";
+import WalletBalanceCard from "@/components/wallet/WalletBalanceCard";
 import WalletProfileCard from "@/components/wallet/WalletProfileCard";
 import WalletTransactionHistory from "@/components/wallet/WalletTransactionHistory";
+import { useWalletDashboard } from "@/hooks/useWalletDashboard";
+import { safeSubmitSepayCheckoutForm } from "@/utils/safeSubmitSepayCheckoutForm";
 
 function WalletDashboard() {
+  const {
+    bankAccountQuery,
+    createDepositMutation,
+    integrateBankAccountMutation,
+    transactionsQuery,
+    walletQuery,
+  } = useWalletDashboard();
+
   return (
     <div className="mx-auto w-full max-w-7xl space-y-6 px-2 py-4">
       <div className="grid gap-6 xl:grid-cols-[28rem_minmax(0,1fr)]">
         <WalletProfileCard />
-        <WalletBalanceCard />
+        <WalletBalanceCard
+          bankAccount={bankAccountQuery.data}
+          isBankAccountSubmitting={integrateBankAccountMutation.isPending}
+          isDepositSubmitting={createDepositMutation.isPending}
+          isLoading={walletQuery.isLoading}
+          wallet={walletQuery.data}
+          onBankAccountSubmit={(payload) =>
+            integrateBankAccountMutation.mutate(payload)
+          }
+          onDepositSubmit={(amount) =>
+            createDepositMutation.mutate(amount, {
+              onSuccess: (payment) => {
+                safeSubmitSepayCheckoutForm(payment.checkoutForm);
+              },
+            })
+          }
+        />
       </div>
 
-      <WalletTransactionHistory />
+      <WalletTransactionHistory
+        isLoading={transactionsQuery.isLoading}
+        transactions={transactionsQuery.data ?? []}
+        wallet={walletQuery.data}
+      />
     </div>
   );
 }

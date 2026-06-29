@@ -1,37 +1,60 @@
-﻿import { CreditCard, Eye, EyeOff, Landmark, Pencil, PlusCircle, WalletCards } from "lucide-react";
+import {
+  CreditCard,
+  Eye,
+  EyeOff,
+  Landmark,
+  Pencil,
+  PlusCircle,
+  ShieldCheck,
+  WalletCards,
+} from "lucide-react";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type { RootState } from "@/redux/store";
+import type {
+  UserBankAccountRequest,
+  UserBankAccountResponse,
+  UserWalletResponse,
+} from "@/types/payment.type";
+import BankAccountDialog from "./BankAccountDialog";
+import WalletDepositDialog from "./WalletDepositDialog";
 import { formatWalletMoney } from "./walletFormat";
 
-type BankAccount = {
-  holderName: string;
-  maskedNumber: string;
-  accountNumber: string;
+type WalletBalanceCardProps = {
+  bankAccount?: UserBankAccountResponse | null;
+  isBankAccountSubmitting: boolean;
+  isDepositSubmitting: boolean;
+  isLoading: boolean;
+  wallet?: UserWalletResponse;
+  onBankAccountSubmit: (payload: UserBankAccountRequest) => void;
+  onDepositSubmit: (amount: number) => void;
 };
 
-function WalletBalanceCard() {
+const maskAccountNumber = (value?: string | null) => {
+  if (!value) return "No account number";
+
+  const visible = value.slice(-4);
+  return `${"*".repeat(Math.max(value.length - 4, 4))}${visible}`;
+};
+
+function WalletBalanceCard({
+  bankAccount,
+  isBankAccountSubmitting,
+  isDepositSubmitting,
+  isLoading,
+  wallet,
+  onBankAccountSubmit,
+  onDepositSubmit,
+}: WalletBalanceCardProps) {
   const currentUser = useSelector((state: RootState) => state.currentUser);
   const [isBalanceVisible, setIsBalanceVisible] = useState(false);
   const [isAccountVisible, setIsAccountVisible] = useState(false);
-  const [bankAccount, setBankAccount] = useState<BankAccount | null>({
-    holderName: currentUser?.fullName || currentUser?.username || "Account holder",
-    maskedNumber: "**** **** 1234",
-    accountNumber: "9704 1234 5678 1234",
-  });
-
-  const balance = 24_350_000;
-
-  const handleAddBankAccount = () => {
-    setBankAccount({
-      holderName: currentUser?.fullName || currentUser?.username || "Account holder",
-      maskedNumber: "**** **** 1234",
-      accountNumber: "9704 1234 5678 1234",
-    });
-  };
+  const [isBankDialogOpen, setIsBankDialogOpen] = useState(false);
+  const [isDepositDialogOpen, setIsDepositDialogOpen] = useState(false);
+  const balance = wallet?.balance ?? 0;
 
   return (
     <Card className="rounded-2xl border bg-white p-7 shadow-none">
@@ -43,7 +66,11 @@ function WalletBalanceCard() {
 
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <p className="text-4xl font-black leading-none text-zinc-950">
-              {isBalanceVisible ? formatWalletMoney(balance) : "••••••••"}
+              {isLoading
+                ? "Loading..."
+                : isBalanceVisible
+                  ? formatWalletMoney(balance, wallet?.currency)
+                  : "********"}
             </p>
             <Button
               type="button"
@@ -52,13 +79,17 @@ function WalletBalanceCard() {
               className="size-8 rounded-full"
               onClick={() => setIsBalanceVisible((value) => !value)}
             >
-              {isBalanceVisible ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
+              {isBalanceVisible ? (
+                <EyeOff className="size-5" />
+              ) : (
+                <Eye className="size-5" />
+              )}
               <span className="sr-only">Toggle balance visibility</span>
             </Button>
           </div>
 
           <p className="mt-3 text-sm text-slate-600">
-            Available balance for project payments
+            Available balance for project payments and marketplace purchases
           </p>
 
           <div className="my-7 border-t" />
@@ -74,9 +105,26 @@ function WalletBalanceCard() {
                   <Landmark className="size-7 text-zinc-950" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-lg font-bold text-zinc-950">{bankAccount.holderName}</p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-lg font-bold text-zinc-950">
+                      {bankAccount.accountHolderName ||
+                        currentUser?.fullName ||
+                        currentUser?.username ||
+                        "Account holder"}
+                    </p>
+                    {bankAccount.verified ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                        <ShieldCheck className="size-3" />
+                        Verified
+                      </span>
+                    ) : null}
+                  </div>
                   <div className="mt-2 flex items-center gap-2 text-base text-slate-600">
-                    <span>{isAccountVisible ? bankAccount.accountNumber : bankAccount.maskedNumber}</span>
+                    <span>
+                      {isAccountVisible
+                        ? bankAccount.accountNumber
+                        : maskAccountNumber(bankAccount.accountNumber)}
+                    </span>
                     <Button
                       type="button"
                       variant="ghost"
@@ -84,14 +132,27 @@ function WalletBalanceCard() {
                       className="size-7 rounded-full"
                       onClick={() => setIsAccountVisible((value) => !value)}
                     >
-                      {isAccountVisible ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
-                      <span className="sr-only">Toggle bank account visibility</span>
+                      {isAccountVisible ? (
+                        <EyeOff className="size-5" />
+                      ) : (
+                        <Eye className="size-5" />
+                      )}
+                      <span className="sr-only">
+                        Toggle bank account visibility
+                      </span>
                     </Button>
                   </div>
                 </div>
               </div>
 
-              <Button type="button" variant="ghost" size="icon" className="size-11 rounded-full" title="Edit bank account">
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="size-11 rounded-full"
+                title="Edit bank account"
+                onClick={() => setIsBankDialogOpen(true)}
+              >
                 <Pencil className="size-5" />
                 <span className="sr-only">Edit bank account</span>
               </Button>
@@ -99,31 +160,71 @@ function WalletBalanceCard() {
           ) : (
             <div className="mt-4 min-h-[4.5rem] rounded-2xl border border-dashed p-5 text-center">
               <WalletCards className="mx-auto size-9 text-muted-foreground" />
-              <p className="mt-3 font-semibold text-zinc-950">No bank account added</p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Add a bank account before withdrawing money.
+              <p className="mt-3 font-semibold text-zinc-950">
+                No bank account integrated
               </p>
-              <Button type="button" className="mt-4" onClick={handleAddBankAccount}>
-                <PlusCircle className="size-5" /> Add bank account
+              <p className="mt-1 text-sm text-muted-foreground">
+                Integrate and verify a bank account before withdrawing money.
+              </p>
+              <Button
+                type="button"
+                className="mt-4"
+                onClick={() => setIsBankDialogOpen(true)}
+              >
+                <PlusCircle className="size-5" /> Integrate bank account
               </Button>
             </div>
           )}
         </div>
 
         <div className="flex h-24 flex-col gap-3">
-          <Button type="button" className="min-h-0 flex-1 rounded-2xl bg-black text-base font-bold text-white hover:bg-black/90">
+          <Button
+            type="button"
+            className="min-h-0 flex-1 rounded-2xl bg-black text-base font-bold text-white hover:bg-black/90"
+            disabled={!wallet || isLoading}
+            onClick={() => setIsDepositDialogOpen(true)}
+          >
             <PlusCircle className="size-5" /> Deposit
           </Button>
-          <Button type="button" variant="outline" className="min-h-0 flex-1 rounded-2xl border-2 text-base font-bold">
+          <Button
+            type="button"
+            variant="outline"
+            className="min-h-0 flex-1 rounded-2xl border-2 text-base font-bold"
+          >
             <CreditCard className="size-5" /> Withdraw
           </Button>
           {!bankAccount && (
-            <Button type="button" variant="outline" className="min-h-0 flex-1 rounded-2xl border-2 text-base font-bold" onClick={handleAddBankAccount}>
-              <Landmark className="size-5" /> Add account
+            <Button
+              type="button"
+              variant="outline"
+              className="min-h-0 flex-1 rounded-2xl border-2 text-base font-bold"
+              onClick={() => setIsBankDialogOpen(true)}
+            >
+              <Landmark className="size-5" /> Integrate
             </Button>
           )}
         </div>
       </div>
+
+      <BankAccountDialog
+        account={bankAccount}
+        isSubmitting={isBankAccountSubmitting}
+        open={isBankDialogOpen}
+        onOpenChange={setIsBankDialogOpen}
+        onSubmit={(payload) => {
+          onBankAccountSubmit(payload);
+          setIsBankDialogOpen(false);
+        }}
+      />
+      <WalletDepositDialog
+        isSubmitting={isDepositSubmitting}
+        open={isDepositDialogOpen}
+        onOpenChange={setIsDepositDialogOpen}
+        onSubmit={(amount) => {
+          onDepositSubmit(amount);
+          setIsDepositDialogOpen(false);
+        }}
+      />
     </Card>
   );
 }

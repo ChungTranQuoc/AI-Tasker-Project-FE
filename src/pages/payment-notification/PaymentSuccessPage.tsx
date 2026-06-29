@@ -1,15 +1,14 @@
-﻿import PaymentNotificationPage from "./PaymentNotificationPage";
+import PaymentNotificationPage from "./PaymentNotificationPage";
 
 function PaymentSuccessPage() {
   return (
     <PaymentNotificationPage
       variant="success"
-      title="Thanh toán thành công."
-      description="Giao dao dịch của bạn đã được xử lý thành công. cảm ơn bạn đã xử dụng dịch vụ"
+      title="Payment successful"
+      description="Your transaction has been processed successfully."
       primaryAction="Dashboard"
     />
   );
 }
 
 export default PaymentSuccessPage;
-

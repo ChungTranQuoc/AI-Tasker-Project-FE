@@ -1,4 +1,6 @@
-import { Bell, UserRound } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { Bell, Loader2, UserRound } from "lucide-react";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -8,6 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { applicationApi } from "@/services/applicationApi";
 
 export type JobPostProposalRequest = {
   proposalId: number;
@@ -17,25 +20,35 @@ export type JobPostProposalRequest = {
 };
 
 type MyJobPostProposalRequestsProps = {
-  proposals?: JobPostProposalRequest[];
+  jobPostId: number;
+  count?: number;
 };
 
-// Component hien thi danh sach proposal, cho API proposal truyen du lieu vao sau.
-// Neu chua co proposal thi hien thi thong bao chua co proposal.
 function MyJobPostProposalRequests({
-  proposals = [],
+  jobPostId,
+  count,
 }: MyJobPostProposalRequestsProps) {
+  const [open, setOpen] = useState(false);
+  const applicationsQuery = useQuery({
+    queryKey: ["job-post-applications", jobPostId, "bell"],
+    queryFn: () => applicationApi.getJobPostApplications(jobPostId),
+    enabled: open && jobPostId > 0,
+    staleTime: 30_000,
+  });
+  const applications = applicationsQuery.data ?? [];
+  const badgeCount = count ?? applications.length;
+
   return (
-    <DropdownMenu>
+    <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
         <Button type="button" variant="outline" size="icon" className="relative">
           <Bell className="size-4" />
-          {proposals.length > 0 && (
+          {badgeCount > 0 ? (
             <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-red-600 text-[10px] font-semibold text-white">
-              {proposals.length}
+              {badgeCount > 9 ? "9+" : badgeCount}
             </span>
-          )}
-          <span className="sr-only">View proposal requests</span>
+          ) : null}
+          <span className="sr-only">View expert applications</span>
         </Button>
       </DropdownMenuTrigger>
 
@@ -43,14 +56,39 @@ function MyJobPostProposalRequests({
         align="start"
         className="w-[min(24rem,calc(100vw-2rem))] p-2"
       >
-        <DropdownMenuLabel>Proposal requests</DropdownMenuLabel>
+        <DropdownMenuLabel>Expert applications</DropdownMenuLabel>
         <DropdownMenuSeparator />
 
-        {proposals.length ? (
+        {applicationsQuery.isLoading ? (
+          <div className="flex items-center justify-center gap-2 px-2 py-5 text-sm text-muted-foreground">
+            <Loader2 className="size-4 animate-spin" />
+            Loading applications...
+          </div>
+        ) : null}
+
+        {applicationsQuery.isError ? (
+          <div className="space-y-2 px-2 py-4 text-center">
+            <p className="text-sm text-muted-foreground">
+              Could not load expert applications.
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => void applicationsQuery.refetch()}
+            >
+              Retry
+            </Button>
+          </div>
+        ) : null}
+
+        {!applicationsQuery.isLoading &&
+        !applicationsQuery.isError &&
+        applications.length ? (
           <div className="space-y-2">
-            {proposals.map((proposal) => (
+            {applications.map((application) => (
               <div
-                key={proposal.proposalId}
+                key={application.applicationId}
                 className="rounded-lg border bg-background p-3"
               >
                 <div className="flex gap-3">
@@ -59,50 +97,32 @@ function MyJobPostProposalRequests({
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-foreground">
-                      {proposal.freelancerName}
+                      {application.expertName || "Expert"}
                     </p>
-                    {proposal.freelancerTitle && (
-                      <p className="text-xs text-muted-foreground">
-                        {proposal.freelancerTitle} đã gửi proposal
-                      </p>
-                    )}
-                    {proposal.message && (
+                    <p className="text-xs text-muted-foreground">
+                      Applied to this job post
+                    </p>
+                    {application.shortMessage ? (
                       <p className="mt-1 text-xs text-muted-foreground">
-                        {proposal.message}
+                        {application.shortMessage}
                       </p>
-                    )}
+                    ) : null}
                   </div>
-                </div>
-
-                <div className="mt-3 grid grid-cols-3 gap-2">
-                  <Button type="button" size="sm" className="h-8">
-                    Chấp nhận
-                  </Button>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="ghost"
-                    className="h-8 text-red-600 hover:text-red-700"
-                  >
-                    Từ chối
-                  </Button>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="outline"
-                    className="h-8"
-                  >
-                    Xem hồ sơ
-                  </Button>
                 </div>
               </div>
             ))}
           </div>
-        ) : (
+        ) : null}
+
+        {!applicationsQuery.isLoading &&
+        !applicationsQuery.isError &&
+        applications.length === 0 ? (
           <p className="px-2 py-4 text-center text-sm text-muted-foreground">
-            Chưa có proposal.
+            {badgeCount > 0
+              ? `${badgeCount} application${badgeCount > 1 ? "s" : ""} received. Open the comments panel to review them.`
+              : "No expert applications yet."}
           </p>
-        )}
+        ) : null}
       </DropdownMenuContent>
     </DropdownMenu>
   );

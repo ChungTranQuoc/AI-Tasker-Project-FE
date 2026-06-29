@@ -1,10 +1,20 @@
-﻿import { ArrowDownLeft, ArrowUpRight, CreditCard, RotateCcw, X } from "lucide-react";
+import {
+  ArrowDownLeft,
+  ArrowUpRight,
+  CreditCard,
+  RotateCcw,
+  X,
+} from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import type {
+  PaymentTransactionResponse,
+  UserWalletResponse,
+} from "@/types/payment.type";
 import { formatSignedWalletMoney } from "./walletFormat";
 
-type WalletTransactionStatus = "COMPLETED" | "PENDING" | "FAILED";
+type WalletTransactionStatus = "SUCCESS" | "PENDING" | "FAILED" | "EXPIRED";
 
 type WalletTransaction = {
   id: number;
@@ -15,56 +25,11 @@ type WalletTransaction = {
   type: "deposit" | "payment" | "withdraw" | "refund" | "failed";
 };
 
-const transactions: WalletTransaction[] = [
-  {
-    id: 1,
-    title: "Deposit to wallet",
-    date: "Jun 27, 2026 • 10:30 AM",
-    amount: 2_000_000,
-    status: "COMPLETED",
-    type: "deposit",
-  },
-  {
-    id: 2,
-    title: "AI Chatbot Development Payment",
-    date: "Jun 26, 2026 • 08:15 PM",
-    amount: -750_000,
-    status: "COMPLETED",
-    type: "payment",
-  },
-  {
-    id: 3,
-    title: "Withdrawal to Bank Account",
-    date: "Jun 25, 2026 • 04:45 PM",
-    amount: -1_000_000,
-    status: "PENDING",
-    type: "withdraw",
-  },
-  {
-    id: 4,
-    title: "Project Refund Received",
-    date: "Jun 24, 2026 • 09:10 AM",
-    amount: 300_000,
-    status: "COMPLETED",
-    type: "refund",
-  },
-  {
-    id: 5,
-    title: "Document Intel Payment",
-    date: "Jun 23, 2026 • 02:20 PM",
-    amount: -500_000,
-    status: "FAILED",
-    type: "failed",
-  },
-  {
-    id: 6,
-    title: "Marketplace Service Payment",
-    date: "Jun 22, 2026 • 01:05 PM",
-    amount: -1_250_000,
-    status: "COMPLETED",
-    type: "payment",
-  },
-];
+type WalletTransactionHistoryProps = {
+  isLoading: boolean;
+  transactions: PaymentTransactionResponse[];
+  wallet?: UserWalletResponse;
+};
 
 function getTransactionIcon(transaction: WalletTransaction) {
   switch (transaction.type) {
@@ -83,18 +48,79 @@ function getTransactionIcon(transaction: WalletTransaction) {
 
 function getStatusClassName(status: WalletTransactionStatus) {
   switch (status) {
-    case "COMPLETED":
+    case "SUCCESS":
       return "border-emerald-200 bg-emerald-50 text-emerald-700";
     case "PENDING":
       return "border-orange-200 bg-orange-50 text-orange-700";
     case "FAILED":
+    case "EXPIRED":
       return "border-red-200 bg-red-50 text-red-700";
     default:
       return "";
   }
 }
 
-function WalletTransactionHistory() {
+const formatTransactionDate = (value?: string | null) => {
+  if (!value) return "N/A";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "N/A";
+
+  return new Intl.DateTimeFormat("en", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+};
+
+const getTransactionTitle = (transaction: PaymentTransactionResponse) =>
+  transaction.description ||
+  transaction.transactionType.replaceAll("_", " ").toLowerCase();
+
+const mapTransaction = (
+  transaction: PaymentTransactionResponse,
+  wallet?: UserWalletResponse,
+): WalletTransaction => {
+  const isOutgoing =
+    Boolean(wallet) && transaction.sourceWalletId === wallet?.userWalletId;
+  const isIncoming =
+    Boolean(wallet) && transaction.targetWalletId === wallet?.userWalletId;
+  const signedAmount = isOutgoing
+    ? -(transaction.fromAmount ?? transaction.amount ?? 0)
+    : isIncoming
+      ? transaction.receiveAmount ?? transaction.amount ?? 0
+      : transaction.amount ?? 0;
+  const type = transaction.transactionType.includes("DEPOSIT")
+    ? "deposit"
+    : transaction.transactionType.includes("WITHDRAW")
+      ? "withdraw"
+      : transaction.transactionType.includes("REFUND")
+        ? "refund"
+        : transaction.paymentStatus === "FAILED"
+          ? "failed"
+          : "payment";
+
+  return {
+    id: transaction.paymentTransactionId,
+    title: getTransactionTitle(transaction),
+    date: formatTransactionDate(transaction.paidAt ?? transaction.createAt),
+    amount: signedAmount,
+    status: transaction.paymentStatus as WalletTransactionStatus,
+    type,
+  };
+};
+
+function WalletTransactionHistory({
+  isLoading,
+  transactions,
+  wallet,
+}: WalletTransactionHistoryProps) {
+  const displayTransactions = transactions.map((transaction) =>
+    mapTransaction(transaction, wallet),
+  );
+
   return (
     <Card className="rounded-2xl border bg-white p-6 shadow-none">
       <div className="mb-6">
@@ -102,7 +128,19 @@ function WalletTransactionHistory() {
       </div>
 
       <div className="max-h-[28rem] space-y-4 overflow-y-auto pr-2">
-        {transactions.map((transaction) => {
+        {isLoading ? (
+          <p className="rounded-xl border bg-muted/30 p-4 text-sm text-muted-foreground">
+            Loading transactions...
+          </p>
+        ) : null}
+
+        {!isLoading && displayTransactions.length === 0 ? (
+          <p className="rounded-xl border bg-muted/30 p-4 text-sm text-muted-foreground">
+            No wallet transactions yet.
+          </p>
+        ) : null}
+
+        {displayTransactions.map((transaction) => {
           const { icon: Icon, className } = getTransactionIcon(transaction);
           const isPositive = transaction.amount > 0;
 
@@ -112,20 +150,37 @@ function WalletTransactionHistory() {
               className="flex items-center justify-between gap-5 rounded-xl border bg-white p-4 shadow-sm"
             >
               <div className="flex min-w-0 items-center gap-4">
-                <div className={`flex size-12 shrink-0 items-center justify-center rounded-full ${className}`}>
+                <div
+                  className={`flex size-12 shrink-0 items-center justify-center rounded-full ${className}`}
+                >
                   <Icon className="size-5" />
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate font-bold text-zinc-950">{transaction.title}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{transaction.date}</p>
+                  <p className="truncate font-bold capitalize text-zinc-950">
+                    {transaction.title}
+                  </p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {transaction.date}
+                  </p>
                 </div>
               </div>
 
               <div className="shrink-0 text-right">
-                <p className={`text-lg font-bold ${isPositive ? "text-emerald-600" : transaction.status === "FAILED" ? "text-red-600" : "text-zinc-950"}`}>
+                <p
+                  className={`text-lg font-bold ${
+                    isPositive
+                      ? "text-emerald-600"
+                      : transaction.status === "FAILED"
+                        ? "text-red-600"
+                        : "text-zinc-950"
+                  }`}
+                >
                   {formatSignedWalletMoney(transaction.amount)}
                 </p>
-                <Badge variant="outline" className={`mt-2 rounded-full px-3 text-[10px] font-bold ${getStatusClassName(transaction.status)}`}>
+                <Badge
+                  variant="outline"
+                  className={`mt-2 rounded-full px-3 text-[10px] font-bold ${getStatusClassName(transaction.status)}`}
+                >
                   {transaction.status}
                 </Badge>
               </div>

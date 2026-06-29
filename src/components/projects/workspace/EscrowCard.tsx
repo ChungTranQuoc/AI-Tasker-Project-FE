@@ -1,10 +1,6 @@
 import { WalletCards } from "lucide-react";
 
-import { InfoRow } from "@/components/projects/workspace/WorkspaceInfo";
-import {
-  formatDate,
-  formatStatus,
-} from "@/components/projects/workspace/workspaceHelpers";
+import { formatMoney } from "@/components/projects/workspace/workspaceHelpers";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { ProjectCard } from "@/types/project.type";
 
@@ -16,13 +12,11 @@ const EscrowCard = ({ project }: { project: ProjectCard | null }) => (
         Escrow
       </CardTitle>
     </CardHeader>
-    <CardContent className="space-y-3">
-      <InfoRow label="Escrow status" value={formatStatus(project?.escrowStatus)} />
-      <InfoRow label="Payment status" value={formatStatus(project?.paymentStatus)} />
-      <InfoRow
-        label="Payment deadline"
-        value={formatDate(project?.paymentDeadlineAt)}
-      />
+    <CardContent>
+      <p className="text-3xl font-black text-zinc-950">
+        {formatMoney(project?.budget)}
+      </p>
+      <p className="mt-1 text-sm text-muted-foreground">Project escrow balance</p>
     </CardContent>
   </Card>
 );

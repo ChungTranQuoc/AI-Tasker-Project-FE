@@ -1,7 +1,12 @@
 import api from "@/configs/api";
-import type { AIService, AIServiceFilterRequest } from "@/types/aiService.type";
+import type {
+  AIService,
+  AIServiceFilterRequest,
+  ClientServiceResponse,
+} from "@/types/aiService.type";
 import type { APIResponse } from "@/types/auth";
 import type { Category } from "@/types/category";
+import type { PurchaseResponse } from "@/types/payment.type";
 import type { Skill } from "@/types/skill";
 import type { PaginationResult } from "@/types/pagination.type";
 import type { CreateAIServiceFormValues } from "@/validation/createAIService";
@@ -97,6 +102,22 @@ export const aiServiceApi = {
   getMyAIServices: async (): Promise<AIService[]> => {
     const res = await api.get<APIResponse<AIService[]>>(
       "/expert-Service/my",
+    );
+
+    return res.data.result ?? [];
+  },
+
+  purchaseAIService: async (serviceId: number): Promise<PurchaseResponse> => {
+    const res = await api.post<APIResponse<PurchaseResponse>>(
+      `/expert-Service/public/${serviceId}/purchase`,
+    );
+
+    return res.data.result;
+  },
+
+  getMyPurchasedAIServices: async (): Promise<ClientServiceResponse[]> => {
+    const res = await api.get<APIResponse<ClientServiceResponse[]>>(
+      "/expert-Service/client/my",
     );
 
     return res.data.result ?? [];

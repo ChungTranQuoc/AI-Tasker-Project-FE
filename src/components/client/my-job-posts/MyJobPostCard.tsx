@@ -70,7 +70,10 @@ function MyJobPostCard({ jobPost }: MyJobPostCardProps) {
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_260px]">
           <div className="min-w-0 space-y-4">
             <div className="flex flex-wrap items-center gap-3">
-              <MyJobPostProposalRequests />
+              <MyJobPostProposalRequests
+                jobPostId={jobPost.jobPostId}
+                count={jobPost.applicationCount ?? 0}
+              />
 
               <h2 className="text-xl font-bold text-foreground">
                 {jobPost.title}

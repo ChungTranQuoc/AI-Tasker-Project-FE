@@ -14,6 +14,7 @@ import {
   useState,
 } from "react";
 import type {
+  ConversationResponse,
   MessageResponse,
   ReadReceiptResponse,
 } from "@/types/message.type";
@@ -24,6 +25,23 @@ import { Avatar, AvatarFallback } from "./ui/avatar";
 import { getFallBack } from "@/utils/getFallBack";
 import { useStompConversation } from "@/hooks/useStompConversationOptions";
 import { Button } from "./ui/button";
+
+type ConversationGroup = {
+  conversationId: number;
+  unreadCount: number;
+  displayName: string;
+  conversationType: string;
+  updatedAt?: string | null;
+};
+
+const getConversationTimestamp = (conversation: ConversationResponse) =>
+  conversation.updateAt ??
+  conversation.convertedToProjectAt ??
+  conversation.createAt ??
+  null;
+
+const getTimestampValue = (value?: string | null) =>
+  value ? new Date(value).getTime() : 0;
 
 function MessagesForm() {
   const { conversationId } = useParams();
@@ -60,12 +78,58 @@ function MessagesForm() {
     [conversations, selectedConversationId],
   );
 
+  const groupedConversations = useMemo<ConversationGroup[]>(() => {
+    const map = new Map<number, ConversationGroup>();
+
+    conversations.forEach((conversation) => {
+      const otherUserId =
+        conversation.clientId === currentUser?.userId
+          ? conversation.expertId
+          : conversation.clientId;
+      const displayName = getOtherName(conversation, currentUser?.userId);
+      const unreadCount = conversation.unreadCount ?? 0;
+      const updatedAt = getConversationTimestamp(conversation);
+
+      const existing = map.get(otherUserId);
+
+      if (!existing) {
+        map.set(otherUserId, {
+          conversationId: conversation.conversationId,
+          unreadCount,
+          displayName,
+          conversationType: conversation.conversationType,
+          updatedAt,
+        });
+        return;
+      }
+
+      const isNewer =
+        getTimestampValue(updatedAt) >= getTimestampValue(existing.updatedAt);
+
+      map.set(otherUserId, {
+        conversationId: isNewer
+          ? conversation.conversationId
+          : existing.conversationId,
+        unreadCount: existing.unreadCount + unreadCount,
+        displayName: isNewer ? displayName : existing.displayName,
+        conversationType: isNewer
+          ? conversation.conversationType
+          : existing.conversationType,
+        updatedAt: isNewer ? updatedAt : existing.updatedAt,
+      });
+    });
+
+    return [...map.values()].sort((a, b) => {
+      return getTimestampValue(b.updatedAt) - getTimestampValue(a.updatedAt);
+    });
+  }, [conversations, currentUser?.userId]);
+
   useEffect(() => {
-    if (!selectedConversationId && conversations.length > 0)
-      navigate(`${messagesRoot}/${conversations[0].conversationId}`, {
+    if (!selectedConversationId && groupedConversations.length > 0)
+      navigate(`${messagesRoot}/${groupedConversations[0].conversationId}`, {
         replace: true, //nghĩa là thay URL hiện tại, không thêm lịch sử mới vào nút Back.
       });
-  }, [conversations, messagesRoot, navigate, selectedConversationId]);
+  }, [groupedConversations, messagesRoot, navigate, selectedConversationId]);
 
   //tin nhắn mới nhận từ websocket => khi có tin nhắn mới realtime thì lưu vào state này
   const [liveMessages, setLiveMessages] = useState<MessageResponse[]>([]);
@@ -152,8 +216,8 @@ function MessagesForm() {
               No conversations yet
             </p>
           ) : (
-            conversations.map((item) => {
-              const name = getOtherName(item, currentUser?.userId);
+            groupedConversations.map((item) => {
+              const hasUnread = item.unreadCount > 0;
 
               return (
                 <NavLink
@@ -166,13 +230,21 @@ function MessagesForm() {
                     ].join(" ")
                   }
                 >
-                  <Avatar size="lg"
-                  >
-                    <AvatarFallback>{getFallBack(name)}</AvatarFallback>
+                  <Avatar size="lg">
+                    <AvatarFallback>
+                      {getFallBack(item.displayName)}
+                    </AvatarFallback>
+                    {hasUnread ? (
+                      <span className="absolute -right-1 -top-1 flex min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[9px] font-bold leading-4 text-white ring-2 ring-background">
+                        {item.unreadCount > 9 ? "9+" : item.unreadCount}
+                      </span>
+                    ) : null}
                   </Avatar>
 
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold">{name}</p>
+                    <p className="truncate text-sm font-semibold">
+                      {item.displayName}
+                    </p>
                     <p className="truncate text-xs text-muted-foreground">
                       {item.conversationType}
                     </p>

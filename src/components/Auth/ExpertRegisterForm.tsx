@@ -24,6 +24,20 @@ type ExpertRegisterFormProps = {
   getAvatarUrl?: () => Promise<string | null>;
 };
 
+const getErrorMessage = (error: Error) => {
+  if (!isAxiosError<{ messages?: string; result?: string[] }>(error)) {
+    return "Register failed";
+  }
+
+  const { messages, result } = error.response?.data ?? {};
+
+  if (Array.isArray(result) && result.length > 0) {
+    return result.join(", ");
+  }
+
+  return messages || "Register failed";
+};
+
 function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
@@ -40,11 +54,7 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
       navigate(ROUTES.HOME_PAGE);
     },
     onError: (error) => {
-      const message = isAxiosError<{ messages?: string }>(error)
-        ? error.response?.data?.messages
-        : undefined;
-
-      toast.error(message || "Register failed");
+      toast.error(getErrorMessage(error));
     },
   });
 
@@ -84,7 +94,6 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         bio: data.bio,
         skills: data.skills,
         yearOfExperience: data.yearsOfExperience,
-        yearsOfExperience: data.yearsOfExperience,
         portfolioUrl: data.portfolioUrl || "",
       };
 
@@ -237,7 +246,7 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="skills"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.error}>
+          <Field data-invalid={fieldState.invalid}>
             <FieldLabel>Skills</FieldLabel>
             <Input
               {...field}

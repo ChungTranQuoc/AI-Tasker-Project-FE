@@ -1,16 +1,19 @@
-﻿import PaymentNotificationPage from "./PaymentNotificationPage";
+import PaymentNotificationPage from "./PaymentNotificationPage";
 
 function PaymentErrorPage() {
   return (
     <PaymentNotificationPage
       variant="error"
-      title="Thanh toán thất bại"
-      description="Giao dịch của bạn chauw đc xử lý thành công vui lòng quay lại trang chính"
-      primaryAction="Thất bại"
-      secondaryAction="Quay lại? Dashboard"
+      title="Payment failed"
+      description="The transaction could not be completed. Please check your wallet or try again."
+      primaryAction="Dashboard"
+      secondaryAction="Back to wallet"
       supportText={
         <span>
-         cần hỗ trợ <span className="font-semibold text-slate-950">liên hệ trung tâm để được chợ giúp</span>
+          Need help?{" "}
+          <span className="font-semibold text-slate-950">
+            Contact support for assistance.
+          </span>
         </span>
       }
     />
@@ -18,4 +21,3 @@ function PaymentErrorPage() {
 }
 
 export default PaymentErrorPage;
-

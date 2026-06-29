@@ -1,7 +1,6 @@
 import { useSelector } from "react-redux";
 
 import { AvatarDropdown } from "@/components/NavUser";
-import SearchInput from "@/components/common/SearchInput";
 import NotificationBell from "@/components/notifications/NotificationBell";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import type { RootState } from "@/redux/store";
@@ -13,12 +12,6 @@ function DashboardTopbar() {
     <header className="sticky top-0 z-50 flex h-[70px] items-center justify-between border-b bg-background px-6">
       <div className="flex items-center gap-4">
         <SidebarTrigger />
-
-        <SearchInput
-          containerClassName="hidden w-[360px] md:block"
-          className="rounded-full"
-          placeholder="Search projects, experts, proposals..."
-        />
       </div>
 
       <div className="flex items-center gap-3">

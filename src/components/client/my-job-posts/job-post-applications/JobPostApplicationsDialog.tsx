@@ -1,5 +1,9 @@
 import { useMemo, useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
+import InvoiceSummary from "@/components/payments/InvoiceSummary";
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
@@ -9,15 +13,23 @@ import {
 } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
 import { useJobPostApplications } from "@/hooks/useJobPostApplications";
+import { ROUTES } from "@/models/routePath";
+import { applicationApi } from "@/services/applicationApi";
+import type { ApiError } from "@/types/ApiError.type";
 import type {
   ExpertApplicationResponse,
   JobPostBasicInfo,
 } from "@/types/application.type";
+import type { InvoiceResponse } from "@/types/payment.type";
+import {
+  getPaymentErrorMessage,
+  isInsufficientBalanceError,
+} from "@/utils/paymentError";
 
+import { filterApplicationsByTab } from "../../../../utils/jobPostApplications.utils";
 import JobPostApplicationsList from "./JobPostApplicationsList";
 import JobPostApplicationsTabs from "./JobPostApplicationsTabs";
 import type { ApplicationsTab } from "./jobPostApplications.types";
-import { filterApplicationsByTab } from "../../../../utils/jobPostApplications.utils";
 
 type JobPostApplicationsDialogProps = {
   jobPost: JobPostBasicInfo;
@@ -25,20 +37,40 @@ type JobPostApplicationsDialogProps = {
   onOpenChange: (open: boolean) => void;
 };
 
-/**
- * Dialog chính quản lý tab, gọi query và bố trí giao diện.
- * Việc render từng application được giao cho các component con.
- */
 function JobPostApplicationsDialog({
   jobPost,
   open,
   onOpenChange,
 }: JobPostApplicationsDialogProps) {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<ApplicationsTab>("all");
+  const [latestInvoice, setLatestInvoice] = useState<InvoiceResponse | null>(
+    null,
+  );
   const { applications, isLoading, isError, refetch } = useJobPostApplications({
     jobPostId: jobPost.jobPostId,
-    // Không gọi API khi dialog đóng để giảm request không cần thiết.
     enabled: open,
+  });
+
+  const unlockMutation = useMutation<
+    ExpertApplicationResponse,
+    ApiError,
+    number
+  >({
+    mutationFn: applicationApi.unlockProposal,
+    onSuccess: async (response) => {
+      setLatestInvoice(response.invoice ?? null);
+      toast.success("Proposal unlocked");
+      await refetch();
+    },
+    onError: (error) => {
+      const message = getPaymentErrorMessage(error);
+      toast.error(message);
+
+      if (isInsufficientBalanceError(error)) {
+        navigate(`${ROUTES.CLIENT_PAGE}/${ROUTES.WALLET}`);
+      }
+    },
   });
 
   const filteredApplications = useMemo(
@@ -46,20 +78,23 @@ function JobPostApplicationsDialog({
     [applications, activeTab],
   );
 
-  /**
-   * Reset tab khi đóng để lần mở tiếp theo luôn bắt đầu ở danh sách đầy đủ.
-   */
   const handleOpenChange = (nextOpen: boolean) => {
-    if (!nextOpen) setActiveTab("all");
+    if (!nextOpen) {
+      setActiveTab("all");
+      setLatestInvoice(null);
+    }
     onOpenChange(nextOpen);
   };
 
-  /**
-   * Điểm nối dành cho API unlock proposal.
-   * Tạm giữ log cho đến khi mutation thanh toán/mở khóa được triển khai.
-   */
   const handleUnlock = (application: ExpertApplicationResponse) => {
-    console.info("Unlock proposal:", application.applicationId);
+    const proposalId = application.proposal?.proposalId;
+
+    if (!proposalId) {
+      toast.error("Proposal is not available");
+      return;
+    }
+
+    unlockMutation.mutate(proposalId);
   };
 
   const totalCount = applications.length;
@@ -86,6 +121,12 @@ function JobPostApplicationsDialog({
           activeTab={activeTab}
           onTabChange={setActiveTab}
         />
+
+        {latestInvoice ? (
+          <div className="px-6 py-4">
+            <InvoiceSummary invoice={latestInvoice} />
+          </div>
+        ) : null}
 
         <div
           className="overflow-y-auto px-6 pb-6"

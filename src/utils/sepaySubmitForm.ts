@@ -3,10 +3,15 @@ import type { SepayCheckoutFormResponse } from "@/types/payment.type";
 export function submitSepayCheckoutForm(
   checkoutForm: SepayCheckoutFormResponse,
 ) {
+  if (!checkoutForm.actionUrl || !checkoutForm.fields) {
+    throw new Error("Invalid SePay checkout form");
+  }
+
   const form = document.createElement("form");
 
   form.method = checkoutForm.method || "POST";
   form.action = checkoutForm.actionUrl;
+  form.target = "_self";
   form.style.display = "none";
 
   Object.entries(checkoutForm.fields).forEach(([key, value]) => {

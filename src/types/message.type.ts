@@ -10,6 +10,7 @@ export type ConversationResponse = {
     expertId: number;
     expertName: string;
     conversationType: "APPLICATION" | "PROJECT";
+    unreadCount?: number | null;
     convertedToProjectAt?: string | null;
     createAt?: string | null;
     updateAt?: string | null;

@@ -32,4 +32,13 @@ export const applicationApi = {
     );
     return response.data.result ?? [];
   },
+
+  unlockProposal: async (
+    proposalId: number,
+  ): Promise<ExpertApplicationResponse> => {
+    const response = await api.post<APIResponse<ExpertApplicationResponse>>(
+      `/applications/proposals/${proposalId}/unlock`,
+    );
+    return response.data.result;
+  },
 };

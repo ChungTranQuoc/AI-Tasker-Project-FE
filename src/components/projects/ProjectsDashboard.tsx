@@ -23,7 +23,7 @@ import { useMyProjects } from "@/hooks/useMyProjects";
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/models/routePath";
 import type { ProjectCard, ProjectStep } from "@/types/project.type";
-import { submitSepayCheckoutForm } from "@/utils/sepaySubmitForm";
+import { safeSubmitSepayCheckoutForm } from "@/utils/safeSubmitSepayCheckoutForm";
 
 const statusStyles: Record<string, string> = {
   WAITING_EXPERT_ACCEPT: "border-amber-200 bg-amber-100 text-amber-700",
@@ -85,7 +85,7 @@ function ProjectsDashboard() {
     useMyProjects(debouncedSearch);
 
   const paymentMutation = useCreateSepayInvitationPaymet((payment) => {
-    submitSepayCheckoutForm(payment.checkoutForm);
+    safeSubmitSepayCheckoutForm(payment.checkoutForm);
   });
 
   const projectCountLabel = useMemo(() => {

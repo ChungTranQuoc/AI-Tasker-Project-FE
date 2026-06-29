@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import { HelpCircle, Plus } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 
@@ -21,33 +22,85 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { myProjectsQueryKey } from "@/hooks/useMyProjects";
 import type { User } from "@/models/user";
 import { ROUTES } from "@/models/routePath";
+import { conversationApi } from "@/services/conversationApi";
+import { myJobPostApi } from "@/services/myJobPostApi";
+import { notificationApi } from "@/services/notificationApi";
+import { projectApi } from "@/services/projectApi";
 
 type DashboardSidebarProps = {
   role: User["role"];
 };
 
-function DashboardSidebar({ role }: DashboardSidebarProps) {
-  const { pathname } = useLocation(); // lấy ra url mà user chọn
+const formatBadge = (count: number) => {
+  if (count <= 0) return null;
+  if (count > 99) return "99+";
+  return String(count);
+};
 
+function DashboardSidebar({ role }: DashboardSidebarProps) {
+  const { pathname } = useLocation();
   const navigationItems =
     role === "CLIENT" ? clientNavigationItems : expertNavigationItems;
-
   const dashboardLabel =
     role === "CLIENT" ? "Client Dashboard" : "Expert Dashboard";
-
   const actionUrl =
     role === "CLIENT"
       ? `${ROUTES.CLIENT_PAGE}/${ROUTES.CREATEJOBPOST}`
       : `${ROUTES.EXPERT_PAGE}/${ROUTES.CREATEAISERVICE}`;
-
   const actionLabel = role === "CLIENT" ? "Post a Job" : "Create Service";
+
+  const unreadNotificationsQuery = useQuery({
+    queryKey: ["notifications", "my", "unread-count", "sidebar"],
+    queryFn: notificationApi.countMyUnreadNotifications,
+  });
+  const conversationsQuery = useQuery({
+    queryKey: ["conversations"],
+    queryFn: conversationApi.getMyConversations,
+  });
+  const projectsQuery = useQuery({
+    queryKey: [...myProjectsQueryKey, ""],
+    queryFn: () => projectApi.getMyProjects(""),
+  });
+  const myJobPostsQuery = useQuery({
+    queryKey: ["my-job-posts"],
+    queryFn: myJobPostApi.getMyJobPosts,
+    enabled: role === "CLIENT",
+  });
+
+  const unreadMessageCount =
+    conversationsQuery.data?.reduce(
+      (sum, conversation) => sum + (conversation.unreadCount ?? 0),
+      0,
+    ) ?? 0;
+  const activeProjectCount =
+    projectsQuery.data?.filter((project) =>
+      ["ACTIVE", "WAITING_ESCROW", "WAITING_EXPERT_ACCEPT"].includes(
+        String(project.workflowStatus ?? project.projectStatus ?? ""),
+      ),
+    ).length ?? 0;
+  const jobApplicationCount =
+    myJobPostsQuery.data?.reduce(
+      (sum, jobPost) => sum + (jobPost.applicationCount ?? 0),
+      0,
+    ) ?? 0;
+  const unreadNotificationCount =
+    unreadNotificationsQuery.data?.unreadCount ?? 0;
+
+  const getBadgeCount = (title: string) => {
+    if (title === "Messages") return unreadMessageCount;
+    if (title === "Projects") return activeProjectCount;
+    if (title === "My Job Posts") return jobApplicationCount;
+    if (title === "Invitations") return unreadNotificationCount;
+
+    return 0;
+  };
 
   return (
     <TooltipProvider>
       <Sidebar collapsible="icon" className="border-r border-border bg-sidebar">
-        {/* HEADER */}
         <SidebarHeader
           className="
             px-4 py-5
@@ -84,13 +137,16 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
           </SidebarGroupLabel>
         </SidebarHeader>
 
-        {/* MENU */}
         <SidebarContent className="px-2">
           <SidebarGroup className="px-0">
             <SidebarGroupContent>
               <SidebarMenu className="gap-1">
                 {navigationItems.map((item) => {
-                  const isActive = pathname === item.url;
+                  const isActive =
+                    pathname === item.url ||
+                    pathname.startsWith(`${item.url}/`);
+                  const badge = formatBadge(getBadgeCount(item.title));
+
                   return (
                     <SidebarMenuItem key={item.title}>
                       <SidebarMenuButton
@@ -98,29 +154,22 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
                         isActive={isActive}
                         tooltip={item.title}
                         className="
-    h-11 rounded-lg px-3
-    text-sm font-semibold
-    text-sidebar-foreground
-
-    hover:bg-zinc-200
-    hover:text-zinc-950
-
-    data-[active=true]:bg-gray-600
-    data-[active=true]:text-white
-    data-[active=true]:font-semibold
-
-    group-data-[collapsible=icon]:mx-auto
-    group-data-[collapsible=icon]:h-10
-    group-data-[collapsible=icon]:w-10
-    group-data-[collapsible=icon]:justify-center
-    group-data-[collapsible=icon]:p-0
-
-    [&_svg]:size-4
-    group-data-[collapsible=icon]:[&_svg]:size-5
-  "
+                          h-11 rounded-lg px-3 text-sm font-semibold text-sidebar-foreground
+                          hover:bg-zinc-200 hover:text-zinc-950
+                          data-[active=true]:bg-gray-600 data-[active=true]:font-semibold data-[active=true]:text-white
+                          group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:h-10
+                          group-data-[collapsible=icon]:w-10 group-data-[collapsible=icon]:justify-center
+                          group-data-[collapsible=icon]:p-0 [&_svg]:size-4
+                          group-data-[collapsible=icon]:[&_svg]:size-5
+                        "
                       >
-                        <NavLink to={item.url}>
+                        <NavLink to={item.url} className="relative">
                           <item.icon />
+                          {badge ? (
+                            <span className="absolute -right-2 -top-2 flex min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[9px] font-bold leading-4 text-white">
+                              {badge}
+                            </span>
+                          ) : null}
                           <span className="group-data-[collapsible=icon]:hidden">
                             {item.title}
                           </span>
@@ -134,7 +183,6 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
           </SidebarGroup>
         </SidebarContent>
 
-        {/* FOOTER */}
         <SidebarFooter
           className="
             gap-2 p-3
@@ -146,13 +194,9 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
           <Button
             asChild
             className="
-              h-11 w-full rounded-lg p-0
-              transition-transform duration-200
-              hover:scale-[1.02]
-              active:scale-[0.98]
-
-              group-data-[collapsible=icon]:h-10
-              group-data-[collapsible=icon]:w-10
+              h-11 w-full rounded-lg p-0 transition-transform duration-200
+              hover:scale-[1.02] active:scale-[0.98]
+              group-data-[collapsible=icon]:h-10 group-data-[collapsible=icon]:w-10
               group-data-[collapsible=icon]:p-0
             "
           >
@@ -174,13 +218,9 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
             type="button"
             variant="ghost"
             className="
-              h-11 w-full justify-start gap-2 rounded-lg px-3
-              text-muted-foreground
-
-              group-data-[collapsible=icon]:h-10
-              group-data-[collapsible=icon]:w-10
-              group-data-[collapsible=icon]:justify-center
-              group-data-[collapsible=icon]:p-0
+              h-11 w-full justify-start gap-2 rounded-lg px-3 text-muted-foreground
+              group-data-[collapsible=icon]:h-10 group-data-[collapsible=icon]:w-10
+              group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0
             "
           >
             <HelpCircle className="size-4 group-data-[collapsible=icon]:size-5" />

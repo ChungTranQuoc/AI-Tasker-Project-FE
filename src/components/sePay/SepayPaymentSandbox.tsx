@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 
 import type { ProjectPaymentResponse } from "@/types/payment.type";
 
-import { submitSepayCheckoutForm } from "@/utils/sepaySubmitForm";
+import { safeSubmitSepayCheckoutForm } from "@/utils/safeSubmitSepayCheckoutForm";
 import { toast } from "react-toastify";
 import { useCreateSepayInvitationPaymet } from "@/hooks/useCreateSepayInvitationPayment";
 
@@ -31,7 +31,7 @@ function SepayPaymentSandbox() {
   function handleSubmitToSepay() {
     if (!payment?.checkoutForm) return;
 
-    submitSepayCheckoutForm(payment.checkoutForm);
+    safeSubmitSepayCheckoutForm(payment.checkoutForm);
   }
 
   return (

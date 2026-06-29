@@ -7,3 +7,13 @@ export function getPaymentErrorMessage(error: ApiError) {
     "Create SePay payment failed"
   );
 }
+
+export const isInsufficientBalanceError = (error: ApiError) => {
+  const message = getPaymentErrorMessage(error).toLowerCase();
+
+  return (
+    message.includes("insufficient") ||
+    message.includes("not enough") ||
+    message.includes("balance")
+  );
+};

@@ -1,0 +1,95 @@
+import { type FormEvent, useState } from "react";
+
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Spinner } from "@/components/ui/spinner";
+import { formatWalletMoney } from "@/components/wallet/walletFormat";
+
+type WalletDepositDialogProps = {
+  isSubmitting: boolean;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSubmit: (amount: number) => void;
+};
+
+const WalletDepositDialog = ({
+  isSubmitting,
+  open,
+  onOpenChange,
+  onSubmit,
+}: WalletDepositDialogProps) => {
+  const [amount, setAmount] = useState("100000");
+  const numericAmount = Number(amount);
+  const canSubmit = Number.isInteger(numericAmount) && numericAmount >= 10000;
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (!canSubmit) return;
+
+    onSubmit(numericAmount);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Deposit to wallet</DialogTitle>
+          <DialogDescription>
+            Create a SePay checkout. After bank transfer, SePay can return to
+            success, cancel, or error pages.
+          </DialogDescription>
+        </DialogHeader>
+
+        <form className="space-y-4" onSubmit={handleSubmit}>
+          <div className="space-y-2">
+            <Label htmlFor="wallet-deposit-amount">Amount</Label>
+            <Input
+              id="wallet-deposit-amount"
+              value={amount}
+              inputMode="numeric"
+              onChange={(event) => setAmount(event.target.value)}
+            />
+            <p className="text-xs text-muted-foreground">
+              Minimum deposit is {formatWalletMoney(10000)}.
+            </p>
+          </div>
+
+          {canSubmit ? (
+            <div className="rounded-lg border bg-muted/40 p-3 text-sm">
+              Checkout amount:{" "}
+              <span className="font-semibold">
+                {formatWalletMoney(numericAmount)}
+              </span>
+            </div>
+          ) : null}
+
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => onOpenChange(false)}
+            >
+              Cancel
+            </Button>
+            <Button type="submit" disabled={!canSubmit || isSubmitting}>
+              {isSubmitting ? <Spinner /> : null}
+              Continue to SePay
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default WalletDepositDialog;

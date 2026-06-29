@@ -2,9 +2,19 @@
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import DashboardTopbar from "@/components/dashboard/DashboardTopbar";
 import { SidebarProvider } from "@/components/ui/sidebar";
+import { useDashboardRealtime } from "@/hooks/useDashboardRealtime";
+import type { RootState } from "@/redux/store";
+import { useSelector } from "react-redux";
 import { Outlet } from "react-router-dom";
 
 function ClientLayout() {
+  const userInfo = useSelector((state: RootState) => state.currentUser);
+
+  useDashboardRealtime({
+    enabled: Boolean(userInfo?.userId),
+    userId: userInfo?.userId,
+  });
+
   return (
     <SidebarProvider>
       <ScrollToTop />

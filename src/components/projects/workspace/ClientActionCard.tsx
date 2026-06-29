@@ -1,101 +1,54 @@
-import { Check, Clock, RotateCcw, ShieldCheck, UserRound } from "lucide-react";
+import { Check, Clock, Flag, RotateCcw, UserRound } from "lucide-react";
+import { toast } from "react-toastify";
 
 import { EmptyInline } from "@/components/projects/workspace/WorkspaceEmptyState";
-import type { FinalChecks } from "@/components/projects/workspace/workspaceConstants";
 import { getClientWaitingText } from "@/components/projects/workspace/workspaceHelpers";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Spinner } from "@/components/ui/spinner";
 import type { ProjectMilestone } from "@/types/project.type";
 
 type ClientActionCardProps = {
   milestone?: ProjectMilestone;
-  finalChecks: FinalChecks;
-  canFinalApprove: boolean;
   isApproving: boolean;
   isRequestingRevision: boolean;
   onApprove: () => void;
   onRequestRevision: () => void;
-  onFinalChecksChange: (checks: FinalChecks) => void;
 };
-
-type FinalCheckProps = {
-  checked: boolean;
-  label: string;
-  onChange: (checked: boolean) => void;
-};
-
-const FinalCheck = ({ checked, label, onChange }: FinalCheckProps) => (
-  <label className="flex cursor-pointer items-start gap-3 text-sm">
-    <Checkbox
-      checked={checked}
-      onCheckedChange={(value) => onChange(Boolean(value))}
-    />
-    <span className="leading-5">{label}</span>
-  </label>
-);
 
 const ClientActionCard = ({
   milestone,
-  finalChecks,
-  canFinalApprove,
   isApproving,
   isRequestingRevision,
   onApprove,
   onRequestRevision,
-  onFinalChecksChange,
 }: ClientActionCardProps) => {
   const canReview = milestone?.status === "WAITING_CLIENT_REVIEW";
   const isFinalStep = milestone?.currentStep === "FINAL_CONFIRMATION";
+  const approveLabel = isFinalStep
+    ? "Confirm Completion & Release Escrow"
+    : "Approve";
 
   return (
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <UserRound className="size-4" />
-          Client Review
+          Client Actions
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-4">
-        {canReview && isFinalStep ? (
+      <CardContent className="space-y-3">
+        {canReview ? (
           <>
-            <div className="space-y-3 rounded-lg border p-4">
-              <FinalCheck
-                checked={finalChecks.deliverables}
-                label="All milestone deliverables are reviewed"
-                onChange={(checked) =>
-                  onFinalChecksChange({ ...finalChecks, deliverables: checked })
-                }
-              />
-              <FinalCheck
-                checked={finalChecks.sourceCode}
-                label="Source code and documents are accepted"
-                onChange={(checked) =>
-                  onFinalChecksChange({ ...finalChecks, sourceCode: checked })
-                }
-              />
-              <FinalCheck
-                checked={finalChecks.release}
-                label="Release escrow after final confirmation"
-                onChange={(checked) =>
-                  onFinalChecksChange({ ...finalChecks, release: checked })
-                }
-              />
-            </div>
-
             <Button
               type="button"
+              variant="outline"
               className="w-full"
-              disabled={!canFinalApprove || isApproving}
-              onClick={onApprove}
+              onClick={() => toast.info("Report flow will be connected next.")}
             >
-              {isApproving ? <Spinner /> : <ShieldCheck className="size-4" />}
-              Confirm Completion
+              <Flag className="size-4" />
+              Report
             </Button>
-          </>
-        ) : canReview ? (
-          <>
             <Button
               type="button"
               className="w-full"
@@ -103,7 +56,7 @@ const ClientActionCard = ({
               onClick={onApprove}
             >
               {isApproving ? <Spinner /> : <Check className="size-4" />}
-              Approve Milestone
+              {approveLabel}
             </Button>
             <Button
               type="button"

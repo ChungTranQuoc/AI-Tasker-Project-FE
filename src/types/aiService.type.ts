@@ -1,4 +1,5 @@
 import type { Category } from "@/types/category";
+import type { InvoiceResponse } from "@/types/payment.type";
 import type { Skill } from "@/types/skill";
 import type { SortDirection } from "./jobpost.type";
 
@@ -45,4 +46,23 @@ export type AIServiceFilterRequest = {
     feeFrom: number | null;
     feeTo: number | null;
   };
+};
+
+export type ClientServiceResponse = {
+  clientServiceId: number;
+  serviceId: number;
+  invoiceId?: number | null;
+  paymentTransactionId?: number | null;
+  serviceName: string;
+  serviceType?: string | null;
+  description?: string | null;
+  serviceFile?: string | null;
+  videoDemo?: string | null;
+  instructionFile?: string | null;
+  version?: number | null;
+  receivedAt?: string | null;
+  expiredAt?: string | null;
+  createdAt?: string | null;
+  expertService?: AIService | null;
+  invoice?: InvoiceResponse | null;
 };

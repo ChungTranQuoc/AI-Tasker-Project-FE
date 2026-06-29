@@ -3,7 +3,6 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import ClientActionCard from "@/components/projects/workspace/ClientActionCard";
-import CurrentMilestoneCard from "@/components/projects/workspace/CurrentMilestoneCard";
 import DeliverableHistoryCard from "@/components/projects/workspace/DeliverableHistoryCard";
 import EscrowCard from "@/components/projects/workspace/EscrowCard";
 import ExpertActionCard from "@/components/projects/workspace/ExpertActionCard";
@@ -12,12 +11,7 @@ import ProjectSummaryCard from "@/components/projects/workspace/ProjectSummaryCa
 import ProjectWorkspaceHeader from "@/components/projects/workspace/ProjectWorkspaceHeader";
 import ProjectWorkspaceInvalidState from "@/components/projects/workspace/ProjectWorkspaceInvalidState";
 import {
-  emptyFinalChecks,
-  type FinalChecks,
-} from "@/components/projects/workspace/workspaceConstants";
-import {
   buildWorkspaceSteps,
-  getLatestDeliverable,
   getProgressValue,
   getProjectFromState,
 } from "@/components/projects/workspace/workspaceHelpers";
@@ -28,6 +22,7 @@ import {
   useRequestProjectRevision,
   useSubmitProjectMilestone,
 } from "@/hooks/useProjectWorkspace";
+import { useProjectRealtime } from "@/hooks/useProjectRealtime";
 import { ROUTES } from "@/models/routePath";
 
 const ProjectWorkspaceDashboard = () => {
@@ -47,9 +42,9 @@ const ProjectWorkspaceDashboard = () => {
   const approveMutation = useApproveProjectMilestone(projectId);
   const revisionMutation = useRequestProjectRevision(projectId);
 
+  useProjectRealtime(projectId || undefined);
+
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [finalChecks, setFinalChecks] =
-    useState<FinalChecks>(emptyFinalChecks);
 
   const milestone = milestoneQuery.data;
   const deliverables = deliverablesQuery.data ?? [];
@@ -57,12 +52,7 @@ const ProjectWorkspaceDashboard = () => {
     () => buildWorkspaceSteps(project, milestone),
     [project, milestone],
   );
-  const latestDeliverable = useMemo(
-    () => getLatestDeliverable(deliverables, milestone),
-    [deliverables, milestone],
-  );
   const progressValue = getProgressValue(steps);
-  const canFinalApprove = Object.values(finalChecks).every(Boolean);
 
   const handleBack = () => navigate(-1);
 
@@ -83,9 +73,7 @@ const ProjectWorkspaceDashboard = () => {
   };
 
   const handleApproveMilestone = () => {
-    approveMutation.mutate(undefined, {
-      onSuccess: () => setFinalChecks(emptyFinalChecks),
-    });
+    approveMutation.mutate();
   };
 
   if (!projectId) {
@@ -117,12 +105,6 @@ const ProjectWorkspaceDashboard = () => {
         </div>
 
         <div className="space-y-5">
-          <CurrentMilestoneCard
-            isLoading={milestoneQuery.isLoading}
-            milestone={milestone}
-            latestDeliverable={latestDeliverable}
-          />
-
           <DeliverableHistoryCard
             deliverables={deliverables}
             isLoading={deliverablesQuery.isLoading}
@@ -141,13 +123,10 @@ const ProjectWorkspaceDashboard = () => {
           ) : (
             <ClientActionCard
               milestone={milestone}
-              finalChecks={finalChecks}
-              canFinalApprove={canFinalApprove}
               isApproving={approveMutation.isPending}
               isRequestingRevision={revisionMutation.isPending}
               onApprove={handleApproveMilestone}
               onRequestRevision={() => revisionMutation.mutate()}
-              onFinalChecksChange={setFinalChecks}
             />
           )}
 

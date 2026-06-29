@@ -9,7 +9,6 @@ export interface ExpertRegisterRequest {
   category: string;
   skills: string;
   yearOfExperience: number;
-  yearsOfExperience?: number;
   portfolioUrl: string;
 }
 

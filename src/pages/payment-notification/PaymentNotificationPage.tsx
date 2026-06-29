@@ -1,6 +1,10 @@
-﻿import type { ReactNode } from "react";
-
+import type { ReactNode } from "react";
 import { AlertTriangle, CheckCircle2, X } from "lucide-react";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+
+import { ROUTES } from "@/models/routePath";
+import type { RootState } from "@/redux/store";
 
 type PaymentNotificationVariant = "success" | "cancel" | "error";
 
@@ -30,17 +34,21 @@ function PaymentNotificationPage({
   supportText,
 }: PaymentNotificationPageProps) {
   const Icon = iconMap[variant];
+  const navigate = useNavigate();
+  const userInfo = useSelector((state: RootState) => state.currentUser);
+  const dashboardBase =
+    userInfo?.role === "EXPERT" ? ROUTES.EXPERT_PAGE : ROUTES.CLIENT_PAGE;
 
   return (
     <main className="min-h-screen border-t-4 border-violet-600 bg-[#f4f4f5] px-6 py-8 text-slate-950">
       <div className="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-3xl flex-col">
         <header className="flex items-center justify-between text-xs font-semibold">
           <span>{eyebrow}</span>
-          {variant !== "success" && (
+          {variant !== "success" ? (
             <span className="text-[10px] uppercase tracking-[0.18em] text-slate-500">
               Support
             </span>
-          )}
+          ) : null}
         </header>
 
         <section className="flex flex-1 items-center justify-center py-14">
@@ -58,31 +66,35 @@ function PaymentNotificationPage({
 
             {(primaryAction || secondaryAction) && (
               <div className="mt-8 space-y-3">
-                {primaryAction && (
+                {primaryAction ? (
                   <button
                     type="button"
                     className="h-11 w-full rounded-md bg-black px-4 text-sm font-semibold text-white"
+                    onClick={() =>
+                      navigate(`${dashboardBase}/${ROUTES.DASHBOARD_PAGE}`)
+                    }
                   >
                     {primaryAction}
                   </button>
-                )}
+                ) : null}
 
-                {secondaryAction && (
+                {secondaryAction ? (
                   <button
                     type="button"
                     className="h-11 w-full rounded-md border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-950"
+                    onClick={() => navigate(`${dashboardBase}/${ROUTES.WALLET}`)}
                   >
                     {secondaryAction}
                   </button>
-                )}
+                ) : null}
               </div>
             )}
 
-            {supportText && (
+            {supportText ? (
               <div className="mt-8 border-t border-slate-200 pt-5 text-xs text-slate-500">
                 {supportText}
               </div>
-            )}
+            ) : null}
           </div>
         </section>
 
@@ -100,4 +112,3 @@ function PaymentNotificationPage({
 }
 
 export default PaymentNotificationPage;
-

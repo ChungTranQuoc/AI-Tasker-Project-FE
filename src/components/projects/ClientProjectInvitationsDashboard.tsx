@@ -36,7 +36,7 @@ import { useCreateSepayInvitationPaymet } from "@/hooks/useCreateSepayInvitation
 import { useClientInvitations } from "@/hooks/useInvitations";
 import { cn } from "@/lib/utils";
 import type { InvitationResponse } from "@/types/invitation.type";
-import { submitSepayCheckoutForm } from "@/utils/sepaySubmitForm";
+import { safeSubmitSepayCheckoutForm } from "@/utils/safeSubmitSepayCheckoutForm";
 
 function formatStatus(status: string) {
   return status.replaceAll("_", " ");
@@ -79,7 +79,7 @@ function ClientProjectInvitationsDashboard() {
   } = useClientInvitations();
 
   const paymentMutation = useCreateSepayInvitationPaymet((payment) => {
-    submitSepayCheckoutForm(payment.checkoutForm);
+    safeSubmitSepayCheckoutForm(payment.checkoutForm);
   });
 
   const filteredInvitations = useMemo(() => {

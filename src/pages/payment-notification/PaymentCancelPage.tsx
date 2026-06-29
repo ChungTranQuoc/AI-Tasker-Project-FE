@@ -1,16 +1,15 @@
-﻿import PaymentNotificationPage from "./PaymentNotificationPage";
+import PaymentNotificationPage from "./PaymentNotificationPage";
 
 function PaymentCancelPage() {
   return (
     <PaymentNotificationPage
       variant="cancel"
-      title="Thanh toán dã bị hủy."
-      description="bạn đã hủy quá trình thanh toán. Giao giao dịch chưa đc thực hiện."
-      primaryAction="Thanh toán lỗi"
-      secondaryAction="Quay lại Dashboard"
+      title="Payment canceled"
+      description="You canceled the checkout. No wallet balance was changed."
+      primaryAction="Dashboard"
+      secondaryAction="Back to wallet"
     />
   );
 }
 
 export default PaymentCancelPage;
-

@@ -12,6 +12,7 @@ export type MyJobPost = {
   timeLine: string;
   jobPostStatus?: string;
   skills: Skill[];
+  applicationCount?: number | null;
   createdAt?: string;
   updatedAt?: string;
 };
