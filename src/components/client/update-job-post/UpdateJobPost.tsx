@@ -16,6 +16,7 @@ import { ROUTES } from "@/models/routePath";
 import type { MyJobPost } from "@/types/myJobPost.type";
 import { buildCreateJobPostPayload } from "@/utils/jobPostForm.utils";
 import { parseTimeline } from "@/utils/timeline";
+import { formatVndInput, parseVndInput } from "@/utils/vndFormat";
 import {
   createJobPostSchema,
   type CreateJobPostFormValues,
@@ -203,11 +204,13 @@ function UpdateJobPost() {
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel>Budget</FieldLabel>
+                <FieldLabel>Budget (VND)</FieldLabel>
                 <Input
-                  type="number"
-                  value={field.value || ""}
-                  onChange={(event) => field.onChange(Number(event.target.value))}
+                  inputMode="numeric"
+                  value={formatVndInput(field.value)}
+                  onChange={(event) =>
+                    field.onChange(parseVndInput(event.target.value, 0))
+                  }
                   onBlur={field.onBlur}
                   name={field.name}
                   ref={field.ref}

@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { formatWalletMoney } from "@/components/wallet/walletFormat";
+import { formatVndInput, parseVndInput } from "@/utils/vndFormat";
 
 type WalletDepositDialogProps = {
   isSubmitting: boolean;
@@ -27,8 +28,8 @@ const WalletDepositDialog = ({
   onOpenChange,
   onSubmit,
 }: WalletDepositDialogProps) => {
-  const [amount, setAmount] = useState("100000");
-  const numericAmount = Number(amount);
+  const [amount, setAmount] = useState(100000);
+  const numericAmount = amount;
   const canSubmit = Number.isInteger(numericAmount) && numericAmount >= 10000;
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -55,9 +56,11 @@ const WalletDepositDialog = ({
             <Label htmlFor="wallet-deposit-amount">Amount</Label>
             <Input
               id="wallet-deposit-amount"
-              value={amount}
+              value={formatVndInput(amount)}
               inputMode="numeric"
-              onChange={(event) => setAmount(event.target.value)}
+              onChange={(event) =>
+                setAmount(parseVndInput(event.target.value, 0) ?? 0)
+              }
             />
             <p className="text-xs text-muted-foreground">
               Minimum deposit is {formatWalletMoney(10000)}.

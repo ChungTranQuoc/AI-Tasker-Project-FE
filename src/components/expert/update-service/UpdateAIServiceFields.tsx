@@ -12,6 +12,7 @@ import CategorySelect from "@/components/CategorySelect";
 import SkillSelect from "@/components/SkillSelect";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { formatVndInput, parseVndInput } from "@/utils/vndFormat";
 import type { UpdateAIServiceFormValues } from "@/validation/updateAIService";
 
 type FileUploadControlProps = {
@@ -250,7 +251,7 @@ function UpdateAIServiceFields({ control, initialService }: UpdateAIServiceField
 
         <div className="space-y-2">
           <label className="text-base font-semibold text-zinc-950">
-            Service Fee
+            Service Fee (VND)
           </label>
 
           <Controller
@@ -261,19 +262,14 @@ function UpdateAIServiceFields({ control, initialService }: UpdateAIServiceField
                 <Input
                   name={field.name}
                   ref={field.ref}
-                  type="number"
-                  min={0}
-                  value={field.value || ""}
+                  inputMode="numeric"
+                  value={formatVndInput(field.value)}
                   onBlur={field.onBlur}
                   onChange={(event) =>
-                    field.onChange(
-                      event.target.value === ""
-                        ? 0
-                        : Number(event.target.value),
-                    )
+                    field.onChange(parseVndInput(event.target.value, 0))
                   }
                   aria-invalid={fieldState.invalid}
-                  placeholder="e.g. 499"
+                  placeholder="e.g. 499.000"
                   className="h-14 border-zinc-200 bg-white text-base text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
                 />
 

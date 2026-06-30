@@ -8,6 +8,7 @@ import { defaultProposalValues, proposalSchema, type ProposalFormValues } from "
 import { zodResolver } from "@hookform/resolvers/zod";
 import ProposalPreview from "./ProposalPreview";
 import ProposalTiptapEditor from "./ProposalTiptapEditor";
+import { formatVndInput, parseVndInput } from "@/utils/vndFormat";
 
 type ProposalFormProps = {
   initialValues?: ProposalFormValues;
@@ -134,22 +135,17 @@ function ProposalForm({
             render={({ field, fieldState }) => (
               <div className="space-y-2">
                 <label className="text-sm font-medium">
-                  Price to unlock proposal
+                  Price to unlock proposal (VND)
                 </label>
 
                 <Input
                   name={field.name}
                   ref={field.ref}
-                  type="number"
-                  min={0}
-                  value={field.value ?? ""}
+                  inputMode="numeric"
+                  value={formatVndInput(field.value)}
                   onBlur={field.onBlur}
                   onChange={(event) =>
-                    field.onChange(
-                      event.target.value === ""
-                        ? undefined
-                        : event.target.valueAsNumber,
-                    )
+                    field.onChange(parseVndInput(event.target.value))
                   }
                   aria-invalid={fieldState.invalid}
                   placeholder="0"

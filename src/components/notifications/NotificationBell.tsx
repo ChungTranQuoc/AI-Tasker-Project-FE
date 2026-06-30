@@ -89,6 +89,7 @@ function NotificationBell() {
   const userInfo = useSelector((state: RootState) => state.currentUser);
   const userId = userInfo?.userId;
   const [open, setOpen] = useState(false);
+  const [dismissedUnreadCount, setDismissedUnreadCount] = useState(0);
 
   const notificationListQueryKey = useMemo(
     () => (userId ? notificationsQueryKey(userId) : ["notifications", "my"]),
@@ -122,6 +123,7 @@ function NotificationBell() {
   const unreadCount =
     unreadCountQuery.data?.unreadCount ??
     notifications.filter((notification) => !notification.isRead).length;
+  const visibleUnreadCount = Math.max(unreadCount - dismissedUnreadCount, 0);
 
   const handleIncomingNotification = useCallback(
     (notification: NotificationResponse) => {
@@ -248,8 +250,16 @@ function NotificationBell() {
     markAllAsReadMutation.mutate();
   };
 
+  const handleOpenChange = (nextOpen: boolean) => {
+    setOpen(nextOpen);
+
+    if (nextOpen && unreadCount > 0) {
+      setDismissedUnreadCount(unreadCount);
+    }
+  };
+
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild>
         <Button
           type="button"
@@ -258,9 +268,9 @@ function NotificationBell() {
           className="relative"
         >
           <Bell className="size-5" />
-          {unreadCount > 0 ? (
+          {visibleUnreadCount > 0 ? (
             <span className="absolute -right-1 -top-1 flex min-w-5 items-center justify-center rounded-full bg-destructive px-1.5 text-[10px] font-semibold leading-5 text-white">
-              {unreadCount > 99 ? "99+" : unreadCount}
+              {visibleUnreadCount > 99 ? "99+" : visibleUnreadCount}
             </span>
           ) : null}
           <span className="sr-only">Notifications</span>

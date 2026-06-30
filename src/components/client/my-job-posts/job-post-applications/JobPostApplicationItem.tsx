@@ -12,7 +12,7 @@ import { normalizeTimelineLabel } from "@/utils/timeline";
 
 import type { UnlockApplicationHandler } from "./jobPostApplications.types";
 import {
-  formatUsd,
+  formatVnd,
   getAvatarFallback,
 } from "../../../../utils/jobPostApplications.utils";
 import InvitationDialog from "./invitation/InvitationDialog";
@@ -73,7 +73,7 @@ function JobPostApplicationItem({
         {expectedPrice != null && (
           <span>
             <span className="font-semibold text-foreground">Price: </span>
-            {formatUsd(expectedPrice)}
+            {formatVnd(expectedPrice)}
           </span>
         )}
 

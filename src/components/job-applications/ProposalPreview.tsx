@@ -3,6 +3,7 @@ import { Eye } from "lucide-react";
 import { Badge } from "../ui/badge";
 import type { ProposalFormValues } from "@/validation/jobApplication";
 import { sanitizeProposalHtml } from "@/utils/jobPostApplications.utils";
+import { formatVnd } from "@/utils/vndFormat";
 
 type ProposalPreviewProps = {
   proposal: ProposalFormValues;
@@ -65,7 +66,7 @@ function ProposalPreview({ proposal }: ProposalPreviewProps) {
         <div className="mt-4 border-t pt-4">
           <p className="text-xs text-muted-foreground">Unlock price</p>
 
-          <p className="font-semibold">${proposal.priceToUnlock || 0}</p>
+          <p className="font-semibold">{formatVnd(proposal.priceToUnlock)}</p>
         </div>
       </div>
 

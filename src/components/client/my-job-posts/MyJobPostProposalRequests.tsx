@@ -29,6 +29,7 @@ function MyJobPostProposalRequests({
   count,
 }: MyJobPostProposalRequestsProps) {
   const [open, setOpen] = useState(false);
+  const [dismissedCount, setDismissedCount] = useState(0);
   const applicationsQuery = useQuery({
     queryKey: ["job-post-applications", jobPostId, "bell"],
     queryFn: () => applicationApi.getJobPostApplications(jobPostId),
@@ -37,15 +38,24 @@ function MyJobPostProposalRequests({
   });
   const applications = applicationsQuery.data ?? [];
   const badgeCount = count ?? applications.length;
+  const visibleBadgeCount = Math.max(badgeCount - dismissedCount, 0);
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    setOpen(nextOpen);
+
+    if (nextOpen && badgeCount > 0) {
+      setDismissedCount(badgeCount);
+    }
+  };
 
   return (
-    <DropdownMenu open={open} onOpenChange={setOpen}>
+    <DropdownMenu open={open} onOpenChange={handleOpenChange}>
       <DropdownMenuTrigger asChild>
         <Button type="button" variant="outline" size="icon" className="relative">
           <Bell className="size-4" />
-          {badgeCount > 0 ? (
+          {visibleBadgeCount > 0 ? (
             <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-red-600 text-[10px] font-semibold text-white">
-              {badgeCount > 9 ? "9+" : badgeCount}
+              {visibleBadgeCount > 9 ? "9+" : visibleBadgeCount}
             </span>
           ) : null}
           <span className="sr-only">View expert applications</span>

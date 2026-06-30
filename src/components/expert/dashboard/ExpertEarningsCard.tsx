@@ -10,7 +10,9 @@ function ExpertEarningsCard() {
           Total Earnings (MTD)
         </p>
 
-        <h2 className="mt-4 text-5xl font-bold text-foreground">$15,200</h2>
+        <h2 className="mt-4 text-5xl font-bold text-foreground">
+          15.200.000 VND
+        </h2>
 
         <p className="mt-4 inline-flex items-center gap-1 text-sm text-emerald-700">
           <TrendingUp className="size-4" />
@@ -25,7 +27,7 @@ function ExpertEarningsCard() {
             Withdrawal Pending
           </div>
 
-          <p className="font-bold text-foreground">$2,450.00</p>
+          <p className="font-bold text-foreground">2.450.000 VND</p>
         </div>
       </CardContent>
     </Card>

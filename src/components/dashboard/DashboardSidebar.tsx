@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { HelpCircle, Plus } from "lucide-react";
+import { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 
 import AppLogo from "@/components/AppLogo";
@@ -42,6 +43,9 @@ const formatBadge = (count: number) => {
 
 function DashboardSidebar({ role }: DashboardSidebarProps) {
   const { pathname } = useLocation();
+  const [dismissedBadgeCounts, setDismissedBadgeCounts] = useState<
+    Record<string, number>
+  >({});
   const navigationItems =
     role === "CLIENT" ? clientNavigationItems : expertNavigationItems;
   const dashboardLabel =
@@ -89,13 +93,29 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
   const unreadNotificationCount =
     unreadNotificationsQuery.data?.unreadCount ?? 0;
 
-  const getBadgeCount = (title: string) => {
+  const getRawBadgeCount = (title: string) => {
     if (title === "Messages") return unreadMessageCount;
     if (title === "Projects") return activeProjectCount;
     if (title === "My Job Posts") return jobApplicationCount;
     if (title === "Invitations") return unreadNotificationCount;
 
     return 0;
+  };
+
+  const getBadgeCount = (title: string) => {
+    const rawCount = getRawBadgeCount(title);
+    const dismissedCount = dismissedBadgeCounts[title] ?? 0;
+
+    return Math.max(rawCount - dismissedCount, 0);
+  };
+
+  const handleNavigationClick = (title: string, badge: string | null) => {
+    if (!badge) return;
+
+    setDismissedBadgeCounts((currentCounts) => ({
+      ...currentCounts,
+      [title]: getRawBadgeCount(title),
+    }));
   };
 
   return (
@@ -154,7 +174,7 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
                         isActive={isActive}
                         tooltip={item.title}
                         className="
-                          h-11 rounded-lg px-3 text-sm font-semibold text-sidebar-foreground
+                          h-11 rounded-lg px-3 pr-10 text-sm font-semibold text-sidebar-foreground
                           hover:bg-zinc-200 hover:text-zinc-950
                           data-[active=true]:bg-gray-600 data-[active=true]:font-semibold data-[active=true]:text-white
                           group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:h-10
@@ -163,18 +183,33 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
                           group-data-[collapsible=icon]:[&_svg]:size-5
                         "
                       >
-                        <NavLink to={item.url} className="relative">
+                        <NavLink
+                          to={item.url}
+                          onClick={() =>
+                            handleNavigationClick(item.title, badge)
+                          }
+                        >
                           <item.icon />
-                          {badge ? (
-                            <span className="absolute -right-2 -top-2 flex min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[9px] font-bold leading-4 text-white">
-                              {badge}
-                            </span>
-                          ) : null}
                           <span className="group-data-[collapsible=icon]:hidden">
                             {item.title}
                           </span>
                         </NavLink>
                       </SidebarMenuButton>
+                      {badge ? (
+                        <span
+                          aria-label={`${badge} unread`}
+                          className="
+                            pointer-events-none absolute right-2 top-1/2 z-20 flex h-5 min-w-5
+                            -translate-y-1/2 items-center justify-center rounded-full bg-red-600 px-1.5
+                            text-[11px] font-bold leading-none text-white shadow-sm ring-2 ring-sidebar
+                            group-data-[collapsible=icon]:right-0 group-data-[collapsible=icon]:top-1
+                            group-data-[collapsible=icon]:h-4 group-data-[collapsible=icon]:min-w-4
+                            group-data-[collapsible=icon]:px-1 group-data-[collapsible=icon]:text-[9px]
+                          "
+                        >
+                          {badge}
+                        </span>
+                      ) : null}
                     </SidebarMenuItem>
                   );
                 })}

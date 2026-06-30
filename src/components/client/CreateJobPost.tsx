@@ -15,6 +15,7 @@ import { ROUTES } from "@/models/routePath";
 import { jobPostApi } from "@/services/jobPostApi";
 import { buildCreateJobPostPayload } from "@/utils/jobPostForm.utils";
 import { parseTimeline } from "@/utils/timeline";
+import { formatVndInput, parseVndInput } from "@/utils/vndFormat";
 import {
   createJobPostSchema,
   type CreateJobPostFormValues,
@@ -233,19 +234,14 @@ function CreateJobPost() {
                 <Input
                   name={field.name}
                   ref={field.ref}
-                  type="number"
-                  min={0}
-                  value={field.value || ""}
+                  inputMode="numeric"
+                  value={formatVndInput(field.value)}
                   onBlur={field.onBlur}
                   onChange={(event) =>
-                    field.onChange(
-                      event.target.value === ""
-                        ? 0
-                        : Number(event.target.value),
-                    )
+                    field.onChange(parseVndInput(event.target.value, 0))
                   }
                   aria-invalid={fieldState.invalid}
-                  placeholder="e.g. 5000"
+                  placeholder="e.g. 5.000.000"
                   className="h-11 border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
                 />
 

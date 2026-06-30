@@ -67,8 +67,8 @@ export function getAvatarFallback(
 /**
  * Format số tiền thống nhất cho application và proposal.
  */
-export function formatUsd(value: number | null | undefined): string {
-  return `${(value ?? 0).toLocaleString()} VND`;
+export function formatVnd(value: number | null | undefined): string {
+  return `${new Intl.NumberFormat("vi-VN").format(value ?? 0)} VND`;
 }
 
 /**

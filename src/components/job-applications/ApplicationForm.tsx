@@ -5,6 +5,7 @@ import { Textarea } from "../ui/textarea";
 import { CheckCircle2, FileText, Send, Trash2 } from "lucide-react";
 import { Button } from "../ui/button";
 import TimelineInput from "@/components/common/TimelineInput";
+import { formatVndInput, parseVndInput } from "@/utils/vndFormat";
 import type { ApplicationFormValues, ProposalFormValues } from "@/validation/jobApplication";
 
 type ApplicationFormProps = {
@@ -43,24 +44,19 @@ function ApplicationForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <div className="space-y-2">
-              <label className="text-sm font-medium">Expected price ($)</label>
+              <label className="text-sm font-medium">Expected price (VND)</label>
 
               <Input
                 name={field.name}
                 ref={field.ref}
-                type="number"
-                min={0}
-                value={field.value ?? ""}
+                inputMode="numeric"
+                value={formatVndInput(field.value)}
                 onBlur={field.onBlur}
                 onChange={(event) =>
-                  field.onChange(
-                    event.target.value === ""
-                      ? undefined
-                      : event.target.valueAsNumber,
-                  )
+                  field.onChange(parseVndInput(event.target.value))
                 }
                 aria-invalid={fieldState.invalid}
-                placeholder="Example: 500"
+                placeholder="Example: 500.000"
                 className="h-11"
               />
 

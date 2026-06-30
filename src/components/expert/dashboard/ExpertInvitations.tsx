@@ -8,12 +8,12 @@ import { normalizeTimelineLabel } from "@/utils/timeline";
 const invitations = [
   {
     title: "LLM Fine-tuning for Fintech",
-    budget: "$4,500 Budget",
+    budget: "4.500.000 VND Budget",
     timeline: "2 weeks",
   },
   {
     title: "Predictive Supply Chain Model",
-    budget: "$8,200 Budget",
+    budget: "8.200.000 VND Budget",
     timeline: "1 month",
   },
 ];

@@ -10,7 +10,7 @@ const statCards = [
   { title: "Active Projects", value: "12", icon: Briefcase },
   { title: "Proposals", value: "18", icon: FileText },
   { title: "Tasks in Progress", value: "32", icon: ListChecks },
-  { title: "Total Spend", value: "$24,350", icon: Wallet },
+  { title: "Total Spend", value: "24.350.000 VND", icon: Wallet },
 ];
 
 function ClientDashboard() {

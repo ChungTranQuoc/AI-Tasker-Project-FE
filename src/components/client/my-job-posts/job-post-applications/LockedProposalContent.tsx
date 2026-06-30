@@ -3,7 +3,7 @@ import { Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import type { ApplicationProposal } from "./jobPostApplications.types";
-import { formatUsd } from "../../../../utils/jobPostApplications.utils";
+import { formatVnd } from "../../../../utils/jobPostApplications.utils";
 import TechnologyBadges from "./TechnologyBadges";
 
 type LockedProposalContentProps = {
@@ -52,7 +52,7 @@ function LockedProposalContent({
         className="w-full"
         onClick={onUnlock}
       >
-        Unlock Proposal - {formatUsd(proposal.priceToUnlock)}
+        Unlock Proposal - {formatVnd(proposal.priceToUnlock)}
       </Button>
     </div>
   );

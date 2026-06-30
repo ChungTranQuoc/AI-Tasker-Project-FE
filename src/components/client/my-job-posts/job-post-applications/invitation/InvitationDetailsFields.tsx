@@ -3,6 +3,7 @@ import { Controller, type UseFormReturn } from "react-hook-form";
 import TimelineInput from "@/components/common/TimelineInput";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { formatVndInput, parseVndInput } from "@/utils/vndFormat";
 import type { InvitationFormValues } from "@/validation/invitation";
 
 type InvitationDetailsFieldsProps = {
@@ -121,24 +122,18 @@ function InvitationDetailsFields({
           render={({ field, fieldState }) => (
             <div className="space-y-2">
               <label className="text-sm font-medium">
-                Final offered price (USD)
+                Final offered price (VND)
               </label>
               <Input
                 name={field.name}
                 ref={field.ref}
-                type="number"
-                min={0.01}
-                step="0.01"
+                inputMode="numeric"
                 disabled={disabled}
-                value={field.value ?? ""}
+                value={formatVndInput(field.value)}
                 onBlur={field.onBlur}
                 aria-invalid={fieldState.invalid}
                 onChange={(event) =>
-                  field.onChange(
-                    event.target.value === ""
-                      ? undefined
-                      : event.target.valueAsNumber,
-                  )
+                  field.onChange(parseVndInput(event.target.value))
                 }
                 className="h-11"
               />
