@@ -20,6 +20,15 @@ export const formatMoney = (value?: number | null) => {
   return value.toLocaleString("vi-VN") + " VND";
 };
 
+export const formatCurrency = (
+  value?: number | null,
+  currency?: string | null,
+) => {
+  if (value == null) return "N/A";
+
+  return value.toLocaleString("vi-VN") + " " + (currency || "VND");
+};
+
 export const formatStatus = (value?: string | null) =>
   value ? value.replaceAll("_", " ") : "N/A";
 
@@ -28,6 +37,15 @@ export const getPurchasedDescription = (item: ClientServiceResponse) =>
   item.serviceDescription ??
   item.expertService?.serviceDescription ??
   null;
+
+export const getPurchasedImage = (item: ClientServiceResponse) =>
+  item.serviceImage ?? item.expertService?.serviceImage ?? null;
+
+export const getPurchasedFee = (item: ClientServiceResponse) =>
+  item.serviceFee ?? item.expertService?.serviceFee ?? null;
+
+export const getPurchasedCurrency = (item: ClientServiceResponse) =>
+  item.currency ?? item.expertService?.currency ?? null;
 
 export const getPurchasedProductFile = (item: ClientServiceResponse) =>
   item.serviceFile ??
@@ -49,6 +67,9 @@ export const getPurchasedServiceType = (item: ClientServiceResponse) =>
   item.category?.categoryName ??
   item.expertService?.category?.categoryName ??
   null;
+
+export const getPurchasedSkills = (item: ClientServiceResponse) =>
+  item.skills ?? item.expertService?.skills ?? [];
 
 export const isCompletedProject = (project: ProjectCardType) =>
   project.workflowStatus === "COMPLETED" ||

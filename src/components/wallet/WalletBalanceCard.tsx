@@ -177,30 +177,30 @@ function WalletBalanceCard({
           )}
         </div>
 
-        <div className="flex h-24 flex-col gap-3">
+        <div className="flex min-h-40 flex-col gap-3">
           <Button
             type="button"
-            className="min-h-0 flex-1 rounded-2xl bg-primary text-base font-bold text-primary-foreground hover:bg-primary-dark"
+            className="min-h-12 flex-1 rounded-2xl bg-primary text-lg font-extrabold text-primary-foreground shadow-md shadow-primary/20 hover:bg-primary-dark"
             disabled={!wallet || isLoading}
             onClick={() => setIsDepositDialogOpen(true)}
           >
-            <PlusCircle className="size-5" /> Deposit
+            <PlusCircle className="size-6" /> Deposit
           </Button>
           <Button
             type="button"
             variant="outline"
-            className="min-h-0 flex-1 rounded-2xl border-2 text-base font-bold"
+            className="min-h-12 flex-1 rounded-2xl border-2 border-blue-100 bg-white text-lg font-extrabold shadow-sm hover:bg-blue-50"
           >
-            <CreditCard className="size-5" /> Withdraw
+            <CreditCard className="size-6" /> Withdraw
           </Button>
           {!bankAccount && (
             <Button
               type="button"
               variant="outline"
-              className="min-h-0 flex-1 rounded-2xl border-2 text-base font-bold"
+              className="min-h-12 flex-1 rounded-2xl border-2 border-blue-100 bg-white text-lg font-extrabold shadow-sm hover:bg-blue-50"
               onClick={() => setIsBankDialogOpen(true)}
             >
-              <Landmark className="size-5" /> Integrate
+              <Landmark className="size-6" /> Integrate
             </Button>
           )}
         </div>

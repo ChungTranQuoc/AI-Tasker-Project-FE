@@ -9,12 +9,12 @@ function DashboardTopbar() {
   const userInfo = useSelector((state: RootState) => state.currentUser);
 
   return (
-    <header className="sticky top-0 z-50 flex h-[70px] items-center justify-between border-b bg-background px-6">
+    <header className="sticky top-0 z-50 flex h-20 items-center justify-between border-b bg-background px-7">
       <div className="flex items-center gap-4">
-        <SidebarTrigger />
+        <SidebarTrigger className="size-11 rounded-xl [&_svg]:size-6" />
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-4">
         <NotificationBell />
         <AvatarDropdown avatarUrl={userInfo?.avatarUrl ?? ""} />
       </div>

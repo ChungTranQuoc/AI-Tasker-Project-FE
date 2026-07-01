@@ -1,6 +1,7 @@
 import { ExternalLink, PlayCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import {
   Dialog,
   DialogContent,
@@ -11,6 +12,8 @@ import {
 } from "@/components/ui/dialog";
 
 type AIServiceVideoDemoButtonProps = {
+  compact?: boolean;
+  className?: string;
   videoDemo?: string;
 };
 
@@ -116,9 +119,15 @@ function getVideoDemoContent(videoDemo: string) {
 }
 
 function AIServiceVideoDemoButton({
+  compact = false,
+  className,
   videoDemo,
 }: AIServiceVideoDemoButtonProps) {
   const normalizedVideoDemo = videoDemo?.trim();
+  const buttonClassName = cn(
+    compact && "h-9 w-9 rounded-lg p-0",
+    className,
+  );
 
   if (!normalizedVideoDemo) {
     return (
@@ -126,10 +135,12 @@ function AIServiceVideoDemoButton({
         type="button"
         variant="secondary"
         disabled
-        className="cursor-not-allowed opacity-70"
+        className={cn("cursor-not-allowed opacity-70", buttonClassName)}
+        aria-label={compact ? "No video demo" : undefined}
+        title={compact ? "No video demo" : undefined}
       >
         <PlayCircle className="size-4" />
-        No Demo
+        {compact ? null : "No Demo"}
       </Button>
     );
   }
@@ -137,9 +148,15 @@ function AIServiceVideoDemoButton({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button type="button" variant="secondary">
+        <Button
+          type="button"
+          variant="secondary"
+          className={buttonClassName}
+          aria-label={compact ? "Watch video demo" : undefined}
+          title={compact ? "Watch video demo" : undefined}
+        >
           <PlayCircle className="size-4" />
-          Watch Demo
+          {compact ? null : "Watch Demo"}
         </Button>
       </DialogTrigger>
 

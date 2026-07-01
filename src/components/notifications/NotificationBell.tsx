@@ -115,7 +115,10 @@ function NotificationBell() {
     enabled: Boolean(userId),
   });
 
-  const notifications = notificationsQuery.data ?? [];
+  const notifications = useMemo(
+    () => notificationsQuery.data ?? [],
+    [notificationsQuery.data],
+  );
   const sortedNotifications = useMemo(
     () => sortNotifications(notifications).slice(0, 10),
     [notifications],
@@ -265,11 +268,11 @@ function NotificationBell() {
           type="button"
           variant="ghost"
           size="icon"
-          className="relative"
+          className="relative size-12 rounded-full"
         >
-          <Bell className="size-5" />
+          <Bell className="size-6" />
           {visibleUnreadCount > 0 ? (
-            <span className="absolute -right-1 -top-1 flex min-w-5 items-center justify-center rounded-full bg-destructive px-1.5 text-[10px] font-semibold leading-5 text-white">
+            <span className="absolute right-0 top-0 flex min-w-5 items-center justify-center rounded-full bg-destructive px-1.5 text-[10px] font-semibold leading-5 text-white">
               {visibleUnreadCount > 99 ? "99+" : visibleUnreadCount}
             </span>
           ) : null}
