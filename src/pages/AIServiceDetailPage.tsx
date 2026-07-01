@@ -11,12 +11,23 @@ import {
   AIServiceDetailMeta,
   AIServiceDetailSkeleton,
 } from "@/components/ai-services/AIServiceDetail";
+import { useMyPurchasedAIServices } from "@/hooks/useMyPurchasedAIServices";
 import { Separator } from "@/components/ui/separator";
 import { ROUTES } from "@/models/routePath";
 import { aiServiceApi } from "@/services/aiServiceApi";
 import type { AIService } from "@/types/aiService.type";
 
-function AIServiceDetailPageInner({ service, isExpert }: { service: AIService; isExpert: boolean }) {
+function AIServiceDetailPageInner({
+  isExpert,
+  isPurchaseStatusLoading,
+  isPurchased,
+  service,
+}: {
+  isExpert: boolean;
+  isPurchaseStatusLoading: boolean;
+  isPurchased: boolean;
+  service: AIService;
+}) {
   return (
     <div className="mx-auto w-full max-w-5xl px-6 py-10">
       <AIServiceDetailHeader onBack={() => window.history.back()} />
@@ -46,7 +57,12 @@ function AIServiceDetailPageInner({ service, isExpert }: { service: AIService; i
           <AIServiceDetailAssetsSection serviceFileResponse={service.serviceFileResponse} isExpert={isExpert} />
         </div>
         <div className="lg:col-span-1">
-          <AIServiceDetailActions service={service} isExpert={isExpert} />
+          <AIServiceDetailActions
+            service={service}
+            isExpert={isExpert}
+            isPurchased={isPurchased}
+            isPurchaseStatusLoading={isPurchaseStatusLoading}
+          />
         </div>
       </div>
     </div>
@@ -57,9 +73,13 @@ function AIServiceDetailPage() {
   const { serviceId } = useParams<{ serviceId: string }>();
   const { pathname } = useLocation();
   const isExpert = pathname.startsWith(ROUTES.EXPERT_PAGE);
+  const isClient = pathname.startsWith(ROUTES.CLIENT_PAGE);
 
   const serviceIdValue = Number(serviceId);
   const isServiceIdValid = Number.isInteger(serviceIdValue) && serviceIdValue > 0;
+  const purchasedServicesQuery = useMyPurchasedAIServices(
+    isClient && isServiceIdValid,
+  );
 
   const {
     data,
@@ -80,7 +100,22 @@ function AIServiceDetailPage() {
   if (isError) return <AIServiceDetailError onRetry={refetch} />;
   if (!data) return <AIServiceDetailEmpty />;
 
-  return <AIServiceDetailPageInner service={data} isExpert={isExpert} />;
+  const isPurchased = Boolean(
+    purchasedServicesQuery.data?.some(
+      (service) =>
+        (service.serviceId ?? service.expertService?.serviceId) ===
+        serviceIdValue,
+    ),
+  );
+
+  return (
+    <AIServiceDetailPageInner
+      service={data}
+      isExpert={isExpert}
+      isPurchased={isPurchased}
+      isPurchaseStatusLoading={purchasedServicesQuery.isLoading}
+    />
+  );
 }
 
 export default AIServiceDetailPage;

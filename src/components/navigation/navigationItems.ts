@@ -38,6 +38,11 @@ export const clientNavigationItems: NavigationItem[] = [
     url: clientPath(ROUTES.CLIENTMYJOBPOST),
     icon: Newspaper,
   },
+  {
+    title: "Invitations",
+    url: clientPath(ROUTES.CLIENTINVITATIONS),
+    icon: FileText,
+  },
   { title: "Projects", url: clientPath(ROUTES.PROJECTS_DASHBOARD), icon: FolderOpen },
   { title: "Messages", url: clientPath("messages"), icon: MessageSquare },
   { title: "Wallet", url: clientPath("wallet"), icon: Wallet },

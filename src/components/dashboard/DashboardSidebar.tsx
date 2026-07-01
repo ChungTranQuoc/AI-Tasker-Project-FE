@@ -175,8 +175,8 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
                         tooltip={item.title}
                         className="
                           h-11 rounded-lg px-3 pr-10 text-sm font-semibold text-sidebar-foreground
-                          hover:bg-zinc-200 hover:text-zinc-950
-                          data-[active=true]:bg-gray-600 data-[active=true]:font-semibold data-[active=true]:text-white
+                          hover:bg-sidebar-accent hover:text-sidebar-accent-foreground
+                          data-[active=true]:bg-sidebar-primary data-[active=true]:font-semibold data-[active=true]:text-sidebar-primary-foreground
                           group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:h-10
                           group-data-[collapsible=icon]:w-10 group-data-[collapsible=icon]:justify-center
                           group-data-[collapsible=icon]:p-0 [&_svg]:size-4
@@ -200,7 +200,7 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
                           aria-label={`${badge} unread`}
                           className="
                             pointer-events-none absolute right-2 top-1/2 z-20 flex h-5 min-w-5
-                            -translate-y-1/2 items-center justify-center rounded-full bg-red-600 px-1.5
+                            -translate-y-1/2 items-center justify-center rounded-full bg-destructive px-1.5
                             text-[11px] font-bold leading-none text-white shadow-sm ring-2 ring-sidebar
                             group-data-[collapsible=icon]:right-0 group-data-[collapsible=icon]:top-1
                             group-data-[collapsible=icon]:h-4 group-data-[collapsible=icon]:min-w-4

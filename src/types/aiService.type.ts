@@ -49,11 +49,19 @@ export type AIServiceFilterRequest = {
 };
 
 export type ClientServiceResponse = {
-  clientServiceId: number;
+  clientServiceId?: number;
   serviceId: number;
   invoiceId?: number | null;
   paymentTransactionId?: number | null;
   serviceName: string;
+  serviceDescription?: string | null;
+  serviceFee?: number | null;
+  currency?: string | null;
+  serviceImage?: string | null;
+  serviceStatus?: AIServiceStatus | null;
+  category?: Category | null;
+  skills?: Skill[] | null;
+  serviceFileResponse?: ServiceFileResponse | null;
   serviceType?: string | null;
   description?: string | null;
   serviceFile?: string | null;

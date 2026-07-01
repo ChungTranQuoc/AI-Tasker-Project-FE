@@ -71,7 +71,7 @@ function CreateAIService() {
       <form
         id="create-ai-service-form"
         onSubmit={form.handleSubmit(onSubmit)}
-        className="rounded-xl border bg-white p-10 shadow-sm"
+        className="rounded-xl border bg-card p-10 shadow-sm"
       >
         <CreateAIServiceFields control={form.control} />
 
@@ -83,7 +83,7 @@ function CreateAIService() {
           <Button
             type="submit"
             disabled={createServiceMutation.isPending}
-            className="bg-emerald-950 text-white hover:bg-emerald-900"
+            className="bg-primary text-primary-foreground hover:bg-primary-dark"
           >
             {createServiceMutation.isPending
               ? "Publishing..."

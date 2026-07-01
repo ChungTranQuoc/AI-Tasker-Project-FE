@@ -1,26 +1,19 @@
 import { useMemo, useState } from "react";
-import { useMutation } from "@tanstack/react-query";
-import { Loader2 } from "lucide-react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import InvoiceSummary from "@/components/payments/InvoiceSummary";
+import PaymentMethodDialog from "@/components/payments/PaymentMethodDialog";
+import { myPurchasedAIServicesQueryKey } from "@/hooks/useMyPurchasedAIServices";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { formatServiceFee } from "@/lib/aiServiceFormat";
 import { ROUTES } from "@/models/routePath";
 import { aiServiceApi } from "@/services/aiServiceApi";
 import type { ApiError } from "@/types/ApiError.type";
 import type { AIService } from "@/types/aiService.type";
-import type { PurchaseResponse } from "@/types/payment.type";
+import type { PaymentMethod, PurchaseResponse } from "@/types/payment.type";
 import {
   getPaymentErrorMessage,
   isInsufficientBalanceError,
@@ -29,6 +22,8 @@ import {
 type AIServiceDetailActionsProps = {
   service: AIService;
   isExpert: boolean;
+  isPurchased?: boolean;
+  isPurchaseStatusLoading?: boolean;
   onBuy?: () => void;
 };
 
@@ -47,12 +42,15 @@ function ExpertNotice() {
 }
 
 function AIServiceDetailActions({
-  service,
   isExpert,
+  isPurchaseStatusLoading = false,
+  isPurchased = false,
   onBuy,
+  service,
 }: AIServiceDetailActionsProps) {
   const navigate = useNavigate();
-  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const [isPaymentOpen, setIsPaymentOpen] = useState(false);
   const [purchaseResult, setPurchaseResult] = useState<PurchaseResponse | null>(
     null,
   );
@@ -72,9 +70,16 @@ function AIServiceDetailActions({
     mutationFn: aiServiceApi.purchaseAIService,
     onSuccess: (response) => {
       setPurchaseResult(response);
-      setIsConfirmOpen(false);
+      setIsPaymentOpen(false);
+      void queryClient.invalidateQueries({
+        queryKey: myPurchasedAIServicesQueryKey,
+      });
+      void queryClient.invalidateQueries({ queryKey: ["ai-services"] });
       toast.success(response.message || "AI service purchased");
       onBuy?.();
+      navigate(ROUTES.CLIENT_PAGE + "/" + ROUTES.MYAISERVICES, {
+        state: { purchasedClientServiceId: response.clientServiceId ?? null },
+      });
     },
     onError: (error) => {
       const message = getPaymentErrorMessage(error);
@@ -86,22 +91,57 @@ function AIServiceDetailActions({
     },
   });
 
+  const handlePaymentMethod = (method: PaymentMethod) => {
+    if (method === "SEPAY") {
+      toast.info("Backend has no SePay AI service payment API yet.");
+      return;
+    }
+
+    purchaseMutation.mutate(service.serviceId);
+  };
+
   if (isExpert) {
     return <ExpertNotice />;
   }
 
+  if (isPurchased) {
+    return (
+      <Card className="border-emerald-200 bg-emerald-50">
+        <CardContent className="space-y-4 p-5">
+          <div>
+            <p className="font-semibold text-emerald-800">
+              You already own this service
+            </p>
+            <p className="mt-1 text-sm text-emerald-700">
+              Open My Services to view details and download the product files.
+            </p>
+          </div>
+          <Button
+            type="button"
+            className="w-full"
+            onClick={() =>
+              navigate(ROUTES.CLIENT_PAGE + "/" + ROUTES.MYAISERVICES)
+            }
+          >
+            Go to My Services
+          </Button>
+        </CardContent>
+      </Card>
+    );
+  }
+
   return (
     <>
-      <Card className="border-emerald-600/40">
+      <Card className="border-primary/40">
         <CardHeader className="pb-3">
-          <CardTitle className="text-base font-semibold text-zinc-950">
+          <CardTitle className="text-base font-semibold text-foreground">
             Ready to buy this service?
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm text-muted-foreground">{summary}</p>
-          <div className="rounded-lg border bg-white p-3 text-sm">
-            <p className="font-semibold text-zinc-900">
+          <div className="rounded-lg border bg-card p-3 text-sm">
+            <p className="font-semibold text-foreground">
               Price: {formatServiceFee(service.serviceFee, service.currency)}
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
@@ -110,10 +150,11 @@ function AIServiceDetailActions({
           </div>
           <Button
             type="button"
-            onClick={() => setIsConfirmOpen(true)}
-            className="w-full bg-emerald-950 text-white hover:bg-emerald-900"
+            onClick={() => setIsPaymentOpen(true)}
+            className="w-full bg-primary text-primary-foreground hover:bg-primary-dark"
+            disabled={isPurchaseStatusLoading}
           >
-            Buy Service
+            {isPurchaseStatusLoading ? "Checking service..." : "Buy Service"}
           </Button>
           {purchaseResult?.invoice ? (
             <>
@@ -133,46 +174,17 @@ function AIServiceDetailActions({
         </CardContent>
       </Card>
 
-      <Dialog open={isConfirmOpen} onOpenChange={setIsConfirmOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Confirm purchase</DialogTitle>
-            <DialogDescription>
-              This payment will be deducted from your wallet and the service
-              files will be unlocked immediately after success.
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="rounded-lg border bg-muted/40 p-4 text-sm">
-            <p className="font-semibold text-foreground">
-              {service.serviceName}
-            </p>
-            <p className="mt-1 text-muted-foreground">
-              {formatServiceFee(service.serviceFee, service.currency)}
-            </p>
-          </div>
-
-          <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setIsConfirmOpen(false)}
-            >
-              Cancel
-            </Button>
-            <Button
-              type="button"
-              disabled={purchaseMutation.isPending}
-              onClick={() => purchaseMutation.mutate(service.serviceId)}
-            >
-              {purchaseMutation.isPending ? (
-                <Loader2 className="size-4 animate-spin" />
-              ) : null}
-              Confirm and pay
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <PaymentMethodDialog
+        open={isPaymentOpen}
+        onOpenChange={setIsPaymentOpen}
+        title="Buy AI service"
+        description="Choose how you want to pay for this service."
+        amount={service.serviceFee}
+        currency={service.currency}
+        sepayDisabledReason="Backend has no SePay AI service payment API yet."
+        isSubmitting={purchaseMutation.isPending}
+        onConfirm={handlePaymentMethod}
+      />
     </>
   );
 }

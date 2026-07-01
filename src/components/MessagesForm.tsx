@@ -254,7 +254,7 @@ function MessagesForm() {
                       {getFallBack(item.displayName)}
                     </AvatarFallback>
                     {hasUnread ? (
-                      <span className="absolute -right-1 -top-1 flex min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[9px] font-bold leading-4 text-white ring-2 ring-background">
+                      <span className="absolute -right-1 -top-1 flex min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[9px] font-bold leading-4 text-white ring-2 ring-background">
                         {item.unreadCount > 9 ? "9+" : item.unreadCount}
                       </span>
                     ) : null}
@@ -312,7 +312,7 @@ function MessagesForm() {
                         className={[
                           "max-w-[75%] rounded-lg px-4 py-3 text-sm leading-6",
                           isMine
-                            ? "bg-black text-white"
+                            ? "bg-primary text-primary-foreground"
                             : "border bg-muted/40 text-foreground",
                         ].join(" ")}
                       >

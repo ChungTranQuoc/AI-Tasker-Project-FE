@@ -35,7 +35,7 @@ function SepayPaymentSandbox() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-6 py-10">
+    <main className="min-h-screen bg-background px-6 py-10">
       <div className="mx-auto max-w-4xl space-y-6">
         <h1 className="text-2xl font-bold">SePay Payment Sandbox</h1>
 

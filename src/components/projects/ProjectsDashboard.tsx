@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import {
   Check,
   Circle,
-  CreditCard,
   Download,
   ExternalLink,
   FileText,
@@ -17,13 +16,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import { useCreateSepayInvitationPaymet } from "@/hooks/useCreateSepayInvitationPayment";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useMyProjects } from "@/hooks/useMyProjects";
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/models/routePath";
 import type { ProjectCard, ProjectStep } from "@/types/project.type";
-import { safeSubmitSepayCheckoutForm } from "@/utils/safeSubmitSepayCheckoutForm";
 
 const statusStyles: Record<string, string> = {
   WAITING_EXPERT_ACCEPT: "border-amber-200 bg-amber-100 text-amber-700",
@@ -84,18 +81,10 @@ function ProjectsDashboard() {
   const { data: projects = [], isError, isLoading, refetch } =
     useMyProjects(debouncedSearch);
 
-  const paymentMutation = useCreateSepayInvitationPaymet((payment) => {
-    safeSubmitSepayCheckoutForm(payment.checkoutForm);
-  });
-
   const projectCountLabel = useMemo(() => {
     if (!projects.length) return "No projects";
     return `${projects.length} project${projects.length > 1 ? "s" : ""}`;
   }, [projects.length]);
-
-  const handlePay = (project: ProjectCard) => {
-    paymentMutation.mutate(project.invitationId);
-  };
 
   const handleOpenWorkspace = (project: ProjectCard) => {
     if (!project.projectId) {
@@ -148,11 +137,6 @@ function ProjectsDashboard() {
             <ProjectCardItem
               key={`${project.sourceType ?? "PROJECT"}-${project.projectId ?? project.invitationId}`}
               project={project}
-              isPaying={
-                paymentMutation.isPending &&
-                paymentMutation.variables === project.invitationId
-              }
-              onPay={() => handlePay(project)}
               onOpenWorkspace={() => handleOpenWorkspace(project)}
             />
           ))}
@@ -166,15 +150,11 @@ function ProjectsDashboard() {
 
 type ProjectCardItemProps = {
   project: ProjectCard;
-  isPaying: boolean;
-  onPay: () => void;
   onOpenWorkspace: () => void;
 };
 
 function ProjectCardItem({
   project,
-  isPaying,
-  onPay,
   onOpenWorkspace,
 }: ProjectCardItemProps) {
   const workflowStatus = getWorkflowStatus(project);
@@ -227,8 +207,6 @@ function ProjectCardItem({
 
         <ProjectActions
           project={project}
-          isPaying={isPaying}
-          onPay={onPay}
           onOpenWorkspace={onOpenWorkspace}
         />
       </div>
@@ -346,16 +324,20 @@ function MilestoneStepView({ step }: { step: ProjectStep }) {
 
 function ProjectActions({
   project,
-  isPaying,
-  onPay,
   onOpenWorkspace,
 }: ProjectCardItemProps) {
   if (project.canPayWithSepay) {
     return (
       <div className="flex flex-col justify-center gap-2 lg:items-stretch">
-        <Button type="button" onClick={onPay} disabled={isPaying}>
-          {isPaying ? <Spinner /> : <CreditCard className="size-4" />}
-          Pay with SePay
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() =>
+            toast.info("Pay escrow from the client Invitations page.")
+          }
+        >
+          <ReceiptText className="size-4" />
+          Open Invitations
         </Button>
         <Button
           type="button"

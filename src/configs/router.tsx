@@ -41,6 +41,7 @@ import ExpertInvitations from "@/pages/ExpertInvitations";
 import SepayPage from "@/pages/home/SepayPage";
 import MessagesPage from "@/pages/MessagesPage";
 import WalletPage from "@/pages/WalletPage";
+import ClientInvitationsPages from "@/pages/ClientInvitationsPages";
 
 export const router = createBrowserRouter([
   {
@@ -148,6 +149,10 @@ export const router = createBrowserRouter([
         element: <CreateJobPost />,
       },
       {
+        path: ROUTES.CLIENTINVITATIONS,
+        element: <ClientInvitationsPages/>
+      },
+      {
         path: ROUTES.MESSAGES,
         element: <MessagesPage />,
       },
@@ -210,14 +215,12 @@ export const router = createBrowserRouter([
         element: <AIServiceDetailPage />,
       },
       {
-
         path: ROUTES.WALLET,
         element: <WalletPage />,
       },
       {
         path: ROUTES.MESSAGES,
-        element: <MessagesPage/>
-
+        element: <MessagesPage />,
       },
       {
         path: ROUTES.MESSAGES_DETAIL,

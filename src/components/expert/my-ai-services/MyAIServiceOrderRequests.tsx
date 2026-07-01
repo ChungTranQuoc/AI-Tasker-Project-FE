@@ -29,7 +29,7 @@ function MyAIServiceOrderRequests({
         <Button type="button" variant="outline" size="icon" className="relative">
           <Bell className="size-4" />
           {requests.length > 0 && (
-            <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-red-600 text-[10px] font-semibold text-white">
+            <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-destructive text-[10px] font-semibold text-white">
               {requests.length}
             </span>
           )}

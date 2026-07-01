@@ -55,7 +55,7 @@ function CategoryCombobox({
   return (
     <div className="space-y-2">
       {label && (
-        <label className="text-sm font-semibold text-zinc-950">{label}</label>
+        <label className="text-sm font-semibold text-foreground">{label}</label>
       )}
 
       <Popover>
@@ -64,7 +64,7 @@ function CategoryCombobox({
             type="button"
             variant="outline"
             className={cn(
-              "min-h-11 w-full justify-between rounded-md bg-white px-3 text-left font-normal",
+              "min-h-11 w-full justify-between rounded-md bg-card px-3 text-left font-normal",
               triggerClassName,
             )}
             disabled={disabled || isLoading}

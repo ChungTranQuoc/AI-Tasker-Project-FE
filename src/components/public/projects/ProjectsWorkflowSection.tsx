@@ -36,7 +36,7 @@ function ProjectsWorkflowSection() {
         </div>
       </section>
 
-      <section className="w-full bg-slate-50/70 px-4 py-16 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
+      <section className="w-full bg-muted-section/70 px-4 py-16 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 lg:grid-cols-[0.35fr_0.65fr] lg:items-start">
           <div className="space-y-3">
             <p className="text-sm font-semibold uppercase tracking-[0.24em] text-muted-foreground">

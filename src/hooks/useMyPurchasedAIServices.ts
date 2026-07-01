@@ -4,9 +4,10 @@ import { aiServiceApi } from "@/services/aiServiceApi";
 
 export const myPurchasedAIServicesQueryKey = ["my-purchased-ai-services"] as const;
 
-export const useMyPurchasedAIServices = () => {
+export const useMyPurchasedAIServices = (enabled = true) => {
   return useQuery({
     queryKey: myPurchasedAIServicesQueryKey,
     queryFn: aiServiceApi.getMyPurchasedAIServices,
+    enabled,
   });
 };

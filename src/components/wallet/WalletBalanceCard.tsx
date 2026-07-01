@@ -57,15 +57,15 @@ function WalletBalanceCard({
   const balance = wallet?.balance ?? 0;
 
   return (
-    <Card className="rounded-2xl border bg-white p-7 shadow-none">
+    <Card className="rounded-2xl border bg-card p-7 shadow-none">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:items-end">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-700">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
             Wallet Balance
           </p>
 
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <p className="text-4xl font-black leading-none text-zinc-950">
+            <p className="text-4xl font-black leading-none text-foreground">
               {isLoading
                 ? "Loading..."
                 : isBalanceVisible
@@ -88,13 +88,13 @@ function WalletBalanceCard({
             </Button>
           </div>
 
-          <p className="mt-3 text-sm text-slate-600">
+          <p className="mt-3 text-sm text-muted-foreground">
             Available balance for project payments and marketplace purchases
           </p>
 
           <div className="my-7 border-t" />
 
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-700">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
             Bank Account Info
           </p>
 
@@ -102,11 +102,11 @@ function WalletBalanceCard({
             <div className="mt-4 flex min-h-24 items-center justify-between gap-4 rounded-2xl border p-5">
               <div className="flex min-w-0 items-center gap-4">
                 <div className="flex size-14 shrink-0 items-center justify-center rounded-xl border bg-muted/40">
-                  <Landmark className="size-7 text-zinc-950" />
+                  <Landmark className="size-7 text-foreground" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-lg font-bold text-zinc-950">
+                    <p className="text-lg font-bold text-foreground">
                       {bankAccount.accountHolderName ||
                         currentUser?.fullName ||
                         currentUser?.username ||
@@ -119,7 +119,7 @@ function WalletBalanceCard({
                       </span>
                     ) : null}
                   </div>
-                  <div className="mt-2 flex items-center gap-2 text-base text-slate-600">
+                  <div className="mt-2 flex items-center gap-2 text-base text-muted-foreground">
                     <span>
                       {isAccountVisible
                         ? bankAccount.accountNumber
@@ -160,7 +160,7 @@ function WalletBalanceCard({
           ) : (
             <div className="mt-4 min-h-[4.5rem] rounded-2xl border border-dashed p-5 text-center">
               <WalletCards className="mx-auto size-9 text-muted-foreground" />
-              <p className="mt-3 font-semibold text-zinc-950">
+              <p className="mt-3 font-semibold text-foreground">
                 No bank account integrated
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -180,7 +180,7 @@ function WalletBalanceCard({
         <div className="flex h-24 flex-col gap-3">
           <Button
             type="button"
-            className="min-h-0 flex-1 rounded-2xl bg-black text-base font-bold text-white hover:bg-black/90"
+            className="min-h-0 flex-1 rounded-2xl bg-primary text-base font-bold text-primary-foreground hover:bg-primary-dark"
             disabled={!wallet || isLoading}
             onClick={() => setIsDepositDialogOpen(true)}
           >

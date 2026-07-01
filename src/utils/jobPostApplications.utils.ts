@@ -79,12 +79,18 @@ export function filterApplicationsByTab(
   activeTab: ApplicationsTab,
 ): ExpertApplicationResponse[] {
   if (activeTab === "unlocked") {
-    return applications.filter(
-      (application) => application.proposal?.isUnlocked === true,
-    );
+    return applications.filter(isApplicationProposalUnlocked);
   }
 
   return applications;
+}
+
+export function isApplicationProposalUnlocked(
+  application: ExpertApplicationResponse,
+): boolean {
+  const proposal = application.proposal;
+
+  return proposal?.isUnlocked === true || Boolean(proposal?.detailContent);
 }
 
 /**

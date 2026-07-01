@@ -4,6 +4,7 @@ import type { ExpertApplicationResponse } from "@/types/application.type";
 
 import LockedProposalContent from "./LockedProposalContent";
 import UnlockedProposalContent from "./UnlockedProposalContent";
+import { isApplicationProposalUnlocked } from "../../../../utils/jobPostApplications.utils";
 
 type ProposalContentProps = {
   application: ExpertApplicationResponse;
@@ -31,7 +32,7 @@ function ProposalContent({
     );
   }
 
-  if (proposal.isUnlocked === true) {
+  if (isApplicationProposalUnlocked(application)) {
     return <UnlockedProposalContent proposal={proposal} />;
   }
 

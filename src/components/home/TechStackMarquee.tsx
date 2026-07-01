@@ -19,7 +19,7 @@ function TechStackMarquee() {
   const marqueeItems = [...technologies, ...technologies];
 
   return (
-    <section className="border-t border-border bg-slate-50/70 px-4 py-16 sm:px-6 lg:px-8">
+    <section className="border-t border-border bg-muted-section/70 px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl space-y-6">
         <div className="space-y-2 text-center">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -35,7 +35,7 @@ function TechStackMarquee() {
             {marqueeItems.map((technology, index) => (
               <span
                 key={`${technology}-${index}`}
-                className="rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:border-white/30 hover:bg-white/10 sm:text-base"
+                className="rounded-full border border-white/10 bg-card/5 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:border-white/30 hover:bg-card/10 sm:text-base"
               >
                 {technology}
               </span>

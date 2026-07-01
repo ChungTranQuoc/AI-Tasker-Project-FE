@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import InvoiceSummary from "@/components/payments/InvoiceSummary";
+import PaymentMethodDialog from "@/components/payments/PaymentMethodDialog";
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
@@ -19,8 +20,9 @@ import type { ApiError } from "@/types/ApiError.type";
 import type {
   ExpertApplicationResponse,
   JobPostBasicInfo,
+  JobPostApplicationsResponse,
 } from "@/types/application.type";
-import type { InvoiceResponse } from "@/types/payment.type";
+import type { InvoiceResponse, PaymentMethod } from "@/types/payment.type";
 import {
   getPaymentErrorMessage,
   isInsufficientBalanceError,
@@ -43,10 +45,14 @@ function JobPostApplicationsDialog({
   onOpenChange,
 }: JobPostApplicationsDialogProps) {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState<ApplicationsTab>("all");
   const [latestInvoice, setLatestInvoice] = useState<InvoiceResponse | null>(
     null,
   );
+  const [paymentApplication, setPaymentApplication] =
+    useState<ExpertApplicationResponse | null>(null);
+  const [paymentOpen, setPaymentOpen] = useState(false);
   const { applications, isLoading, isError, refetch } = useJobPostApplications({
     jobPostId: jobPost.jobPostId,
     enabled: open,
@@ -59,9 +65,61 @@ function JobPostApplicationsDialog({
   >({
     mutationFn: applicationApi.unlockProposal,
     onSuccess: async (response) => {
+      const unlockedApplication: ExpertApplicationResponse = {
+        ...response,
+        proposal: response.proposal
+          ? {
+              ...response.proposal,
+              isUnlocked: true,
+            }
+          : response.proposal,
+      };
+
+      const mergeUnlockedApplication = (
+        currentApplications: JobPostApplicationsResponse | undefined,
+      ): JobPostApplicationsResponse => {
+        if (!currentApplications?.length) {
+          return [unlockedApplication];
+        }
+
+        const hasUnlockedApplication = currentApplications.some(
+          (application) =>
+            application.applicationId === unlockedApplication.applicationId,
+        );
+
+        if (!hasUnlockedApplication) {
+          return [unlockedApplication, ...currentApplications];
+        }
+
+        return currentApplications.map((application) =>
+          application.applicationId === unlockedApplication.applicationId
+            ? {
+                ...application,
+                ...unlockedApplication,
+                proposal:
+                  unlockedApplication.proposal ?? application.proposal,
+              }
+            : application,
+        );
+      };
+
+      queryClient.setQueryData<JobPostApplicationsResponse>(
+        ["job-post-applications", jobPost.jobPostId],
+        mergeUnlockedApplication,
+      );
+      queryClient.setQueryData<JobPostApplicationsResponse>(
+        ["job-post-applications", jobPost.jobPostId, "bell"],
+        mergeUnlockedApplication,
+      );
+
       setLatestInvoice(response.invoice ?? null);
+      setPaymentApplication(null);
+      setPaymentOpen(false);
+      setActiveTab("unlocked");
       toast.success("Proposal unlocked");
-      await refetch();
+      await queryClient.invalidateQueries({
+        queryKey: ["job-post-applications", jobPost.jobPostId],
+      });
     },
     onError: (error) => {
       const message = getPaymentErrorMessage(error);
@@ -82,12 +140,39 @@ function JobPostApplicationsDialog({
     if (!nextOpen) {
       setActiveTab("all");
       setLatestInvoice(null);
+      setPaymentApplication(null);
+      setPaymentOpen(false);
     }
     onOpenChange(nextOpen);
   };
 
   const handleUnlock = (application: ExpertApplicationResponse) => {
-    const proposalId = application.proposal?.proposalId;
+    if (!application.proposal?.proposalId) {
+      toast.error("Proposal is not available");
+      return;
+    }
+
+    setPaymentApplication(application);
+    setPaymentOpen(true);
+  };
+
+  const handlePaymentOpenChange = (nextOpen: boolean) => {
+    setPaymentOpen(nextOpen);
+
+    if (!nextOpen) {
+      setPaymentApplication(null);
+    }
+  };
+
+  const handlePaymentMethod = (method: PaymentMethod) => {
+    if (method === "SEPAY") {
+      toast.info("Backend has no SePay proposal payment API yet.");
+      return;
+    }
+
+    if (!paymentApplication) return;
+
+    const proposalId = paymentApplication.proposal?.proposalId;
 
     if (!proposalId) {
       toast.error("Proposal is not available");
@@ -100,52 +185,66 @@ function JobPostApplicationsDialog({
   const totalCount = applications.length;
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-h-[85vh] gap-0 overflow-hidden p-0 sm:max-w-2xl lg:max-w-3xl">
-        <DialogHeader className="px-6 py-4">
-          <DialogTitle>
-            Applications for: <span className="font-bold">{jobPost.title}</span>
-          </DialogTitle>
+    <>
+      <Dialog open={open} onOpenChange={handleOpenChange}>
+        <DialogContent className="max-h-[85vh] gap-0 overflow-hidden p-0 sm:max-w-2xl lg:max-w-3xl">
+          <DialogHeader className="px-6 py-4">
+            <DialogTitle>
+              Applications for:{" "}
+              <span className="font-bold">{jobPost.title}</span>
+            </DialogTitle>
 
-          <p className="text-sm text-muted-foreground">
-            <Badge variant="secondary" className="mr-2 text-xs">
-              {totalCount}
-            </Badge>
-            expert{totalCount !== 1 ? "s" : ""} have applied to this post
-          </p>
-        </DialogHeader>
+            <p className="text-sm text-muted-foreground">
+              <Badge variant="secondary" className="mr-2 text-xs">
+                {totalCount}
+              </Badge>
+              expert{totalCount !== 1 ? "s" : ""} have applied to this post
+            </p>
+          </DialogHeader>
 
-        <Separator />
+          <Separator />
 
-        <JobPostApplicationsTabs
-          activeTab={activeTab}
-          onTabChange={setActiveTab}
-        />
-
-        {latestInvoice ? (
-          <div className="px-6 py-4">
-            <InvoiceSummary invoice={latestInvoice} />
-          </div>
-        ) : null}
-
-        <div
-          className="overflow-y-auto px-6 pb-6"
-          style={{ maxHeight: "calc(85vh - 160px)" }}
-        >
-          <JobPostApplicationsList
-            jobPost={jobPost}
-            applications={filteredApplications}
+          <JobPostApplicationsTabs
             activeTab={activeTab}
-            isLoading={isLoading}
-            isError={isError}
-            onRetry={() => {
-              void refetch();
-            }}
-            onUnlock={handleUnlock}
+            onTabChange={setActiveTab}
           />
-        </div>
-      </DialogContent>
-    </Dialog>
+
+          {latestInvoice ? (
+            <div className="px-6 py-4">
+              <InvoiceSummary invoice={latestInvoice} />
+            </div>
+          ) : null}
+
+          <div
+            className="overflow-y-auto px-6 pb-6"
+            style={{ maxHeight: "calc(85vh - 160px)" }}
+          >
+            <JobPostApplicationsList
+              jobPost={jobPost}
+              applications={filteredApplications}
+              activeTab={activeTab}
+              isLoading={isLoading}
+              isError={isError}
+              onRetry={() => {
+                void refetch();
+              }}
+              onUnlock={handleUnlock}
+            />
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <PaymentMethodDialog
+        open={paymentOpen}
+        onOpenChange={handlePaymentOpenChange}
+        title="Unlock proposal"
+        description="Choose how you want to pay to unlock this proposal."
+        amount={paymentApplication?.proposal?.priceToUnlock}
+        sepayDisabledReason="Backend has no SePay proposal payment API yet."
+        isSubmitting={unlockMutation.isPending}
+        onConfirm={handlePaymentMethod}
+      />
+    </>
   );
 }
 

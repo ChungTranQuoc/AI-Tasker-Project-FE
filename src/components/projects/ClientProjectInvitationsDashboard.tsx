@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
+import PaymentMethodDialog from "@/components/payments/PaymentMethodDialog";
 import {
   formatDate,
   formatMoney,
@@ -32,11 +33,13 @@ import {
   splitInvitationDetailText,
   statusStyles,
 } from "@/components/expert/expertInvitations/ExpertInvitationsHelperCode";
-import { useCreateSepayInvitationPaymet } from "@/hooks/useCreateSepayInvitationPayment";
+import { useCreateSepayInvitationPayment } from "@/hooks/useCreateSepayInvitationPayment";
 import { useClientInvitations } from "@/hooks/useInvitations";
 import { cn } from "@/lib/utils";
 import type { InvitationResponse } from "@/types/invitation.type";
+import type { PaymentMethod } from "@/types/payment.type";
 import { safeSubmitSepayCheckoutForm } from "@/utils/safeSubmitSepayCheckoutForm";
+import { toast } from "react-toastify";
 
 function formatStatus(status: string) {
   return status.replaceAll("_", " ");
@@ -69,6 +72,9 @@ function ClientProjectInvitationsDashboard() {
   const [selectedInvitation, setSelectedInvitation] =
     useState<InvitationResponse | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
+  const [paymentOpen, setPaymentOpen] = useState(false);
+  const [paymentInvitation, setPaymentInvitation] =
+    useState<InvitationResponse | null>(null);
 
   const {
     data: invitations = [],
@@ -78,8 +84,10 @@ function ClientProjectInvitationsDashboard() {
     refetch,
   } = useClientInvitations();
 
-  const paymentMutation = useCreateSepayInvitationPaymet((payment) => {
+  const paymentMutation = useCreateSepayInvitationPayment((payment) => {
     safeSubmitSepayCheckoutForm(payment.checkoutForm);
+    setPaymentOpen(false);
+    setPaymentInvitation(null);
   });
 
   const filteredInvitations = useMemo(() => {
@@ -98,7 +106,27 @@ function ClientProjectInvitationsDashboard() {
   };
 
   const handlePay = (invitation: InvitationResponse) => {
-    paymentMutation.mutate(invitation.invitationId);
+    setPaymentInvitation(invitation);
+    setPaymentOpen(true);
+  };
+
+  const handlePaymentMethod = (method: PaymentMethod) => {
+    if (!paymentInvitation) return;
+
+    if (method === "WALLET") {
+      toast.info("Backend has no wallet escrow payment API yet.");
+      return;
+    }
+
+    paymentMutation.mutate(paymentInvitation.invitationId);
+  };
+
+  const handlePaymentOpenChange = (open: boolean) => {
+    setPaymentOpen(open);
+
+    if (!open) {
+      setPaymentInvitation(null);
+    }
   };
 
   const isPayingInvitation = (invitationId: number) => {
@@ -109,9 +137,9 @@ function ClientProjectInvitationsDashboard() {
     <section className="space-y-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Projects</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Invitations</h1>
           <p className="mt-1 text-muted-foreground">
-            View project invitations and pay escrow after the expert accepts.
+            View project invitations from newest to oldest and pay escrow after the expert accepts.
           </p>
         </div>
 
@@ -136,7 +164,7 @@ function ClientProjectInvitationsDashboard() {
         <Input
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          placeholder="Search projects..."
+          placeholder="Search invitations..."
           className="pl-9"
         />
       </div>
@@ -249,7 +277,7 @@ function ClientProjectInvitationsDashboard() {
                                 ) : (
                                   <CreditCard className="size-4" />
                                 )}
-                                Pay Escrow
+                                Payment Escrow
                               </Button>
                             )}
                           </div>
@@ -298,6 +326,17 @@ function ClientProjectInvitationsDashboard() {
             ? isPayingInvitation(selectedInvitation.invitationId)
             : false
         }
+      />
+
+      <PaymentMethodDialog
+        open={paymentOpen}
+        onOpenChange={handlePaymentOpenChange}
+        title="Payment escrow"
+        description="Choose how you want to fund this accepted invitation."
+        amount={paymentInvitation?.finalOfferedPrice}
+        walletDisabledReason="Backend has no wallet escrow payment API yet."
+        isSubmitting={paymentMutation.isPending}
+        onConfirm={handlePaymentMethod}
       />
     </section>
   );
@@ -430,7 +469,7 @@ function ClientInvitationDetailDialog({
           {canPay && (
             <Button type="button" disabled={isPaying} onClick={() => onPay(invitation)}>
               {isPaying ? <Spinner /> : <CreditCard className="size-4" />}
-              Pay Escrow
+              Payment Escrow
             </Button>
           )}
         </DialogFooter>

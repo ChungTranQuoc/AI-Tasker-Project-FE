@@ -11,7 +11,7 @@ function PaymentErrorPage() {
       supportText={
         <span>
           Need help?{" "}
-          <span className="font-semibold text-slate-950">
+          <span className="font-semibold text-foreground">
             Contact support for assistance.
           </span>
         </span>

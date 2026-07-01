@@ -1,4 +1,4 @@
-﻿import { EyeOff, Pencil } from "lucide-react";
+import { Eye, EyeOff, Pencil } from "lucide-react";
 
 import {
   DropdownMenuItem,
@@ -6,16 +6,41 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
 } from "@/components/ui/dropdown-menu";
+import type { EditableJobPostStatus } from "@/services/updateJobPostStatusApi";
+
+const JOB_POST_STATUS_OPTIONS: Array<{
+  status: EditableJobPostStatus;
+  label: string;
+  Icon: typeof Eye;
+  className?: string;
+}> = [
+  {
+    status: "OPEN",
+    label: "Set public",
+    Icon: Eye,
+    className: "text-emerald-700 focus:text-emerald-700",
+  },
+  {
+    status: "HIDDEN",
+    label: "Hide job post",
+    Icon: EyeOff,
+    className: "text-amber-700 focus:text-amber-700",
+  },
+];
 
 type MyJobPostStatusMenuProps = {
+  currentStatus?: string;
   isPending: boolean;
-  onHideJobPost: () => void;
+  onStatusChange: (status: EditableJobPostStatus) => void;
 };
 
 function MyJobPostStatusMenu({
+  currentStatus,
   isPending,
-  onHideJobPost,
+  onStatusChange,
 }: MyJobPostStatusMenuProps) {
+  const normalizedCurrentStatus = currentStatus?.toUpperCase();
+
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger className="min-w-36 whitespace-nowrap">
@@ -23,14 +48,17 @@ function MyJobPostStatusMenu({
       </DropdownMenuSubTrigger>
 
       <DropdownMenuSubContent className="min-w-40">
-        <DropdownMenuItem
-          className="whitespace-nowrap text-amber-700 focus:text-amber-700"
-          disabled={isPending}
-          onClick={onHideJobPost}
-        >
-          <EyeOff className="size-4" />
-          {isPending ? "Hiding..." : "Hide job post"}
-        </DropdownMenuItem>
+        {JOB_POST_STATUS_OPTIONS.map(({ status, label, Icon, className }) => (
+          <DropdownMenuItem
+            key={status}
+            className={className}
+            disabled={isPending || normalizedCurrentStatus === status}
+            onClick={() => onStatusChange(status)}
+          >
+            <Icon className="size-4" />
+            {label}
+          </DropdownMenuItem>
+        ))}
       </DropdownMenuSubContent>
     </DropdownMenuSub>
   );

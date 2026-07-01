@@ -109,7 +109,7 @@ export const aiServiceApi = {
 
   purchaseAIService: async (serviceId: number): Promise<PurchaseResponse> => {
     const res = await api.post<APIResponse<PurchaseResponse>>(
-      `/expert-Service/public/${serviceId}/purchase`,
+      `/expert-Service/${serviceId}/purchase`,
     );
 
     return res.data.result;

@@ -54,7 +54,7 @@ function MyJobPostProposalRequests({
         <Button type="button" variant="outline" size="icon" className="relative">
           <Bell className="size-4" />
           {visibleBadgeCount > 0 ? (
-            <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-red-600 text-[10px] font-semibold text-white">
+            <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-destructive text-[10px] font-semibold text-white">
               {visibleBadgeCount > 9 ? "9+" : visibleBadgeCount}
             </span>
           ) : null}

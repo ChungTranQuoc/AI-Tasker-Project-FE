@@ -37,10 +37,10 @@ function AIServiceDetailMedia({
             </div>
           )}
         </div>
-        <div className="border-t bg-white p-4">
+        <div className="border-t bg-card p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {serviceStatus ? (
-              <Badge variant="outline" className="border-emerald-600 text-emerald-700">
+              <Badge variant="outline" className="border-primary text-primary">
                 <ShieldCheck className="mr-1.5 size-3.5" />
                 {formatAIServiceStatus(serviceStatus)}
               </Badge>

@@ -1,4 +1,4 @@
-
+export type PaymentMethod = "WALLET" | "SEPAY";
 
 export type SepayCheckoutFormResponse = {
     actionUrl: string;

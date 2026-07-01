@@ -19,14 +19,14 @@ function LockedAssetField({
   label: string;
 }) {
   return (
-    <div className="rounded-lg border bg-white p-4">
+    <div className="rounded-lg border bg-card p-4">
       <div className="flex items-start gap-3">
         <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
           <Icon className="size-5" />
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-zinc-950">{label}</p>
+          <p className="text-sm font-semibold text-foreground">{label}</p>
           <p className="mt-1 text-xs text-muted-foreground">{description}</p>
         </div>
       </div>
@@ -54,7 +54,7 @@ function AIServiceDetailAssets({ serviceFileResponse }: AIServiceDetailAssetsPro
     <Card className="border-dashed bg-muted/40">
       <CardContent className="space-y-4 p-5">
         <div>
-          <p className="text-sm font-semibold text-zinc-900">
+          <p className="text-sm font-semibold text-foreground">
             Delivery files are locked
           </p>
           <p className="mt-1 text-sm text-muted-foreground">

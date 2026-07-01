@@ -6,7 +6,7 @@ export function useUpdateJobPostStatus() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: updateJobPostStatusApi.hideJobPost,
+    mutationFn: updateJobPostStatusApi.updateStatus,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["my-job-posts"] });
       queryClient.invalidateQueries({ queryKey: ["job-posts"] });

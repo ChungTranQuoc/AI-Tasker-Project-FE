@@ -122,9 +122,9 @@ function WalletTransactionHistory({
   );
 
   return (
-    <Card className="rounded-2xl border bg-white p-6 shadow-none">
+    <Card className="rounded-2xl border bg-card p-6 shadow-none">
       <div className="mb-6">
-        <h2 className="text-xl font-bold text-zinc-950">Transaction History</h2>
+        <h2 className="text-xl font-bold text-foreground">Transaction History</h2>
       </div>
 
       <div className="max-h-[28rem] space-y-4 overflow-y-auto pr-2">
@@ -147,7 +147,7 @@ function WalletTransactionHistory({
           return (
             <div
               key={transaction.id}
-              className="flex items-center justify-between gap-5 rounded-xl border bg-white p-4 shadow-sm"
+              className="flex items-center justify-between gap-5 rounded-xl border bg-card p-4 shadow-sm"
             >
               <div className="flex min-w-0 items-center gap-4">
                 <div
@@ -156,7 +156,7 @@ function WalletTransactionHistory({
                   <Icon className="size-5" />
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate font-bold capitalize text-zinc-950">
+                  <p className="truncate font-bold capitalize text-foreground">
                     {transaction.title}
                   </p>
                   <p className="mt-1 text-sm text-muted-foreground">
@@ -172,7 +172,7 @@ function WalletTransactionHistory({
                       ? "text-emerald-600"
                       : transaction.status === "FAILED"
                         ? "text-red-600"
-                        : "text-zinc-950"
+                        : "text-foreground"
                   }`}
                 >
                   {formatSignedWalletMoney(transaction.amount)}

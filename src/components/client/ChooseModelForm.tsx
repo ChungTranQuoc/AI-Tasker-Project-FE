@@ -28,7 +28,7 @@ function ChooseModelForm() {
     <div className="mx-auto flex min-h-screen w-full max-w-5xl items-center justify-center px-4 py-10">
       <div className="w-full">
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-zinc-950">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">
             How do you want to create your job post?
           </h1>
 
@@ -47,24 +47,24 @@ function ChooseModelForm() {
                 asChild
                 variant="outline"
                 className="
-                  group h-auto justify-start rounded-2xl border-2 bg-white p-6 text-left
+                  group h-auto justify-start rounded-2xl border-2 bg-card p-6 text-left
                   shadow-sm transition-all duration-200
-                  hover:-translate-y-1 hover:border-zinc-900 hover:bg-zinc-50 hover:shadow-lg
+                  hover:-translate-y-1 hover:border-primary hover:bg-muted hover:shadow-lg
                 "
               >
                 <Link to={item.url} className="flex w-full items-start gap-5">
                   <div
                     className="
                       flex size-14 shrink-0 items-center justify-center rounded-2xl
-                      bg-zinc-100 text-zinc-900 transition-colors
-                      group-hover:bg-zinc-900 group-hover:text-white
+                      bg-muted text-primary transition-colors
+                      group-hover:bg-primary group-hover:text-primary-foreground
                     "
                   >
                     <Icon className="size-7" />
                   </div>
 
                   <div className="flex-1">
-                    <h2 className="text-lg font-bold text-zinc-950">
+                    <h2 className="text-lg font-bold text-foreground">
                       {item.label}
                     </h2>
 
@@ -72,7 +72,7 @@ function ChooseModelForm() {
                       {item.description}
                     </p>
 
-                    <div className="mt-5 text-sm font-semibold text-zinc-900">
+                    <div className="mt-5 text-sm font-semibold text-foreground">
                       Continue →
                     </div>
                   </div>

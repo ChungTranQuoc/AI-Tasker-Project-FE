@@ -113,7 +113,7 @@ function CreateJobPost() {
     <div className="mx-auto w-full max-w-4xl px-6 py-10">
       <div className="mb-8 flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-zinc-950">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">
             Create Job Post
           </h1>
 
@@ -127,7 +127,7 @@ function CreateJobPost() {
             type="button" // nếu kh ghi type là submit cả form
             onClick={handleUseAI}
             disabled={aiDraftMutation.isPending} // nếu thấy đang call API ai thì ẩn nút
-            className="gap-2 bg-emerald-400 text-emerald-950 hover:bg-emerald-500"
+            className="gap-2 bg-accent text-accent-foreground hover:bg-accent/80"
           >
             {/*  */}
             <Bot className="size-4" />
@@ -139,7 +139,7 @@ function CreateJobPost() {
 
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="rounded-xl border bg-white p-8 shadow-sm"
+        className="rounded-xl border bg-card p-8 shadow-sm"
       >
         <Controller
           name="title"
@@ -152,7 +152,7 @@ function CreateJobPost() {
                 {...field} // <=> name, value, onChange, onBlur, ref
                 aria-invalid={fieldState.invalid} // hiện ra Ui form này có đang bị lỗi hay không?
                 placeholder="e.g. Fine-tune LLaMA 3 for Customer Support"
-                className="h-11 border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
+                className="h-11 border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
               />
 
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -171,7 +171,7 @@ function CreateJobPost() {
                 {...field}
                 aria-invalid={fieldState.invalid}
                 placeholder="Describe the problem, data available, and expected deliverables..."
-                className="resize-none border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
+                className="resize-none border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
               />
 
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -190,7 +190,7 @@ function CreateJobPost() {
                 {...field}
                 aria-invalid={fieldState.invalid}
                 placeholder="e.g. Improve customer experience and increase sales..."
-                className="resize-none border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
+                className="resize-none border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
               />
 
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -210,7 +210,7 @@ function CreateJobPost() {
                 aria-invalid={fieldState.invalid}
                 rows={3}
                 placeholder="e.g. AI chatbot, product recommendation, order tracking..."
-                className="resize-none border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
+                className="resize-none border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
               />
 
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -242,7 +242,7 @@ function CreateJobPost() {
                   }
                   aria-invalid={fieldState.invalid}
                   placeholder="e.g. 5.000.000"
-                  className="h-11 border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
+                  className="h-11 border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
                 />
 
                 {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -280,7 +280,7 @@ function CreateJobPost() {
           <Button
             type="submit"
             disabled={createJobPostMutation.isPending}
-            className="bg-emerald-950 text-white hover:bg-emerald-900"
+            className="bg-primary text-primary-foreground hover:bg-primary-dark"
           >
             {createJobPostMutation.isPending ? "Posting..." : "Post Job"}
           </Button>

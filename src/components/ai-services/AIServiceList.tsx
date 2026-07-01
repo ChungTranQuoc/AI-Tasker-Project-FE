@@ -32,16 +32,24 @@ function AIServiceList({
 
   if (isLoading) return <AIServiceLoading />;
   if (isError) return <AIServiceError onRetry={refetch} />;
-  if (services.length === 0) return <AIServiceEmpty />;
+  if (services.length === 0 && !hasNextPage) return <AIServiceEmpty />;
 
   return (
     <section className="space-y-4">
-      <p className="text-sm text-muted-foreground">
-        {services.length} services loaded
-      </p>
-      {services.map((service) => (
-        <AIServiceCard key={service.serviceId} service={service} />
-      ))}
+      {services.length > 0 ? (
+        <>
+          <p className="text-sm text-muted-foreground">
+            {services.length} services loaded
+          </p>
+          {services.map((service) => (
+            <AIServiceCard key={service.serviceId} service={service} />
+          ))}
+        </>
+      ) : (
+        <p className="rounded-lg border bg-background p-6 text-sm text-muted-foreground">
+          Looking for more available services...
+        </p>
+      )}
       <InfiniteScrollSentinel
         disabled={!hasNextPage}
         onIntersect={loadMore}

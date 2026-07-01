@@ -113,7 +113,7 @@ function UpdateAIService() {
       <form
         id="update-ai-service-form"
         onSubmit={form.handleSubmit(onSubmit)}
-        className="rounded-xl border bg-white p-10 shadow-sm"
+        className="rounded-xl border bg-card p-10 shadow-sm"
       >
         <UpdateAIServiceFields
           control={form.control}
@@ -137,7 +137,7 @@ function UpdateAIService() {
           <Button
             type="submit"
             disabled={updateServiceMutation.isPending}
-            className="bg-emerald-950 text-white hover:bg-emerald-900"
+            className="bg-primary text-primary-foreground hover:bg-primary-dark"
           >
             {updateServiceMutation.isPending ? "Updating..." : "Update Service"}
           </Button>

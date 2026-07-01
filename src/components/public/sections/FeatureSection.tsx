@@ -19,7 +19,7 @@ type FeatureSectionProps = {
 
 function FeatureSection({ title, description, features }: FeatureSectionProps) {
   return (
-    <section className="w-full bg-slate-50/70 px-4 py-16 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
+    <section className="w-full bg-muted-section/70 px-4 py-16 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
       <SectionHeader title={title} description={description} />
       <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
         {features.map((feature) => (

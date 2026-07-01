@@ -22,6 +22,7 @@
   CREATEJOBPOST: "create-Job-Post",
   FORMCREATEJOBPOST: "form-Create-Job-Post",
   EXPERTINVITATIONS: "expertInvitations",
+  CLIENTINVITATIONS: "clientInvitations",
   CREATEAISERVICE: "create-AI-Service",
   EDITAISERVICE: "my-ai-services/:serviceId/edit",
   AISERVICE_DETAIL: "ai-services/:serviceId",

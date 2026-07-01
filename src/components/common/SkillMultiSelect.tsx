@@ -71,7 +71,7 @@ function SkillMultiSelect({
   return (
     <div className="space-y-2">
       {label && (
-        <label className="text-sm font-semibold text-zinc-950">{label}</label>
+        <label className="text-sm font-semibold text-foreground">{label}</label>
       )}
 
       <Popover>
@@ -80,7 +80,7 @@ function SkillMultiSelect({
             type="button"
             variant="outline"
             className={cn(
-              "h-auto min-h-11 w-full items-start justify-between rounded-md bg-white px-3 py-2 text-left font-normal",
+              "h-auto min-h-11 w-full items-start justify-between rounded-md bg-card px-3 py-2 text-left font-normal",
               triggerClassName,
             )}
             disabled={disabled || isLoading}

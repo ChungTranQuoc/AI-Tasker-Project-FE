@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 import AIServiceList from "@/components/ai-services/AIServiceList";
 import SearchInput from "@/components/common/SearchInput";
@@ -12,10 +13,14 @@ import {
 } from "@/components/ui/select";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useInfiniteAIServices } from "@/hooks/useInfiniteAIServices";
+import { useMyPurchasedAIServices } from "@/hooks/useMyPurchasedAIServices";
+import { ROUTES } from "@/models/routePath";
 import type { AIServiceFilter } from "@/types/aiService.type";
 import type { SortDirection } from "@/types/jobpost.type";
 
 function AIServiceMarketplacePage() {
+  const { pathname } = useLocation();
+  const isClient = pathname.startsWith(ROUTES.CLIENT_PAGE);
   const [search, setSearch] = useState("");
   const [sortDirection, setSortDirection] = useState<SortDirection>("DESCENDING");
   const [filter, setFilter] = useState<AIServiceFilter>({
@@ -38,6 +43,25 @@ function AIServiceMarketplacePage() {
     sortDirection,
     size: 10,
   });
+  const purchasedServicesQuery = useMyPurchasedAIServices(isClient);
+
+  const purchasedServiceIds = useMemo(
+    () =>
+      new Set(
+        (purchasedServicesQuery.data ?? [])
+          .map((service) => service.serviceId ?? service.expertService?.serviceId)
+          .filter((serviceId): serviceId is number => Number.isFinite(serviceId)),
+      ),
+    [purchasedServicesQuery.data],
+  );
+
+  const availableServices = useMemo(
+    () =>
+      isClient
+        ? services.filter((service) => !purchasedServiceIds.has(service.serviceId))
+        : services,
+    [isClient, purchasedServiceIds, services],
+  );
 
   return (
     <div className="space-y-6">
@@ -75,12 +99,17 @@ function AIServiceMarketplacePage() {
       <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
         <AIServiceFilters value={filter} onChange={setFilter} />
         <AIServiceList
-          services={services}
-          isLoading={isLoading}
-          isError={isError}
+          services={availableServices}
+          isLoading={isLoading || (isClient && purchasedServicesQuery.isLoading)}
+          isError={isError || (isClient && purchasedServicesQuery.isError)}
           hasNextPage={Boolean(hasNextPage)}
           fetchNextPage={fetchNextPage}
-          refetch={refetch}
+          refetch={() => {
+            void refetch();
+            if (isClient) {
+              void purchasedServicesQuery.refetch();
+            }
+          }}
         />
       </div>
     </div>

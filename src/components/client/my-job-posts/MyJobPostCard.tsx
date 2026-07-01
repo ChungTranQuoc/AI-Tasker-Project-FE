@@ -11,6 +11,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import ConfirmActionDialog from "@/components/common/ConfirmActionDialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,8 +20,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { formatBudget, formatDate, getText } from "@/lib/myJobPostFormat";
 import { ROUTES } from "@/models/routePath";
+import { useDeleteJobPost } from "@/hooks/useDeleteJobPost";
 import { useUpdateJobPostStatus } from "@/hooks/useUpdateJobPostStatus";
 import { toast } from "react-toastify";
+import type { EditableJobPostStatus } from "@/services/updateJobPostStatusApi";
 import type { MyJobPost } from "@/types/myJobPost.type";
 import { normalizeTimelineLabel } from "@/utils/timeline";
 
@@ -36,7 +39,9 @@ type MyJobPostCardProps = {
 function MyJobPostCard({ jobPost }: MyJobPostCardProps) {
   // State mo/khong modal hien thi danh sach don ung cu
   const [isApplicationsModalOpen, setIsApplicationsModalOpen] = useState(false);
+  const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const navigate = useNavigate();
+  const deleteJobPostMutation = useDeleteJobPost();
   const updateStatusMutation = useUpdateJobPostStatus();
 
   const handleEditJobPost = () => {
@@ -46,19 +51,35 @@ function MyJobPostCard({ jobPost }: MyJobPostCardProps) {
     );
   };
 
-  const handleHideJobPost = () => {
-    const confirmed = window.confirm(
-      "Are you sure you want to hide this job post?",
+  const handleUpdateStatus = (jobPostStatus: EditableJobPostStatus) => {
+    updateStatusMutation.mutate(
+      {
+        jobPostId: jobPost.jobPostId,
+        jobPostStatus,
+      },
+      {
+        onSuccess: () => {
+          toast.success(
+            jobPostStatus === "OPEN"
+              ? "Job post is public now"
+              : "Job post status updated successfully",
+          );
+        },
+        onError: () => {
+          toast.error("Update job post status failed");
+        },
+      },
     );
+  };
 
-    if (!confirmed) return;
-
-    updateStatusMutation.mutate(jobPost.jobPostId, {
+  const handleConfirmDeleteJobPost = () => {
+    deleteJobPostMutation.mutate(jobPost.jobPostId, {
       onSuccess: () => {
-        toast.success("Job post hidden successfully");
+        setIsDeleteConfirmOpen(false);
+        toast.success("Job post deleted successfully");
       },
       onError: () => {
-        toast.error("Hide job post failed");
+        toast.error("Delete job post failed");
       },
     });
   };
@@ -153,8 +174,9 @@ function MyJobPostCard({ jobPost }: MyJobPostCardProps) {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="min-w-44">
                 <MyJobPostStatusMenu
+                  currentStatus={jobPost.jobPostStatus}
                   isPending={updateStatusMutation.isPending}
-                  onHideJobPost={handleHideJobPost}
+                  onStatusChange={handleUpdateStatus}
                 />
                 <DropdownMenuItem onClick={handleEditJobPost}>
                   <FilePenLine className="size-4" />
@@ -177,9 +199,11 @@ function MyJobPostCard({ jobPost }: MyJobPostCardProps) {
               type="button"
               variant="ghost"
               className="text-red-600 hover:text-red-700"
+              disabled={deleteJobPostMutation.isPending}
+              onClick={() => setIsDeleteConfirmOpen(true)}
             >
               <X className="size-4" />
-              Delete
+              {deleteJobPostMutation.isPending ? "Deleting..." : "Delete"}
             </Button>
           </div>
         </div>
@@ -198,6 +222,17 @@ function MyJobPostCard({ jobPost }: MyJobPostCardProps) {
         }}
         open={isApplicationsModalOpen}
         onOpenChange={setIsApplicationsModalOpen}
+      />
+
+      <ConfirmActionDialog
+        open={isDeleteConfirmOpen}
+        onOpenChange={setIsDeleteConfirmOpen}
+        title="Delete job post?"
+        description="This action will remove the job post from your list. Please confirm before continuing."
+        confirmLabel="Delete"
+        destructive
+        isPending={deleteJobPostMutation.isPending}
+        onConfirm={handleConfirmDeleteJobPost}
       />
     </>
   );

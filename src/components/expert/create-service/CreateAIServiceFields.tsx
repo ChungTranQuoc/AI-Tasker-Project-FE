@@ -44,8 +44,8 @@ function FileUploadControl({
     <div className="space-y-2">
       <label
         htmlFor={id}
-        className={`flex min-h-28 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed bg-zinc-50 px-5 py-5 text-center transition hover:border-emerald-700 hover:bg-emerald-50/60 ${
-          error ? "border-destructive bg-red-50/50" : "border-zinc-300"
+        className={`flex min-h-28 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed bg-muted px-5 py-5 text-center transition hover:border-primary hover:bg-primary/5 ${
+          error ? "border-destructive bg-destructive/10" : "border-border"
         }`}
       >
         <input
@@ -59,16 +59,16 @@ function FileUploadControl({
           className="sr-only"
         />
 
-        <span className="mb-3 flex size-11 items-center justify-center rounded-full bg-white text-zinc-700 shadow-sm">
+        <span className="mb-3 flex size-11 items-center justify-center rounded-full bg-card text-muted-foreground shadow-sm">
           <Icon className="size-5" />
         </span>
 
-        <span className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-4 py-2 text-sm font-semibold text-white">
+        <span className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
           <Upload className="size-4" />
           Choose file
         </span>
 
-        <span className="mt-3 max-w-full truncate text-sm font-medium text-zinc-950">
+        <span className="mt-3 max-w-full truncate text-sm font-medium text-foreground">
           {file?.name ?? "No file chosen"}
         </span>
 
@@ -90,12 +90,12 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
   return (
     <div className="space-y-9">
       <section>
-        <h2 className="mb-5 text-xl font-bold text-zinc-950">
+        <h2 className="mb-5 text-xl font-bold text-foreground">
           Basic Information
         </h2>
 
         <div className="space-y-2">
-          <label className="text-base font-semibold text-zinc-950">
+          <label className="text-base font-semibold text-foreground">
             Service Name
           </label>
 
@@ -108,7 +108,7 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
                   {...field}
                   aria-invalid={fieldState.invalid}
                   placeholder="Ex: Fine-tuned LLM for Financial Analysis"
-                  className="h-14 border-zinc-200 bg-white text-base text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
+                  className="h-14 border-border bg-card text-base text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
                 />
 
                 {fieldState.error && (
@@ -133,12 +133,12 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
       <div className="border-t" />
 
       <section>
-        <h2 className="mb-5 text-xl font-bold text-zinc-950">
+        <h2 className="mb-5 text-xl font-bold text-foreground">
           Service Description
         </h2>
 
         <div className="space-y-2">
-          <label className="text-base font-semibold text-zinc-950">
+          <label className="text-base font-semibold text-foreground">
             Service Description
           </label>
 
@@ -152,7 +152,7 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
                   rows={6}
                   aria-invalid={fieldState.invalid}
                   placeholder="Describe your service, technical approach, expected outcomes, and what clients will receive..."
-                  className="resize-none border-zinc-200 bg-white text-base text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
+                  className="resize-none border-border bg-card text-base text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
                 />
 
                 {fieldState.error && (
@@ -169,11 +169,11 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
       <div className="border-t" />
 
       <section>
-        <h2 className="mb-5 text-xl font-bold text-zinc-950">Media</h2>
+        <h2 className="mb-5 text-xl font-bold text-foreground">Media</h2>
 
         <div className="grid gap-5 md:grid-cols-2">
           <div className="space-y-2">
-            <label className="text-base font-semibold text-zinc-950">
+            <label className="text-base font-semibold text-foreground">
               Service Image
             </label>
 
@@ -198,7 +198,7 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
           </div>
 
           <div className="space-y-2">
-            <label className="text-base font-semibold text-zinc-950">
+            <label className="text-base font-semibold text-foreground">
               Video Demo
             </label>
 
@@ -227,7 +227,7 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
       <div className="border-t" />
 
       <section>
-        <h2 className="mb-5 text-xl font-bold text-zinc-950">Skills</h2>
+        <h2 className="mb-5 text-xl font-bold text-foreground">Skills</h2>
 
         <SkillSelect<CreateAIServiceFormValues>
           control={control}
@@ -238,10 +238,10 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
       <div className="border-t" />
 
       <section>
-        <h2 className="mb-5 text-xl font-bold text-zinc-950">Pricing</h2>
+        <h2 className="mb-5 text-xl font-bold text-foreground">Pricing</h2>
 
         <div className="space-y-2">
-          <label className="text-base font-semibold text-zinc-950">
+          <label className="text-base font-semibold text-foreground">
             Service Fee (VND)
           </label>
 
@@ -261,7 +261,7 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
                   }
                   aria-invalid={fieldState.invalid}
                   placeholder="e.g. 499.000"
-                  className="h-14 border-zinc-200 bg-white text-base text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
+                  className="h-14 border-border bg-card text-base text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
                 />
 
                 {fieldState.error && (
@@ -278,13 +278,13 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
       <div className="border-t" />
 
       <section>
-        <h2 className="mb-5 text-xl font-bold text-zinc-950">
+        <h2 className="mb-5 text-xl font-bold text-foreground">
           Service Files
         </h2>
 
         <div className="grid gap-5 md:grid-cols-2">
           <div className="space-y-2">
-            <label className="text-base font-semibold text-zinc-950">
+            <label className="text-base font-semibold text-foreground">
               Document File
             </label>
 
@@ -309,7 +309,7 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
           </div>
 
           <div className="space-y-2">
-            <label className="text-base font-semibold text-zinc-950">
+            <label className="text-base font-semibold text-foreground">
               Source File
             </label>
 

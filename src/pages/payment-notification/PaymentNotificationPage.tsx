@@ -40,27 +40,27 @@ function PaymentNotificationPage({
     userInfo?.role === "EXPERT" ? ROUTES.EXPERT_PAGE : ROUTES.CLIENT_PAGE;
 
   return (
-    <main className="min-h-screen border-t-4 border-violet-600 bg-[#f4f4f5] px-6 py-8 text-slate-950">
+    <main className="min-h-screen border-t-4 border-primary bg-background px-6 py-8 text-foreground">
       <div className="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-3xl flex-col">
         <header className="flex items-center justify-between text-xs font-semibold">
           <span>{eyebrow}</span>
           {variant !== "success" ? (
-            <span className="text-[10px] uppercase tracking-[0.18em] text-slate-500">
+            <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
               Support
             </span>
           ) : null}
         </header>
 
         <section className="flex flex-1 items-center justify-center py-14">
-          <div className="w-full max-w-md rounded-md border border-slate-200 bg-white px-8 py-9 text-center shadow-sm">
-            <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-slate-100">
-              <div className="flex size-9 items-center justify-center rounded-full border border-slate-950">
+          <div className="w-full max-w-md rounded-md border border-border bg-card px-8 py-9 text-center shadow-sm">
+            <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-muted">
+              <div className="flex size-9 items-center justify-center rounded-full border border-primary text-primary">
                 <Icon className="size-5" />
               </div>
             </div>
 
             <h1 className="mt-7 text-2xl font-bold tracking-tight">{title}</h1>
-            <p className="mx-auto mt-4 max-w-xs text-sm leading-6 text-slate-600">
+            <p className="mx-auto mt-4 max-w-xs text-sm leading-6 text-muted-foreground">
               {description}
             </p>
 
@@ -69,7 +69,7 @@ function PaymentNotificationPage({
                 {primaryAction ? (
                   <button
                     type="button"
-                    className="h-11 w-full rounded-md bg-black px-4 text-sm font-semibold text-white"
+                    className="h-11 w-full rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary-dark"
                     onClick={() =>
                       navigate(`${dashboardBase}/${ROUTES.DASHBOARD_PAGE}`)
                     }
@@ -81,7 +81,7 @@ function PaymentNotificationPage({
                 {secondaryAction ? (
                   <button
                     type="button"
-                    className="h-11 w-full rounded-md border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-950"
+                    className="h-11 w-full rounded-md border border-border bg-card px-4 text-sm font-semibold text-foreground hover:bg-muted"
                     onClick={() => navigate(`${dashboardBase}/${ROUTES.WALLET}`)}
                   >
                     {secondaryAction}
@@ -91,15 +91,15 @@ function PaymentNotificationPage({
             )}
 
             {supportText ? (
-              <div className="mt-8 border-t border-slate-200 pt-5 text-xs text-slate-500">
+              <div className="mt-8 border-t border-border pt-5 text-xs text-muted-foreground">
                 {supportText}
               </div>
             ) : null}
           </div>
         </section>
 
-        <footer className="pb-6 text-center text-[10px] uppercase tracking-wide text-slate-400">
-          <div className="mb-4 flex justify-center gap-6 normal-case tracking-normal text-slate-600">
+        <footer className="pb-6 text-center text-[10px] uppercase tracking-wide text-muted-foreground/70">
+          <div className="mb-4 flex justify-center gap-6 normal-case tracking-normal text-muted-foreground">
             <span>Support</span>
             <span>Privacy</span>
             <span>Terms</span>

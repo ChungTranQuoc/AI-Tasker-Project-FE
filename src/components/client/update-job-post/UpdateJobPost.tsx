@@ -95,8 +95,8 @@ function UpdateJobPost() {
   if (!jobPost) {
     return (
       <div className="mx-auto w-full max-w-3xl px-6 py-10">
-        <div className="rounded-xl border bg-white p-8 text-center shadow-sm">
-          <h1 className="text-2xl font-bold text-zinc-950">
+        <div className="rounded-xl border bg-card p-8 text-center shadow-sm">
+          <h1 className="text-2xl font-bold text-foreground">
             Could not load job post
           </h1>
           <p className="mt-3 text-sm text-muted-foreground">
@@ -118,7 +118,7 @@ function UpdateJobPost() {
   return (
     <div className="mx-auto w-full max-w-4xl px-6 py-10">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight text-zinc-950">
+        <h1 className="text-3xl font-bold tracking-tight text-foreground">
           Update Job Post
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -128,7 +128,7 @@ function UpdateJobPost() {
 
       <form
         onSubmit={form.handleSubmit(handleSubmit)}
-        className="rounded-xl border bg-white p-8 shadow-sm"
+        className="rounded-xl border bg-card p-8 shadow-sm"
       >
         <Controller
           name="title"
@@ -140,7 +140,7 @@ function UpdateJobPost() {
                 {...field}
                 aria-invalid={fieldState.invalid}
                 placeholder="e.g. Fine-tune LLaMA 3 for Customer Support"
-                className="h-11 border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
+                className="h-11 border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
               />
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -157,7 +157,7 @@ function UpdateJobPost() {
                 {...field}
                 aria-invalid={fieldState.invalid}
                 placeholder="Describe the problem, data available, and expected deliverables..."
-                className="resize-none border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
+                className="resize-none border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
               />
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -174,7 +174,7 @@ function UpdateJobPost() {
                 {...field}
                 aria-invalid={fieldState.invalid}
                 placeholder="e.g. Improve customer experience and increase sales..."
-                className="resize-none border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
+                className="resize-none border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
               />
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -191,7 +191,7 @@ function UpdateJobPost() {
                 {...field}
                 aria-invalid={fieldState.invalid}
                 placeholder="List the main features or expected functions..."
-                className="resize-none border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
+                className="resize-none border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
               />
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -216,7 +216,7 @@ function UpdateJobPost() {
                   ref={field.ref}
                   aria-invalid={fieldState.invalid}
                   placeholder="Enter budget"
-                  className="h-11 border-zinc-200 bg-white text-zinc-950 placeholder:text-zinc-400 focus-visible:ring-emerald-600"
+                  className="h-11 border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
                 />
                 {fieldState.error && <FieldError errors={[fieldState.error]} />}
               </Field>
@@ -257,7 +257,7 @@ function UpdateJobPost() {
           <Button
             type="submit"
             disabled={updateJobPostMutation.isPending}
-            className="bg-emerald-950 text-white hover:bg-emerald-900"
+            className="bg-primary text-primary-foreground hover:bg-primary-dark"
           >
             {updateJobPostMutation.isPending ? "Saving..." : "Save Changes"}
           </Button>
