@@ -18,15 +18,11 @@ function AppLogo({
       <span
         aria-hidden="true"
         className={cn(
-          "hidden size-9 shrink-0 overflow-hidden rounded-lg bg-primary shadow-sm group-data-[collapsible=icon]:block",
+          "hidden h-10 w-14 shrink-0 items-center justify-center rounded-lg bg-primary text-2xl font-extrabold leading-none text-white shadow-sm ring-1 ring-white/20 group-data-[collapsible=icon]:flex",
           iconClassName,
         )}
       >
-        <img
-          src={appLogoSrc}
-          alt=""
-          className="h-full w-full scale-[2.8] object-cover object-[22%_50%]"
-        />
+        AI
       </span>
 
       <img

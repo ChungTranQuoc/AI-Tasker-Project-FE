@@ -15,7 +15,6 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -48,8 +47,6 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
   >({});
   const navigationItems =
     role === "CLIENT" ? clientNavigationItems : expertNavigationItems;
-  const dashboardLabel =
-    role === "CLIENT" ? "Client Dashboard" : "Expert Dashboard";
   const actionUrl =
     role === "CLIENT"
       ? `${ROUTES.CLIENT_PAGE}/${ROUTES.CREATEJOBPOST}`
@@ -138,23 +135,13 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
               group-data-[collapsible=icon]:gap-0
             "
             iconClassName="
-              size-8
-              group-data-[collapsible=icon]:size-7
+              h-10 w-14
             "
             textClassName="
               text-2xl font-extrabold
               group-data-[collapsible=icon]:hidden
             "
           />
-
-          <SidebarGroupLabel
-            className="
-              mt-2 px-0 text-sm font-semibold text-muted-foreground
-              group-data-[collapsible=icon]:hidden
-            "
-          >
-            {dashboardLabel}
-          </SidebarGroupLabel>
         </SidebarHeader>
 
         <SidebarContent className="px-2">
@@ -253,7 +240,8 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
             type="button"
             variant="ghost"
             className="
-              h-11 w-full justify-start gap-2 rounded-lg px-3 text-muted-foreground
+              h-11 w-full justify-start gap-2 rounded-lg px-3 text-sidebar-foreground
+              hover:bg-sidebar-accent hover:text-sidebar-accent-foreground
               group-data-[collapsible=icon]:h-10 group-data-[collapsible=icon]:w-10
               group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0
             "

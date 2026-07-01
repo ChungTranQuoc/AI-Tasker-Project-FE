@@ -28,7 +28,7 @@ const CompletedProjectCard = ({
   onRetryDeliverables,
   project,
 }: CompletedProjectCardProps) => (
-  <article className="rounded-lg border bg-background p-5 shadow-sm">
+  <article className="rounded-lg border border-blue-100 bg-white p-5 shadow-md shadow-blue-950/5">
     <div className="space-y-4">
       <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0">
