@@ -58,4 +58,8 @@ export const invitationApi = {
 
     return response.data.result;
   },
+
+  deleteInvitation: async (invitationId: number): Promise<void> => {
+    await api.delete<APIResponse<void>>(`/invitations/${invitationId}`);
+  },
 };

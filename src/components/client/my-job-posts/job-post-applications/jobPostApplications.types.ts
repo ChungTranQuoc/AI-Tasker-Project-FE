@@ -2,7 +2,7 @@ import type { ExpertApplicationResponse } from "@/types/application.type";
 
 /**
  * Các tab được hỗ trợ trong dialog danh sách application.
- * Union type giúp TypeScript chặn các giá trị tab không hợp lệ.
+ * Kiểu hợp giúp TypeScript chặn các giá trị tab không hợp lệ.
  */
 export type ApplicationsTab = "all" | "unlocked";
 

@@ -35,9 +35,11 @@ function LoginForm() {
       toast.success("Login Success");
 
       const dashboardPath =
-        data.currentUser.role === "CLIENT"
-          ? `${ROUTES.CLIENT_PAGE}/${ROUTES.DASHBOARD_PAGE}`
-          : `${ROUTES.EXPERT_PAGE}/${ROUTES.DASHBOARD_PAGE}`;
+        data.currentUser.role === "ADMIN"
+          ? `${ROUTES.ADMIN_PAGE}/${ROUTES.ADMIN_WITHDRAWAL_REQUESTS}`
+          : data.currentUser.role === "CLIENT"
+            ? `${ROUTES.CLIENT_PAGE}/${ROUTES.DASHBOARD_PAGE}`
+            : `${ROUTES.EXPERT_PAGE}/${ROUTES.DASHBOARD_PAGE}`;
 
       navigate(dashboardPath);
     },

@@ -7,7 +7,7 @@ import type {
 import { formatTimeline } from "@/utils/timeline";
 
 /**
- * Chuyển dữ liệu từ hai form phía frontend thành payload backend yêu cầu.
+ * Chuyển dữ liệu từ hai form phía FE thành payload BE yêu cầu.
  * Hàm thuần giúp logic chuyển đổi dễ kiểm thử và không phụ thuộc React.
  */
 export function buildApplicationPayload(
@@ -21,10 +21,10 @@ export function buildApplicationPayload(
       applicationValues.estimatedTimelineUnit,
     ),
 
-    // Backend validate chuỗi rỗng như lỗi, vì vậy gửi null khi không có message.
+    // BE xem chuỗi rỗng là lỗi, vì vậy gửi null khi không có tin nhắn.
     shortMessage: applicationValues.shortMessage?.trim() || null,
 
-    // Proposal chỉ được gửi sau khi người dùng submit Proposal Form thành công.
+    // Proposal chỉ được gửi sau khi người dùng gửi Proposal Form thành công.
     proposal: attachedProposal
       ? {
           title: attachedProposal.title.trim(),

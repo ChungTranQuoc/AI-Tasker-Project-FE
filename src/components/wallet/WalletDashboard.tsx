@@ -1,15 +1,22 @@
+import { useState } from "react";
+
+import SepayPaymentResponseCard from "@/components/payments/SepayPaymentResponseCard";
 import WalletBalanceCard from "@/components/wallet/WalletBalanceCard";
 import WalletProfileCard from "@/components/wallet/WalletProfileCard";
 import WalletTransactionHistory from "@/components/wallet/WalletTransactionHistory";
 import { useWalletDashboard } from "@/hooks/useWalletDashboard";
-import { safeSubmitSepayCheckoutForm } from "@/utils/safeSubmitSepayCheckoutForm";
+import type { WalletDepositPaymentResponse } from "@/types/payment.type";
 
 function WalletDashboard() {
+  const [latestDepositPayment, setLatestDepositPayment] =
+    useState<WalletDepositPaymentResponse | null>(null);
   const {
     bankAccountQuery,
     createDepositMutation,
     integrateBankAccountMutation,
+    requestWithdrawalMutation,
     transactionsQuery,
+    verifyBankAccountOtpMutation,
     walletQuery,
   } = useWalletDashboard();
 
@@ -19,22 +26,39 @@ function WalletDashboard() {
         <WalletProfileCard />
         <WalletBalanceCard
           bankAccount={bankAccountQuery.data}
-          isBankAccountSubmitting={integrateBankAccountMutation.isPending}
+          isBankAccountSubmitting={
+            integrateBankAccountMutation.isPending ||
+            verifyBankAccountOtpMutation.isPending
+          }
           isDepositSubmitting={createDepositMutation.isPending}
+          isWithdrawSubmitting={requestWithdrawalMutation.isPending}
           isLoading={walletQuery.isLoading}
           wallet={walletQuery.data}
           onBankAccountSubmit={(payload) =>
-            integrateBankAccountMutation.mutate(payload)
+            integrateBankAccountMutation.mutateAsync(payload)
+          }
+          onBankAccountOtpSubmit={(otp) =>
+            verifyBankAccountOtpMutation.mutateAsync({ otp })
           }
           onDepositSubmit={(amount) =>
             createDepositMutation.mutate(amount, {
               onSuccess: (payment) => {
-                safeSubmitSepayCheckoutForm(payment.checkoutForm);
+                setLatestDepositPayment(payment);
               },
             })
           }
+          onWithdrawSubmit={(amount) =>
+            requestWithdrawalMutation.mutate(amount)
+          }
         />
       </div>
+
+      {latestDepositPayment ? (
+        <SepayPaymentResponseCard
+          payment={latestDepositPayment}
+          title="Wallet deposit SePay payment"
+        />
+      ) : null}
 
       <WalletTransactionHistory
         isLoading={transactionsQuery.isLoading}

@@ -4,6 +4,7 @@
   LayoutDashboard,
   MessageSquare,
   Newspaper,
+  ReceiptText,
   Search,
   Sparkles,
   Store,
@@ -23,6 +24,7 @@ export const mainNavigationItems = NAVIGATION_ITEMS
 
 const clientPath = (page: string) => `${ROUTES.CLIENT_PAGE}/${page}`
 const expertPath = (page: string) => `${ROUTES.EXPERT_PAGE}/${page}`
+const adminPath = (page: string) => `${ROUTES.ADMIN_PAGE}/${page}`
 
 export const clientNavigationItems: NavigationItem[] = [
   {
@@ -70,5 +72,13 @@ export const expertNavigationItems: NavigationItem[] = [
   },
   { title: "Messages", url: expertPath("messages"), icon: MessageSquare },
   { title: "Wallet", url: expertPath("wallet"), icon: Wallet },
+];
+
+export const adminNavigationItems: NavigationItem[] = [
+  {
+    title: "Withdrawal Requests",
+    url: adminPath(ROUTES.ADMIN_WITHDRAWAL_REQUESTS),
+    icon: ReceiptText,
+  },
 ];
 

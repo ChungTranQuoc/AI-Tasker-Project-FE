@@ -8,7 +8,7 @@ export interface User {
   email: string;
   phone: string;
   avatarUrl: string | null;
-  role: "CLIENT" | "EXPERT";
+  role: "CLIENT" | "EXPERT" | "ADMIN";
   userStatus?: string;
   clientProfile?: ClientProfile | null;
   expertProfile?: ExpertProfile | null;

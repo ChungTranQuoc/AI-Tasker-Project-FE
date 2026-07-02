@@ -2,8 +2,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 
 import { myProjectsQueryKey } from "@/hooks/useMyProjects";
+import { conversationApi } from "@/services/conversationApi";
 import { projectApi } from "@/services/projectApi";
 import type { ApiError } from "@/types/ApiError.type";
+import type { ConversationResponse } from "@/types/message.type";
 import type { ProjectMilestone } from "@/types/project.type";
 
 export const projectMilestoneQueryKey = (projectId: number) =>
@@ -11,6 +13,9 @@ export const projectMilestoneQueryKey = (projectId: number) =>
 
 export const projectDeliverablesQueryKey = (projectId: number) =>
   ["project-deliverables", projectId] as const;
+
+export const projectConversationQueryKey = (projectId: number) =>
+  ["project-conversation", projectId] as const;
 
 function getWorkspaceErrorMessage(error: ApiError, fallback: string) {
   return (
@@ -34,6 +39,16 @@ export function useProjectDeliverables(projectId?: number) {
       ? projectDeliverablesQueryKey(projectId)
       : ["project-deliverables"],
     queryFn: () => projectApi.getProjectDeliverables(projectId as number),
+    enabled: Boolean(projectId),
+  });
+}
+
+export function useProjectConversation(projectId?: number) {
+  return useQuery<ConversationResponse, ApiError>({
+    queryKey: projectId
+      ? projectConversationQueryKey(projectId)
+      : ["project-conversation"],
+    queryFn: () => conversationApi.getProjectConversation(projectId as number),
     enabled: Boolean(projectId),
   });
 }

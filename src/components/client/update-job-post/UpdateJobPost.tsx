@@ -51,7 +51,7 @@ function UpdateJobPost() {
   const stateJobPost = (location.state as UpdateJobPostLocationState | null)
     ?.jobPost;
 
-  // Neu user reload trang edit, lay lai data tu cache my-job-posts neu co.
+  // Nếu user reload trang edit, lấy lại data từ cache my-job-posts nếu có.
   const cachedJobPost = useMemo(() => {
     const myJobPosts = queryClient.getQueryData<MyJobPost[]>(["my-job-posts"]);
 

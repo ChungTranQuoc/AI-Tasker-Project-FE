@@ -15,8 +15,8 @@ type UseStompConversationOptions = {
 const getSocketUrl = () => {
   const apiUrl = import.meta.env.VITE_API_URL as string;
 
-  //nếu VITE_API_URL = http://localhost:8080/api
-  //thì Wedsocket URL phải là http://localhost:8080/api/ws
+  // Nếu VITE_API_URL là http://localhost:8080/api,
+  // WebSocket URL phải là http://localhost:8080/ws.
   return apiUrl.replace(/\/api\/?$/, "") + "/ws";
 };
 
@@ -35,7 +35,7 @@ export const useStompConversation = ({
     const stomp = new Client({
       webSocketFactory: () => new SockJS(getSocketUrl()),
 
-      // Backend WebSocketAuthChannelInterceptor đọc Authorization ở frame CONNECT.
+      // BE WebSocketAuthChannelInterceptor đọc Authorization từ frame CONNECT.
       connectHeaders: {
         Authorization: `Bearer ${token}`,
       },
@@ -45,20 +45,19 @@ export const useStompConversation = ({
       onConnect: () => {
         setIsConnected(true);
 
-        //Nhận message mới của conversation hiện tại.
+        // Nhận tin nhắn mới của conversation hiện tại.
         stomp.subscribe(`/topic/conversations/${conversationId}`, (frame) => {
           const message = JSON.parse(frame.body) as MessageResponse;
           onMessage(message);
 
-          //Nếu user đang mở đúng phòng chat, báo backend mark read
-
+          // Nếu user đang mở phòng chat này, báo BE đánh dấu đã đọc.
           stomp.publish({
             destination: "/app/conversations/read",
             body: JSON.stringify({ conversationId }),
           });
         });
 
-        //stomp nhận receipt để hiện "seen"
+        // Nhận read receipt để UI hiển thị trạng thái đã xem.
         stomp.subscribe(
           `/topic/conversations/${conversationId}/read`,
           (frame) => {
@@ -85,8 +84,8 @@ export const useStompConversation = ({
   const sendMessage = (content: string) => {
     if (!conversationId || !stompRef.current?.connected) return;
 
-    //Không tự ý add mesage ở đây
-    //Chờ backend save xong rồi broardcast lại để tránh duplicate
+    // Không tự thêm tin nhắn ở đây.
+    // Chờ BE lưu xong rồi broadcast lại để tránh trùng tin nhắn.
     stompRef.current.publish({
       destination: "/app/messages/send",
       body: JSON.stringify({
@@ -95,6 +94,7 @@ export const useStompConversation = ({
       }),
     });
   };
+
   return {
     isConnected,
     sendMessage,

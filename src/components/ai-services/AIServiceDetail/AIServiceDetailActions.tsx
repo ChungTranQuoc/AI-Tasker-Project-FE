@@ -5,15 +5,21 @@ import { toast } from "react-toastify";
 
 import InvoiceSummary from "@/components/payments/InvoiceSummary";
 import PaymentMethodDialog from "@/components/payments/PaymentMethodDialog";
+import SepayPaymentResponseCard from "@/components/payments/SepayPaymentResponseCard";
 import { myPurchasedAIServicesQueryKey } from "@/hooks/useMyPurchasedAIServices";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatServiceFee } from "@/lib/aiServiceFormat";
 import { ROUTES } from "@/models/routePath";
 import { aiServiceApi } from "@/services/aiServiceApi";
+import { paymentApi } from "@/services/paymentApi";
 import type { ApiError } from "@/types/ApiError.type";
 import type { AIService } from "@/types/aiService.type";
-import type { PaymentMethod, PurchaseResponse } from "@/types/payment.type";
+import type {
+  PaymentMethod,
+  PurchaseResponse,
+  SepayPurchasePaymentResponse,
+} from "@/types/payment.type";
 import {
   getPaymentErrorMessage,
   isInsufficientBalanceError,
@@ -54,6 +60,8 @@ function AIServiceDetailActions({
   const [purchaseResult, setPurchaseResult] = useState<PurchaseResponse | null>(
     null,
   );
+  const [sepayPayment, setSepayPayment] =
+    useState<SepayPurchasePaymentResponse | null>(null);
 
   const summary = useMemo(() => {
     const skills = service.skills ?? [];
@@ -91,12 +99,29 @@ function AIServiceDetailActions({
     },
   });
 
+  const sepayPurchaseMutation = useMutation<
+    SepayPurchasePaymentResponse,
+    ApiError,
+    number
+  >({
+    mutationFn: paymentApi.createSepayAIServicePayment,
+    onSuccess: (response) => {
+      setSepayPayment(response);
+      setIsPaymentOpen(false);
+      toast.success("SePay AI service payment created");
+    },
+    onError: (error) => {
+      toast.error(getPaymentErrorMessage(error));
+    },
+  });
+
   const handlePaymentMethod = (method: PaymentMethod) => {
     if (method === "SEPAY") {
-      toast.info("Backend has no SePay AI service payment API yet.");
+      sepayPurchaseMutation.mutate(service.serviceId);
       return;
     }
 
+    setSepayPayment(null);
     purchaseMutation.mutate(service.serviceId);
   };
 
@@ -174,6 +199,13 @@ function AIServiceDetailActions({
         </CardContent>
       </Card>
 
+      {sepayPayment ? (
+        <SepayPaymentResponseCard
+          payment={sepayPayment}
+          title="AI service SePay payment"
+        />
+      ) : null}
+
       <PaymentMethodDialog
         open={isPaymentOpen}
         onOpenChange={setIsPaymentOpen}
@@ -181,8 +213,7 @@ function AIServiceDetailActions({
         description="Choose how you want to pay for this service."
         amount={service.serviceFee}
         currency={service.currency}
-        sepayDisabledReason="Backend has no SePay AI service payment API yet."
-        isSubmitting={purchaseMutation.isPending}
+        isSubmitting={purchaseMutation.isPending || sepayPurchaseMutation.isPending}
         onConfirm={handlePaymentMethod}
       />
     </>

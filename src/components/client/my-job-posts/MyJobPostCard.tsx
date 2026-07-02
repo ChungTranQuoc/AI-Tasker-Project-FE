@@ -37,7 +37,7 @@ type MyJobPostCardProps = {
 };
 
 function MyJobPostCard({ jobPost }: MyJobPostCardProps) {
-  // State mo/khong modal hien thi danh sach don ung cu
+  // State đóng/mở modal hiển thị danh sách đơn ứng cử.
   const [isApplicationsModalOpen, setIsApplicationsModalOpen] = useState(false);
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const navigate = useNavigate();
@@ -87,7 +87,7 @@ function MyJobPostCard({ jobPost }: MyJobPostCardProps) {
   return (
     <>
       <Card className="rounded-lg border bg-background p-5 shadow-none">
-        {/* === Noi dung card, giu nguyen === */}
+        {/* Nội dung card. */}
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_260px]">
           <div className="min-w-0 space-y-4">
             <div className="flex flex-wrap items-center gap-3">
@@ -185,7 +185,7 @@ function MyJobPostCard({ jobPost }: MyJobPostCardProps) {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            {/* Nut Comment: mo modal danh sach don ung cu */}
+            {/* Nút Comment: mở modal danh sách đơn ứng cử. */}
             <Button
               type="button"
               variant="outline"
@@ -209,7 +209,7 @@ function MyJobPostCard({ jobPost }: MyJobPostCardProps) {
         </div>
       </Card>
 
-      {/* Modal hien thi danh sach don ung cu cua job post nay */}
+      {/* Modal hiển thị danh sách đơn ứng cử của job post này. */}
       <JobPostApplicationsDialog
         jobPost={{
           jobPostId: jobPost.jobPostId,

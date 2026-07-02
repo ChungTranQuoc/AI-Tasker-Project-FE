@@ -1,6 +1,6 @@
 import type { Skill } from "./skill";
 
-// map theo response BE cua man My Job Posts
+// Map theo response BE của màn My Job Posts.
 export type MyJobPost = {
   jobPostId: number;
   clientId: number;

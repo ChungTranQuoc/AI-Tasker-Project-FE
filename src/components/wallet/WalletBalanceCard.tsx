@@ -21,16 +21,20 @@ import type {
 } from "@/types/payment.type";
 import BankAccountDialog from "./BankAccountDialog";
 import WalletDepositDialog from "./WalletDepositDialog";
+import WalletWithdrawDialog from "./WalletWithdrawDialog";
 import { formatWalletMoney } from "./walletFormat";
 
 type WalletBalanceCardProps = {
   bankAccount?: UserBankAccountResponse | null;
   isBankAccountSubmitting: boolean;
   isDepositSubmitting: boolean;
+  isWithdrawSubmitting: boolean;
   isLoading: boolean;
   wallet?: UserWalletResponse;
-  onBankAccountSubmit: (payload: UserBankAccountRequest) => void;
+  onBankAccountSubmit: (payload: UserBankAccountRequest) => Promise<unknown>;
+  onBankAccountOtpSubmit: (otp: string) => Promise<unknown>;
   onDepositSubmit: (amount: number) => void;
+  onWithdrawSubmit: (amount: number) => void;
 };
 
 const maskAccountNumber = (value?: string | null) => {
@@ -44,17 +48,23 @@ function WalletBalanceCard({
   bankAccount,
   isBankAccountSubmitting,
   isDepositSubmitting,
+  isWithdrawSubmitting,
   isLoading,
   wallet,
   onBankAccountSubmit,
+  onBankAccountOtpSubmit,
   onDepositSubmit,
+  onWithdrawSubmit,
 }: WalletBalanceCardProps) {
   const currentUser = useSelector((state: RootState) => state.currentUser);
   const [isBalanceVisible, setIsBalanceVisible] = useState(false);
   const [isAccountVisible, setIsAccountVisible] = useState(false);
   const [isBankDialogOpen, setIsBankDialogOpen] = useState(false);
   const [isDepositDialogOpen, setIsDepositDialogOpen] = useState(false);
+  const [isWithdrawDialogOpen, setIsWithdrawDialogOpen] = useState(false);
   const balance = wallet?.balance ?? 0;
+  const hasVerifiedBankAccount = Boolean(bankAccount?.verified);
+  const hasWithdrawalRequest = Boolean(wallet?.requestWithdrawal);
 
   return (
     <Card className="rounded-2xl border bg-card p-7 shadow-none">
@@ -91,6 +101,15 @@ function WalletBalanceCard({
           <p className="mt-3 text-sm text-muted-foreground">
             Available balance for project payments and marketplace purchases
           </p>
+          {hasWithdrawalRequest ? (
+            <p className="mt-2 text-sm font-medium text-orange-600">
+              Withdrawal pending:{" "}
+              {formatWalletMoney(
+                wallet?.amountRequestWithdrawal ?? 0,
+                wallet?.currency,
+              )}
+            </p>
+          ) : null}
 
           <div className="my-7 border-t" />
 
@@ -190,6 +209,20 @@ function WalletBalanceCard({
             type="button"
             variant="outline"
             className="min-h-12 flex-1 rounded-2xl border-2 border-blue-100 bg-white text-lg font-extrabold shadow-sm hover:bg-blue-50"
+            disabled={
+              !wallet ||
+              isLoading ||
+              !hasVerifiedBankAccount ||
+              hasWithdrawalRequest
+            }
+            title={
+              !hasVerifiedBankAccount
+                ? "Integrate a verified bank account first"
+                : hasWithdrawalRequest
+                  ? "You already have a pending withdrawal request"
+                  : "Withdraw money"
+            }
+            onClick={() => setIsWithdrawDialogOpen(true)}
           >
             <CreditCard className="size-6" /> Withdraw
           </Button>
@@ -206,16 +239,19 @@ function WalletBalanceCard({
         </div>
       </div>
 
-      <BankAccountDialog
-        account={bankAccount}
-        isSubmitting={isBankAccountSubmitting}
-        open={isBankDialogOpen}
-        onOpenChange={setIsBankDialogOpen}
-        onSubmit={(payload) => {
-          onBankAccountSubmit(payload);
-          setIsBankDialogOpen(false);
-        }}
-      />
+      {isBankDialogOpen ? (
+        <BankAccountDialog
+          account={bankAccount}
+          isSubmitting={isBankAccountSubmitting}
+          open={isBankDialogOpen}
+          onOpenChange={setIsBankDialogOpen}
+          onSubmit={onBankAccountSubmit}
+          onVerifyOtp={async (otp) => {
+            await onBankAccountOtpSubmit(otp);
+            setIsBankDialogOpen(false);
+          }}
+        />
+      ) : null}
       <WalletDepositDialog
         isSubmitting={isDepositSubmitting}
         open={isDepositDialogOpen}
@@ -225,6 +261,19 @@ function WalletBalanceCard({
           setIsDepositDialogOpen(false);
         }}
       />
+      {isWithdrawDialogOpen ? (
+        <WalletWithdrawDialog
+          bankAccount={bankAccount}
+          isSubmitting={isWithdrawSubmitting}
+          open={isWithdrawDialogOpen}
+          wallet={wallet}
+          onOpenChange={setIsWithdrawDialogOpen}
+          onSubmit={(amount) => {
+            onWithdrawSubmit(amount);
+            setIsWithdrawDialogOpen(false);
+          }}
+        />
+      ) : null}
     </Card>
   );
 }

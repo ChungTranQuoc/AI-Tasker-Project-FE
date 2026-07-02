@@ -24,16 +24,16 @@ import {
 function CreateJobPost() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [searchParams] = useSearchParams(); //dùng để lấy parameter trên url
+  const [searchParams] = useSearchParams(); // Dùng để lấy parameter trên URL.
 
   const mode = searchParams.get("mode") ?? "manual";
-  const isAiMode = mode === "ai"; //true
+  const isAiMode = mode === "ai"; // Đúng khi đang ở chế độ AI.
 
   const form = useForm<CreateJobPostFormValues>({
-    resolver: zodResolver(createJobPostSchema), //form sẽ validate theo schema này
+    resolver: zodResolver(createJobPostSchema), // Form sẽ kiểm tra dữ liệu theo schema này.
     mode: "onBlur",
     defaultValues: {
-      //giá trị bạn đầu của form
+      // Giá trị ban đầu của form.
       title: "",
       requirementDescription: "",
       businessGoal: "",
@@ -68,7 +68,7 @@ function CreateJobPost() {
   const aiDraftMutation = useMutation({
     mutationFn: jobPostApi.createJobPostByAIDraft,
     onSuccess: (response) => {
-      const result = "result" in response ? response.result : response; //lấy data ra
+      const result = "result" in response ? response.result : response; // Lấy data trả về.
       const timeline = parseTimeline(result.timeLine);
 
       form.reset({
@@ -93,7 +93,7 @@ function CreateJobPost() {
   });
 
   const handleUseAI = async () => {
-    const isValid = await form.trigger(); //React Hook Form kiểm tra validate toàn bộ form ngay tại thời điểm đó.
+    const isValid = await form.trigger(); // React Hook Form kiểm tra toàn bộ form tại thời điểm hiện tại.
 
     if (!isValid) {
       toast.error("Please fill all required fields before using AI");
@@ -124,14 +124,12 @@ function CreateJobPost() {
 
         {isAiMode && (
           <Button
-            type="button" // nếu kh ghi type là submit cả form
+            type="button" // Nếu không ghi loại nút thì button sẽ gửi cả form.
             onClick={handleUseAI}
-            disabled={aiDraftMutation.isPending} // nếu thấy đang call API ai thì ẩn nút
+            disabled={aiDraftMutation.isPending} // Khóa nút khi đang gọi API AI.
             className="gap-2 bg-accent text-accent-foreground hover:bg-accent/80"
           >
-            {/*  */}
             <Bot className="size-4" />
-            {/* true or false */}
             {aiDraftMutation.isPending ? "Analyzing..." : "Use AI Assistant"}
           </Button>
         )}
@@ -143,14 +141,14 @@ function CreateJobPost() {
       >
         <Controller
           name="title"
-          control={form.control} //cho controller biết control này thuộc form nào
+          control={form.control} // Cho controller biết control này thuộc form nào.
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <FieldLabel>Job title</FieldLabel>
 
               <Input
-                {...field} // <=> name, value, onChange, onBlur, ref
-                aria-invalid={fieldState.invalid} // hiện ra Ui form này có đang bị lỗi hay không?
+                {...field} // Tương ứng với name, value, onChange, onBlur và ref.
+                aria-invalid={fieldState.invalid} // Báo cho UI biết field này có lỗi hay không.
                 placeholder="e.g. Fine-tune LLaMA 3 for Customer Support"
                 className="h-11 border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
               />
@@ -219,7 +217,7 @@ function CreateJobPost() {
         />
 
         <div className="my-8 border-t" />
-        {/* truyền form cho component con để nó quản lý field selectedSkillIds*/}
+        {/* Truyền form cho component con để quản lý field selectedSkillIds. */}
         <SkillSelect control={form.control} name="selectedSkillIds" />
 
         <div className="my-8 border-t" />

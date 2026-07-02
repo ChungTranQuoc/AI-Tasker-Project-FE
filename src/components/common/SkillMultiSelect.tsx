@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 import { skillApi } from "@/services/skillApi";
 import type { Skill } from "@/types/skill";
 
-//
+// Props của component chọn nhiều skill.
 type SkillMultiSelectProps = {
   value?: number[];
   onValueChange: (skillIds: number[]) => void;
@@ -44,7 +44,7 @@ function SkillMultiSelect({
   error,
   triggerClassName,
 }: SkillMultiSelectProps) {
-  // The loaded option list is named skills.
+  // Danh sách option sau khi tải được đặt tên là skills.
   const { data: skills = [], isLoading } = useQuery<Skill[]>({
     queryKey: ["skills"],
     queryFn: skillApi.getSkills,

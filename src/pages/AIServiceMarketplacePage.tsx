@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 import AIServiceList from "@/components/ai-services/AIServiceList";
 import SearchInput from "@/components/common/SearchInput";
@@ -15,12 +16,18 @@ import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useInfiniteAIServices } from "@/hooks/useInfiniteAIServices";
 import { useMyPurchasedAIServices } from "@/hooks/useMyPurchasedAIServices";
 import { ROUTES } from "@/models/routePath";
+import type { RootState } from "@/redux/store";
 import type { AIServiceFilter } from "@/types/aiService.type";
 import type { SortDirection } from "@/types/jobpost.type";
 
 function AIServiceMarketplacePage() {
   const { pathname } = useLocation();
+  const currentUserRole = useSelector(
+    (state: RootState) => state.currentUser?.role,
+  );
   const isClient = pathname.startsWith(ROUTES.CLIENT_PAGE);
+  const shouldLoadPurchasedServices =
+    isClient && currentUserRole === "CLIENT";
   const [search, setSearch] = useState("");
   const [sortDirection, setSortDirection] = useState<SortDirection>("DESCENDING");
   const [filter, setFilter] = useState<AIServiceFilter>({
@@ -43,7 +50,9 @@ function AIServiceMarketplacePage() {
     sortDirection,
     size: 10,
   });
-  const purchasedServicesQuery = useMyPurchasedAIServices(isClient);
+  const purchasedServicesQuery = useMyPurchasedAIServices(
+    shouldLoadPurchasedServices,
+  );
 
   const purchasedServiceIds = useMemo(
     () =>
@@ -57,10 +66,15 @@ function AIServiceMarketplacePage() {
 
   const availableServices = useMemo(
     () =>
-      isClient
+      shouldLoadPurchasedServices && !purchasedServicesQuery.isError
         ? services.filter((service) => !purchasedServiceIds.has(service.serviceId))
         : services,
-    [isClient, purchasedServiceIds, services],
+    [
+      purchasedServiceIds,
+      purchasedServicesQuery.isError,
+      services,
+      shouldLoadPurchasedServices,
+    ],
   );
 
   return (
@@ -100,13 +114,16 @@ function AIServiceMarketplacePage() {
         <AIServiceFilters value={filter} onChange={setFilter} />
         <AIServiceList
           services={availableServices}
-          isLoading={isLoading || (isClient && purchasedServicesQuery.isLoading)}
-          isError={isError || (isClient && purchasedServicesQuery.isError)}
+          isLoading={
+            isLoading ||
+            (shouldLoadPurchasedServices && purchasedServicesQuery.isLoading)
+          }
+          isError={isError}
           hasNextPage={Boolean(hasNextPage)}
           fetchNextPage={fetchNextPage}
           refetch={() => {
             void refetch();
-            if (isClient) {
+            if (shouldLoadPurchasedServices) {
               void purchasedServicesQuery.refetch();
             }
           }}

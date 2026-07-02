@@ -8,20 +8,34 @@ import {
   getFileUrl,
 } from "@/components/projects/workspace/workspaceHelpers";
 import { cn } from "@/lib/utils";
-import type { ProjectDeliverable } from "@/types/project.type";
+import type { ProjectDeliverable, ProjectServiceFile } from "@/types/project.type";
 
-const FileDownloadButton = ({ fileUrl }: { fileUrl?: string | null }) => {
-  const href = getFileUrl(fileUrl);
+const getFallbackFileName = (fileUrl?: string | null) => {
+  if (!fileUrl) return "Deliverable file";
+
+  const filename = fileUrl.substring(fileUrl.lastIndexOf("/") + 1);
+  const separatorIndex = filename.indexOf("_");
+
+  if (separatorIndex >= 0 && separatorIndex + 1 < filename.length) {
+    return filename.substring(separatorIndex + 1);
+  }
+
+  return filename || "Deliverable file";
+};
+
+const FileDownloadButton = ({ file }: { file: ProjectServiceFile }) => {
+  const href = getFileUrl(file.productFile);
+  const fileName = file.fileName || getFallbackFileName(file.productFile);
 
   if (!href) {
     return null;
   }
 
   return (
-    <Button asChild type="button" variant="outline" size="sm">
-      <a href={href} target="_blank" rel="noreferrer">
+    <Button asChild type="button" variant="outline" size="sm" className="max-w-full">
+      <a href={href} target="_blank" rel="noreferrer" title={fileName}>
         <Download className="size-4" />
-        Download
+        <span className="max-w-40 truncate">{fileName}</span>
         <ExternalLink className="size-3" />
       </a>
     </Button>
@@ -60,7 +74,7 @@ const DeliverableItem = ({
             files.map((file) => (
               <FileDownloadButton
                 key={file.serviceFileId}
-                fileUrl={file.productFile}
+                file={file}
               />
             ))
           ) : (

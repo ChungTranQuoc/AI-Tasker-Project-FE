@@ -59,7 +59,7 @@ function TechnologyTagInput({
    */
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter" || event.key === ",") {
-      // Ngăn Enter submit toàn bộ Proposal Form.
+      // Ngăn Enter gửi toàn bộ Proposal Form.
       event.preventDefault();
       addTechnologies(inputValue);
     }

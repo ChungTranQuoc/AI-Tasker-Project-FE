@@ -85,3 +85,30 @@ export const useRejectInvitation = () => {
     },
   });
 };
+
+export const useDeleteInvitation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation<void, ApiError, number>({
+    mutationFn: invitationApi.deleteInvitation,
+    onSuccess: async () => {
+      toast.success("Invitation deleted successfully");
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: expertInvitationsQueryKey,
+        }),
+        queryClient.invalidateQueries({
+          queryKey: clientInvitationsQueryKey,
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ["my-projects"],
+        }),
+      ]);
+    },
+    onError: (error) => {
+      toast.error(
+        getInvitationErrorMessage(error, "Failed to delete invitation"),
+      );
+    },
+  });
+};

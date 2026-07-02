@@ -1,9 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell, CheckCheck, Inbox, Loader2 } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -11,7 +10,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { useStompNotifications } from "@/hooks/useStompNotifications";
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/models/routePath";
 import type { RootState } from "@/redux/store";
@@ -127,58 +125,6 @@ function NotificationBell() {
     unreadCountQuery.data?.unreadCount ??
     notifications.filter((notification) => !notification.isRead).length;
   const visibleUnreadCount = Math.max(unreadCount - dismissedUnreadCount, 0);
-
-  const handleIncomingNotification = useCallback(
-    (notification: NotificationResponse) => {
-      if (!userId || notification.userId !== userId) return;
-
-      queryClient.setQueryData<NotificationResponse[]>(
-        notificationListQueryKey,
-        (currentNotifications = []) => {
-          const existingNotification = currentNotifications.find(
-            (item) => item.notificationId === notification.notificationId,
-          );
-
-          if (existingNotification) {
-            return sortNotifications(
-              currentNotifications.map((item) =>
-                item.notificationId === notification.notificationId
-                  ? notification
-                  : item,
-              ),
-            );
-          }
-
-          return sortNotifications([notification, ...currentNotifications]);
-        },
-      );
-
-      if (!notification.isRead) {
-        queryClient.setQueryData<{ unreadCount: number }>(
-          notificationCountQueryKey,
-          (currentCount) => ({
-            unreadCount: (currentCount?.unreadCount ?? 0) + 1,
-          }),
-        );
-      }
-
-      toast.info(`${notification.title}: ${notification.content}`, {
-        toastId: `notification-${notification.notificationId}`,
-      });
-    },
-    [
-      notificationCountQueryKey,
-      notificationListQueryKey,
-      queryClient,
-      userId,
-    ],
-  );
-
-  useStompNotifications({
-    userId,
-    enabled: Boolean(userId),
-    onNotification: handleIncomingNotification,
-  });
 
   const markAsReadMutation = useMutation({
     mutationFn: notificationApi.markAsRead,

@@ -19,9 +19,19 @@ export const conversationApi = {
     return response.data.result ?? [];
   },
 
+  getProjectConversation: async (
+    projectId: number,
+  ): Promise<ConversationResponse> => {
+    const response = await api.get<APIResponse<ConversationResponse>>(
+      `/conversations/projects/${projectId}`,
+    );
+
+    return response.data.result;
+  },
+
   /**
    * Client tạo conversation từ application của expert.
-   * Backend yêu cầu client gửi message đầu tiên trong body.
+   * BE yêu cầu client gửi tin nhắn đầu tiên trong body.
    */
 
   startConversation: async ({

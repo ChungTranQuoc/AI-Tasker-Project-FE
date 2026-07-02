@@ -5,7 +5,7 @@ export function useDebouncedValue<T>(value: T, delay = 400): T{
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
 
   //. setTimeout chỉ hẹn chạy 1 lần duy nhất => không tự lặp lại
-  // khác với setInterval là tự động callback hàm tự động render lại sau bao nhiêu s
+  // Khác với setInterval, nó không tự lặp lại sau mỗi khoảng thời gian.
 
   useEffect(() => {
     //window.setTimeout: hẹn giờ chạy một đoạn code sau một khoảng thời gian.

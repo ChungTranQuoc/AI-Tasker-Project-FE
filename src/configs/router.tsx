@@ -3,6 +3,7 @@ import AuthLayout from "@/layouts/AuthLayout";
 import MainLayout from "@/layouts/MainLayout";
 import ClientLayout from "@/layouts/ClientLayout";
 import ExpertLayout from "@/layouts/ExpertLayout";
+import AdminLayout from "@/layouts/AdminLayout";
 import ClientPage from "@/pages/ClientPage";
 
 import { ROUTES } from "@/models/routePath";
@@ -42,6 +43,7 @@ import SepayPage from "@/pages/home/SepayPage";
 import MessagesPage from "@/pages/MessagesPage";
 import WalletPage from "@/pages/WalletPage";
 import ClientInvitationsPages from "@/pages/ClientInvitationsPages";
+import AdminWithdrawalRequestsPage from "@/pages/AdminWithdrawalRequestsPage";
 
 export const router = createBrowserRouter([
   {
@@ -225,6 +227,16 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.MESSAGES_DETAIL,
         element: <MessagesPage />,
+      },
+    ],
+  },
+  {
+    path: ROUTES.ADMIN_PAGE,
+    element: <AdminLayout />,
+    children: [
+      {
+        path: ROUTES.ADMIN_WITHDRAWAL_REQUESTS,
+        element: <AdminWithdrawalRequestsPage />,
       },
     ],
   },

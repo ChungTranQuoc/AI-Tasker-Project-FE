@@ -5,13 +5,16 @@ import {
   FileText,
   Inbox,
   RefreshCcw,
+  Trash2,
 } from "lucide-react";
 
+import ConfirmActionDialog from "@/components/common/ConfirmActionDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   useAcceptInvitation,
+  useDeleteInvitation,
   useExpertInvitations,
   useRejectInvitation,
 } from "@/hooks/useInvitations";
@@ -28,8 +31,14 @@ import {
 import InvitationDetailDialog from "./InvitationDetailDialog";
 import InvitationRowsSkeleton from "./InvitationRowsSkeleton";
 
+function canDeleteInvitation(invitation: InvitationResponse) {
+  return invitation.invitationStatus !== "PENDING";
+}
+
 function ExpertInvitationsList() {
   const [selectedInvitation, setSelectedInvitation] =
+    useState<InvitationResponse | null>(null);
+  const [deleteInvitationTarget, setDeleteInvitationTarget] =
     useState<InvitationResponse | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
 
@@ -42,6 +51,7 @@ function ExpertInvitationsList() {
   } = useExpertInvitations();
   const acceptInvitation = useAcceptInvitation();
   const rejectInvitation = useRejectInvitation();
+  const deleteInvitation = useDeleteInvitation();
 
   const isResponding =
     acceptInvitation.isPending || rejectInvitation.isPending;
@@ -80,6 +90,32 @@ function ExpertInvitationsList() {
             ? updatedInvitation
             : current,
         );
+      },
+    });
+  };
+
+  const handleDeleteClick = (invitation: InvitationResponse) => {
+    if (!canDeleteInvitation(invitation)) {
+      return;
+    }
+
+    setDeleteInvitationTarget(invitation);
+  };
+
+  const handleConfirmDelete = () => {
+    if (!deleteInvitationTarget) return;
+
+    deleteInvitation.mutate(deleteInvitationTarget.invitationId, {
+      onSuccess: () => {
+        if (
+          selectedInvitation?.invitationId ===
+          deleteInvitationTarget.invitationId
+        ) {
+          setSelectedInvitation(null);
+          setDetailOpen(false);
+        }
+
+        setDeleteInvitationTarget(null);
       },
     });
   };
@@ -136,6 +172,10 @@ function ExpertInvitationsList() {
                   invitations.map((invitation) => {
                     const canRespond =
                       invitation.invitationStatus === "PENDING";
+                    const canDelete = canDeleteInvitation(invitation);
+                    const isDeleting =
+                      deleteInvitation.isPending &&
+                      deleteInvitation.variables === invitation.invitationId;
                     const currentResponding = isRespondingInvitation(
                       invitation.invitationId,
                     );
@@ -228,6 +268,22 @@ function ExpertInvitationsList() {
                                 </Button>
                               </>
                             )}
+
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              disabled={!canDelete || deleteInvitation.isPending}
+                              title={
+                                canDelete
+                                  ? "Delete invitation"
+                                  : "Pending invitation cannot be deleted"
+                              }
+                              onClick={() => handleDeleteClick(invitation)}
+                            >
+                              <Trash2 className="size-4" />
+                              {isDeleting ? "Deleting..." : "Delete"}
+                            </Button>
                           </div>
                         </td>
                       </tr>
@@ -272,6 +328,20 @@ function ExpertInvitationsList() {
         isResponding={isResponding}
         onAccept={handleAccept}
         onReject={handleReject}
+      />
+
+      <ConfirmActionDialog
+        open={Boolean(deleteInvitationTarget)}
+        onOpenChange={(open) => {
+          if (!open) setDeleteInvitationTarget(null);
+        }}
+        title="Delete invitation?"
+        description="This invitation will be hidden from your list. Pending invitations cannot be deleted."
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        destructive
+        isPending={deleteInvitation.isPending}
+        onConfirm={handleConfirmDelete}
       />
     </section>
   );

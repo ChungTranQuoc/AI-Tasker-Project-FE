@@ -50,7 +50,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
 
   const formRegister = useForm<ClientRegisterFormValues>({
     resolver: zodResolver(clientRegisterValidation),
-    mode: "onBlur", // bắt lỗi ngap lập tức 
+    mode: "onBlur", // Bắt lỗi ngay sau khi rời field.
     defaultValues: {
       user: {
         fullName: "",
@@ -109,7 +109,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
             <Input
               {...field}
               placeholder="Le Minh Quang"
-              aria-invalid={fieldState.invalid} // báo lỗi cho controller
+              aria-invalid={fieldState.invalid} // Báo lỗi cho controller.
             />
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
@@ -125,7 +125,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
             <Input
               {...field}
               placeholder="quanglm"
-              aria-invalid={fieldState.invalid} // báo lỗi cho controller
+              aria-invalid={fieldState.invalid} // Báo lỗi cho controller.
             />
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>

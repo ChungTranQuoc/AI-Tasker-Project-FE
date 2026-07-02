@@ -16,7 +16,7 @@ const persistedReducer = persistReducer(persistConfig, rootReducer);
 export const store = configureStore({
   reducer: persistedReducer,
 
-  //tắt cảnh báo non-serializable của Redux Toolkit khi dùng redux-persist
+  // Tắt cảnh báo non-serializable của Redux Toolkit khi dùng redux-persist.
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: {
@@ -28,7 +28,7 @@ export const store = configureStore({
 export const persistor = persistStore(store);
 export type RootState = ReturnType<typeof store.getState>;
 
-//state của redux dưới dạng này 
+// State của Redux có dạng này:
 // {
 //   user: {
 //     user: {...},

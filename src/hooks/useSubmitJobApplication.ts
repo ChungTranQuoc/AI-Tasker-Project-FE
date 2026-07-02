@@ -14,7 +14,7 @@ export function useSubmitJobApplication(
   const queryClient = useQueryClient();
 
   return useMutation<
-  //khai báo kiểu dữ liệu cho useMutation
+  // Khai báo kiểu dữ liệu cho useMutation.
     ExpertApplicationResponse,
     unknown,
     SubmitJobApplicationVariables
@@ -24,7 +24,7 @@ export function useSubmitJobApplication(
     onSuccess: async (data) => {
       toast.success("Application submitted successfully");
 
-     // fetch lại data sau khi call api
+     // Gọi lại API để lấy data mới sau khi gửi form.
       await queryClient.invalidateQueries({
         queryKey: ["job-posts"],
       });
@@ -33,7 +33,7 @@ export function useSubmitJobApplication(
         queryKey: ["my-applications"],
       });
 
-      options.onSuccess?.(data); //callback
+      options.onSuccess?.(data); // Gọi hàm xử lý thành công nếu có.
     },
 
     onError: (error) => {

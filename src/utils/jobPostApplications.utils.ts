@@ -95,7 +95,7 @@ export function isApplicationProposalUnlocked(
 
 /**
  * Tạo key ổn định cho React.
- * ID từ backend được ưu tiên; fallback chỉ dùng khi response thiếu ID.
+ * ID từ BE được ưu tiên; giá trị dự phòng chỉ dùng khi response thiếu ID.
  */
 export function getApplicationKey(
   application: ExpertApplicationResponse,

@@ -150,7 +150,7 @@
     @apply font-sans;
     }
 }
-/* Hide browser number input arrows so users type values manually. */
+/* Ẩn nút tăng/giảm mặc định của input number để người dùng nhập thủ công. */
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
   margin: 0;

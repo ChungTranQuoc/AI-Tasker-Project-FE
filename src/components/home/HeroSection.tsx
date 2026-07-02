@@ -1,9 +1,9 @@
 ﻿import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import AIHeroScene from "@/components/home/AIHeroScene";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { ROUTES } from "@/models/routePath";
 
 const titleLines = ["Build AI", "Products With", "Trusted Experts"];
@@ -30,23 +30,25 @@ function HeroSection() {
             one modern platform.
           </p>
 
-          <div className="flex w-full flex-wrap gap-4 sm:w-auto">
-            <Button asChild size="lg" className="group h-12 px-6">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4">
+            <Button asChild size="lg" className="group h-12 w-full px-6 sm:w-auto">
               <Link to={`${ROUTES.AUTH_PAGE}/${ROUTES.LOGIN_PAGE}`}>
                 Start a Project
                 <ArrowUpRight className="ml-1 size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="h-12 px-6">
+            <Button asChild variant="outline" size="lg" className="h-12 w-full px-6 sm:w-auto">
               <Link to={`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`}>Create Account</Link>
             </Button>
           </div>
         </div>
 
-        <Card
-          aria-label="Hero media placeholder"
-          className="aspect-[16/10] w-full overflow-hidden bg-muted/40 shadow-xl transition-all duration-300 hover:shadow-2xl"
-        />
+        <div
+          aria-label="AI assistant 3D scene"
+          className="aspect-[16/10] w-full overflow-hidden rounded-lg border border-cyan-200/35 bg-slate-950 shadow-[0_26px_70px_rgba(8,47,73,0.28)] transition-all duration-300 hover:shadow-[0_30px_90px_rgba(14,116,144,0.34)]"
+        >
+          <AIHeroScene />
+        </div>
       </div>
     </section>
   );

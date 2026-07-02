@@ -12,6 +12,7 @@ function ExpertLayout() {
 
   useDashboardRealtime({
     enabled: Boolean(userInfo?.userId),
+    role: "EXPERT",
     userId: userInfo?.userId,
   });
 

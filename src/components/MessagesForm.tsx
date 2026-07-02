@@ -25,7 +25,6 @@ import { Avatar, AvatarFallback } from "./ui/avatar";
 import { getFallBack } from "@/utils/getFallBack";
 import { useStompConversation } from "@/hooks/useStompConversationOptions";
 import { Button } from "./ui/button";
-import { toast } from "react-toastify";
 
 type ConversationGroup = {
   conversationId: number;
@@ -54,12 +53,13 @@ function MessagesForm() {
     : undefined;
 
   const { data: conversations = [], isLoading } = useConversations();
-  //lấy lich sử chat của conversation đang chọn
+  // Lấy lịch sử chat của conversation đang chọn.
   const { data: historyMessages = [] } = useConversationMessages(
     selectedConversationId,
   );
 
   const [text, setText] = useState("");
+  const [conversationSearch, setConversationSearch] = useState("");
   const [receipt, setReceipt] = useState<ReadReceiptResponse | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
@@ -125,17 +125,29 @@ function MessagesForm() {
     });
   }, [conversations, currentUser?.userId]);
 
+  const filteredGroupedConversations = useMemo(() => {
+    const keyword = conversationSearch.trim().toLowerCase();
+
+    if (!keyword) {
+      return groupedConversations;
+    }
+
+    return groupedConversations.filter((conversation) =>
+      conversation.displayName.toLowerCase().includes(keyword),
+    );
+  }, [conversationSearch, groupedConversations]);
+
   useEffect(() => {
     if (!selectedConversationId && groupedConversations.length > 0)
       navigate(`${messagesRoot}/${groupedConversations[0].conversationId}`, {
-        replace: true, //nghĩa là thay URL hiện tại, không thêm lịch sử mới vào nút Back.
+        replace: true, // Thay URL hiện tại, không thêm lịch sử mới vào nút Back.
       });
   }, [groupedConversations, messagesRoot, navigate, selectedConversationId]);
 
-  //tin nhắn mới nhận từ websocket => khi có tin nhắn mới realtime thì lưu vào state này
+  // Tin nhắn mới nhận từ WebSocket sẽ được lưu vào state này.
   const [liveMessages, setLiveMessages] = useState<MessageResponse[]>([]);
 
-  //spread operator gom tin nhắn cũ và tin nhắn mới thành 1 mảng
+  // Gộp tin nhắn lịch sử và tin nhắn realtime thành một mảng.
   const currentMessages = useMemo(() => {
     const messagesById = new Map<number, MessageResponse>();
 
@@ -150,7 +162,7 @@ function MessagesForm() {
     );
   }, [historyMessages, liveMessages, selectedConversationId]);
 
-  //lấy tin nhắn cuối cùng của user đang login gửi
+  // Lấy tin nhắn cuối cùng do user đang đăng nhập gửi.
   const lastownMessage = [...currentMessages]
     .reverse()
     .find((item) => item.senderId === currentUser?.userId);
@@ -170,8 +182,8 @@ function MessagesForm() {
     });
   }, [currentMessages.length, shouldShowSeen]);
 
-  //hàm xử lý khi websocket gửi về tin nhắn mới
-  //nó kiểm tra tin nhắn đã có chưa nếu có rồi thì thì không thêm nữa
+  // Hàm xử lý khi WebSocket gửi về tin nhắn mới.
+  // Nếu tin nhắn đã tồn tại thì không thêm lại.
   const handleIncomingMessage = useCallback(
     (message: MessageResponse) => {
       setLiveMessages((prev) => {
@@ -180,17 +192,11 @@ function MessagesForm() {
         );
         return existed ? prev : [...prev, message];
       });
-
-      if (message.senderId !== currentUser?.userId) {
-        toast.info(`New message from ${message.senderName}: ${message.content}`, {
-          toastId: `message-${message.messageId}`,
-        });
-      }
     },
-    [currentUser?.userId],
+    [],
   );
 
-  //xử lý trạng thái đã xem
+  // Xử lý trạng thái đã xem.
   const handleReadReceipt = useCallback((nextReceipt: ReadReceiptResponse) => {
     setReceipt(nextReceipt);
   }, []);
@@ -221,6 +227,8 @@ function MessagesForm() {
           <div className="mt-4 flex items-center gap-2 rounded-lg border bg-background px-3">
             <Search className="size-4 text-muted-foreground" />
             <Input
+              value={conversationSearch}
+              onChange={(event) => setConversationSearch(event.target.value)}
               placeholder="Search conversations"
               className="border-0 px-0 shadow-none focus-visible:ring-0"
             />
@@ -234,8 +242,12 @@ function MessagesForm() {
             <p className="p-3 text-sm text-muted-foreground">
               No conversations yet
             </p>
+          ) : filteredGroupedConversations.length === 0 ? (
+            <p className="p-3 text-sm text-muted-foreground">
+              No conversations found
+            </p>
           ) : (
-            groupedConversations.map((item) => {
+            filteredGroupedConversations.map((item) => {
               const hasUnread = item.unreadCount > 0;
 
               return (

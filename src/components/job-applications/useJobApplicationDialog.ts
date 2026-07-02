@@ -44,7 +44,7 @@ export function useJobApplicationDialog({
   });
 
   /**
-   * Đưa dialog về trạng thái ban đầu sau khi đóng hoặc submit thành công.
+   * Đưa dialog về trạng thái ban đầu sau khi đóng hoặc gửi form thành công.
    */
   const resetDialogState = () => {
     applicationForm.reset(defaultApplicationValues);
@@ -103,7 +103,7 @@ export function useJobApplicationDialog({
   };
 
   /**
-   * Chuẩn hóa payload rồi gọi mutation submit application.
+   * Chuẩn hóa dữ liệu gửi đi rồi gọi mutation gửi application.
    */
   const submitApplication = (values: ApplicationFormValues) => {
     if (jobPostId === null) return;

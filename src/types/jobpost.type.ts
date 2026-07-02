@@ -25,7 +25,7 @@ export type JobPostDraft = CreateJobPostPayload & {
   skills?: Array<{ skillId: number }>;
 };
 
-//map theo response BE
+// Map theo response BE.
 export type JobPost = {
   jobPostId: number;
   clientId: number;
@@ -41,7 +41,7 @@ export type JobPost = {
   updatedAt?: string;
 };
 
-// form filter
+// Form filter.
 export type JobPostFilter = {
     skillIds: number[];
     budgetFrom: number;
@@ -49,9 +49,9 @@ export type JobPostFilter = {
 }
 
 
-//body gửi lên be bao gồm cả form filter
+// Body gửi lên BE bao gồm cả form filter.
 export type JobPostFilterRequest = {
-    page: number; // be là 0 , fe là 1  
+    page: number; // BE là 0, FE là 1.
     size: number;
     sortBy: string;
     sortDirection: SortDirection;

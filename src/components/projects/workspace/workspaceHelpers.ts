@@ -40,7 +40,7 @@ export const getFileUrl = (fileUrl?: string | null) => {
     return fileUrl;
   }
 
-  // Uploaded files are served outside /api, while axios uses VITE_API_URL with /api.
+  // File upload được serve ngoài /api, còn axios đang dùng VITE_API_URL có /api.
   const apiBase = String(import.meta.env.VITE_API_URL ?? "").replace(
     /\/api\/?$/,
     "",
@@ -49,7 +49,7 @@ export const getFileUrl = (fileUrl?: string | null) => {
 };
 
 export const getProjectFromState = (state: unknown): ProjectCard | null => {
-  // Project detail endpoint is not available yet, so the card data is carried from the list page.
+  // Chưa có endpoint project detail nên tạm truyền data card từ trang danh sách.
   if (
     state &&
     typeof state === "object" &&
@@ -87,11 +87,11 @@ export const buildWorkspaceSteps = (
   project: ProjectCard | null,
   milestone?: ProjectMilestone,
 ): ProjectStep[] => {
-  if (project?.steps?.length) {
-    return project.steps;
-  }
-
   if (!milestone) {
+    if (project?.steps?.length) {
+      return project.steps;
+    }
+
     return [
       { code: "DOCUMENT", label: stepLabels.DOCUMENT, status: "CURRENT" },
       { code: "SOURCE_CODE", label: stepLabels.SOURCE_CODE, status: "LOCKED" },

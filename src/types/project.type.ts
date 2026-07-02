@@ -91,6 +91,7 @@ export type ProjectServiceFile = {
   fileContent?: string | null;
   productType?: string | null;
   productFile?: string | null;
+  fileName?: string | null;
   isActive?: boolean | null;
 };
 

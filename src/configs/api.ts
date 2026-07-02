@@ -24,16 +24,16 @@ api.interceptors.request.use(
   },
 );
 
-//========= check refresh token===========
-let isRefreshing = false; //đánh dấu hiện tại có đang gọi API Refresh token hay không;
-let failedQueue: any[] = []; //lưu danh sách request bị lỗi 401, <=> danh sách hàng đợi
+//========= kiểm tra refresh token===========
+let isRefreshing = false; // Đánh dấu hiện tại có đang gọi API refresh token hay không.
+let failedQueue: any[] = []; // Lưu danh sách yêu cầu bị lỗi 401 trong hàng đợi.
 
-//--------function xử lý hàng chờ----------------------
+//--------hàm xử lý hàng chờ----------------------
 const processQueue = (error: any, token: string | null) => {
   failedQueue.forEach((prom) => {
     if (error)
-      prom.reject(error); // request đang chờ sẽ bị reject.
-    else prom.resolve(token); // tất cả request đang chờ sẽ được resolve với token mới.
+      prom.reject(error); // Yêu cầu đang chờ sẽ bị từ chối.
+    else prom.resolve(token); // Tất cả yêu cầu đang chờ sẽ được tiếp tục với token mới.
   });
   failedQueue = [];
 };
@@ -55,14 +55,14 @@ api.interceptors.response.use(
       _retry?: boolean;
     };
 
-    //kiểm tra token hết hạn (401 + message "Expired token!")
+    // Kiểm tra token hết hạn (401 + thông báo "Expired token!").
     if (
       error.response?.data?.code === 401 &&
       error.response?.data?.messages === "Expired token!" &&
-      !originalRequest._retry //chặn việc refresh token lặp vô hạn. //undefine
+      !originalRequest._retry // Chặn việc refresh token lặp vô hạn.
     ) {
       if (isRefreshing) {
-        // nếu refresh đang diễn ra, xếp request này vào hàng chờ
+        // Nếu refresh đang diễn ra, xếp yêu cầu này vào hàng chờ.
         return new Promise((resolve, reject) => {
           failedQueue.push({ resolve, reject });
         })
@@ -79,7 +79,7 @@ api.interceptors.response.use(
         const refreshToken = localStorage.getItem("refreshToken");
         if (!refreshToken) throw new Error("No refresh token found");
 
-        //gửi request refresh token
+        // Gửi yêu cầu refresh token.
         const res = await axios.post(
           `${import.meta.env.VITE_API_URL}/auth/refresh`,
           {
@@ -90,20 +90,20 @@ api.interceptors.response.use(
         const { accessToken: newToken, refreshToken: newRefreshToken } =
           res.data.result;
 
-        //lưu lại token mới
+        // Lưu lại token mới.
         localStorage.setItem("accessToken", newToken);
         localStorage.setItem("refreshToken", newRefreshToken);
 
-        //cập nhật header mặc định cho axios
+        // Cập nhật header mặc định cho axios.
         api.defaults.headers.common["Authorization"] = `Bearer ${newToken}`;
         processQueue(null, newToken);
 
-        //gửi lại request cũ
+        // Gửi lại yêu cầu cũ.
         if (originalRequest.headers)
           originalRequest.headers["Authorization"] = `Bearer ${newToken}`;
         return api(originalRequest);
 
-        //nếu có lỗi thì cho đăng nhập lại
+        // Nếu có lỗi thì cho đăng nhập lại.
       } catch (refreshError) {
         processQueue(refreshError, null);
         toast.error("Phiên đã hết hạn, vui lòng đăng nhập lại");

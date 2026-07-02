@@ -15,8 +15,8 @@ type MyJobPostsErrorProps = {
 };
 
 export function MyJobPostsError({ onRetry }: MyJobPostsErrorProps) {
-  // Component hien thi khi co loi xay ra khi tai job posts
-  // No nhan mot prop onRetry de goi lai API khi nguoi dung nhan nut "Try again".
+  // Component hiển thị khi có lỗi xảy ra lúc tải job posts.
+  // Component nhận prop onRetry để gọi lại API khi người dùng nhấn "Try again".
   return (
     <div className="rounded-lg border bg-background p-10 text-center">
       <FileText className="mx-auto size-10 text-muted-foreground" />

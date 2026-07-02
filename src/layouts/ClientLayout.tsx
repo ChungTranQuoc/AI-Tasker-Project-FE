@@ -12,6 +12,7 @@ function ClientLayout() {
 
   useDashboardRealtime({
     enabled: Boolean(userInfo?.userId),
+    role: "CLIENT",
     userId: userInfo?.userId,
   });
 

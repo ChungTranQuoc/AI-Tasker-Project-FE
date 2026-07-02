@@ -1,13 +1,13 @@
-// Cac ham dinh dang chung cho job post, de tranh lap code trong cac component.
-// Card khong tu format truc tiep, no dung helper tu myJobPostFormat.ts.
+// Các hàm định dạng chung cho job post, tránh lặp code trong nhiều component.
+// Card không tự format trực tiếp mà dùng helper từ myJobPostFormat.ts.
 
 export function formatStatus(status: string) {
   return status
     .toLowerCase()
-    .split("_") // Tach chuoi thanh mang dua vao dau _.
+    .split("_") // Tách chuỗi thành mảng dựa vào dấu _.
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" "); // Noi mang lai thanh chuoi, cach nhau bang dau cach.
-} // Ham nay dung de doi status tu dang BE tra ve thanh dang de doc tren UI.
+    .join(" "); // Nối mảng lại thành chuỗi, cách nhau bằng dấu cách.
+} // Hàm này đổi status BE trả về thành dạng dễ đọc trên UI.
 
 export function formatBudget(value?: number) {
   if (typeof value !== "number") return "Chưa đặt";
@@ -36,6 +36,6 @@ export function formatDate(value?: string) {
 
 export function getText(value?: string) {
   return value?.trim() || "Not provided";
-} // Ham nay dung de xu ly text truoc khi hien thi.
-// Neu text rong hoac chi co khoang trang,
-// no se tra ve "Not provided".
+} // Hàm này xử lý text trước khi hiển thị.
+// Nếu text rỗng hoặc chỉ có khoảng trắng,
+// hàm sẽ trả về "Not provided".

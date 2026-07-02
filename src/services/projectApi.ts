@@ -75,4 +75,8 @@ export const projectApi = {
 
     return response.data.result;
   },
+
+  deleteProject: async (projectId: number): Promise<void> => {
+    await api.delete<APIResponse<void>>(`/projects/${projectId}`);
+  },
 };

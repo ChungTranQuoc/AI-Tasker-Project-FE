@@ -14,7 +14,7 @@ import { Button } from "../ui/button";
 import type { User } from "@/models/user";
 import { normalizeTimelineLabel } from "@/utils/timeline";
 
-//định nghĩa type props khi truyền vào component
+// Định nghĩa kiểu thuộc tính truyền vào component.
 type JobPostCardProps = {
   jobPost: JobPost;
   viewerRole?: User["role"];

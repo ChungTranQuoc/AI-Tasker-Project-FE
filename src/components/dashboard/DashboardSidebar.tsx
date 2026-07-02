@@ -5,6 +5,7 @@ import { NavLink, useLocation } from "react-router-dom";
 
 import AppLogo from "@/components/AppLogo";
 import {
+  adminNavigationItems,
   clientNavigationItems,
   expertNavigationItems,
 } from "@/components/navigation/navigationItems";
@@ -46,24 +47,33 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
     Record<string, number>
   >({});
   const navigationItems =
-    role === "CLIENT" ? clientNavigationItems : expertNavigationItems;
+    role === "ADMIN"
+      ? adminNavigationItems
+      : role === "CLIENT"
+        ? clientNavigationItems
+        : expertNavigationItems;
   const actionUrl =
     role === "CLIENT"
       ? `${ROUTES.CLIENT_PAGE}/${ROUTES.CREATEJOBPOST}`
-      : `${ROUTES.EXPERT_PAGE}/${ROUTES.CREATEAISERVICE}`;
+      : role === "EXPERT"
+        ? `${ROUTES.EXPERT_PAGE}/${ROUTES.CREATEAISERVICE}`
+        : null;
   const actionLabel = role === "CLIENT" ? "Post a Job" : "Create Service";
 
   const unreadNotificationsQuery = useQuery({
     queryKey: ["notifications", "my", "unread-count", "sidebar"],
     queryFn: notificationApi.countMyUnreadNotifications,
+    enabled: role !== "ADMIN",
   });
   const conversationsQuery = useQuery({
     queryKey: ["conversations"],
     queryFn: conversationApi.getMyConversations,
+    enabled: role !== "ADMIN",
   });
   const projectsQuery = useQuery({
     queryKey: [...myProjectsQueryKey, ""],
     queryFn: () => projectApi.getMyProjects(""),
+    enabled: role !== "ADMIN",
   });
   const myJobPostsQuery = useQuery({
     queryKey: ["my-job-posts"],
@@ -91,6 +101,7 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
     unreadNotificationsQuery.data?.unreadCount ?? 0;
 
   const getRawBadgeCount = (title: string) => {
+    if (role === "ADMIN") return 0;
     if (title === "Messages") return unreadMessageCount;
     if (title === "Projects") return activeProjectCount;
     if (title === "My Job Posts") return jobApplicationCount;
@@ -213,28 +224,30 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
             group-data-[collapsible=icon]:py-3
           "
         >
-          <Button
-            asChild
-            className="
-              h-11 w-full rounded-lg p-0 transition-transform duration-200
-              hover:scale-[1.02] active:scale-[0.98]
-              group-data-[collapsible=icon]:h-10 group-data-[collapsible=icon]:w-10
-              group-data-[collapsible=icon]:p-0
-            "
-          >
-            <NavLink
-              to={actionUrl}
+          {actionUrl ? (
+            <Button
+              asChild
               className="
-                flex size-full items-center justify-center gap-2 px-3
-                group-data-[collapsible=icon]:px-0
+                h-11 w-full rounded-lg p-0 transition-transform duration-200
+                hover:scale-[1.02] active:scale-[0.98]
+                group-data-[collapsible=icon]:h-10 group-data-[collapsible=icon]:w-10
+                group-data-[collapsible=icon]:p-0
               "
             >
-              <Plus className="size-4 group-data-[collapsible=icon]:size-5" />
-              <span className="group-data-[collapsible=icon]:hidden">
-                {actionLabel}
-              </span>
-            </NavLink>
-          </Button>
+              <NavLink
+                to={actionUrl}
+                className="
+                  flex size-full items-center justify-center gap-2 px-3
+                  group-data-[collapsible=icon]:px-0
+                "
+              >
+                <Plus className="size-4 group-data-[collapsible=icon]:size-5" />
+                <span className="group-data-[collapsible=icon]:hidden">
+                  {actionLabel}
+                </span>
+              </NavLink>
+            </Button>
+          ) : null}
 
           <Button
             type="button"

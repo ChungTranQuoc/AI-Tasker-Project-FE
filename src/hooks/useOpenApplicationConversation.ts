@@ -39,7 +39,7 @@ export function useOpenApplicationConversation() {
         return response.conversation;
       } catch (error) {
         /**
-         * Backend trả 409 khi conversation đã tồn tại.
+         * BE trả 409 khi conversation đã tồn tại.
          * Khi đó không tạo mới nữa, mà lấy danh sách conversation
          * rồi tìm conversation có cùng applicationId.
          */
@@ -64,7 +64,7 @@ export function useOpenApplicationConversation() {
 
     onSuccess: (conversation) => {
       /**
-       * Refresh cache để trang Messenger/list conversation nhận data mới nhất.
+       * Làm mới cache để trang Messenger/list conversation nhận data mới nhất.
        */
       void queryClient.invalidateQueries({
         queryKey: ["conversations"],

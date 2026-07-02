@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 
 import InvoiceSummary from "@/components/payments/InvoiceSummary";
 import PaymentMethodDialog from "@/components/payments/PaymentMethodDialog";
+import SepayPaymentResponseCard from "@/components/payments/SepayPaymentResponseCard";
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
@@ -16,13 +17,18 @@ import { Separator } from "@/components/ui/separator";
 import { useJobPostApplications } from "@/hooks/useJobPostApplications";
 import { ROUTES } from "@/models/routePath";
 import { applicationApi } from "@/services/applicationApi";
+import { paymentApi } from "@/services/paymentApi";
 import type { ApiError } from "@/types/ApiError.type";
 import type {
   ExpertApplicationResponse,
   JobPostBasicInfo,
   JobPostApplicationsResponse,
 } from "@/types/application.type";
-import type { InvoiceResponse, PaymentMethod } from "@/types/payment.type";
+import type {
+  InvoiceResponse,
+  PaymentMethod,
+  SepayPurchasePaymentResponse,
+} from "@/types/payment.type";
 import {
   getPaymentErrorMessage,
   isInsufficientBalanceError,
@@ -50,6 +56,8 @@ function JobPostApplicationsDialog({
   const [latestInvoice, setLatestInvoice] = useState<InvoiceResponse | null>(
     null,
   );
+  const [latestSepayPayment, setLatestSepayPayment] =
+    useState<SepayPurchasePaymentResponse | null>(null);
   const [paymentApplication, setPaymentApplication] =
     useState<ExpertApplicationResponse | null>(null);
   const [paymentOpen, setPaymentOpen] = useState(false);
@@ -131,6 +139,23 @@ function JobPostApplicationsDialog({
     },
   });
 
+  const sepayUnlockMutation = useMutation<
+    SepayPurchasePaymentResponse,
+    ApiError,
+    number
+  >({
+    mutationFn: paymentApi.createSepayProposalPayment,
+    onSuccess: (response) => {
+      setLatestSepayPayment(response);
+      setPaymentApplication(null);
+      setPaymentOpen(false);
+      toast.success("SePay proposal payment created");
+    },
+    onError: (error) => {
+      toast.error(getPaymentErrorMessage(error));
+    },
+  });
+
   const filteredApplications = useMemo(
     () => filterApplicationsByTab(applications, activeTab),
     [applications, activeTab],
@@ -140,6 +165,7 @@ function JobPostApplicationsDialog({
     if (!nextOpen) {
       setActiveTab("all");
       setLatestInvoice(null);
+      setLatestSepayPayment(null);
       setPaymentApplication(null);
       setPaymentOpen(false);
     }
@@ -165,11 +191,6 @@ function JobPostApplicationsDialog({
   };
 
   const handlePaymentMethod = (method: PaymentMethod) => {
-    if (method === "SEPAY") {
-      toast.info("Backend has no SePay proposal payment API yet.");
-      return;
-    }
-
     if (!paymentApplication) return;
 
     const proposalId = paymentApplication.proposal?.proposalId;
@@ -179,6 +200,12 @@ function JobPostApplicationsDialog({
       return;
     }
 
+    if (method === "SEPAY") {
+      sepayUnlockMutation.mutate(proposalId);
+      return;
+    }
+
+    setLatestSepayPayment(null);
     unlockMutation.mutate(proposalId);
   };
 
@@ -215,6 +242,15 @@ function JobPostApplicationsDialog({
             </div>
           ) : null}
 
+          {latestSepayPayment ? (
+            <div className="px-6 py-4">
+              <SepayPaymentResponseCard
+                payment={latestSepayPayment}
+                title="Proposal SePay payment"
+              />
+            </div>
+          ) : null}
+
           <div
             className="overflow-y-auto px-6 pb-6"
             style={{ maxHeight: "calc(85vh - 160px)" }}
@@ -240,8 +276,7 @@ function JobPostApplicationsDialog({
         title="Unlock proposal"
         description="Choose how you want to pay to unlock this proposal."
         amount={paymentApplication?.proposal?.priceToUnlock}
-        sepayDisabledReason="Backend has no SePay proposal payment API yet."
-        isSubmitting={unlockMutation.isPending}
+        isSubmitting={unlockMutation.isPending || sepayUnlockMutation.isPending}
         onConfirm={handlePaymentMethod}
       />
     </>

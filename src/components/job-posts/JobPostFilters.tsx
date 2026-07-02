@@ -10,7 +10,7 @@ import { Separator } from "../ui/separator";
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
 
-// định nghĩa type props có thể truyền
+// Định nghĩa kiểu thuộc tính có thể truyền.
 type JobPostFiltersProps = {
   value: JobPostFilter; // trạng thái filter <=> dữ liệu hiện tại
   onChange: (value: JobPostFilter) => void; // hàm cập nhật filter <=> hàm đổi dữ liệu
@@ -24,10 +24,10 @@ function JobPostFilters({ value, onChange }: JobPostFiltersProps) {
 
   //======Hàm này chạy khi người dùng click vào checkbox skill.====
   const toggleSkill = (SkillId: number) => {
-    const selected = value.skillIds.includes(SkillId); //check true/false
+    const selected = value.skillIds.includes(SkillId); // Kiểm tra đã chọn hay chưa.
 
-    //th cha truyền địa chỉ của th cha xuống cho con
-    //th con chạy xong thì chạy luôn th cha
+    // Component cha truyền hàm xử lý xuống component con.
+    // Component con chạy xong thì gọi lại hàm của component cha.
     onChange({
       ...value,
       skillIds: selected
@@ -37,15 +37,15 @@ function JobPostFilters({ value, onChange }: JobPostFiltersProps) {
   };
 
   //=====Hàm này dùng để cập nhật min hoặc max budget.========
-  // key chỉ nhận 1 trong 2 giá trị
+  // key chỉ nhận một trong hai giá trị.
   const setBudget = (key: "budgetFrom" | "budgetTo", rawValue: string) => {
     onChange({
 
-    // Copy toàn bộ object value cũ
+    // Sao chép toàn bộ object value cũ.
     // Sau đó sửa đúng field có tên bằng biến key
       ...value,
-      //[key] : computed property name lấy giá trị của biến key làm tên field
-      //VD key : "BudgetForm" => key = 100 => BudgetForm = 100
+      // [key] là tên thuộc tính động, lấy giá trị của biến key làm tên field.
+      // Ví dụ key = "budgetFrom" thì chỉ field budgetFrom được cập nhật.
       [key]: rawValue === "" ? 0 : Number(rawValue),
     });
   };

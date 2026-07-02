@@ -19,7 +19,7 @@ function MyJobPostsPagination({
   onNextPage,
   onPreviousPage,
 }: MyJobPostsPaginationProps) {
-  // Component con de render phan pagination o cuoi trang.
+  // Component con render phần phân trang ở cuối trang.
   return (
     <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
       <p className="text-sm text-muted-foreground">

@@ -1,0 +1,129 @@
+import { type FormEvent } from "react";
+import { MessageSquare, Send } from "lucide-react";
+
+import { EmptyInline } from "@/components/projects/workspace/WorkspaceEmptyState";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Spinner } from "@/components/ui/spinner";
+import type { MessageResponse } from "@/types/message.type";
+
+type ProjectMessagesCardProps = {
+  conversationName?: string | null;
+  currentUserId?: number;
+  messages: MessageResponse[];
+  value: string;
+  isLoading: boolean;
+  isConnected: boolean;
+  isSending: boolean;
+  hasConversation: boolean;
+  onValueChange: (value: string) => void;
+  onSubmit: () => void;
+};
+
+const ProjectMessagesCard = ({
+  conversationName,
+  currentUserId,
+  messages,
+  value,
+  isLoading,
+  isConnected,
+  isSending,
+  hasConversation,
+  onValueChange,
+  onSubmit,
+}: ProjectMessagesCardProps) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    onSubmit();
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <CardTitle className="flex items-center gap-2 text-base">
+            <MessageSquare className="size-4" />
+            Milestone Messages
+          </CardTitle>
+          <div className="text-right text-xs font-medium text-muted-foreground">
+            {conversationName ? <p>{conversationName}</p> : null}
+            {hasConversation ? (
+              <p>{isConnected ? "Realtime connected" : "REST fallback"}</p>
+            ) : null}
+          </div>
+        </div>
+      </CardHeader>
+
+      <CardContent className="space-y-4">
+        {!hasConversation ? (
+          <EmptyInline
+            icon={MessageSquare}
+            title="No project conversation"
+            description="Start a conversation from the proposal first, then it will continue here after the project starts."
+          />
+        ) : isLoading ? (
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Spinner />
+            Loading messages...
+          </div>
+          ) : (
+          <div className="max-h-72 space-y-3 overflow-y-auto rounded-lg border bg-muted/20 p-3">
+            {messages.length ? (
+              messages.map((message) => {
+                const isMine = message.senderId === currentUserId;
+
+                return (
+                  <div
+                    key={message.messageId}
+                    className={isMine ? "flex justify-end" : "flex justify-start"}
+                  >
+                    <div
+                      className={[
+                        "max-w-[82%] rounded-lg px-3 py-2 text-sm leading-6",
+                        isMine
+                          ? "bg-primary text-primary-foreground"
+                          : "border bg-background text-foreground",
+                      ].join(" ")}
+                    >
+                      {!isMine ? (
+                        <p className="mb-1 text-[11px] font-semibold text-muted-foreground">
+                          {message.senderName}
+                        </p>
+                      ) : null}
+                      <p className="whitespace-pre-wrap break-words">
+                        {message.content}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })
+            ) : (
+              <p className="py-6 text-center text-sm text-muted-foreground">
+                No messages yet.
+              </p>
+            )}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="flex gap-2">
+          <Input
+            value={value}
+            onChange={(event) => onValueChange(event.target.value)}
+            placeholder="Type a message..."
+            disabled={!hasConversation || isSending}
+          />
+          <Button
+            type="submit"
+            size="icon"
+            disabled={!hasConversation || isSending || !value.trim()}
+          >
+            {isSending ? <Spinner /> : <Send className="size-4" />}
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
+  );
+};
+
+export default ProjectMessagesCard;

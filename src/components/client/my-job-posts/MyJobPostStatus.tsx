@@ -21,8 +21,8 @@ function MyJobPostStatus({ status }: MyJobPostStatusProps) {
 
   const normalizedStatus = status.toUpperCase();
 
-  // Neu status khong khop voi bat ky key nao trong statusStyles, se dung style mac dinh.
-  // Component hien thi badge status. Neu BE chua tra status thi no khong hien gi.
+  // Nếu status không khớp với key nào trong statusStyles, dùng style mặc định.
+  // Component hiển thị badge status. Nếu BE chưa trả status thì không hiển thị gì.
   return (
     <Badge
       variant="outline"

@@ -7,17 +7,17 @@ import {
   FileText,
   Lock,
   ReceiptText,
-  Search,
+  Trash2,
 } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
+import ConfirmActionDialog from "@/components/common/ConfirmActionDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import { useDebouncedValue } from "@/hooks/useDebouncedValue";
-import { useMyProjects } from "@/hooks/useMyProjects";
+import { useDeleteInvitation } from "@/hooks/useInvitations";
+import { useDeleteProject, useMyProjects } from "@/hooks/useMyProjects";
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/models/routePath";
 import type { ProjectCard, ProjectStep } from "@/types/project.type";
@@ -73,13 +73,30 @@ function getWorkflowStatus(project: ProjectCard) {
   );
 }
 
+function canDeleteProjectItem(project: ProjectCard) {
+  if (project.sourceType === "INVITATION") {
+    return project.invitationStatus !== "PENDING";
+  }
+
+  return project.projectStatus === "COMPLETED" ||
+    project.projectStatus === "CANCELED";
+}
+
+function getDeleteBlockedMessage(project: ProjectCard) {
+  return project.sourceType === "INVITATION"
+    ? "Pending invitation cannot be deleted"
+    : "Project in progress cannot be deleted";
+}
+
 function ProjectsDashboard() {
-  const [search, setSearch] = useState("");
+  const [deleteProjectTarget, setDeleteProjectTarget] =
+    useState<ProjectCard | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
-  const debouncedSearch = useDebouncedValue(search, 350);
   const { data: projects = [], isError, isLoading, refetch } =
-    useMyProjects(debouncedSearch);
+    useMyProjects("");
+  const deleteProject = useDeleteProject();
+  const deleteInvitation = useDeleteInvitation();
 
   const projectCountLabel = useMemo(() => {
     if (!projects.length) return "No projects";
@@ -102,6 +119,46 @@ function ProjectsDashboard() {
     );
   };
 
+  const handleDeleteProjectClick = (project: ProjectCard) => {
+    if (!canDeleteProjectItem(project)) {
+      toast.info(getDeleteBlockedMessage(project));
+      return;
+    }
+
+    setDeleteProjectTarget(project);
+  };
+
+  const handleConfirmDeleteProject = () => {
+    if (!deleteProjectTarget) return;
+
+    if (deleteProjectTarget.sourceType === "INVITATION") {
+      deleteInvitation.mutate(deleteProjectTarget.invitationId, {
+        onSuccess: () => setDeleteProjectTarget(null),
+      });
+      return;
+    }
+
+    if (!deleteProjectTarget.projectId) return;
+
+    deleteProject.mutate(deleteProjectTarget.projectId, {
+      onSuccess: () => setDeleteProjectTarget(null),
+    });
+  };
+
+  const isDeletingProjectItem = (project: ProjectCard) => {
+    if (project.sourceType === "INVITATION") {
+      return (
+        deleteInvitation.isPending &&
+        deleteInvitation.variables === project.invitationId
+      );
+    }
+
+    return (
+      deleteProject.isPending &&
+      deleteProject.variables === project.projectId
+    );
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -117,16 +174,6 @@ function ProjectsDashboard() {
         </div>
       </div>
 
-      <div className="relative max-w-xl">
-        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          placeholder="Search projects..."
-          className="pl-9"
-        />
-      </div>
-
       {isLoading ? (
         <ProjectsLoading />
       ) : isError ? (
@@ -138,12 +185,32 @@ function ProjectsDashboard() {
               key={`${project.sourceType ?? "PROJECT"}-${project.projectId ?? project.invitationId}`}
               project={project}
               onOpenWorkspace={() => handleOpenWorkspace(project)}
+              onDeleteProject={() => handleDeleteProjectClick(project)}
+              isDeleting={isDeletingProjectItem(project)}
             />
           ))}
         </div>
       ) : (
         <ProjectsEmpty />
       )}
+
+      <ConfirmActionDialog
+        open={Boolean(deleteProjectTarget)}
+        onOpenChange={(open) => {
+          if (!open) setDeleteProjectTarget(null);
+        }}
+        title={
+          deleteProjectTarget?.sourceType === "INVITATION"
+            ? "Delete invitation?"
+            : "Delete project?"
+        }
+        description="This item will be hidden from your list. Pending invitations and projects in progress cannot be deleted."
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        destructive
+        isPending={deleteProject.isPending || deleteInvitation.isPending}
+        onConfirm={handleConfirmDeleteProject}
+      />
     </div>
   );
 }
@@ -151,11 +218,15 @@ function ProjectsDashboard() {
 type ProjectCardItemProps = {
   project: ProjectCard;
   onOpenWorkspace: () => void;
+  onDeleteProject: () => void;
+  isDeleting: boolean;
 };
 
 function ProjectCardItem({
   project,
   onOpenWorkspace,
+  onDeleteProject,
+  isDeleting,
 }: ProjectCardItemProps) {
   const workflowStatus = getWorkflowStatus(project);
 
@@ -208,6 +279,8 @@ function ProjectCardItem({
         <ProjectActions
           project={project}
           onOpenWorkspace={onOpenWorkspace}
+          onDeleteProject={onDeleteProject}
+          isDeleting={isDeleting}
         />
       </div>
     </article>
@@ -325,6 +398,8 @@ function MilestoneStepView({ step }: { step: ProjectStep }) {
 function ProjectActions({
   project,
   onOpenWorkspace,
+  onDeleteProject,
+  isDeleting,
 }: ProjectCardItemProps) {
   if (project.canPayWithSepay) {
     return (
@@ -346,6 +421,11 @@ function ProjectActions({
         >
           View Details
         </Button>
+        <ProjectDeleteButton
+          project={project}
+          onDeleteProject={onDeleteProject}
+          isDeleting={isDeleting}
+        />
       </div>
     );
   }
@@ -369,6 +449,11 @@ function ProjectActions({
             View Payment Status
           </Button>
         )}
+        <ProjectDeleteButton
+          project={project}
+          onDeleteProject={onDeleteProject}
+          isDeleting={isDeleting}
+        />
       </div>
     );
   }
@@ -396,6 +481,11 @@ function ProjectActions({
             Download Receipt
           </Button>
         )}
+        <ProjectDeleteButton
+          project={project}
+          onDeleteProject={onDeleteProject}
+          isDeleting={isDeleting}
+        />
       </div>
     );
   }
@@ -410,7 +500,41 @@ function ProjectActions({
         <ReceiptText className="size-4" />
         View Details
       </Button>
+      <ProjectDeleteButton
+        project={project}
+        onDeleteProject={onDeleteProject}
+        isDeleting={isDeleting}
+      />
     </div>
+  );
+}
+
+function ProjectDeleteButton({
+  project,
+  onDeleteProject,
+  isDeleting,
+}: {
+  project: ProjectCard;
+  onDeleteProject: () => void;
+  isDeleting: boolean;
+}) {
+  const canDelete = canDeleteProjectItem(project);
+
+  return (
+    <Button
+      type="button"
+      variant="outline"
+      disabled={!canDelete || isDeleting}
+      title={
+        canDelete
+          ? "Delete"
+          : getDeleteBlockedMessage(project)
+      }
+      onClick={onDeleteProject}
+    >
+      {isDeleting ? <Spinner /> : <Trash2 className="size-4" />}
+      {isDeleting ? "Deleting..." : "Delete"}
+    </Button>
   );
 }
 

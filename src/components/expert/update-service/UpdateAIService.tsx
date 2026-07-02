@@ -39,7 +39,7 @@ function UpdateAIService() {
     },
   });
 
-  // Set form values when service detail is loaded
+  // Đổ dữ liệu vào form sau khi tải xong chi tiết service.
   useEffect(() => {
     if (service) {
       form.reset({

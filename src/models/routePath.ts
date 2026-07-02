@@ -9,6 +9,7 @@
   EXPERTS_PUBLIC_PAGE: "/experts",
   CLIENT_PAGE: "/client",
   EXPERT_PAGE: "/expert",
+  ADMIN_PAGE: "/admin",
   DASHBOARD_PAGE: "dashboard",
   PROFILE_PAGE: "profile",
   CLIENTBROWSEJOB: "client-Browse-Jobs",
@@ -36,6 +37,7 @@
   PAYMENT_CANCEL_PAGE: "/payment/cancel",
   PAYMENT_ERROR_PAGE: "/payment/error",
   WALLET: "wallet",
+  ADMIN_WITHDRAWAL_REQUESTS: "withdrawal-requests",
   
   NOTFOUND_PAGE: "*",
 };

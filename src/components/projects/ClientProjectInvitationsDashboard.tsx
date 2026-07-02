@@ -1,4 +1,6 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom";
 import {
   CalendarDays,
   Circle,
@@ -8,10 +10,11 @@ import {
   Inbox,
   ListChecks,
   RefreshCcw,
-  Search,
+  Trash2,
   UserRound,
 } from "lucide-react";
 
+import ConfirmActionDialog from "@/components/common/ConfirmActionDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -23,9 +26,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import PaymentMethodDialog from "@/components/payments/PaymentMethodDialog";
+import SepayPaymentResponseCard from "@/components/payments/SepayPaymentResponseCard";
 import {
   formatDate,
   formatMoney,
@@ -34,47 +37,53 @@ import {
   statusStyles,
 } from "@/components/expert/expertInvitations/ExpertInvitationsHelperCode";
 import { useCreateSepayInvitationPayment } from "@/hooks/useCreateSepayInvitationPayment";
-import { useClientInvitations } from "@/hooks/useInvitations";
+import {
+  useClientInvitations,
+  useDeleteInvitation,
+} from "@/hooks/useInvitations";
+import { myProjectsQueryKey } from "@/hooks/useMyProjects";
 import { cn } from "@/lib/utils";
+import { ROUTES } from "@/models/routePath";
+import { paymentApi } from "@/services/paymentApi";
+import type { ApiError } from "@/types/ApiError.type";
 import type { InvitationResponse } from "@/types/invitation.type";
-import type { PaymentMethod } from "@/types/payment.type";
-import { safeSubmitSepayCheckoutForm } from "@/utils/safeSubmitSepayCheckoutForm";
+import type { PaymentMethod, ProjectPaymentResponse } from "@/types/payment.type";
+import { getPaymentErrorMessage } from "@/utils/paymentError";
 import { toast } from "react-toastify";
 
 function formatStatus(status: string) {
   return status.replaceAll("_", " ");
 }
 
+function getClientProjectPath(projectId?: number | null) {
+  const projectsPath = `${ROUTES.CLIENT_PAGE}/${ROUTES.PROJECTS_DASHBOARD}`;
+
+  return projectId
+    ? `${projectsPath}/${projectId}/workspace`
+    : projectsPath;
+}
+
 function getExpertLabel(invitation: InvitationResponse) {
   return invitation.expertName?.trim() || "Unknown expert";
 }
 
-function matchesSearch(invitation: InvitationResponse, keyword: string) {
-  if (!keyword) return true;
-
-  const searchableText = [
-    invitation.projectTitle,
-    invitation.jobPostTitle,
-    invitation.expertName,
-    invitation.finalRequirement,
-    invitation.expectedOutput,
-    invitation.acceptanceCriteria,
-  ]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
-
-  return searchableText.includes(keyword.toLowerCase());
+function canDeleteInvitation(invitation: InvitationResponse) {
+  return invitation.invitationStatus !== "PENDING";
 }
 
 function ClientProjectInvitationsDashboard() {
-  const [search, setSearch] = useState("");
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [selectedInvitation, setSelectedInvitation] =
+    useState<InvitationResponse | null>(null);
+  const [deleteInvitationTarget, setDeleteInvitationTarget] =
     useState<InvitationResponse | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
   const [paymentOpen, setPaymentOpen] = useState(false);
   const [paymentInvitation, setPaymentInvitation] =
     useState<InvitationResponse | null>(null);
+  const [latestSepayPayment, setLatestSepayPayment] =
+    useState<ProjectPaymentResponse | null>(null);
 
   const {
     data: invitations = [],
@@ -83,22 +92,36 @@ function ClientProjectInvitationsDashboard() {
     isError,
     refetch,
   } = useClientInvitations();
+  const deleteInvitation = useDeleteInvitation();
 
   const paymentMutation = useCreateSepayInvitationPayment((payment) => {
-    safeSubmitSepayCheckoutForm(payment.checkoutForm);
+    setLatestSepayPayment(payment);
     setPaymentOpen(false);
     setPaymentInvitation(null);
   });
 
-  const filteredInvitations = useMemo(() => {
-    const keyword = search.trim();
-    return invitations.filter((invitation) => matchesSearch(invitation, keyword));
-  }, [invitations, search]);
+  const walletPaymentMutation = useMutation<
+    ProjectPaymentResponse,
+    ApiError,
+    number
+  >({
+    mutationFn: paymentApi.createWalletInvitationPayment,
+    onSuccess: async (payment) => {
+      setPaymentOpen(false);
+      setPaymentInvitation(null);
+      toast.success("Project escrow paid by wallet");
+      await refetch();
+      await queryClient.invalidateQueries({ queryKey: myProjectsQueryKey });
+      navigate(getClientProjectPath(payment.referenceId));
+    },
+    onError: (error) => {
+      toast.error(getPaymentErrorMessage(error));
+    },
+  });
 
-  const invitationCountLabel = useMemo(() => {
-    if (!filteredInvitations.length) return "No invitations";
-    return `${filteredInvitations.length} invitation${filteredInvitations.length > 1 ? "s" : ""}`;
-  }, [filteredInvitations.length]);
+  const invitationCountLabel = invitations.length
+    ? `${invitations.length} invitation${invitations.length > 1 ? "s" : ""}`
+    : "No invitations";
 
   const openDetail = (invitation: InvitationResponse) => {
     setSelectedInvitation(invitation);
@@ -110,11 +133,39 @@ function ClientProjectInvitationsDashboard() {
     setPaymentOpen(true);
   };
 
+  const handleDeleteClick = (invitation: InvitationResponse) => {
+    if (!canDeleteInvitation(invitation)) {
+      toast.info("Pending invitation cannot be deleted");
+      return;
+    }
+
+    setDeleteInvitationTarget(invitation);
+  };
+
+  const handleConfirmDelete = () => {
+    if (!deleteInvitationTarget) return;
+
+    deleteInvitation.mutate(deleteInvitationTarget.invitationId, {
+      onSuccess: () => {
+        if (
+          selectedInvitation?.invitationId ===
+          deleteInvitationTarget.invitationId
+        ) {
+          setSelectedInvitation(null);
+          setDetailOpen(false);
+        }
+
+        setDeleteInvitationTarget(null);
+      },
+    });
+  };
+
   const handlePaymentMethod = (method: PaymentMethod) => {
     if (!paymentInvitation) return;
 
     if (method === "WALLET") {
-      toast.info("Backend has no wallet escrow payment API yet.");
+      setLatestSepayPayment(null);
+      walletPaymentMutation.mutate(paymentInvitation.invitationId);
       return;
     }
 
@@ -130,7 +181,11 @@ function ClientProjectInvitationsDashboard() {
   };
 
   const isPayingInvitation = (invitationId: number) => {
-    return paymentMutation.isPending && paymentMutation.variables === invitationId;
+    return (
+      (paymentMutation.isPending && paymentMutation.variables === invitationId) ||
+      (walletPaymentMutation.isPending &&
+        walletPaymentMutation.variables === invitationId)
+    );
   };
 
   return (
@@ -159,16 +214,6 @@ function ClientProjectInvitationsDashboard() {
         </div>
       </div>
 
-      <div className="relative max-w-xl">
-        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          placeholder="Search invitations..."
-          className="pl-9"
-        />
-      </div>
-
       {isError && (
         <Card className="border-destructive/30 bg-destructive/5">
           <CardContent className="p-4 text-sm text-destructive">
@@ -195,9 +240,13 @@ function ClientProjectInvitationsDashboard() {
                 {isLoading && <ClientInvitationRowsSkeleton />}
 
                 {!isLoading &&
-                  filteredInvitations.map((invitation) => {
+                  invitations.map((invitation) => {
                     const canPay = invitation.invitationStatus === "ACCEPTED";
+                    const canDelete = canDeleteInvitation(invitation);
                     const isPaying = isPayingInvitation(invitation.invitationId);
+                    const isDeleting =
+                      deleteInvitation.isPending &&
+                      deleteInvitation.variables === invitation.invitationId;
 
                     return (
                       <tr
@@ -280,13 +329,33 @@ function ClientProjectInvitationsDashboard() {
                                 Payment Escrow
                               </Button>
                             )}
+
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              disabled={!canDelete || deleteInvitation.isPending}
+                              title={
+                                canDelete
+                                  ? "Delete invitation"
+                                  : "Pending invitation cannot be deleted"
+                              }
+                              onClick={() => handleDeleteClick(invitation)}
+                            >
+                              {isDeleting ? (
+                                <Spinner />
+                              ) : (
+                                <Trash2 className="size-4" />
+                              )}
+                              Delete
+                            </Button>
                           </div>
                         </td>
                       </tr>
                     );
                   })}
 
-                {!isLoading && filteredInvitations.length === 0 && (
+                {!isLoading && invitations.length === 0 && (
                   <tr>
                     <td colSpan={5} className="px-6 py-16">
                       <div className="flex flex-col items-center justify-center text-center">
@@ -307,10 +376,10 @@ function ClientProjectInvitationsDashboard() {
             </table>
           </div>
 
-          {!isLoading && filteredInvitations.length > 0 && (
+          {!isLoading && invitations.length > 0 && (
             <div className="border-t px-6 py-4 text-xs text-muted-foreground">
-              Showing {filteredInvitations.length} invitation
-              {filteredInvitations.length === 1 ? "" : "s"}
+              Showing {invitations.length} invitation
+              {invitations.length === 1 ? "" : "s"}
             </div>
           )}
         </CardContent>
@@ -334,9 +403,29 @@ function ClientProjectInvitationsDashboard() {
         title="Payment escrow"
         description="Choose how you want to fund this accepted invitation."
         amount={paymentInvitation?.finalOfferedPrice}
-        walletDisabledReason="Backend has no wallet escrow payment API yet."
-        isSubmitting={paymentMutation.isPending}
+        isSubmitting={paymentMutation.isPending || walletPaymentMutation.isPending}
         onConfirm={handlePaymentMethod}
+      />
+
+      {latestSepayPayment ? (
+        <SepayPaymentResponseCard
+          payment={latestSepayPayment}
+          title="Project escrow SePay payment"
+        />
+      ) : null}
+
+      <ConfirmActionDialog
+        open={Boolean(deleteInvitationTarget)}
+        onOpenChange={(open) => {
+          if (!open) setDeleteInvitationTarget(null);
+        }}
+        title="Delete invitation?"
+        description="This invitation will be hidden from your list. Pending invitations cannot be deleted."
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        destructive
+        isPending={deleteInvitation.isPending}
+        onConfirm={handleConfirmDelete}
       />
     </section>
   );

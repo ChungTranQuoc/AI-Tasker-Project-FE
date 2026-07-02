@@ -43,6 +43,12 @@ export type UserWalletResponse = {
     frozenBalance?: number | null;
     currency?: string;
     status?: string;
+    requestWithdrawal?: boolean | null;
+    amountRequestWithdrawal?: number | null;
+    username?: string | null;
+    fullName?: string | null;
+    email?: string | null;
+    bankAccount?: UserBankAccountResponse | null;
     createAt?: string | null;
     updateAt?: string | null;
 }
@@ -62,6 +68,10 @@ export type UserBankAccountRequest = {
     bankCode: string;
     accountNumber: string;
     accountHolderName: string;
+}
+
+export type BankAccountOtpVerifyRequest = {
+    otp: string;
 }
 
 export type InvoiceResponse = {
@@ -88,15 +98,11 @@ export type PurchaseResponse = {
     clientServiceId?: number | null;
 }
 
-export type ProjectPaymentResponse =  {
+export type SepayPaymentResponse = {
     paymentTransactionId: number;
-    invitationId?: number | null;
-    walletId?: number | null;
-    userId?: number | null;
     senderId?: number | null;
+    receiverId?: number | null;
     amount: number;
-    fromAmount?: number | null;
-    receiveAmount?: number | null;
     currency?: string;
     transactionType?: string;
     paymentMethod: string;
@@ -106,8 +112,21 @@ export type ProjectPaymentResponse =  {
     providerName?: string | null;
     description?: string | null;
     paymentCode?: string;
-    checkoutForm: SepayCheckoutFormResponse;
+    checkoutForm?: SepayCheckoutFormResponse | null;
     expiredAt?: string | null;
     createAt?: string | null;
     updateAt?: string | null;
+}
+
+export type ProjectPaymentResponse = SepayPaymentResponse & {
+    invitationId?: number | null;
+}
+
+export type WalletDepositPaymentResponse = SepayPaymentResponse & {
+    walletId?: number | null;
+    userId?: number | null;
+}
+
+export type SepayPurchasePaymentResponse = SepayPaymentResponse & {
+    receiverId?: number | null;
 }

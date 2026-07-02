@@ -3,7 +3,7 @@ import type { User } from "@/models/user";
 
 const initialState = null as User | null;
 
-//slice
+// Slice quản lý user.
 export const userSlice = createSlice({
 
     name: "user",

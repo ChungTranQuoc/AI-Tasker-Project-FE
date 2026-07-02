@@ -3,8 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 
 import { myJobPostApi } from "@/services/myJobPostApi";
 
-// Custom hook de quan ly logic lien quan den viec lay va phan trang job posts cua user.
-const PAGE_SIZE = 5; // so luong job post hien thi tren moi trang la 5
+// Hook tùy chỉnh quản lý logic lấy và phân trang job post của user.
+const PAGE_SIZE = 5; // Số lượng job post hiển thị trên mỗi trang.
 
 function useMyJobPosts() {
   const [page, setPage] = useState(1);
@@ -14,7 +14,7 @@ function useMyJobPosts() {
     queryFn: myJobPostApi.getMyJobPosts,
   });
 
-  // Sort by createdAt descending (newest first), falling back to updateAt, then jobPostId
+  // Sắp xếp mới nhất trước theo createdAt, fallback về updatedAt rồi jobPostId.
   const data = useMemo(() => {
     return [...rawData].sort((a, b) => {
       const aTime =

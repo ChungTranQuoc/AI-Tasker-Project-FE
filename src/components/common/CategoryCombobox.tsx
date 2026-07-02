@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 import { categoryApi } from "@/services/categoryApi";
 import type { Category } from "@/types/category";
 
-//======custom type cho props của component CategoryCombobox========
+//======Kiểu dữ liệu riêng cho props của component CategoryCombobox========
 type CategoryComboboxProps = {
   value?: number;
   onValueChange: (categoryId: number) => void;
