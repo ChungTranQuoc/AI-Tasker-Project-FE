@@ -4,17 +4,22 @@ import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { useDashboardRealtime } from "@/hooks/useDashboardRealtime";
 import type { RootState } from "@/redux/store";
+import { getDashboardRouteForRole } from "@/utils/dashboardRoutes";
 import { useSelector } from "react-redux";
-import { Outlet } from "react-router-dom";
+import { Navigate, Outlet } from "react-router-dom";
 
 function ExpertLayout() {
   const userInfo = useSelector((state: RootState) => state.currentUser);
 
   useDashboardRealtime({
-    enabled: Boolean(userInfo?.userId),
+    enabled: userInfo?.role === "EXPERT" && Boolean(userInfo?.userId),
     role: "EXPERT",
     userId: userInfo?.userId,
   });
+
+  if (userInfo?.role !== "EXPERT") {
+    return <Navigate to={getDashboardRouteForRole(userInfo?.role)} replace />;
+  }
 
   return (
     <SidebarProvider>

@@ -8,3 +8,12 @@ export const getOtherName = (
     ? conversation.expertName
     : conversation.clientName;
 };
+
+export const getOtherAvatarUrl = (
+  conversation: ConversationResponse,
+  currentUserId?: number,
+) => {
+  return conversation.clientId === currentUserId
+    ? conversation.expertAvatarUrl
+    : conversation.clientAvatarUrl;
+};

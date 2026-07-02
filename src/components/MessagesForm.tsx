@@ -19,9 +19,9 @@ import type {
   ReadReceiptResponse,
 } from "@/types/message.type";
 import { useConversationMessages } from "@/hooks/useConversationMessages";
-import { getOtherName } from "@/utils/getOthername";
+import { getOtherAvatarUrl, getOtherName } from "@/utils/getOthername";
 import { ROUTES } from "@/models/routePath";
-import { Avatar, AvatarFallback } from "./ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { getFallBack } from "@/utils/getFallBack";
 import { useStompConversation } from "@/hooks/useStompConversationOptions";
 import { Button } from "./ui/button";
@@ -30,6 +30,7 @@ type ConversationGroup = {
   conversationId: number;
   unreadCount: number;
   displayName: string;
+  avatarUrl?: string | null;
   conversationType: string;
   updatedAt?: string | null;
 };
@@ -88,6 +89,7 @@ function MessagesForm() {
           ? conversation.expertId
           : conversation.clientId;
       const displayName = getOtherName(conversation, currentUser?.userId);
+      const avatarUrl = getOtherAvatarUrl(conversation, currentUser?.userId);
       const unreadCount = conversation.unreadCount ?? 0;
       const updatedAt = getConversationTimestamp(conversation);
 
@@ -98,6 +100,7 @@ function MessagesForm() {
           conversationId: conversation.conversationId,
           unreadCount,
           displayName,
+          avatarUrl,
           conversationType: conversation.conversationType,
           updatedAt,
         });
@@ -113,6 +116,7 @@ function MessagesForm() {
           : existing.conversationId,
         unreadCount: existing.unreadCount + unreadCount,
         displayName: isNewer ? displayName : existing.displayName,
+        avatarUrl: isNewer ? avatarUrl : existing.avatarUrl,
         conversationType: isNewer
           ? conversation.conversationType
           : existing.conversationType,
@@ -262,6 +266,7 @@ function MessagesForm() {
                   }
                 >
                   <Avatar size="lg">
+                    <AvatarImage src={item.avatarUrl ?? ""} alt={item.displayName} />
                     <AvatarFallback>
                       {getFallBack(item.displayName)}
                     </AvatarFallback>
@@ -292,6 +297,15 @@ function MessagesForm() {
           <>
             <header className="flex items-center gap-3 border-b p-4">
               <Avatar size="lg">
+                <AvatarImage
+                  src={
+                    getOtherAvatarUrl(
+                      selectedConversation,
+                      currentUser?.userId,
+                    ) ?? ""
+                  }
+                  alt={getOtherName(selectedConversation, currentUser?.userId)}
+                />
                 <AvatarFallback>
                   {getFallBack(
                     getOtherName(selectedConversation, currentUser?.userId),

@@ -9,9 +9,29 @@ const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
 });
 
+const isPublicAuthEndpoint = (url?: string) => {
+  if (!url) return false;
+
+  return url.startsWith("/auth/") || url.includes("/api/auth/");
+};
+
 api.interceptors.request.use(
   function (config) {
     const token = localStorage.getItem("accessToken");
+
+    if (isPublicAuthEndpoint(config.url)) {
+      const headers = config.headers as
+        | (typeof config.headers & { delete?: (name: string) => void })
+        | undefined;
+
+      if (typeof headers?.delete === "function") {
+        headers.delete("Authorization");
+      } else if (headers) {
+        delete headers.Authorization;
+      }
+
+      return config;
+    }
 
     if (token) {
       config.headers["Authorization"] = `Bearer ${token}`;

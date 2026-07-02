@@ -4,17 +4,22 @@ import DashboardTopbar from "@/components/dashboard/DashboardTopbar";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { useDashboardRealtime } from "@/hooks/useDashboardRealtime";
 import type { RootState } from "@/redux/store";
+import { getDashboardRouteForRole } from "@/utils/dashboardRoutes";
 import { useSelector } from "react-redux";
-import { Outlet } from "react-router-dom";
+import { Navigate, Outlet } from "react-router-dom";
 
 function ClientLayout() {
   const userInfo = useSelector((state: RootState) => state.currentUser);
 
   useDashboardRealtime({
-    enabled: Boolean(userInfo?.userId),
+    enabled: userInfo?.role === "CLIENT" && Boolean(userInfo?.userId),
     role: "CLIENT",
     userId: userInfo?.userId,
   });
+
+  if (userInfo?.role !== "CLIENT") {
+    return <Navigate to={getDashboardRouteForRole(userInfo?.role)} replace />;
+  }
 
   return (
     <SidebarProvider>

@@ -184,7 +184,7 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
             <FieldLabel>Phone</FieldLabel>
             <Input
               {...field}
-              placeholder="0047750802"
+              placeholder="0947750802"
               aria-invalid={fieldState.invalid}
             />
             {fieldState.error && <FieldError errors={[fieldState.error]} />}

@@ -2,11 +2,13 @@ import { type FormEvent } from "react";
 import { MessageSquare, Send } from "lucide-react";
 
 import { EmptyInline } from "@/components/projects/workspace/WorkspaceEmptyState";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import type { MessageResponse } from "@/types/message.type";
+import { getFallBack } from "@/utils/getFallBack";
 
 type ProjectMessagesCardProps = {
   conversationName?: string | null;
@@ -76,8 +78,23 @@ const ProjectMessagesCard = ({
                 return (
                   <div
                     key={message.messageId}
-                    className={isMine ? "flex justify-end" : "flex justify-start"}
+                    className={
+                      isMine
+                        ? "flex items-end justify-end gap-2"
+                        : "flex items-end justify-start gap-2"
+                    }
                   >
+                    {!isMine ? (
+                      <Avatar size="sm">
+                        <AvatarImage
+                          src={message.senderAvatarUrl ?? ""}
+                          alt={message.senderName}
+                        />
+                        <AvatarFallback>
+                          {getFallBack(message.senderName)}
+                        </AvatarFallback>
+                      </Avatar>
+                    ) : null}
                     <div
                       className={[
                         "max-w-[82%] rounded-lg px-3 py-2 text-sm leading-6",

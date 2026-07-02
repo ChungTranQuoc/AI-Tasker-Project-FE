@@ -52,8 +52,10 @@ export type ProjectCard = {
   escrowStatus?: string | null;
   paymentStatus?: string | null;
   clientName?: string | null;
+  clientAvatarUrl?: string | null;
   companyName?: string | null;
   expertName?: string | null;
+  expertAvatarUrl?: string | null;
   budget?: number | null;
   timeline?: string | null;
   deadlineAt?: string | null;

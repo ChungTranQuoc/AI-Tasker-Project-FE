@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { MessageSquare, Send } from "lucide-react";
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type {
@@ -53,6 +53,10 @@ function JobPostApplicationItem({
     <Card className="rounded-lg border bg-background p-4 shadow-none">
       <div className="flex items-start gap-3">
         <Avatar size="sm">
+          <AvatarImage
+            src={application.expertAvatarUrl ?? ""}
+            alt={expertName ?? "Expert"}
+          />
           <AvatarFallback>{getAvatarFallback(expertName)}</AvatarFallback>
         </Avatar>
 

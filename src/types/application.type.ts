@@ -33,6 +33,7 @@ export interface ExpertApplicationResponse {
   jobPostId?: number | null;
   expertProfileId?: number | null;
   expertName?: string | null;
+  expertAvatarUrl?: string | null;
   expectedPrice?: number | null;
   estimatedTimeline?: string | null;
   shortMessage?: string | null;

@@ -19,6 +19,7 @@ import { setAuth } from "@/redux/features/authSlice";
 import { setCurrentUser } from "@/redux/features/currentUserSlice";
 import { authLogin } from "@/services/authService";
 import type { AuthenticationResponse, LoginRequest } from "@/types/auth";
+import { getDashboardRouteForRole } from "@/utils/dashboardRoutes";
 
 function LoginForm() {
   const dispatch = useDispatch();
@@ -34,14 +35,7 @@ function LoginForm() {
       dispatch(setCurrentUser(data.currentUser));
       toast.success("Login Success");
 
-      const dashboardPath =
-        data.currentUser.role === "ADMIN"
-          ? `${ROUTES.ADMIN_PAGE}/${ROUTES.ADMIN_WITHDRAWAL_REQUESTS}`
-          : data.currentUser.role === "CLIENT"
-            ? `${ROUTES.CLIENT_PAGE}/${ROUTES.DASHBOARD_PAGE}`
-            : `${ROUTES.EXPERT_PAGE}/${ROUTES.DASHBOARD_PAGE}`;
-
-      navigate(dashboardPath);
+      navigate(getDashboardRouteForRole(data.currentUser.role));
     },
     onError: (error) => {
       const message = isAxiosError<{ messages?: string }>(error)

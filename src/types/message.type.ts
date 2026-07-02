@@ -7,8 +7,10 @@ export type ConversationResponse = {
     projectId: number | null;
     clientId: number;
     clientName: string;
+    clientAvatarUrl?: string | null;
     expertId: number;
     expertName: string;
+    expertAvatarUrl?: string | null;
     conversationType: "APPLICATION" | "PROJECT";
     unreadCount?: number | null;
     convertedToProjectAt?: string | null;
@@ -21,8 +23,10 @@ export type MessageResponse = {
     conversationId: number;
     senderId: number;
     senderName: string;
+    senderAvatarUrl?: string | null;
     receiverId: number;
     receiverName: string;
+    receiverAvatarUrl?: string | null;
     content: string;
     isRead: boolean;
     sendAt: string
