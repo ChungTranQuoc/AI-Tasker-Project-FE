@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { HelpCircle, Plus } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSelector } from "react-redux";
 import { NavLink, useLocation } from "react-router-dom";
 
 import AppLogo from "@/components/AppLogo";
@@ -24,8 +25,13 @@ import {
 } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { myProjectsQueryKey } from "@/hooks/useMyProjects";
+import {
+  getUnseenApplicationCount,
+  JOB_POST_APPLICATION_SEEN_EVENT,
+} from "@/lib/jobPostApplicationSeen";
 import type { User } from "@/models/user";
 import { ROUTES } from "@/models/routePath";
+import type { RootState } from "@/redux/store";
 import { conversationApi } from "@/services/conversationApi";
 import { myJobPostApi } from "@/services/myJobPostApi";
 import { notificationApi } from "@/services/notificationApi";
@@ -43,9 +49,10 @@ const formatBadge = (count: number) => {
 
 function DashboardSidebar({ role }: DashboardSidebarProps) {
   const { pathname } = useLocation();
-  const [dismissedBadgeCounts, setDismissedBadgeCounts] = useState<
-    Record<string, number>
-  >({});
+  const userId = useSelector(
+    (state: RootState) => state.currentUser?.userId ?? null,
+  );
+  const [seenVersion, setSeenVersion] = useState(0);
   const navigationItems =
     role === "ADMIN"
       ? adminNavigationItems
@@ -92,13 +99,39 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
         String(project.workflowStatus ?? project.projectStatus ?? ""),
       ),
     ).length ?? 0;
-  const jobApplicationCount =
-    myJobPostsQuery.data?.reduce(
-      (sum, jobPost) => sum + (jobPost.applicationCount ?? 0),
-      0,
-    ) ?? 0;
+  const jobApplicationCount = useMemo(
+    () =>
+      myJobPostsQuery.data?.reduce(
+        (sum, jobPost) =>
+          sum +
+          getUnseenApplicationCount(
+            userId,
+            jobPost.jobPostId,
+            jobPost.applicationCount ?? 0,
+          ),
+        0,
+      ) ?? 0,
+    [myJobPostsQuery.data, seenVersion, userId],
+  );
   const unreadNotificationCount =
     unreadNotificationsQuery.data?.unreadCount ?? 0;
+
+  useEffect(() => {
+    const handleSeenChange = () => {
+      setSeenVersion((currentVersion) => currentVersion + 1);
+    };
+
+    window.addEventListener(JOB_POST_APPLICATION_SEEN_EVENT, handleSeenChange);
+    window.addEventListener("storage", handleSeenChange);
+
+    return () => {
+      window.removeEventListener(
+        JOB_POST_APPLICATION_SEEN_EVENT,
+        handleSeenChange,
+      );
+      window.removeEventListener("storage", handleSeenChange);
+    };
+  }, []);
 
   const getRawBadgeCount = (title: string) => {
     if (role === "ADMIN") return 0;
@@ -111,24 +144,12 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
   };
 
   const getBadgeCount = (title: string) => {
-    const rawCount = getRawBadgeCount(title);
-    const dismissedCount = dismissedBadgeCounts[title] ?? 0;
-
-    return Math.max(rawCount - dismissedCount, 0);
-  };
-
-  const handleNavigationClick = (title: string, badge: string | null) => {
-    if (!badge) return;
-
-    setDismissedBadgeCounts((currentCounts) => ({
-      ...currentCounts,
-      [title]: getRawBadgeCount(title),
-    }));
+    return getRawBadgeCount(title);
   };
 
   return (
     <TooltipProvider>
-      <Sidebar collapsible="icon" className="border-r border-border bg-sidebar">
+      <Sidebar collapsible="icon" className="border-r border-sidebar-border bg-sidebar">
         <SidebarHeader
           className="
             px-4 py-5
@@ -172,9 +193,9 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
                         isActive={isActive}
                         tooltip={item.title}
                         className="
-                          h-11 rounded-lg px-3 pr-10 text-sm font-semibold text-sidebar-foreground
+                          h-11 rounded-md px-3 pr-10 text-sm font-semibold text-sidebar-foreground/90
                           hover:bg-sidebar-accent hover:text-sidebar-accent-foreground
-                          data-[active=true]:bg-sidebar-primary data-[active=true]:font-semibold data-[active=true]:text-sidebar-primary-foreground
+                          data-[active=true]:bg-sidebar-primary data-[active=true]:font-bold data-[active=true]:text-sidebar-primary-foreground
                           group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:h-10
                           group-data-[collapsible=icon]:w-10 group-data-[collapsible=icon]:justify-center
                           group-data-[collapsible=icon]:p-0 [&_svg]:size-4
@@ -183,9 +204,6 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
                       >
                         <NavLink
                           to={item.url}
-                          onClick={() =>
-                            handleNavigationClick(item.title, badge)
-                          }
                         >
                           <item.icon />
                           <span className="group-data-[collapsible=icon]:hidden">
@@ -198,7 +216,7 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
                           aria-label={`${badge} unread`}
                           className="
                             pointer-events-none absolute right-2 top-1/2 z-20 flex h-5 min-w-5
-                            -translate-y-1/2 items-center justify-center rounded-full bg-destructive px-1.5
+                            -translate-y-1/2 items-center justify-center rounded-full bg-error px-1.5
                             text-[11px] font-bold leading-none text-white shadow-sm ring-2 ring-sidebar
                             group-data-[collapsible=icon]:right-0 group-data-[collapsible=icon]:top-1
                             group-data-[collapsible=icon]:h-4 group-data-[collapsible=icon]:min-w-4
@@ -228,7 +246,7 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
             <Button
               asChild
               className="
-                h-11 w-full rounded-lg p-0 transition-transform duration-200
+                h-11 w-full rounded-md p-0 font-bold shadow-[0_12px_24px_rgb(11_92_255/0.24)] transition-transform duration-200
                 hover:scale-[1.02] active:scale-[0.98]
                 group-data-[collapsible=icon]:h-10 group-data-[collapsible=icon]:w-10
                 group-data-[collapsible=icon]:p-0
@@ -253,7 +271,7 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
             type="button"
             variant="ghost"
             className="
-              h-11 w-full justify-start gap-2 rounded-lg px-3 text-sidebar-foreground
+              h-11 w-full justify-start gap-2 rounded-md px-3 text-sidebar-foreground/75
               hover:bg-sidebar-accent hover:text-sidebar-accent-foreground
               group-data-[collapsible=icon]:h-10 group-data-[collapsible=icon]:w-10
               group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0

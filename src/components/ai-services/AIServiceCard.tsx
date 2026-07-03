@@ -1,24 +1,27 @@
-﻿import { ExternalLink } from "lucide-react";
-import { useLocation } from "react-router-dom";
+import { Bot, ExternalLink, ShieldCheck } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import AIServiceVideoDemoButton from "@/components/ai-services/AIServiceVideoDemoButton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ROUTES } from "@/models/routePath";
-import { useNavigate } from "react-router-dom";
 import {
   formatAIServiceStatus,
   formatServiceFee,
   getAIServiceStatusBadgeClassName,
   getAIServiceText,
 } from "@/lib/aiServiceFormat";
+import { ROUTES } from "@/models/routePath";
 import type { AIService } from "@/types/aiService.type";
 
 function AIServiceCard({ service }: { service: AIService }) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const viewerRole = pathname.startsWith(ROUTES.EXPERT_PAGE) ? "EXPERT" : "CLIENT";
+  const viewerRole = pathname.startsWith(ROUTES.EXPERT_PAGE)
+    ? "EXPERT"
+    : "CLIENT";
+  const visibleSkills = service.skills.slice(0, 4);
+  const hiddenSkillCount = Math.max(service.skills.length - visibleSkills.length, 0);
 
   const handlePrimary = () => {
     const basePath =
@@ -28,59 +31,85 @@ function AIServiceCard({ service }: { service: AIService }) {
   };
 
   return (
-    <Card className="overflow-hidden shadow-none">
-      <div className="grid min-h-56 md:grid-cols-[220px_minmax(0,1fr)]">
-        <div className="flex min-h-48 items-center justify-center bg-muted">
+    <Card className="overflow-hidden border-border bg-card shadow-sm transition-all hover:border-primary/25 hover:shadow-[0_18px_44px_rgb(7_26_61/0.1)]">
+      <div className="grid md:grid-cols-[176px_minmax(0,1fr)] xl:grid-cols-[176px_minmax(0,1fr)_232px]">
+        <div className="border-b bg-muted p-3 md:border-b-0 md:border-r">
           {service.serviceImage ? (
             <img
               src={service.serviceImage}
               alt={service.serviceName}
-              className="size-full object-cover"
+              className="aspect-square w-full rounded-md border border-border bg-background object-contain p-1"
             />
           ) : (
-            <div className="flex size-full items-center justify-center text-xs text-muted-foreground">
+            <div className="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-md border border-dashed border-border bg-background text-xs font-semibold text-muted-foreground">
+              <Bot className="size-8 text-primary" />
               No image
             </div>
           )}
         </div>
 
-        <div className="flex min-w-0 flex-col p-5">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <h2 className="text-xl font-bold">{service.serviceName}</h2>
-              {service.serviceStatus && (
-                <Badge
-                  variant="outline"
-                  className={getAIServiceStatusBadgeClassName(service.serviceStatus)}
-                >
-                  {formatAIServiceStatus(service.serviceStatus)}
-                </Badge>
-              )}
-            </div>
-            <p className="text-xl font-bold">
-              {formatServiceFee(service.serviceFee, service.currency)}
-            </p>
+        <div className="flex min-w-0 flex-col gap-4 p-5">
+          <div className="flex min-w-0 flex-wrap items-start gap-3">
+            <h2 className="min-w-0 text-xl font-extrabold tracking-tight text-foreground md:line-clamp-2">
+              {service.serviceName}
+            </h2>
+            {service.serviceStatus && (
+              <Badge
+                variant="outline"
+                className={getAIServiceStatusBadgeClassName(
+                  service.serviceStatus,
+                )}
+              >
+                {formatAIServiceStatus(service.serviceStatus)}
+              </Badge>
+            )}
           </div>
 
-          <p className="mt-4 line-clamp-3 text-sm leading-6 text-muted-foreground">
+          <p className="line-clamp-3 break-words text-sm leading-6 text-muted-foreground">
             {getAIServiceText(service.serviceDescription)}
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2">
             {service.category && (
               <Badge variant="outline">{service.category.categoryName}</Badge>
             )}
-            {service.skills.map((skill) => (
+            {visibleSkills.map((skill) => (
               <Badge key={skill.skillId} variant="secondary">
                 {skill.skillName}
               </Badge>
             ))}
+            {hiddenSkillCount > 0 && (
+              <Badge variant="secondary">+{hiddenSkillCount}</Badge>
+            )}
           </div>
 
-          <div className="mt-auto flex flex-wrap justify-end gap-2 pt-5">
-            <AIServiceVideoDemoButton videoDemo={service.videoDemo} />
-            <Button type="button" variant="outline" onClick={handlePrimary}>
-              {viewerRole === "CLIENT" ? "Buy Service" : "View Details"}
+          <div className="mt-auto flex flex-wrap items-center gap-2 pt-5 text-xs font-semibold text-muted-foreground">
+            <ShieldCheck className="size-4 text-primary" />
+            Expert delivery with platform payment protection
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-between border-t bg-muted/35 p-5 md:col-span-2 xl:col-span-1 xl:border-l xl:border-t-0">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+              Starting price
+            </p>
+            <p className="mt-2 break-words text-xl font-black leading-tight text-foreground">
+              {formatServiceFee(service.serviceFee, service.currency)}
+            </p>
+          </div>
+
+          <div className="mt-5 grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
+            <AIServiceVideoDemoButton
+              videoDemo={service.videoDemo}
+              className="w-full justify-center bg-background"
+            />
+            <Button
+              type="button"
+              className="w-full rounded-md font-bold"
+              onClick={handlePrimary}
+            >
+              {viewerRole === "CLIENT" ? "View & Buy" : "View Details"}
               <ExternalLink className="size-4" />
             </Button>
           </div>
@@ -91,4 +120,3 @@ function AIServiceCard({ service }: { service: AIService }) {
 }
 
 export default AIServiceCard;
-

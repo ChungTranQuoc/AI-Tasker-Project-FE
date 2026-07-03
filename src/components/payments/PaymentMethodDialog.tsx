@@ -52,20 +52,20 @@ function PaymentMethodDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
-        <DialogHeader>
+      <DialogContent className="overflow-hidden p-0 sm:max-w-lg">
+        <DialogHeader className="border-b px-6 py-5">
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
 
-        <div className="rounded-lg border bg-muted/40 p-4 text-sm">
+        <div className="mx-6 mt-5 rounded-lg border bg-muted/40 p-4 text-sm">
           <p className="text-muted-foreground">Amount</p>
           <p className="mt-1 text-lg font-semibold text-foreground">
             {displayAmount}
           </p>
         </div>
 
-        <div className="grid gap-3">
+        <div className="grid gap-3 px-6 py-5">
           <PaymentMethodOption
             icon={<WalletCards className="size-5" />}
             title="System wallet"
@@ -85,10 +85,11 @@ function PaymentMethodDialog({
           />
         </div>
 
-        <DialogFooter>
+        <DialogFooter className="border-t bg-muted/30 px-6 py-4">
           <Button
             type="button"
             variant="outline"
+            className="rounded-md font-bold"
             onClick={() => onOpenChange(false)}
           >
             Cancel
@@ -122,7 +123,7 @@ function PaymentMethodOption({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "flex w-full items-start gap-3 rounded-lg border bg-background p-4 text-left transition-colors hover:bg-muted/50",
+        "flex w-full items-start gap-3 rounded-lg border bg-background p-4 text-left transition-colors hover:border-primary/30 hover:bg-muted/50",
         disabled && "cursor-not-allowed opacity-60 hover:bg-background",
       )}
     >

@@ -28,43 +28,40 @@ const ProjectWorkspaceHeader = ({
   onBack,
   onRefresh,
 }: ProjectWorkspaceHeaderProps) => (
-  <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-    <div className="min-w-0">
-      <Button type="button" variant="ghost" onClick={onBack}>
+  <div className="flex flex-col gap-3 border-b border-border pb-4 md:flex-row md:items-center md:justify-between">
+    <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
+      <Button type="button" variant="outline" className="rounded-md" onClick={onBack}>
         <ArrowLeft className="size-4" />
         Projects
       </Button>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <Badge variant="outline">
-          {role === "CLIENT" ? "Client" : "Expert"} Workspace
-        </Badge>
-        {milestoneStatus && (
-          <Badge
-            className={cn(
-              "border",
-              milestoneStatusStyles[milestoneStatus] ??
-                "border-border bg-muted text-muted-foreground",
-            )}
-          >
-            {formatStatus(milestoneStatus)}
+      <div className="min-w-0">
+        <h1 className="truncate text-xl font-extrabold text-foreground md:text-2xl">
+          {project?.title ?? `Project #${projectId}`}
+        </h1>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <Badge variant="outline">
+            {role === "CLIENT" ? "Client" : "Expert"} Workspace
           </Badge>
-        )}
+          {milestoneStatus && (
+            <Badge
+              className={cn(
+                "border",
+                milestoneStatusStyles[milestoneStatus] ??
+                  "border-border bg-muted text-muted-foreground",
+              )}
+            >
+              {formatStatus(milestoneStatus)}
+            </Badge>
+          )}
+        </div>
       </div>
-
-      <h1 className="mt-3 truncate text-3xl font-bold text-foreground">
-        {project?.title ?? `Project #${projectId}`}
-      </h1>
-      {project?.description && (
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-          {project.description}
-        </p>
-      )}
     </div>
 
     <Button
       type="button"
       variant="outline"
+      className="self-start rounded-md font-bold md:self-auto"
       onClick={onRefresh}
       disabled={isRefreshing}
     >

@@ -19,10 +19,10 @@ function PublicNavbar() {
   const registerPath = `${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-card/92 backdrop-blur-md">
       <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
         <div className="flex flex-1 justify-start">
-          <AppLogo iconClassName="size-10" textClassName="text-3xl" />
+          <AppLogo iconClassName="size-10 rounded-md" textClassName="rounded-md" />
         </div>
 
         <nav className="hidden items-center gap-8 md:flex">
@@ -44,10 +44,10 @@ function PublicNavbar() {
         </nav>
 
         <div className="hidden flex-1 items-center justify-end gap-3 md:flex">
-          <Button asChild variant="outline">
+          <Button asChild variant="outline" className="rounded-md font-bold">
             <Link to={loginPath}>Sign In</Link>
           </Button>
-          <Button asChild>
+          <Button asChild className="rounded-md font-bold">
             <Link to={registerPath}>Get Started</Link>
           </Button>
         </div>

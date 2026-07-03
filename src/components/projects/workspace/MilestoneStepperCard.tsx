@@ -40,8 +40,8 @@ const MilestoneStepperCard = ({
   progressValue,
   steps,
 }: MilestoneStepperCardProps) => (
-  <Card>
-    <CardHeader>
+  <Card className="border-border bg-card shadow-sm">
+    <CardHeader className="border-b">
       <CardTitle className="flex items-center gap-2 text-base">
         <ShieldCheck className="size-4" />
         Milestone Progress
@@ -59,9 +59,10 @@ const MilestoneStepperCard = ({
 
       <Progress value={progressValue} />
 
-      <div className="space-y-4">
+      <div className="grid gap-3 md:grid-cols-3">
         {steps.map((step) => (
-          <div key={step.code} className="flex gap-3">
+          <div key={step.code} className="rounded-lg border bg-muted/35 p-3">
+            <div className="flex gap-3">
             <StepIcon status={step.status} />
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold" title={step.label}>
@@ -70,6 +71,7 @@ const MilestoneStepperCard = ({
               <p className="text-xs text-muted-foreground">
                 {formatStatus(step.status)}
               </p>
+            </div>
             </div>
           </div>
         ))}

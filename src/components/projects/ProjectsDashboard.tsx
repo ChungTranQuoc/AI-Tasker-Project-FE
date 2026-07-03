@@ -2,9 +2,7 @@ import { useMemo, useState } from "react";
 import {
   Check,
   Circle,
-  Download,
   ExternalLink,
-  FileText,
   Lock,
   ReceiptText,
   Trash2,
@@ -119,6 +117,26 @@ function ProjectsDashboard() {
     );
   };
 
+  const handleOpenCompletedProject = (project: ProjectCard) => {
+    if (!project.projectId) {
+      toast.error("Completed project is not available yet");
+      return;
+    }
+
+    if (location.pathname.startsWith(ROUTES.EXPERT_PAGE)) {
+      navigate(
+        `${ROUTES.EXPERT_PAGE}/${ROUTES.PROJECTS_DASHBOARD}/${project.projectId}/workspace`,
+        { state: { project } },
+      );
+      return;
+    }
+
+    navigate(
+      `${ROUTES.CLIENT_PAGE}/${ROUTES.MYAISERVICES}?tab=completed-projects&projectId=${project.projectId}`,
+      { state: { project } },
+    );
+  };
+
   const handleDeleteProjectClick = (project: ProjectCard) => {
     if (!canDeleteProjectItem(project)) {
       toast.info(getDeleteBlockedMessage(project));
@@ -185,6 +203,7 @@ function ProjectsDashboard() {
               key={`${project.sourceType ?? "PROJECT"}-${project.projectId ?? project.invitationId}`}
               project={project}
               onOpenWorkspace={() => handleOpenWorkspace(project)}
+              onOpenProjectResult={() => handleOpenCompletedProject(project)}
               onDeleteProject={() => handleDeleteProjectClick(project)}
               isDeleting={isDeletingProjectItem(project)}
             />
@@ -218,6 +237,7 @@ function ProjectsDashboard() {
 type ProjectCardItemProps = {
   project: ProjectCard;
   onOpenWorkspace: () => void;
+  onOpenProjectResult: () => void;
   onDeleteProject: () => void;
   isDeleting: boolean;
 };
@@ -225,6 +245,7 @@ type ProjectCardItemProps = {
 function ProjectCardItem({
   project,
   onOpenWorkspace,
+  onOpenProjectResult,
   onDeleteProject,
   isDeleting,
 }: ProjectCardItemProps) {
@@ -279,6 +300,7 @@ function ProjectCardItem({
         <ProjectActions
           project={project}
           onOpenWorkspace={onOpenWorkspace}
+          onOpenProjectResult={onOpenProjectResult}
           onDeleteProject={onDeleteProject}
           isDeleting={isDeleting}
         />
@@ -398,6 +420,7 @@ function MilestoneStepView({ step }: { step: ProjectStep }) {
 function ProjectActions({
   project,
   onOpenWorkspace,
+  onOpenProjectResult,
   onDeleteProject,
   isDeleting,
 }: ProjectCardItemProps) {
@@ -440,15 +463,6 @@ function ProjectActions({
           <ExternalLink className="size-4" />
           Open Workspace
         </Button>
-        {project.canViewPaymentStatus && (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => toast.info("Payment status view is not connected yet")}
-          >
-            View Payment Status
-          </Button>
-        )}
         <ProjectDeleteButton
           project={project}
           onDeleteProject={onDeleteProject}
@@ -461,26 +475,10 @@ function ProjectActions({
   if (project.canViewSummary || project.canDownloadReceipt) {
     return (
       <div className="flex flex-col justify-center gap-2 lg:items-stretch">
-        {project.canViewSummary && (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => toast.info("Project summary is not connected yet")}
-          >
-            <FileText className="size-4" />
-            View Summary
-          </Button>
-        )}
-        {project.canDownloadReceipt && (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => toast.info("Receipt download is not connected yet")}
-          >
-            <Download className="size-4" />
-            Download Receipt
-          </Button>
-        )}
+        <Button type="button" onClick={onOpenProjectResult}>
+          <ExternalLink className="size-4" />
+          Open Project
+        </Button>
         <ProjectDeleteButton
           project={project}
           onDeleteProject={onDeleteProject}

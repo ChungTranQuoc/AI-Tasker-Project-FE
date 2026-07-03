@@ -50,7 +50,9 @@ function JobPostList({
 
   return (
     <section className="space-y-4">
-      <p>{jobPosts.length} jobs loaded</p>
+      <p className="rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold text-muted-foreground">
+        {jobPosts.length} jobs loaded
+      </p>
 
       {jobPosts.map((jobPost) => (
         <JobPostCard

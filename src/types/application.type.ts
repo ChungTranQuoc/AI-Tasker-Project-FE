@@ -58,4 +58,5 @@ export type JobPostBasicInfo = {
   mainFeatures: string;
   budgets: number;
   timeLine: string;
+  jobPostStatus?: string | null;
 };

@@ -29,6 +29,7 @@ import type {
   PaymentMethod,
   SepayPurchasePaymentResponse,
 } from "@/types/payment.type";
+import type { ProjectCard } from "@/types/project.type";
 import {
   getPaymentErrorMessage,
   isInsufficientBalanceError,
@@ -43,12 +44,14 @@ type JobPostApplicationsDialogProps = {
   jobPost: JobPostBasicInfo;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  relatedProject?: ProjectCard | null;
 };
 
 function JobPostApplicationsDialog({
   jobPost,
   open,
   onOpenChange,
+  relatedProject,
 }: JobPostApplicationsDialogProps) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -160,6 +163,15 @@ function JobPostApplicationsDialog({
     () => filterApplicationsByTab(applications, activeTab),
     [applications, activeTab],
   );
+  const projectWorkflowStatus = String(
+    relatedProject?.workflowStatus ?? relatedProject?.projectStatus ?? "",
+  ).toUpperCase();
+  const jobPostStatus = String(jobPost.jobPostStatus ?? "").toUpperCase();
+  const hasStartedProject =
+    relatedProject?.canOpenWorkspace === true ||
+    projectWorkflowStatus === "ACTIVE" ||
+    projectWorkflowStatus === "COMPLETED";
+  const isReadOnly = hasStartedProject || jobPostStatus === "CLOSED";
 
   const handleOpenChange = (nextOpen: boolean) => {
     if (!nextOpen) {
@@ -173,6 +185,11 @@ function JobPostApplicationsDialog({
   };
 
   const handleUnlock = (application: ExpertApplicationResponse) => {
+    if (isReadOnly) {
+      toast.info("This job already has an active or completed project.");
+      return;
+    }
+
     if (!application.proposal?.proposalId) {
       toast.error("Proposal is not available");
       return;
@@ -225,8 +242,16 @@ function JobPostApplicationsDialog({
               <Badge variant="secondary" className="mr-2 text-xs">
                 {totalCount}
               </Badge>
-              expert{totalCount !== 1 ? "s" : ""} have applied to this post
+              {totalCount === 1
+                ? "expert has applied to this post"
+                : "experts have applied to this post"}
             </p>
+            {isReadOnly ? (
+              <p className="mt-2 rounded-md border border-blue-100 bg-blue-50 px-3 py-2 text-xs font-medium text-blue-700">
+                This application list is view-only because the job is closed or
+                already connected to an active project.
+              </p>
+            ) : null}
           </DialogHeader>
 
           <Separator />
@@ -261,6 +286,7 @@ function JobPostApplicationsDialog({
               activeTab={activeTab}
               isLoading={isLoading}
               isError={isError}
+              isReadOnly={isReadOnly}
               onRetry={() => {
                 void refetch();
               }}

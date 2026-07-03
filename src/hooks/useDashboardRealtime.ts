@@ -228,6 +228,8 @@ export const useDashboardRealtime = ({
         },
       );
 
+      const shouldShowToast = shouldIncreaseUnreadCount;
+
       if (shouldIncreaseUnreadCount) {
         const increaseUnread = (currentCount?: { unreadCount: number }) => ({
           unreadCount: (currentCount?.unreadCount ?? 0) + 1,
@@ -250,9 +252,11 @@ export const useDashboardRealtime = ({
         userId: notification.userId,
       });
 
-      toast.info(`${notification.title}: ${notification.content}`, {
-        toastId: `notification-${notification.notificationId}`,
-      });
+      if (shouldShowToast) {
+        toast.info(`${notification.title}: ${notification.content}`, {
+          toastId: `notification-${notification.notificationId}`,
+        });
+      }
 
       invalidateNotifications();
     };

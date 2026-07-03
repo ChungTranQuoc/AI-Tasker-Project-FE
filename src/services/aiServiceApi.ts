@@ -25,6 +25,19 @@ export type AIServiceResponse = {
   skills: Skill[];
 };
 
+const getDownloadFileName = (contentDisposition?: string) => {
+  if (!contentDisposition) {
+    return null;
+  }
+
+  const utf8Match = contentDisposition.match(/filename\*=UTF-8''([^;]+)/i);
+  if (utf8Match?.[1]) {
+    return decodeURIComponent(utf8Match[1]);
+  }
+
+  const filenameMatch = contentDisposition.match(/filename="?([^";]+)"?/i);
+  return filenameMatch?.[1] ? decodeURIComponent(filenameMatch[1]) : null;
+};
 
 export const aiServiceApi = {
   createAIService: async (
@@ -121,5 +134,28 @@ export const aiServiceApi = {
     );
 
     return res.data.result ?? [];
+  },
+
+  downloadServiceFile: async ({
+    serviceId,
+    serviceFileId,
+    kind,
+  }: {
+    serviceId: number;
+    serviceFileId: number;
+    kind: "instruction" | "product";
+  }): Promise<{ blob: Blob; fileName: string | null }> => {
+    const response = await api.get<Blob>(
+      `/expert-Service/${serviceId}/files/${serviceFileId}/download`,
+      {
+        params: { kind },
+        responseType: "blob",
+      },
+    );
+
+    return {
+      blob: response.data,
+      fileName: getDownloadFileName(response.headers["content-disposition"]),
+    };
   },
 };

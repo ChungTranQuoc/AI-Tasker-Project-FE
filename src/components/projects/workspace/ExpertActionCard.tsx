@@ -26,13 +26,12 @@ const ExpertActionCard = ({
 }: ExpertActionCardProps) => {
   const canSubmit =
     milestone &&
-    milestone.currentStep !== "FINAL_CONFIRMATION" &&
     (milestone.status === "WAITING_EXPERT_SUBMIT" ||
       milestone.status === "REVISION_REQUESTED");
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="border-primary/30 bg-card shadow-sm">
+      <CardHeader className="border-b">
         <CardTitle className="flex items-center gap-2 text-base">
           <UploadCloud className="size-4" />
           Expert Action
@@ -41,7 +40,7 @@ const ExpertActionCard = ({
       <CardContent className="space-y-4">
         {canSubmit ? (
           <>
-            <div className="rounded-lg border border-dashed p-4">
+            <div className="rounded-lg border border-dashed bg-muted/35 p-4">
               <p className="text-sm font-semibold">
                 Submit {stepLabels[milestone.currentStep]}
               </p>
@@ -64,7 +63,7 @@ const ExpertActionCard = ({
 
             <Button
               type="button"
-              className="w-full"
+              className="w-full rounded-md font-bold"
               disabled={isSubmitting}
               onClick={onSubmit}
             >

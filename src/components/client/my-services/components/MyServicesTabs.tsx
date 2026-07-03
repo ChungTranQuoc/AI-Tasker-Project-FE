@@ -39,7 +39,10 @@ const MyServicesTabs = ({
   ];
 
   return (
-    <div className="flex flex-wrap gap-2" role="tablist">
+    <div
+      className="flex w-full gap-1 rounded-md border border-border bg-card p-1 shadow-sm sm:w-auto"
+      role="tablist"
+    >
       {tabs.map((tab) => {
         const isActive = activeTab === tab.value;
         const Icon = tab.icon;
@@ -52,17 +55,17 @@ const MyServicesTabs = ({
             aria-selected={isActive}
             onClick={() => onTabChange(tab.value)}
             className={cn(
-              "flex h-10 items-center gap-2 rounded-lg border px-3 text-sm font-semibold transition-colors",
+              "flex h-9 min-w-0 flex-1 items-center justify-center gap-2 rounded-md px-3 text-sm font-bold transition-colors sm:flex-none",
               isActive
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-background text-muted-foreground hover:text-foreground",
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >
             <Icon className="size-4" />
-            {tab.label}
+            <span className="truncate">{tab.label}</span>
             <Badge
               variant={isActive ? "secondary" : "outline"}
-              className={cn(isActive && "border-transparent")}
+              className={cn("shrink-0", isActive && "border-transparent")}
             >
               {tab.count}
             </Badge>

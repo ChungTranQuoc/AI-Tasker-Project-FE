@@ -12,7 +12,6 @@ import {
   AIServiceDetailSkeleton,
 } from "@/components/ai-services/AIServiceDetail";
 import { useMyPurchasedAIServices } from "@/hooks/useMyPurchasedAIServices";
-import { Separator } from "@/components/ui/separator";
 import { ROUTES } from "@/models/routePath";
 import { aiServiceApi } from "@/services/aiServiceApi";
 import type { AIService } from "@/types/aiService.type";
@@ -29,18 +28,16 @@ function AIServiceDetailPageInner({
   service: AIService;
 }) {
   return (
-    <div className="mx-auto w-full max-w-5xl px-6 py-10">
+    <div className="mx-auto w-full max-w-6xl px-5 py-8 lg:px-6">
       <AIServiceDetailHeader onBack={() => window.history.back()} />
-      <div className="mt-6 grid gap-8 lg:grid-cols-5">
-        <div className="lg:col-span-3">
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="space-y-6">
           <AIServiceDetailMedia
             serviceName={service.serviceName}
             serviceImage={service.serviceImage}
             videoDemo={service.videoDemo}
             serviceStatus={service.serviceStatus}
           />
-        </div>
-        <div className="space-y-6 lg:col-span-2">
           <AIServiceDetailMeta
             serviceName={service.serviceName}
             serviceDescription={service.serviceDescription}
@@ -49,14 +46,10 @@ function AIServiceDetailPageInner({
             category={service.category}
             skills={service.skills}
           />
-        </div>
-      </div>
-      <Separator className="my-8" />
-      <div className="grid gap-8 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-2">
           <AIServiceDetailAssetsSection serviceFileResponse={service.serviceFileResponse} isExpert={isExpert} />
         </div>
-        <div className="lg:col-span-1">
+
+        <div className="lg:sticky lg:top-24 lg:self-start">
           <AIServiceDetailActions
             service={service}
             isExpert={isExpert}

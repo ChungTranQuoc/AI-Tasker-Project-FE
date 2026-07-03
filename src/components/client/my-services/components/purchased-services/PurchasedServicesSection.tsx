@@ -39,7 +39,7 @@ const PurchasedServicesSection = ({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="grid gap-4 xl:grid-cols-2">
       {services.map((item) => (
         <PurchasedServiceCard
           key={item.clientServiceId ?? item.serviceId}

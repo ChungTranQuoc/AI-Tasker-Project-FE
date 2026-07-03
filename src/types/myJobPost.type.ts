@@ -15,4 +15,6 @@ export type MyJobPost = {
   applicationCount?: number | null;
   createdAt?: string;
   updatedAt?: string;
+  createAt?: string;
+  updateAt?: string;
 };

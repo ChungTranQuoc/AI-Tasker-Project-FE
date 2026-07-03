@@ -51,17 +51,17 @@ function JobPostFilters({ value, onChange }: JobPostFiltersProps) {
   };
 
   return (
-    <aside className="w-full space-y-4">
-      <Card>
-        <CardHeader className="p-3">
-          <CardTitle className="text-sm uppercase tracking-wide">
+    <aside className="w-full space-y-4 lg:sticky lg:top-24 lg:self-start">
+      <Card className="border-border bg-card shadow-sm">
+        <CardHeader className="border-b p-4">
+          <CardTitle className="text-sm font-extrabold uppercase tracking-wide">
             Filters
           </CardTitle>
         </CardHeader>
 
-        <CardContent className="space-y-6">
+        <CardContent className="space-y-6 p-4">
           <section className="space-y-3">
-            <h2 className="text-sm font-medium">Skills</h2>
+            <h2 className="text-sm font-bold">Skills</h2>
 
             {isLoading && <SpinnerButton />}
 
@@ -88,7 +88,7 @@ function JobPostFilters({ value, onChange }: JobPostFiltersProps) {
           <Separator />
 
           <section className="space-y-3">
-            <h2 className="text-sm font-medium">Budget Range (VND)</h2>
+            <h2 className="text-sm font-bold">Budget Range (VND)</h2>
 
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
               <Input
@@ -114,7 +114,7 @@ function JobPostFilters({ value, onChange }: JobPostFiltersProps) {
           <Button
             type="button"
             variant="outline"
-            className="w-full"
+            className="w-full rounded-md font-bold"
             onClick={() => {
               onChange({
                 skillIds: [],

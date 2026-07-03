@@ -18,9 +18,17 @@ function useMyJobPosts() {
   const data = useMemo(() => {
     return [...rawData].sort((a, b) => {
       const aTime =
-        a.createdAt ?? a.updatedAt ?? String(a.jobPostId).padStart(20, "0");
+        a.createdAt ??
+        a.createAt ??
+        a.updatedAt ??
+        a.updateAt ??
+        String(a.jobPostId).padStart(20, "0");
       const bTime =
-        b.createdAt ?? b.updatedAt ?? String(b.jobPostId).padStart(20, "0");
+        b.createdAt ??
+        b.createAt ??
+        b.updatedAt ??
+        b.updateAt ??
+        String(b.jobPostId).padStart(20, "0");
       return bTime.localeCompare(aTime);
     });
   }, [rawData]);

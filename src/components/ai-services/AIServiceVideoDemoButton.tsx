@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 
 type AIServiceVideoDemoButtonProps = {
+  allowExternalOpen?: boolean;
   compact?: boolean;
   className?: string;
   videoDemo?: string;
@@ -64,7 +65,7 @@ function isAudioFileUrl(url: string) {
   }
 }
 
-function getVideoDemoContent(videoDemo: string) {
+function getVideoDemoContent(videoDemo: string, allowExternalOpen: boolean) {
   const youtubeEmbedUrl = getYoutubeEmbedUrl(videoDemo);
   if (youtubeEmbedUrl) {
     return (
@@ -103,6 +104,16 @@ function getVideoDemoContent(videoDemo: string) {
     );
   }
 
+  if (!allowExternalOpen) {
+    return (
+      <div className="rounded-lg border bg-muted p-6 text-center">
+        <p className="text-sm text-muted-foreground">
+          This demo file cannot be previewed in the app.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="rounded-lg border bg-muted p-6 text-center">
       <p className="text-sm text-muted-foreground">
@@ -119,6 +130,7 @@ function getVideoDemoContent(videoDemo: string) {
 }
 
 function AIServiceVideoDemoButton({
+  allowExternalOpen = true,
   compact = false,
   className,
   videoDemo,
@@ -168,7 +180,7 @@ function AIServiceVideoDemoButton({
           </DialogDescription>
         </DialogHeader>
 
-        {getVideoDemoContent(normalizedVideoDemo)}
+        {getVideoDemoContent(normalizedVideoDemo, allowExternalOpen)}
       </DialogContent>
     </Dialog>
   );

@@ -58,8 +58,8 @@ const SepayPaymentResponseCard = ({
   ];
 
   return (
-    <Card className="border-primary/30 shadow-none">
-      <CardHeader>
+    <Card className="border-primary/30 bg-card shadow-sm">
+      <CardHeader className="border-b">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <CardTitle className="text-base">{title}</CardTitle>
           <Badge variant="outline">{payment.paymentStatus}</Badge>
@@ -69,7 +69,7 @@ const SepayPaymentResponseCard = ({
       <CardContent className="space-y-4">
         <div className="grid gap-3 text-sm sm:grid-cols-2">
           {paymentMetaItems.map((item) => (
-            <div key={item.label} className="rounded-lg border bg-background p-3">
+            <div key={item.label} className="rounded-lg border bg-muted/35 p-3">
               <p className="text-xs font-semibold uppercase text-muted-foreground">
                 {item.label}
               </p>
@@ -105,7 +105,7 @@ const SepayPaymentResponseCard = ({
 
         <Button
           type="button"
-          className="w-full"
+          className="w-full rounded-md font-bold"
           disabled={!canSubmit}
           onClick={() => {
             if (payment.checkoutForm) {

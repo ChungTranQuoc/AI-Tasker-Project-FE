@@ -30,8 +30,8 @@ const ClientActionCard = ({
     : "Approve";
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="border-primary/30 bg-card shadow-sm">
+      <CardHeader className="border-b">
         <CardTitle className="flex items-center gap-2 text-base">
           <UserRound className="size-4" />
           Client Actions
@@ -43,7 +43,7 @@ const ClientActionCard = ({
             <Button
               type="button"
               variant="outline"
-              className="w-full"
+              className="w-full rounded-md"
               onClick={() => toast.info("Report flow will be connected next.")}
             >
               <Flag className="size-4" />
@@ -51,7 +51,7 @@ const ClientActionCard = ({
             </Button>
             <Button
               type="button"
-              className="w-full"
+              className="w-full rounded-md font-bold"
               disabled={isApproving}
               onClick={onApprove}
             >
@@ -61,7 +61,7 @@ const ClientActionCard = ({
             <Button
               type="button"
               variant="outline"
-              className="w-full"
+              className="w-full rounded-md"
               disabled={isRequestingRevision}
               onClick={onRequestRevision}
             >

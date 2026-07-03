@@ -8,6 +8,7 @@ import { isApplicationProposalUnlocked } from "../../../../utils/jobPostApplicat
 
 type ProposalContentProps = {
   application: ExpertApplicationResponse;
+  isReadOnly: boolean;
   onUnlock: (application: ExpertApplicationResponse) => void;
 };
 
@@ -17,6 +18,7 @@ type ProposalContentProps = {
  */
 function ProposalContent({
   application,
+  isReadOnly,
   onUnlock,
 }: ProposalContentProps) {
   const { proposal } = application;
@@ -40,6 +42,7 @@ function ProposalContent({
   return (
     <LockedProposalContent
       proposal={proposal}
+      isReadOnly={isReadOnly}
       onUnlock={() => onUnlock(application)}
     />
   );

@@ -26,10 +26,10 @@ function ClientLayout() {
       <ScrollToTop />
       <DashboardSidebar role="CLIENT" />
 
-      <main className="min-h-screen w-full bg-muted/40">
+      <main className="min-h-screen w-full bg-background">
         <DashboardTopbar />
 
-        <section className="p-6">
+        <section className="p-5 lg:p-6">
           <Outlet />
         </section>
       </main>

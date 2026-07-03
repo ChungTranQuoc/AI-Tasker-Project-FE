@@ -62,10 +62,25 @@ export const getPurchasedInstructionFile = (item: ClientServiceResponse) =>
 export const getPurchasedVideoDemo = (item: ClientServiceResponse) =>
   item.videoDemo ?? item.expertService?.videoDemo ?? null;
 
+const normalizeServiceTypeLabel = (value?: string | null) => {
+  if (!value) return null;
+
+  const trimmed = value.trim();
+  return trimmed.toLowerCase() === "computer version"
+    ? "Computer Vision"
+    : trimmed;
+};
+
 export const getPurchasedServiceType = (item: ClientServiceResponse) =>
-  item.serviceType ??
-  item.category?.categoryName ??
-  item.expertService?.category?.categoryName ??
+  normalizeServiceTypeLabel(
+    item.serviceType ??
+      item.category?.categoryName ??
+      item.expertService?.category?.categoryName,
+  );
+
+export const getPurchasedServiceFileId = (item: ClientServiceResponse) =>
+  item.serviceFileResponse?.serviceFileId ??
+  item.expertService?.serviceFileResponse?.serviceFileId ??
   null;
 
 export const getPurchasedSkills = (item: ClientServiceResponse) =>

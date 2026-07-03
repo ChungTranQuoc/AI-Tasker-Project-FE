@@ -8,6 +8,7 @@ import TechnologyBadges from "./TechnologyBadges";
 
 type LockedProposalContentProps = {
   proposal: ApplicationProposal;
+  isReadOnly: boolean;
   onUnlock: () => void;
 };
 
@@ -16,6 +17,7 @@ type LockedProposalContentProps = {
  */
 function LockedProposalContent({
   proposal,
+  isReadOnly,
   onUnlock,
 }: LockedProposalContentProps) {
   return (
@@ -45,15 +47,22 @@ function LockedProposalContent({
         </p>
       </div>
 
-      <Button
-        type="button"
-        variant="default"
-        size="sm"
-        className="w-full"
-        onClick={onUnlock}
-      >
-        Unlock Proposal - {formatVnd(proposal.priceToUnlock)}
-      </Button>
+      {isReadOnly ? (
+        <p className="rounded-md border border-blue-100 bg-blue-50 px-3 py-2 text-center text-xs font-medium text-blue-700">
+          This proposal is view-only because this job is no longer accepting
+          actions.
+        </p>
+      ) : (
+        <Button
+          type="button"
+          variant="default"
+          size="sm"
+          className="w-full"
+          onClick={onUnlock}
+        >
+          Unlock Proposal - {formatVnd(proposal.priceToUnlock)}
+        </Button>
+      )}
     </div>
   );
 }

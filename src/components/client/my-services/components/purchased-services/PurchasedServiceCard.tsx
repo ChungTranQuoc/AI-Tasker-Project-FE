@@ -14,11 +14,12 @@ import {
   getPurchasedFee,
   getPurchasedImage,
   getPurchasedProductFile,
+  getPurchasedServiceFileId,
   getPurchasedServiceType,
   getPurchasedSkills,
   getPurchasedVideoDemo,
 } from "../../utils";
-import DownloadButton from "../shared/DownloadButton";
+import ServiceFileDownloadButton from "../shared/ServiceFileDownloadButton";
 
 type PurchasedServiceCardProps = {
   item: ClientServiceResponse;
@@ -33,14 +34,15 @@ const PurchasedServiceCard = ({
   const imageUrl = getFileUrl(getPurchasedImage(item));
   const price = formatCurrency(getPurchasedFee(item), getPurchasedCurrency(item));
   const productFile = getPurchasedProductFile(item);
+  const serviceFileId = getPurchasedServiceFileId(item);
   const skills = getPurchasedSkills(item).slice(0, 3);
   const serviceType = getPurchasedServiceType(item);
   const videoDemo = getPurchasedVideoDemo(item) ?? undefined;
 
   return (
-    <Card className="overflow-hidden rounded-lg border border-blue-100 bg-white shadow-md shadow-blue-950/5">
-      <div className="grid md:grid-cols-[240px_minmax(0,1fr)]">
-        <div className="relative min-h-52 bg-slate-100 md:min-h-full">
+    <Card className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
+      <div className="grid min-h-full sm:grid-cols-[132px_minmax(0,1fr)]">
+        <div className="relative aspect-[16/9] bg-muted sm:aspect-auto sm:min-h-full">
           {imageUrl ? (
             <img
               src={imageUrl}
@@ -48,35 +50,33 @@ const PurchasedServiceCard = ({
               className="size-full object-cover"
             />
           ) : (
-            <div className="flex size-full min-h-52 flex-col items-center justify-center gap-2 bg-blue-50 text-blue-500">
-              <ImageIcon className="size-9" />
+            <div className="flex size-full min-h-28 flex-col items-center justify-center gap-2 bg-muted text-muted-foreground">
+              <ImageIcon className="size-8" />
               <span className="text-xs font-semibold">No image</span>
             </div>
           )}
           {serviceType ? (
-            <Badge className="absolute left-3 top-3 bg-white/95 text-blue-700 shadow-sm hover:bg-white">
+            <Badge className="absolute left-2 top-2 max-w-[calc(100%-16px)] truncate border border-border bg-white/95 text-foreground shadow-sm hover:bg-white">
               {serviceType}
             </Badge>
           ) : null}
         </div>
 
-        <div className="flex min-w-0 flex-col gap-4 p-5">
-          <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+        <div className="flex min-w-0 flex-col gap-3 p-4">
+          <div className="flex min-w-0 flex-col gap-2">
             <div className="min-w-0">
-              <h2 className="truncate text-xl font-bold text-foreground">
+              <h2 className="truncate text-base font-extrabold text-foreground">
                 {item.serviceName}
               </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 md:justify-end">
-              <p className="rounded-lg bg-blue-50 px-3 py-2 text-sm font-bold text-blue-700">
-                {price}
-              </p>
-            </div>
+            <p className="w-fit rounded-md border border-border bg-muted px-2 py-1 text-xs font-bold text-foreground">
+              {price}
+            </p>
           </div>
 
           {description ? (
-            <p className="line-clamp-2 text-sm leading-6 text-muted-foreground">
+            <p className="line-clamp-2 text-sm leading-5 text-muted-foreground">
               {description}
             </p>
           ) : null}
@@ -84,27 +84,36 @@ const PurchasedServiceCard = ({
           {skills.length > 0 ? (
             <div className="flex flex-wrap gap-2">
               {skills.map((skill) => (
-                <Badge key={skill.skillId} variant="secondary">
+                <Badge key={skill.skillId} variant="secondary" className="max-w-full">
                   {skill.skillName}
                 </Badge>
               ))}
             </div>
           ) : null}
 
-          <div className="mt-auto flex flex-wrap gap-2 border-t pt-4">
+          <div className="mt-auto grid gap-2 border-t border-border pt-3 sm:grid-cols-3">
             <AIServiceVideoDemoButton
-              compact
+              allowExternalOpen={false}
               videoDemo={videoDemo}
-              className="border border-blue-100 bg-blue-50 text-blue-700 hover:bg-blue-100 hover:text-blue-800"
+              className="w-full border border-border bg-background text-foreground hover:bg-muted"
             />
-            <Button type="button" variant="outline" onClick={onViewDetail}>
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full rounded-md"
+              onClick={onViewDetail}
+            >
               <Eye className="size-4" />
-              View detail
+              Details
             </Button>
-            <DownloadButton
-              href={productFile}
+            <ServiceFileDownloadButton
+              fallbackHref={productFile}
               icon={Download}
-              label="Download product"
+              kind="product"
+              label="Download"
+              serviceFileId={serviceFileId}
+              serviceId={item.serviceId}
+              className="w-full rounded-md"
             />
           </div>
         </div>

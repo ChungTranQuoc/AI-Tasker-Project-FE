@@ -6,6 +6,20 @@ import type {
   ProjectMilestone,
 } from "@/types/project.type";
 
+const getDownloadFileName = (contentDisposition?: string) => {
+  if (!contentDisposition) {
+    return null;
+  }
+
+  const utf8Match = contentDisposition.match(/filename\*=UTF-8''([^;]+)/i);
+  if (utf8Match?.[1]) {
+    return decodeURIComponent(utf8Match[1]);
+  }
+
+  const filenameMatch = contentDisposition.match(/filename="?([^";]+)"?/i);
+  return filenameMatch?.[1] ? decodeURIComponent(filenameMatch[1]) : null;
+};
+
 export const projectApi = {
   getMyProjects: async (search = ""): Promise<ProjectCard[]> => {
     const response = await api.get<APIResponse<ProjectCard[]>>("/projects/my", {
@@ -74,6 +88,24 @@ export const projectApi = {
     );
 
     return response.data.result;
+  },
+
+  downloadProjectDeliverableFile: async ({
+    projectId,
+    serviceFileId,
+  }: {
+    projectId: number;
+    serviceFileId: number;
+  }): Promise<{ blob: Blob; fileName: string | null }> => {
+    const response = await api.get<Blob>(
+      `/projects/${projectId}/deliverables/files/${serviceFileId}/download`,
+      { responseType: "blob" },
+    );
+
+    return {
+      blob: response.data,
+      fileName: getDownloadFileName(response.headers["content-disposition"]),
+    };
   },
 
   deleteProject: async (projectId: number): Promise<void> => {

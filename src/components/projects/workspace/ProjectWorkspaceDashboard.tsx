@@ -6,7 +6,6 @@ import { toast } from "react-toastify";
 
 import ClientActionCard from "@/components/projects/workspace/ClientActionCard";
 import CurrentMilestoneCard from "@/components/projects/workspace/CurrentMilestoneCard";
-import DeliverableHistoryCard from "@/components/projects/workspace/DeliverableHistoryCard";
 import EscrowCard from "@/components/projects/workspace/EscrowCard";
 import ExpertActionCard from "@/components/projects/workspace/ExpertActionCard";
 import MilestoneStepperCard from "@/components/projects/workspace/MilestoneStepperCard";
@@ -168,7 +167,7 @@ const ProjectWorkspaceDashboard = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="app-page-shell">
       <ProjectWorkspaceHeader
         project={project}
         projectId={projectId}
@@ -179,7 +178,7 @@ const ProjectWorkspaceDashboard = () => {
         onRefresh={handleRefresh}
       />
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-5">
           <MilestoneStepperCard
             currentStepTitle={
@@ -189,17 +188,12 @@ const ProjectWorkspaceDashboard = () => {
             steps={steps}
           />
 
-          <div className="grid gap-5 lg:grid-cols-2">
-            <DeliverableHistoryCard
-              deliverables={deliverables}
-              isLoading={deliverablesQuery.isLoading}
-            />
-            <CurrentMilestoneCard
-              isLoading={milestoneQuery.isLoading}
-              milestone={milestone}
-              latestDeliverable={latestDeliverable}
-            />
-          </div>
+          <CurrentMilestoneCard
+            projectId={projectId}
+            isLoading={milestoneQuery.isLoading}
+            milestone={milestone}
+            latestDeliverable={latestDeliverable}
+          />
 
           <ProjectMessagesCard
             conversationName={

@@ -20,6 +20,7 @@ type CompletedProjectsSectionProps = {
   onOpenWorkspace: (project: ProjectCardType) => void;
   onRetry: () => void;
   projects: ProjectCardType[];
+  selectedProjectId?: string | null;
 };
 
 const CompletedProjectsSection = ({
@@ -28,6 +29,7 @@ const CompletedProjectsSection = ({
   onOpenWorkspace,
   onRetry,
   projects,
+  selectedProjectId,
 }: CompletedProjectsSectionProps) => {
   const deliverableQueries = useQueries({
     queries: projects.map((project) => ({
@@ -52,7 +54,7 @@ const CompletedProjectsSection = ({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="grid gap-4 xl:grid-cols-2">
       {projects.map((project, index) => {
         const deliverableQuery = deliverableQueries[index];
 
@@ -66,6 +68,10 @@ const CompletedProjectsSection = ({
             deliverables={(deliverableQuery?.data ?? []) as ProjectDeliverable[]}
             isDeliverablesError={Boolean(deliverableQuery?.isError)}
             isDeliverablesLoading={Boolean(deliverableQuery?.isLoading)}
+            isHighlighted={
+              Boolean(project.projectId) &&
+              String(project.projectId) === selectedProjectId
+            }
             onOpenWorkspace={() => onOpenWorkspace(project)}
             onRetryDeliverables={() => {
               void deliverableQuery?.refetch();

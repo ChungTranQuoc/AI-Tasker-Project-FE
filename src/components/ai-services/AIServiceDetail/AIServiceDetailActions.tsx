@@ -157,7 +157,7 @@ function AIServiceDetailActions({
 
   return (
     <>
-      <Card className="border-primary/40">
+      <Card className="border-primary/30 bg-card shadow-sm">
         <CardHeader className="pb-3">
           <CardTitle className="text-base font-semibold text-foreground">
             Ready to buy this service?
@@ -176,7 +176,7 @@ function AIServiceDetailActions({
           <Button
             type="button"
             onClick={() => setIsPaymentOpen(true)}
-            className="w-full bg-primary text-primary-foreground hover:bg-primary-dark"
+            className="w-full rounded-md bg-primary font-bold text-primary-foreground hover:bg-primary-dark"
             disabled={isPurchaseStatusLoading}
           >
             {isPurchaseStatusLoading ? "Checking service..." : "Buy Service"}

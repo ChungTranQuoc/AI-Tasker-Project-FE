@@ -119,12 +119,9 @@ export const getLatestDeliverable = (
     return deliverables[0];
   }
 
-  const targetStep =
-    milestone.currentStep === "FINAL_CONFIRMATION"
-      ? "SOURCE_CODE"
-      : milestone.currentStep;
-
-  return deliverables.find((deliverable) => deliverable.step === targetStep);
+  return deliverables.find(
+    (deliverable) => deliverable.step === milestone.currentStep,
+  );
 };
 
 export const getProgressValue = (steps: ProjectStep[]) => {
@@ -141,16 +138,16 @@ export const getExpertWaitingText = (milestone?: ProjectMilestone) => {
     return "Milestone data is loading.";
   }
 
-  if (milestone.currentStep === "FINAL_CONFIRMATION") {
-    return "Final confirmation is waiting for the client.";
-  }
-
   if (milestone.status === "WAITING_CLIENT_REVIEW") {
     return "Your latest deliverable is waiting for client review.";
   }
 
   if (milestone.status === "COMPLETED") {
     return "This project is completed.";
+  }
+
+  if (milestone.currentStep === "FINAL_CONFIRMATION") {
+    return "Final deliverable is waiting for submission.";
   }
 
   return "No upload action is available in the current status.";

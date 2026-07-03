@@ -1,5 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, CheckCheck, Inbox, Loader2 } from "lucide-react";
+import {
+  Bell,
+  BriefcaseBusiness,
+  CheckCheck,
+  FolderKanban,
+  Inbox,
+  Loader2,
+  MessageSquareText,
+  WalletCards,
+} from "lucide-react";
 import { useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -21,6 +30,13 @@ const notificationsQueryKey = (userId: number) =>
 
 const unreadCountQueryKey = (userId: number) =>
   ["notifications", "my", "unread-count", userId] as const;
+
+const sidebarUnreadCountQueryKey = [
+  "notifications",
+  "my",
+  "unread-count",
+  "sidebar",
+] as const;
 
 function getDashboardBasePath(role?: string) {
   if (role === "CLIENT") return ROUTES.CLIENT_PAGE;
@@ -61,6 +77,24 @@ function getNotificationPath(
   }
 }
 
+function getNotificationIcon(notification: NotificationResponse) {
+  switch (notification.referenceType) {
+    case "CONVERSATION":
+      return MessageSquareText;
+    case "PROJECT":
+    case "DELIVERABLE":
+    case "ESCROW":
+      return FolderKanban;
+    case "APPLICATION":
+    case "JOB_POST":
+      return BriefcaseBusiness;
+    case "WITHDRAW":
+      return WalletCards;
+    default:
+      return Bell;
+  }
+}
+
 function formatNotificationTime(createdAt: string) {
   const date = new Date(createdAt);
 
@@ -87,7 +121,6 @@ function NotificationBell() {
   const userInfo = useSelector((state: RootState) => state.currentUser);
   const userId = userInfo?.userId;
   const [open, setOpen] = useState(false);
-  const [dismissedUnreadCount, setDismissedUnreadCount] = useState(0);
 
   const notificationListQueryKey = useMemo(
     () => (userId ? notificationsQueryKey(userId) : ["notifications", "my"]),
@@ -124,7 +157,6 @@ function NotificationBell() {
   const unreadCount =
     unreadCountQuery.data?.unreadCount ??
     notifications.filter((notification) => !notification.isRead).length;
-  const visibleUnreadCount = Math.max(unreadCount - dismissedUnreadCount, 0);
 
   const markAsReadMutation = useMutation({
     mutationFn: notificationApi.markAsRead,
@@ -157,6 +189,12 @@ function NotificationBell() {
             unreadCount: Math.max((currentCount?.unreadCount ?? 1) - 1, 0),
           }),
         );
+        queryClient.setQueryData<{ unreadCount: number }>(
+          sidebarUnreadCountQueryKey,
+          (currentCount) => ({
+            unreadCount: Math.max((currentCount?.unreadCount ?? 1) - 1, 0),
+          }),
+        );
       }
     },
   });
@@ -175,6 +213,10 @@ function NotificationBell() {
 
       queryClient.setQueryData<{ unreadCount: number }>(
         notificationCountQueryKey,
+        { unreadCount: 0 },
+      );
+      queryClient.setQueryData<{ unreadCount: number }>(
+        sidebarUnreadCountQueryKey,
         { unreadCount: 0 },
       );
     },
@@ -202,8 +244,8 @@ function NotificationBell() {
   const handleOpenChange = (nextOpen: boolean) => {
     setOpen(nextOpen);
 
-    if (nextOpen && unreadCount > 0) {
-      setDismissedUnreadCount(unreadCount);
+    if (nextOpen && unreadCount > 0 && !markAllAsReadMutation.isPending) {
+      markAllAsReadMutation.mutate();
     }
   };
 
@@ -217,40 +259,44 @@ function NotificationBell() {
           className="relative size-12 rounded-full"
         >
           <Bell className="size-6" />
-          {visibleUnreadCount > 0 ? (
+          {unreadCount > 0 ? (
             <span className="absolute right-0 top-0 flex min-w-5 items-center justify-center rounded-full bg-destructive px-1.5 text-[10px] font-semibold leading-5 text-white">
-              {visibleUnreadCount > 99 ? "99+" : visibleUnreadCount}
+              {unreadCount > 99 ? "99+" : unreadCount}
             </span>
           ) : null}
           <span className="sr-only">Notifications</span>
         </Button>
       </PopoverTrigger>
 
-      <PopoverContent align="end" className="w-[360px] gap-0 p-0">
-        <div className="flex items-center justify-between border-b px-4 py-3">
+      <PopoverContent align="end" className="w-[min(26rem,calc(100vw-2rem))] gap-0 overflow-hidden rounded-lg p-0">
+        <div className="flex items-center justify-between border-b bg-muted/40 px-4 py-3">
           <div>
-            <h2 className="text-sm font-semibold">Notifications</h2>
-            <p className="text-xs text-muted-foreground">
+            <h2 className="text-sm font-extrabold text-foreground">
+              Notifications
+            </h2>
+            <p className="mt-1 text-xs text-muted-foreground">
               {unreadCount > 0
                 ? `${unreadCount} unread`
                 : "No unread notifications"}
             </p>
           </div>
 
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            disabled={unreadCount === 0 || markAllAsReadMutation.isPending}
-            onClick={handleMarkAllAsRead}
-          >
-            {markAllAsReadMutation.isPending ? (
-              <Loader2 className="size-4 animate-spin" />
-            ) : (
-              <CheckCheck className="size-4" />
-            )}
-            Mark all read
-          </Button>
+          {unreadCount > 0 ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={markAllAsReadMutation.isPending}
+              onClick={handleMarkAllAsRead}
+            >
+              {markAllAsReadMutation.isPending ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <CheckCheck className="size-4" />
+              )}
+              Mark all read
+            </Button>
+          ) : null}
         </div>
 
         <div className="max-h-[420px] overflow-y-auto p-2">
@@ -285,35 +331,48 @@ function NotificationBell() {
             </div>
           ) : null}
 
-          {sortedNotifications.map((notification) => (
-            <button
-              key={notification.notificationId}
-              type="button"
-              className={cn(
-                "flex w-full gap-3 rounded-md px-3 py-2.5 text-left transition-colors hover:bg-muted",
-                !notification.isRead && "bg-primary/5",
-              )}
-              onClick={() => handleNotificationClick(notification)}
-            >
-              <span
+          {sortedNotifications.map((notification) => {
+            const Icon = getNotificationIcon(notification);
+
+            return (
+              <button
+                key={notification.notificationId}
+                type="button"
                 className={cn(
-                  "mt-2 size-2 shrink-0 rounded-full bg-primary",
-                  notification.isRead && "bg-transparent",
+                  "flex w-full gap-3 rounded-md border border-transparent px-3 py-3 text-left transition-colors hover:border-border hover:bg-muted",
+                  !notification.isRead && "border-primary/20 bg-primary/5",
                 )}
-              />
-              <span className="min-w-0 flex-1">
-                <span className="line-clamp-1 text-sm font-medium">
-                  {notification.title}
+                onClick={() => handleNotificationClick(notification)}
+              >
+                <span
+                  className={cn(
+                    "flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground",
+                    !notification.isRead && "bg-primary text-primary-foreground",
+                  )}
+                >
+                  <Icon className="size-4" />
                 </span>
-                <span className="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground">
-                  {notification.content}
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-start justify-between gap-2">
+                    <span className="line-clamp-1 text-sm font-extrabold text-foreground">
+                      {notification.title}
+                    </span>
+                    {!notification.isRead ? (
+                      <span className="mt-0.5 shrink-0 rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold text-primary-foreground">
+                        New
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground">
+                    {notification.content}
+                  </span>
+                  <span className="mt-2 block text-[11px] font-medium text-muted-foreground">
+                    {formatNotificationTime(notification.createdAt)}
+                  </span>
                 </span>
-                <span className="mt-2 block text-[11px] text-muted-foreground">
-                  {formatNotificationTime(notification.createdAt)}
-                </span>
-              </span>
-            </button>
-          ))}
+              </button>
+            );
+          })}
         </div>
       </PopoverContent>
     </Popover>

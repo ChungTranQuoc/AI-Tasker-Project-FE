@@ -4,7 +4,7 @@ import type { AIService, AIServiceStatus } from "@/types/aiService.type";
 
 export type EditableAIServiceStatus = Extract<
   AIServiceStatus,
-  "OPEN" | "CLOSED" | "DELETED"
+  "OPEN" | "CLOSED"
 >;
 
 type UpdateAIServiceStatusPayload = {

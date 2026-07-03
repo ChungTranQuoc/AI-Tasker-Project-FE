@@ -8,6 +8,7 @@ import type {
   ExpertApplicationResponse,
   JobPostBasicInfo,
 } from "@/types/application.type";
+import { isApplicationProposalUnlocked } from "@/utils/jobPostApplications.utils";
 import { normalizeTimelineLabel } from "@/utils/timeline";
 
 import type { UnlockApplicationHandler } from "./jobPostApplications.types";
@@ -22,6 +23,7 @@ import { useOpenApplicationConversation } from "@/hooks/useOpenApplicationConver
 type JobPostApplicationItemProps = {
   jobPost: JobPostBasicInfo;
   application: ExpertApplicationResponse;
+  isReadOnly: boolean;
   onUnlock: UnlockApplicationHandler;
 };
 
@@ -32,22 +34,27 @@ type JobPostApplicationItemProps = {
 function JobPostApplicationItem({
   jobPost,
   application,
+  isReadOnly,
   onUnlock,
 }: JobPostApplicationItemProps) {
   const [isInvitationOpen, setIsInvitationOpen] = useState(false);
   const { expertName, expectedPrice, estimatedTimeline, shortMessage } =
     application;
+  const isApplicationLockedForActions =
+    isReadOnly ||
+    isApplicationProposalUnlocked(application) ||
+    Boolean(application.invoice);
 
-    const { isOpeningMessage, openApplicationConversation } =
-      useOpenApplicationConversation();
+  const { isOpeningMessage, openApplicationConversation } =
+    useOpenApplicationConversation();
 
-    const handleOpenMessage = () => {
-      openApplicationConversation({
-        applicationId: application.applicationId,
-        expertName: application.expertName,
-        jobPostTitle: jobPost.title,
-      });
-    };
+  const handleOpenMessage = () => {
+    openApplicationConversation({
+      applicationId: application.applicationId,
+      expertName: application.expertName,
+      jobPostTitle: jobPost.title,
+    });
+  };
 
   return (
     <Card className="rounded-lg border bg-background p-4 shadow-none">
@@ -89,28 +96,39 @@ function JobPostApplicationItem({
         )}
       </div>
 
-      <ProposalContent application={application} onUnlock={onUnlock} />
+      <ProposalContent
+        application={application}
+        isReadOnly={isApplicationLockedForActions}
+        onUnlock={onUnlock}
+      />
 
-      <div className="mt-4 flex justify-end border-t pt-4">
-        <Button
-          type="button"
-          variant="outline"
-          disabled={application.applicationId == null || isOpeningMessage}
-          onClick={handleOpenMessage}
-        >
-          <MessageSquare className="size-4" />
-          Message
-        </Button>
+      {isApplicationLockedForActions ? (
+        <div className="mt-4 rounded-md border border-border bg-muted/30 px-3 py-2 text-xs font-medium text-muted-foreground">
+          View-only application. Actions are disabled because this job already
+          has a purchased proposal, invoice, or active project.
+        </div>
+      ) : (
+        <div className="mt-4 flex justify-end border-t pt-4">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={application.applicationId == null || isOpeningMessage}
+            onClick={handleOpenMessage}
+          >
+            <MessageSquare className="size-4" />
+            Message
+          </Button>
 
-        <Button
-          type="button"
-          disabled={application.applicationId == null}
-          onClick={() => setIsInvitationOpen(true)}
-        >
-          <Send className="size-4" />
-          Invite
-        </Button>
-      </div>
+          <Button
+            type="button"
+            disabled={application.applicationId == null}
+            onClick={() => setIsInvitationOpen(true)}
+          >
+            <Send className="size-4" />
+            Invite
+          </Button>
+        </div>
+      )}
 
       <InvitationDialog
         jobPost={jobPost}

@@ -13,11 +13,7 @@ export function formatAIServiceStatus(status?: string) {
 export function formatServiceFee(value?: number, currency = "VND") {
   if (typeof value !== "number") return "Not set";
 
-  return new Intl.NumberFormat("vi-VN", {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  }).format(value);
+  return `${value.toLocaleString("vi-VN")} ${currency || "VND"}`;
 }
 
 export function getAIServiceText(value?: string) {

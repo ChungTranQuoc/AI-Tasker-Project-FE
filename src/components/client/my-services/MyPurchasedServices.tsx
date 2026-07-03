@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { Archive, CheckCircle2, Layers3 } from "lucide-react";
 
 import { useMyPurchasedAIServices } from "@/hooks/useMyPurchasedAIServices";
 import { useMyProjects } from "@/hooks/useMyProjects";
@@ -16,12 +17,17 @@ import { isCompletedProject } from "./utils";
 
 const MyPurchasedServices = () => {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<MyServicesTab>("ai-services");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedTab = searchParams.get("tab");
+  const selectedProjectId = searchParams.get("projectId");
+  const [activeTab, setActiveTab] = useState<MyServicesTab>(
+    requestedTab === "completed-projects" ? "completed-projects" : "ai-services",
+  );
   const [selectedService, setSelectedService] =
     useState<ClientServiceResponse | null>(null);
 
   const purchasedServicesQuery = useMyPurchasedAIServices();
-  const projectsQuery = useMyProjects("", activeTab === "completed-projects");
+  const projectsQuery = useMyProjects("", true);
 
   const purchasedServices = purchasedServicesQuery.data ?? [];
   const completedProjects = useMemo(
@@ -50,21 +56,102 @@ const MyPurchasedServices = () => {
     );
   };
 
+  const handleTabChange = (tab: MyServicesTab) => {
+    setActiveTab(tab);
+
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set("tab", tab);
+
+    if (tab !== "completed-projects") {
+      nextParams.delete("projectId");
+    }
+
+    setSearchParams(nextParams, { replace: true });
+  };
+
+  useEffect(() => {
+    setActiveTab(
+      requestedTab === "completed-projects"
+        ? "completed-projects"
+        : "ai-services",
+    );
+  }, [requestedTab]);
+
+  useEffect(() => {
+    if (
+      activeTab !== "completed-projects" ||
+      !selectedProjectId ||
+      projectsQuery.isLoading
+    ) {
+      return;
+    }
+
+    window.requestAnimationFrame(() => {
+      document
+        .getElementById("completed-project-" + selectedProjectId)
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }, [
+    activeTab,
+    completedProjects.length,
+    projectsQuery.isLoading,
+    selectedProjectId,
+  ]);
+
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold">My Services</h1>
-        <p className="mt-1 text-muted-foreground">
-          Access purchased AI services and completed project deliverables.
-        </p>
+    <div className="app-page-shell">
+      <div className="flex flex-col gap-4 border-b border-border pb-5 lg:flex-row lg:items-end lg:justify-between">
+        <div className="min-w-0">
+          <p className="text-xs font-bold uppercase text-muted-foreground">
+            Client Library
+          </p>
+          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-foreground">
+            My Services
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+            Download purchased AI products and completed project handoffs from one workspace.
+          </p>
+        </div>
+
+        <div className="grid gap-2 sm:grid-cols-3 lg:min-w-[420px]">
+          <div className="rounded-lg border border-border bg-card px-4 py-3">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase text-muted-foreground">
+              <Archive className="size-3.5" />
+              AI services
+            </div>
+            <p className="mt-2 text-2xl font-extrabold text-foreground">
+              {purchasedServices.length}
+            </p>
+          </div>
+          <div className="rounded-lg border border-border bg-card px-4 py-3">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase text-muted-foreground">
+              <CheckCircle2 className="size-3.5" />
+              Projects
+            </div>
+            <p className="mt-2 text-2xl font-extrabold text-foreground">
+              {completedProjects.length}
+            </p>
+          </div>
+          <div className="rounded-lg border border-border bg-card px-4 py-3">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase text-muted-foreground">
+              <Layers3 className="size-3.5" />
+              Showing
+            </div>
+            <p className="mt-2 truncate text-sm font-extrabold text-foreground">
+              {activeTab === "ai-services" ? "AI services" : "Projects"}
+            </p>
+          </div>
+        </div>
       </div>
 
-      <MyServicesTabs
-        activeTab={activeTab}
-        completedProjectCount={completedProjects.length}
-        onTabChange={setActiveTab}
-        purchasedServiceCount={purchasedServices.length}
-      />
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <MyServicesTabs
+          activeTab={activeTab}
+          completedProjectCount={completedProjects.length}
+          onTabChange={handleTabChange}
+          purchasedServiceCount={purchasedServices.length}
+        />
+      </div>
 
       {activeTab === "ai-services" ? (
         <PurchasedServicesSection
@@ -85,6 +172,7 @@ const MyPurchasedServices = () => {
             void projectsQuery.refetch();
           }}
           onOpenWorkspace={handleOpenWorkspace}
+          selectedProjectId={selectedProjectId}
         />
       )}
 

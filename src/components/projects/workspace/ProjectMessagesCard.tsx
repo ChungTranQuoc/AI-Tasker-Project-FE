@@ -41,8 +41,8 @@ const ProjectMessagesCard = ({
   };
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="border-border bg-card shadow-sm">
+      <CardHeader className="border-b">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <CardTitle className="flex items-center gap-2 text-base">
             <MessageSquare className="size-4" />
@@ -70,7 +70,7 @@ const ProjectMessagesCard = ({
             Loading messages...
           </div>
           ) : (
-          <div className="max-h-72 space-y-3 overflow-y-auto rounded-lg border bg-muted/20 p-3">
+          <div className="max-h-80 space-y-3 overflow-y-auto rounded-lg border bg-muted/20 p-3">
             {messages.length ? (
               messages.map((message) => {
                 const isMine = message.senderId === currentUserId;
@@ -123,7 +123,7 @@ const ProjectMessagesCard = ({
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="flex gap-2">
+        <form onSubmit={handleSubmit} className="flex gap-2 rounded-lg border bg-white p-2">
           <Input
             value={value}
             onChange={(event) => onValueChange(event.target.value)}
@@ -133,6 +133,7 @@ const ProjectMessagesCard = ({
           <Button
             type="submit"
             size="icon"
+            className="rounded-md"
             disabled={!hasConversation || isSending || !value.trim()}
           >
             {isSending ? <Spinner /> : <Send className="size-4" />}

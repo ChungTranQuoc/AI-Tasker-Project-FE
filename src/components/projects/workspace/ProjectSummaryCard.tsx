@@ -14,8 +14,8 @@ type ProjectSummaryCardProps = {
 };
 
 const ProjectSummaryCard = ({ project, projectId }: ProjectSummaryCardProps) => (
-  <Card>
-    <CardHeader>
+  <Card className="border-border bg-card shadow-sm">
+    <CardHeader className="border-b">
       <CardTitle className="flex items-center gap-2 text-base">
         <FileText className="size-4" />
         Project Info

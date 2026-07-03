@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import {
@@ -41,13 +41,14 @@ import {
   useClientInvitations,
   useDeleteInvitation,
 } from "@/hooks/useInvitations";
-import { myProjectsQueryKey } from "@/hooks/useMyProjects";
+import { myProjectsQueryKey, useMyProjects } from "@/hooks/useMyProjects";
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/models/routePath";
 import { paymentApi } from "@/services/paymentApi";
 import type { ApiError } from "@/types/ApiError.type";
 import type { InvitationResponse } from "@/types/invitation.type";
 import type { PaymentMethod, ProjectPaymentResponse } from "@/types/payment.type";
+import type { ProjectCard as ProjectCardType } from "@/types/project.type";
 import { getPaymentErrorMessage } from "@/utils/paymentError";
 import { toast } from "react-toastify";
 
@@ -71,6 +72,21 @@ function canDeleteInvitation(invitation: InvitationResponse) {
   return invitation.invitationStatus !== "PENDING";
 }
 
+function isFundedProject(project: ProjectCardType) {
+  const projectStatus = String(
+    project.projectStatus ?? project.workflowStatus ?? "",
+  ).toUpperCase();
+  const escrowStatus = String(
+    project.escrowStatus ?? project.paymentStatus ?? "",
+  ).toUpperCase();
+
+  return Boolean(project.projectId) && (
+    project.canOpenWorkspace ||
+    ["ACTIVE", "COMPLETED"].includes(projectStatus) ||
+    ["HELD", "RELEASED"].includes(escrowStatus)
+  );
+}
+
 function ClientProjectInvitationsDashboard() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -92,7 +108,25 @@ function ClientProjectInvitationsDashboard() {
     isError,
     refetch,
   } = useClientInvitations();
+  const {
+    data: projects = [],
+    isLoading: isProjectsLoading,
+    isError: isProjectsError,
+  } = useMyProjects("");
   const deleteInvitation = useDeleteInvitation();
+  const isProjectLookupReady = !isProjectsLoading && !isProjectsError;
+
+  const fundedProjectByInvitationId = useMemo(() => {
+    const projectMap = new Map<number, ProjectCardType>();
+
+    projects.forEach((project) => {
+      if (project.invitationId && isFundedProject(project)) {
+        projectMap.set(project.invitationId, project);
+      }
+    });
+
+    return projectMap;
+  }, [projects]);
 
   const paymentMutation = useCreateSepayInvitationPayment((payment) => {
     setLatestSepayPayment(payment);
@@ -129,6 +163,15 @@ function ClientProjectInvitationsDashboard() {
   };
 
   const handlePay = (invitation: InvitationResponse) => {
+    const fundedProject = fundedProjectByInvitationId.get(
+      invitation.invitationId,
+    );
+
+    if (fundedProject) {
+      toast.info("This invitation has already been paid");
+      return;
+    }
+
     setPaymentInvitation(invitation);
     setPaymentOpen(true);
   };
@@ -241,7 +284,13 @@ function ClientProjectInvitationsDashboard() {
 
                 {!isLoading &&
                   invitations.map((invitation) => {
-                    const canPay = invitation.invitationStatus === "ACCEPTED";
+                    const fundedProject = fundedProjectByInvitationId.get(
+                      invitation.invitationId,
+                    );
+                    const canPay =
+                      invitation.invitationStatus === "ACCEPTED" &&
+                      !fundedProject &&
+                      isProjectLookupReady;
                     const canDelete = canDeleteInvitation(invitation);
                     const isPaying = isPayingInvitation(invitation.invitationId);
                     const isDeleting =
@@ -387,9 +436,17 @@ function ClientProjectInvitationsDashboard() {
 
       <ClientInvitationDetailDialog
         invitation={selectedInvitation}
+        fundedProject={
+          selectedInvitation
+            ? fundedProjectByInvitationId.get(
+                selectedInvitation.invitationId,
+              ) ?? null
+            : null
+        }
         open={detailOpen}
         onOpenChange={setDetailOpen}
         onPay={handlePay}
+        isProjectLookupReady={isProjectLookupReady}
         isPaying={
           selectedInvitation
             ? isPayingInvitation(selectedInvitation.invitationId)
@@ -450,22 +507,29 @@ function ClientInvitationRowsSkeleton() {
 
 type ClientInvitationDetailDialogProps = {
   invitation: InvitationResponse | null;
+  fundedProject?: ProjectCardType | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onPay: (invitation: InvitationResponse) => void;
+  isProjectLookupReady: boolean;
   isPaying: boolean;
 };
 
 function ClientInvitationDetailDialog({
   invitation,
+  fundedProject,
   open,
   onOpenChange,
   onPay,
+  isProjectLookupReady,
   isPaying,
 }: ClientInvitationDetailDialogProps) {
   if (!invitation) return null;
 
-  const canPay = invitation.invitationStatus === "ACCEPTED";
+  const canPay =
+    invitation.invitationStatus === "ACCEPTED" &&
+    !fundedProject &&
+    isProjectLookupReady;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

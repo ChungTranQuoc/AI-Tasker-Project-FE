@@ -17,6 +17,7 @@ type JobPostApplicationsListProps = {
   activeTab: ApplicationsTab;
   isLoading: boolean;
   isError: boolean;
+  isReadOnly: boolean;
   onRetry: () => void;
   onUnlock: UnlockApplicationHandler;
 };
@@ -30,6 +31,7 @@ function JobPostApplicationsList({
   activeTab,
   isLoading,
   isError,
+  isReadOnly,
   onRetry,
   onUnlock,
 }: JobPostApplicationsListProps) {
@@ -52,6 +54,7 @@ function JobPostApplicationsList({
           key={getApplicationKey(application, index)}
           jobPost={jobPost}
           application={application}
+          isReadOnly={isReadOnly}
           onUnlock={onUnlock}
         />
       ))}
