@@ -103,11 +103,12 @@ const InvoicePanel = ({ className, invoice, title = "Invoice" }: InvoicePanelPro
   const paidAt = formatInvoiceDate(invoice.paidAt);
   const issuedAt = formatInvoiceDate(invoice.createAt);
   const currency = invoice.currency || "VND";
+  const totalAmount = formatWalletMoney(invoice.totalAmount, currency);
 
   return (
-    <section className={cn("overflow-hidden rounded-lg border border-border bg-card", className)}>
-      <div className="border-b border-border bg-muted/40 p-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+    <section className={cn("overflow-hidden rounded-lg border border-border bg-card shadow-sm", className)}>
+      <div className="border-b border-border bg-muted/35 p-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="flex items-center gap-2 text-xs font-bold uppercase text-muted-foreground">
               <ReceiptText className="size-3.5" />
@@ -117,11 +118,21 @@ const InvoicePanel = ({ className, invoice, title = "Invoice" }: InvoicePanelPro
               {code}
             </h3>
           </div>
-          {invoice.invoiceStatus && (
-            <Badge className={cn("border", getStatusClassName(invoice.invoiceStatus))}>
-              {invoice.invoiceStatus}
-            </Badge>
-          )}
+          <div className="flex shrink-0 items-center gap-3">
+            <div className="rounded-md bg-background px-4 py-2 text-right">
+              <p className="text-xs font-bold uppercase text-muted-foreground">
+                Total
+              </p>
+              <p className="mt-1 whitespace-nowrap text-lg font-extrabold text-primary">
+                {totalAmount}
+              </p>
+            </div>
+            {invoice.invoiceStatus && (
+              <Badge className={cn("border", getStatusClassName(invoice.invoiceStatus))}>
+                {invoice.invoiceStatus}
+              </Badge>
+            )}
+          </div>
         </div>
       </div>
 

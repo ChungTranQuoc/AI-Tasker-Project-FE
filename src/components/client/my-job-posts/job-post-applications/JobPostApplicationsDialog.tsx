@@ -256,42 +256,44 @@ function JobPostApplicationsDialog({
 
           <Separator />
 
-          <JobPostApplicationsTabs
-            activeTab={activeTab}
-            onTabChange={setActiveTab}
-          />
+          <div
+            className="overflow-y-auto"
+            style={{ maxHeight: "calc(85vh - 104px)" }}
+          >
+            <JobPostApplicationsTabs
+              activeTab={activeTab}
+              onTabChange={setActiveTab}
+            />
 
-          {latestInvoice ? (
-            <div className="px-6 py-4">
-              <InvoiceSummary invoice={latestInvoice} />
-            </div>
-          ) : null}
+            {latestInvoice ? (
+              <div className="px-6 py-4">
+                <InvoiceSummary invoice={latestInvoice} />
+              </div>
+            ) : null}
 
-          {latestSepayPayment ? (
-            <div className="px-6 py-4">
-              <SepayPaymentResponseCard
-                payment={latestSepayPayment}
-                title="Proposal SePay payment"
+            {latestSepayPayment ? (
+              <div className="px-6 py-4">
+                <SepayPaymentResponseCard
+                  payment={latestSepayPayment}
+                  title="Proposal SePay payment"
+                />
+              </div>
+            ) : null}
+
+            <div className="px-6 pb-6">
+              <JobPostApplicationsList
+                jobPost={jobPost}
+                applications={filteredApplications}
+                activeTab={activeTab}
+                isLoading={isLoading}
+                isError={isError}
+                isReadOnly={isReadOnly}
+                onRetry={() => {
+                  void refetch();
+                }}
+                onUnlock={handleUnlock}
               />
             </div>
-          ) : null}
-
-          <div
-            className="overflow-y-auto px-6 pb-6"
-            style={{ maxHeight: "calc(85vh - 160px)" }}
-          >
-            <JobPostApplicationsList
-              jobPost={jobPost}
-              applications={filteredApplications}
-              activeTab={activeTab}
-              isLoading={isLoading}
-              isError={isError}
-              isReadOnly={isReadOnly}
-              onRetry={() => {
-                void refetch();
-              }}
-              onUnlock={handleUnlock}
-            />
           </div>
         </DialogContent>
       </Dialog>

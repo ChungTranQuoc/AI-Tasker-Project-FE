@@ -51,7 +51,7 @@ function CreateAIService() {
       queryClient.invalidateQueries({ queryKey: ["my-ai-services"] });
       queryClient.invalidateQueries({ queryKey: ["ai-services"] });
       toast.success("Create AI service successfully");
-      navigate(`${ROUTES.EXPERT_PAGE}/${ROUTES.MYAISERVICES}`);
+      navigate(`${ROUTES.EXPERT_PAGE}/${ROUTES.AISERVICES}`);
     },
     onError: (error) => {
       const message = getErrorMessage(error);
