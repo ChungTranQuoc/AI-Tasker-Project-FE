@@ -10,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useInvitationDeadlineCountdown } from "@/hooks/useInvitationDeadlineCountdown";
 import { cn } from "@/lib/utils";
 import type { InvitationResponse } from "@/types/invitation.type";
 
@@ -29,6 +30,7 @@ type DetailDialogProps = {
   isResponding: boolean;
   onAccept: (invitation: InvitationResponse) => void;
   onReject: (invitation: InvitationResponse) => void;
+  onDeadlineExpire?: () => void;
 };
 
 type DetailListProps = {
@@ -69,10 +71,16 @@ function InvitationDetailDialog({
   isResponding,
   onAccept,
   onReject,
+  onDeadlineExpire,
 }: DetailDialogProps) {
-  if (!invitation) return null;
+  const canRespond = invitation?.invitationStatus === "PENDING";
+  const countdown = useInvitationDeadlineCountdown({
+    deadline: invitation?.expiresAt,
+    enabled: canRespond,
+    onExpire: onDeadlineExpire,
+  });
 
-  const canRespond = invitation.invitationStatus === "PENDING";
+  if (!invitation) return null;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -147,6 +155,11 @@ function InvitationDetailDialog({
             <div>
               <p className="text-muted-foreground">Expires</p>
               <p className="font-medium">{formatDate(invitation.expiresAt)}</p>
+              {canRespond ? (
+                <p className="mt-1 text-xs font-semibold text-amber-700">
+                  Time left: {countdown.isExpired ? "Checking..." : countdown.label}
+                </p>
+              ) : null}
             </div>
 
             <div>

@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { MessageSquare, Send } from "lucide-react";
+import { CheckCircle2, MessageSquare, Send } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type {
@@ -40,10 +41,9 @@ function JobPostApplicationItem({
   const [isInvitationOpen, setIsInvitationOpen] = useState(false);
   const { expertName, expectedPrice, estimatedTimeline, shortMessage } =
     application;
-  const isApplicationLockedForActions =
-    isReadOnly ||
-    isApplicationProposalUnlocked(application) ||
-    Boolean(application.invoice);
+  const isProposalUnlocked =
+    isApplicationProposalUnlocked(application) || Boolean(application.invoice);
+  const isApplicationLockedForActions = isReadOnly;
 
   const { isOpeningMessage, openApplicationConversation } =
     useOpenApplicationConversation();
@@ -58,42 +58,81 @@ function JobPostApplicationItem({
 
   return (
     <Card className="rounded-lg border bg-background p-4 shadow-none">
-      <div className="flex items-start gap-3">
-        <Avatar size="sm">
-          <AvatarImage
-            src={application.expertAvatarUrl ?? ""}
-            alt={expertName ?? "Expert"}
-          />
-          <AvatarFallback>{getAvatarFallback(expertName)}</AvatarFallback>
-        </Avatar>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex min-w-0 items-start gap-3">
+          <Avatar size="sm" className="shrink-0">
+            <AvatarImage
+              src={application.expertAvatarUrl ?? ""}
+              alt={expertName ?? "Expert"}
+            />
+            <AvatarFallback>{getAvatarFallback(expertName)}</AvatarFallback>
+          </Avatar>
 
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-foreground">
-            {expertName ?? "Expert"}
-          </p>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-sm font-semibold text-foreground">
+                {expertName ?? "Expert"}
+              </p>
+              {isProposalUnlocked ? (
+                <Badge className="border border-emerald-200 bg-emerald-50 text-emerald-700">
+                  <CheckCircle2 className="size-3.5" />
+                  Proposal unlocked
+                </Badge>
+              ) : null}
+            </div>
 
-          {shortMessage && (
-            <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
-              {shortMessage}
-            </p>
-          )}
+            {shortMessage && (
+              <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
+                {shortMessage}
+              </p>
+            )}
+          </div>
         </div>
+
+        {!isApplicationLockedForActions ? (
+          <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="h-9 rounded-md font-semibold"
+              disabled={application.applicationId == null || isOpeningMessage}
+              onClick={handleOpenMessage}
+            >
+              <MessageSquare className="size-4" />
+              <span>{isOpeningMessage ? "Opening..." : "Message"}</span>
+            </Button>
+
+            <Button
+              type="button"
+              size="sm"
+              className="h-9 rounded-md font-semibold"
+              disabled={application.applicationId == null}
+              onClick={() => setIsInvitationOpen(true)}
+            >
+              <Send className="size-4" />
+              <span>Invite</span>
+            </Button>
+          </div>
+        ) : null}
       </div>
 
-      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-        {expectedPrice != null && (
-          <span>
-            <span className="font-semibold text-foreground">Price: </span>
-            {formatVnd(expectedPrice)}
-          </span>
-        )}
+      <div className="mt-3 rounded-md border bg-muted/20 px-3 py-2">
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+          {expectedPrice != null && (
+            <span>
+              <span className="font-semibold text-foreground">Price: </span>
+              {formatVnd(expectedPrice)}
+            </span>
+          )}
 
-        {estimatedTimeline && (
-          <span>
-            <span className="font-semibold text-foreground">Timeline: </span>
-            {normalizeTimelineLabel(estimatedTimeline)}
-          </span>
-        )}
+          {estimatedTimeline && (
+            <span>
+              <span className="font-semibold text-foreground">Timeline: </span>
+              {normalizeTimelineLabel(estimatedTimeline)}
+            </span>
+          )}
+        </div>
       </div>
 
       <ProposalContent
@@ -105,30 +144,9 @@ function JobPostApplicationItem({
       {isApplicationLockedForActions ? (
         <div className="mt-4 rounded-md border border-border bg-muted/30 px-3 py-2 text-xs font-medium text-muted-foreground">
           View-only application. Actions are disabled because this job already
-          has a purchased proposal, invoice, or active project.
+          has an active or completed project.
         </div>
-      ) : (
-        <div className="mt-4 flex justify-end border-t pt-4">
-          <Button
-            type="button"
-            variant="outline"
-            disabled={application.applicationId == null || isOpeningMessage}
-            onClick={handleOpenMessage}
-          >
-            <MessageSquare className="size-4" />
-            Message
-          </Button>
-
-          <Button
-            type="button"
-            disabled={application.applicationId == null}
-            onClick={() => setIsInvitationOpen(true)}
-          >
-            <Send className="size-4" />
-            Invite
-          </Button>
-        </div>
-      )}
+      ) : null}
 
       <InvitationDialog
         jobPost={jobPost}

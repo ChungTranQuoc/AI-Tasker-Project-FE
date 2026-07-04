@@ -20,17 +20,12 @@ export function useJobPostApplicationSeen(
     () => getJobPostApplicationSeenStorageKey(userId),
     [userId],
   );
-  const [seenCount, setSeenCount] = useState(() =>
-    getSeenApplicationCount(userId, jobPostId),
-  );
+  const [, setSeenVersion] = useState(0);
+  const seenCount = getSeenApplicationCount(userId, jobPostId);
 
   const syncSeenCount = useCallback(() => {
-    setSeenCount(getSeenApplicationCount(userId, jobPostId));
-  }, [jobPostId, userId]);
-
-  useEffect(() => {
-    syncSeenCount();
-  }, [syncSeenCount]);
+    setSeenVersion((current) => current + 1);
+  }, []);
 
   useEffect(() => {
     const handleStorage = (event: StorageEvent) => {
@@ -63,10 +58,9 @@ export function useJobPostApplicationSeen(
   }, [storageKey, syncSeenCount]);
 
   const markSeen = useCallback(() => {
-    setSeenCount(
-      markJobPostApplicationsSeen(userId, jobPostId, applicationCount),
-    );
-  }, [applicationCount, jobPostId, userId]);
+    markJobPostApplicationsSeen(userId, jobPostId, applicationCount);
+    syncSeenCount();
+  }, [applicationCount, jobPostId, syncSeenCount, userId]);
 
   return {
     markSeen,

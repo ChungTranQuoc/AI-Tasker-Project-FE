@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import {
   Building2,
   CalendarDays,
@@ -18,6 +18,7 @@ import {
   useExpertInvitations,
   useRejectInvitation,
 } from "@/hooks/useInvitations";
+import { useInvitationDeadlineCountdown } from "@/hooks/useInvitationDeadlineCountdown";
 import { cn } from "@/lib/utils";
 import type { InvitationResponse } from "@/types/invitation.type";
 
@@ -33,6 +34,32 @@ import InvitationRowsSkeleton from "./InvitationRowsSkeleton";
 
 function canDeleteInvitation(invitation: InvitationResponse) {
   return invitation.invitationStatus !== "PENDING";
+}
+
+function InvitationExpiryCell({
+  invitation,
+  onExpired,
+}: {
+  invitation: InvitationResponse;
+  onExpired: () => void;
+}) {
+  const shouldCountDown = invitation.invitationStatus === "PENDING";
+  const countdown = useInvitationDeadlineCountdown({
+    deadline: invitation.expiresAt,
+    enabled: shouldCountDown,
+    onExpire: onExpired,
+  });
+
+  return (
+    <div className="mt-2">
+      Expires: {formatDate(invitation.expiresAt)}
+      {shouldCountDown ? (
+        <span className="ml-2 rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 font-semibold text-amber-700">
+          {countdown.isExpired ? "Checking..." : countdown.label}
+        </span>
+      ) : null}
+    </div>
+  );
 }
 
 function ExpertInvitationsList() {
@@ -55,6 +82,21 @@ function ExpertInvitationsList() {
 
   const isResponding =
     acceptInvitation.isPending || rejectInvitation.isPending;
+
+  const handleInvitationExpired = useCallback(async () => {
+    const result = await refetch();
+    const latestInvitations = result.data ?? [];
+
+    setSelectedInvitation((current) => {
+      if (!current) return current;
+
+      return (
+        latestInvitations.find(
+          (invitation) => invitation.invitationId === current.invitationId,
+        ) ?? current
+      );
+    });
+  }, [refetch]);
 
   const isRespondingInvitation = (invitationId: number) => {
     return (
@@ -224,9 +266,10 @@ function ExpertInvitationsList() {
                               Created: {formatDate(invitation.createAt)}
                             </span>
                           </div>
-                          <div className="mt-2">
-                            Expires: {formatDate(invitation.expiresAt)}
-                          </div>
+                          <InvitationExpiryCell
+                            invitation={invitation}
+                            onExpired={handleInvitationExpired}
+                          />
                         </td>
 
                         <td className="px-6 py-5">
@@ -328,6 +371,7 @@ function ExpertInvitationsList() {
         isResponding={isResponding}
         onAccept={handleAccept}
         onReject={handleReject}
+        onDeadlineExpire={handleInvitationExpired}
       />
 
       <ConfirmActionDialog

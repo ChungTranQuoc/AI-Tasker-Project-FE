@@ -20,9 +20,8 @@ const MyPurchasedServices = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedTab = searchParams.get("tab");
   const selectedProjectId = searchParams.get("projectId");
-  const [activeTab, setActiveTab] = useState<MyServicesTab>(
-    requestedTab === "completed-projects" ? "completed-projects" : "ai-services",
-  );
+  const activeTab: MyServicesTab =
+    requestedTab === "completed-projects" ? "completed-projects" : "ai-services";
   const [selectedService, setSelectedService] =
     useState<ClientServiceResponse | null>(null);
 
@@ -57,8 +56,6 @@ const MyPurchasedServices = () => {
   };
 
   const handleTabChange = (tab: MyServicesTab) => {
-    setActiveTab(tab);
-
     const nextParams = new URLSearchParams(searchParams);
     nextParams.set("tab", tab);
 
@@ -68,14 +65,6 @@ const MyPurchasedServices = () => {
 
     setSearchParams(nextParams, { replace: true });
   };
-
-  useEffect(() => {
-    setActiveTab(
-      requestedTab === "completed-projects"
-        ? "completed-projects"
-        : "ai-services",
-    );
-  }, [requestedTab]);
 
   useEffect(() => {
     if (

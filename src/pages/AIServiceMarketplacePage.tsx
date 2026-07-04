@@ -17,8 +17,15 @@ import { useInfiniteAIServices } from "@/hooks/useInfiniteAIServices";
 import { useMyPurchasedAIServices } from "@/hooks/useMyPurchasedAIServices";
 import { ROUTES } from "@/models/routePath";
 import type { RootState } from "@/redux/store";
-import type { AIServiceFilter } from "@/types/aiService.type";
+import type {
+  AIServiceFilter,
+  ClientServiceResponse,
+} from "@/types/aiService.type";
 import type { SortDirection } from "@/types/jobpost.type";
+
+function getPurchasedServiceId(service: ClientServiceResponse) {
+  return service.serviceId ?? service.expertService?.serviceId ?? null;
+}
 
 function AIServiceMarketplacePage() {
   const { pathname } = useLocation();
@@ -26,8 +33,9 @@ function AIServiceMarketplacePage() {
     (state: RootState) => state.currentUser?.role,
   );
   const isClient = pathname.startsWith(ROUTES.CLIENT_PAGE);
+  const normalizedRole = String(currentUserRole ?? "").toUpperCase();
   const shouldLoadPurchasedServices =
-    isClient && currentUserRole === "CLIENT";
+    isClient || normalizedRole === "CLIENT";
   const [search, setSearch] = useState("");
   const [sortDirection, setSortDirection] = useState<SortDirection>("DESCENDING");
   const [filter, setFilter] = useState<AIServiceFilter>({
@@ -58,7 +66,7 @@ function AIServiceMarketplacePage() {
     () =>
       new Set(
         (purchasedServicesQuery.data ?? [])
-          .map((service) => service.serviceId ?? service.expertService?.serviceId)
+          .map(getPurchasedServiceId)
           .filter((serviceId): serviceId is number => Number.isFinite(serviceId)),
       ),
     [purchasedServicesQuery.data],
