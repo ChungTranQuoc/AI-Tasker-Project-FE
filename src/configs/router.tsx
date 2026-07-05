@@ -44,6 +44,7 @@ import MessagesPage from "@/pages/MessagesPage";
 import WalletPage from "@/pages/WalletPage";
 import ClientInvitationsPages from "@/pages/ClientInvitationsPages";
 import AdminWithdrawalRequestsPage from "@/pages/AdminWithdrawalRequestsPage";
+import AdminDashboardPage from "@/pages/AdminDashboardPage";
 
 export const router = createBrowserRouter([
   {
@@ -233,7 +234,10 @@ export const router = createBrowserRouter([
   {
     path: ROUTES.ADMIN_PAGE,
     element: <AdminLayout />,
-    children: [
+    children: [{
+      path: ROUTES.ADMIN_DASHBOARD,
+      element: <AdminDashboardPage />,
+    },
       {
         path: ROUTES.ADMIN_WITHDRAWAL_REQUESTS,
         element: <AdminWithdrawalRequestsPage />,

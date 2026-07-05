@@ -76,6 +76,11 @@ export const expertNavigationItems: NavigationItem[] = [
 
 export const adminNavigationItems: NavigationItem[] = [
   {
+    title: "Dashboard",
+    url: adminPath(ROUTES.ADMIN_DASHBOARD),
+    icon: LayoutDashboard,
+
+  },{
     title: "Withdrawal Requests",
     url: adminPath(ROUTES.ADMIN_WITHDRAWAL_REQUESTS),
     icon: ReceiptText,

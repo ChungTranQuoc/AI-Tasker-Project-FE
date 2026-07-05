@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import {
@@ -41,6 +41,7 @@ import {
   useClientInvitations,
   useDeleteInvitation,
 } from "@/hooks/useInvitations";
+import { useInvitationDeadlineCountdown } from "@/hooks/useInvitationDeadlineCountdown";
 import { myProjectsQueryKey, useMyProjects } from "@/hooks/useMyProjects";
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/models/routePath";
@@ -72,6 +73,49 @@ function canDeleteInvitation(invitation: InvitationResponse) {
   return invitation.invitationStatus !== "PENDING";
 }
 
+function canHavePaymentDeadline(invitation: InvitationResponse) {
+  return ["ACCEPTED", "PAYMENT_EXPIRED"].includes(invitation.invitationStatus);
+}
+
+function getPaymentDeadline(invitation: InvitationResponse) {
+  if (invitation.paymentDeadline) {
+    return invitation.paymentDeadline;
+  }
+
+  if (!canHavePaymentDeadline(invitation) || !invitation.respondedAt) {
+    return null;
+  }
+
+  const respondedAt = new Date(invitation.respondedAt);
+  if (Number.isNaN(respondedAt.getTime())) {
+    return null;
+  }
+
+  return new Date(respondedAt.getTime() + 24 * 60 * 60 * 1000).toISOString();
+}
+
+function isPaymentDeadlineExpired(invitation: InvitationResponse) {
+  const paymentDeadline = getPaymentDeadline(invitation);
+  if (!paymentDeadline) {
+    return false;
+  }
+
+  const deadlineTime = new Date(paymentDeadline).getTime();
+  return Number.isNaN(deadlineTime) ? false : deadlineTime <= Date.now();
+}
+
+function formatDateTime(value?: string | null) {
+  if (!value) return "N/A";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "N/A";
+
+  return new Intl.DateTimeFormat("vi-VN", {
+    dateStyle: "short",
+    timeStyle: "short",
+  }).format(date);
+}
+
 function isFundedProject(project: ProjectCardType) {
   const projectStatus = String(
     project.projectStatus ?? project.workflowStatus ?? "",
@@ -84,6 +128,50 @@ function isFundedProject(project: ProjectCardType) {
     project.canOpenWorkspace ||
     ["ACTIVE", "COMPLETED"].includes(projectStatus) ||
     ["HELD", "RELEASED"].includes(escrowStatus)
+  );
+}
+
+function ClientInvitationDatesCell({
+  invitation,
+  onPaymentDeadlineExpire,
+}: {
+  invitation: InvitationResponse;
+  onPaymentDeadlineExpire: () => void;
+}) {
+  const paymentDeadline = getPaymentDeadline(invitation);
+  const shouldCountDownPayment =
+    invitation.invitationStatus === "ACCEPTED" && Boolean(paymentDeadline);
+  const paymentCountdown = useInvitationDeadlineCountdown({
+    deadline: paymentDeadline,
+    enabled: shouldCountDownPayment,
+    onExpire: onPaymentDeadlineExpire,
+  });
+
+  return (
+    <td className="px-6 py-5 text-xs text-muted-foreground">
+      <div className="flex items-center gap-2">
+        <CalendarDays className="size-4" />
+        <span>Created: {formatDate(invitation.createAt)}</span>
+      </div>
+      <div className="mt-2">
+        Response deadline: {formatDateTime(invitation.expiresAt)}
+      </div>
+      {invitation.respondedAt && (
+        <div className="mt-2">
+          Responded: {formatDateTime(invitation.respondedAt)}
+        </div>
+      )}
+      {paymentDeadline && canHavePaymentDeadline(invitation) && (
+        <div className="mt-2">
+          Payment deadline: {formatDateTime(paymentDeadline)}
+          {shouldCountDownPayment ? (
+            <span className="ml-2 rounded-full border border-orange-200 bg-orange-50 px-2 py-0.5 font-semibold text-orange-700">
+              {paymentCountdown.isExpired ? "Checking..." : paymentCountdown.label}
+            </span>
+          ) : null}
+        </div>
+      )}
+    </td>
   );
 }
 
@@ -115,6 +203,40 @@ function ClientProjectInvitationsDashboard() {
   } = useMyProjects("");
   const deleteInvitation = useDeleteInvitation();
   const isProjectLookupReady = !isProjectsLoading && !isProjectsError;
+
+  const handlePaymentDeadlineExpired = useCallback(async () => {
+    const result = await refetch();
+    const latestInvitations = result.data ?? [];
+
+    setSelectedInvitation((current) => {
+      if (!current) return current;
+
+      return (
+        latestInvitations.find(
+          (invitation) => invitation.invitationId === current.invitationId,
+        ) ?? current
+      );
+    });
+
+    setPaymentInvitation((current) => {
+      if (!current) return current;
+
+      const latestInvitation =
+        latestInvitations.find(
+          (invitation) => invitation.invitationId === current.invitationId,
+        ) ?? current;
+
+      if (
+        latestInvitation.invitationStatus !== "ACCEPTED" ||
+        isPaymentDeadlineExpired(latestInvitation)
+      ) {
+        setPaymentOpen(false);
+        return null;
+      }
+
+      return latestInvitation;
+    });
+  }, [refetch]);
 
   const fundedProjectByInvitationId = useMemo(() => {
     const projectMap = new Map<number, ProjectCardType>();
@@ -172,6 +294,12 @@ function ClientProjectInvitationsDashboard() {
       return;
     }
 
+    if (isPaymentDeadlineExpired(invitation)) {
+      toast.info("Payment deadline is expired");
+      void handlePaymentDeadlineExpired();
+      return;
+    }
+
     setPaymentInvitation(invitation);
     setPaymentOpen(true);
   };
@@ -205,6 +333,14 @@ function ClientProjectInvitationsDashboard() {
 
   const handlePaymentMethod = (method: PaymentMethod) => {
     if (!paymentInvitation) return;
+
+    if (isPaymentDeadlineExpired(paymentInvitation)) {
+      toast.info("Payment deadline is expired");
+      setPaymentOpen(false);
+      setPaymentInvitation(null);
+      void handlePaymentDeadlineExpired();
+      return;
+    }
 
     if (method === "WALLET") {
       setLatestSepayPayment(null);
@@ -289,6 +425,7 @@ function ClientProjectInvitationsDashboard() {
                     );
                     const canPay =
                       invitation.invitationStatus === "ACCEPTED" &&
+                      !isPaymentDeadlineExpired(invitation) &&
                       !fundedProject &&
                       isProjectLookupReady;
                     const canDelete = canDeleteInvitation(invitation);
@@ -334,22 +471,10 @@ function ClientProjectInvitationsDashboard() {
                           </Badge>
                         </td>
 
-                        <td className="px-6 py-5 text-xs text-muted-foreground">
-                          <div className="flex items-center gap-2">
-                            <CalendarDays className="size-4" />
-                            <span>
-                              Created: {formatDate(invitation.createAt)}
-                            </span>
-                          </div>
-                          <div className="mt-2">
-                            Expires: {formatDate(invitation.expiresAt)}
-                          </div>
-                          {invitation.respondedAt && (
-                            <div className="mt-2">
-                              Responded: {formatDate(invitation.respondedAt)}
-                            </div>
-                          )}
-                        </td>
+                        <ClientInvitationDatesCell
+                          invitation={invitation}
+                          onPaymentDeadlineExpire={handlePaymentDeadlineExpired}
+                        />
 
                         <td className="px-6 py-5">
                           <div className="flex justify-end gap-2">
@@ -447,6 +572,7 @@ function ClientProjectInvitationsDashboard() {
         onOpenChange={setDetailOpen}
         onPay={handlePay}
         isProjectLookupReady={isProjectLookupReady}
+        onPaymentDeadlineExpire={handlePaymentDeadlineExpired}
         isPaying={
           selectedInvitation
             ? isPayingInvitation(selectedInvitation.invitationId)
@@ -512,6 +638,7 @@ type ClientInvitationDetailDialogProps = {
   onOpenChange: (open: boolean) => void;
   onPay: (invitation: InvitationResponse) => void;
   isProjectLookupReady: boolean;
+  onPaymentDeadlineExpire: () => void;
   isPaying: boolean;
 };
 
@@ -522,14 +649,24 @@ function ClientInvitationDetailDialog({
   onOpenChange,
   onPay,
   isProjectLookupReady,
+  onPaymentDeadlineExpire,
   isPaying,
 }: ClientInvitationDetailDialogProps) {
-  if (!invitation) return null;
-
+  const paymentDeadline = invitation ? getPaymentDeadline(invitation) : null;
+  const shouldCountDownPayment =
+    invitation?.invitationStatus === "ACCEPTED" && Boolean(paymentDeadline);
+  const paymentCountdown = useInvitationDeadlineCountdown({
+    deadline: paymentDeadline,
+    enabled: shouldCountDownPayment,
+    onExpire: onPaymentDeadlineExpire,
+  });
   const canPay =
-    invitation.invitationStatus === "ACCEPTED" &&
+    invitation?.invitationStatus === "ACCEPTED" &&
+    !isPaymentDeadlineExpired(invitation) &&
     !fundedProject &&
     isProjectLookupReady;
+
+  if (!invitation) return null;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -595,22 +732,32 @@ function ClientInvitationDetailDialog({
             />
           </div>
 
-          <div className="grid gap-3 rounded-xl border p-4 text-sm sm:grid-cols-3">
+          <div className="grid gap-3 rounded-xl border p-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <p className="text-muted-foreground">Created</p>
               <p className="font-medium">{formatDate(invitation.createAt)}</p>
             </div>
 
             <div>
-              <p className="text-muted-foreground">Expires</p>
-              <p className="font-medium">{formatDate(invitation.expiresAt)}</p>
+              <p className="text-muted-foreground">Response deadline</p>
+              <p className="font-medium">{formatDateTime(invitation.expiresAt)}</p>
             </div>
 
             <div>
               <p className="text-muted-foreground">Responded</p>
               <p className="font-medium">
-                {formatDate(invitation.respondedAt)}
+                {formatDateTime(invitation.respondedAt)}
               </p>
+            </div>
+
+            <div>
+              <p className="text-muted-foreground">Payment deadline</p>
+              <p className="font-medium">{formatDateTime(paymentDeadline)}</p>
+              {shouldCountDownPayment ? (
+                <p className="mt-1 text-xs font-semibold text-orange-700">
+                  Time left: {paymentCountdown.isExpired ? "Checking..." : paymentCountdown.label}
+                </p>
+              ) : null}
             </div>
           </div>
         </div>

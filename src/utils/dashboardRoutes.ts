@@ -3,7 +3,7 @@ import type { User } from "@/models/user";
 
 export const getDashboardRouteForRole = (role?: User["role"] | null) => {
   if (role === "ADMIN") {
-    return `${ROUTES.ADMIN_PAGE}/${ROUTES.ADMIN_WITHDRAWAL_REQUESTS}`;
+    return `${ROUTES.ADMIN_PAGE}/${ROUTES.ADMIN_DASHBOARD}`;
   }
 
   if (role === "EXPERT") {

@@ -46,6 +46,7 @@ export type InvitationResponse = {
   invitationStatus: InvitationStatus;
   expiresAt: string;
   respondedAt?: string | null;
+  paymentDeadline?: string | null;
   createAt: string;
   updateAt: string;
 };

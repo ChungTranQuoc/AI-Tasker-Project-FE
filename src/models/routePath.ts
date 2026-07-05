@@ -10,6 +10,7 @@
   CLIENT_PAGE: "/client",
   EXPERT_PAGE: "/expert",
   ADMIN_PAGE: "/admin",
+  ADMIN_DASHBOARD: "Admin-dashboard",
   DASHBOARD_PAGE: "dashboard",
   PROFILE_PAGE: "profile",
   CLIENTBROWSEJOB: "client-Browse-Jobs",
