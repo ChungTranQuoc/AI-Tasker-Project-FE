@@ -61,8 +61,8 @@ function CreateAIService() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["my-ai-services"] });
       queryClient.invalidateQueries({ queryKey: ["ai-services"] });
-      toast.success("Create AI service successfully");
-      navigate(`${ROUTES.EXPERT_PAGE}/${ROUTES.AISERVICES}`);
+      toast.success("AI service submitted for admin review");
+      navigate(`${ROUTES.EXPERT_PAGE}/${ROUTES.REVIEW_CENTER}`);
     },
     onError: (error) => {
       const message = getErrorMessage(error);
@@ -110,8 +110,8 @@ function CreateAIService() {
             className="bg-primary text-primary-foreground hover:bg-primary-dark"
           >
             {createServiceMutation.isPending
-              ? "Publishing..."
-              : "Publish Service"}
+              ? "Submitting..."
+              : "Submit for Review"}
           </Button>
         </div>
       </form>

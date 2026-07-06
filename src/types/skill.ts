@@ -1,6 +1,6 @@
 export type Skill = {
   skillId: number;
   skillName: string;
-  slug: string;
+  slug?: string;
   description?: string;
 };

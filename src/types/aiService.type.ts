@@ -3,7 +3,12 @@ import type { InvoiceResponse } from "@/types/payment.type";
 import type { Skill } from "@/types/skill";
 import type { SortDirection } from "./jobpost.type";
 
-export type AIServiceStatus = "DRAFT" | "OPEN" | "CLOSED" | "INACTIVE" | "DELETED";
+export type AIServiceStatus =
+  | "DRAFT"
+  | "PENDING_REVIEW"
+  | "OPEN"
+  | "REJECTED"
+  | "DELETED";
 
 export type ServiceFileResponse = {
   serviceFileId: number;
@@ -22,6 +27,12 @@ export type AIService = {
   serviceImage?: string;
   videoDemo?: string;
   serviceStatus?: AIServiceStatus;
+  rejectionReason?: string | null;
+  submittedAt?: string | null;
+  reviewedAt?: string | null;
+  reviewedById?: number | null;
+  reviewedByName?: string | null;
+  reviewCount?: number | null;
   category?: Category;
   skills: Skill[];
   serviceFileResponse?: ServiceFileResponse;

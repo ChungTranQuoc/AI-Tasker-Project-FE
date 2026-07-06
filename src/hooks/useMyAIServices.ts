@@ -1,10 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 
+import { myAIServiceQueryKey } from "@/hooks/useAIServiceReview";
 import { aiServiceApi } from "@/services/aiServiceApi";
 
-export function useMyAIServices() {
+export function useMyAIServices(enabled = true) {
   return useQuery({
-    queryKey: ["my-ai-services"],
+    queryKey: myAIServiceQueryKey,
     queryFn: aiServiceApi.getMyAIServices,
+    enabled,
   });
 }

@@ -43,7 +43,12 @@ function CategoryCombobox({
   error,
   triggerClassName,
 }: CategoryComboboxProps) {
-  const { data: categories = [], isLoading } = useQuery<Category[]>({
+  const {
+    data: categories = [],
+    isError,
+    isLoading,
+    refetch,
+  } = useQuery<Category[]>({
     queryKey: ["categories"],
     queryFn: categoryApi.getCategories,
   });
@@ -67,14 +72,16 @@ function CategoryCombobox({
               "min-h-11 w-full justify-between rounded-md bg-card px-3 text-left font-normal",
               triggerClassName,
             )}
-            disabled={disabled || isLoading}
+            disabled={disabled || isLoading || isError}
           >
             <span className={cn(!selectedCategory && "text-muted-foreground")}>
               {selectedCategory
                 ? selectedCategory.categoryName
                 : isLoading
                   ? "Loading categories..."
-                  : placeholder}
+                  : isError
+                    ? "Could not load categories"
+                    : placeholder}
             </span>
 
             <ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" />
@@ -120,6 +127,19 @@ function CategoryCombobox({
           </Command>
         </PopoverContent>
       </Popover>
+
+      {isError ? (
+        <p className="text-sm text-destructive">
+          Could not load categories from database.{" "}
+          <button
+            type="button"
+            className="font-semibold underline underline-offset-4"
+            onClick={() => void refetch()}
+          >
+            Retry
+          </button>
+        </p>
+      ) : null}
 
       {error && <p className="text-sm text-destructive">{error}</p>}
     </div>

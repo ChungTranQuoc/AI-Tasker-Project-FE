@@ -29,6 +29,11 @@ function LoginForm() {
   const loginMutation = useMutation<AuthenticationResponse, Error, LoginRequest>({
     mutationFn: authLogin,
     onSuccess: (data) => {
+      if (!data?.auth?.accessToken || !data.currentUser?.role) {
+        toast.error("Login response is invalid");
+        return;
+      }
+
       localStorage.setItem("accessToken", data.auth.accessToken);
       localStorage.setItem("refreshToken", data.auth.refreshToken);
       dispatch(setAuth(data.auth));
@@ -40,7 +45,7 @@ function LoginForm() {
     onError: (error) => {
       const message = isAxiosError<{ messages?: string }>(error)
         ? error.response?.data?.messages
-        : undefined;
+        : error.message;
 
       toast.error(message || "Login Failed");
     },

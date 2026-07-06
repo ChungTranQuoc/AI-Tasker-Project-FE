@@ -3,7 +3,7 @@ import {
   FileArchive,
   FilePenLine,
   MoreHorizontal,
-  Pencil,
+  RefreshCcw,
   Trash2,
 } from "lucide-react";
 import { useState } from "react";
@@ -22,7 +22,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useDeleteAIService } from "@/hooks/useDeleteAIService";
-import { useUpdateAIServiceStatus } from "@/hooks/useUpdateAIServiceStatus";
+import { useResubmitAIService } from "@/hooks/useAIServiceReview";
 import {
   formatAIServiceStatus,
   formatServiceFee,
@@ -30,47 +30,24 @@ import {
   getAIServiceText,
 } from "@/lib/aiServiceFormat";
 import { ROUTES } from "@/models/routePath";
-import type { EditableAIServiceStatus } from "@/services/updateAIServiceStatusApi";
 import type { AIService } from "@/types/aiService.type";
-
-import MyAIServiceStatusMenu from "./MyAIServiceStatusMenu";
 
 function MyAIServiceCard({ service }: { service: AIService }) {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const navigate = useNavigate();
   const deleteAIServiceMutation = useDeleteAIService();
-  const updateStatusMutation = useUpdateAIServiceStatus();
+  const resubmitAIServiceMutation = useResubmitAIService();
   const visibleSkills = service.skills.slice(0, 4);
   const hiddenSkillCount = Math.max(service.skills.length - visibleSkills.length, 0);
   const productType = service.serviceFileResponse?.productType;
   const hasProductFile = Boolean(service.serviceFileResponse?.productFile);
+  const canResubmit =
+    service.serviceStatus === "REJECTED" || service.serviceStatus === "DRAFT";
 
   const handleEditService = () => {
     navigate(
       `${ROUTES.EXPERT_PAGE}/${ROUTES.MYAISERVICES}/${service.serviceId}/edit`,
     );
-  };
-
-  const submitStatusChange = (
-    serviceStatus: EditableAIServiceStatus,
-    onSuccess?: () => void,
-  ) => {
-    updateStatusMutation.mutate(
-      { serviceId: service.serviceId, serviceStatus },
-      {
-        onSuccess: () => {
-          onSuccess?.();
-          toast.success("AI service status updated successfully");
-        },
-        onError: () => {
-          toast.error("Update AI service status failed");
-        },
-      },
-    );
-  };
-
-  const handleUpdateStatus = (serviceStatus: EditableAIServiceStatus) => {
-    submitStatusChange(serviceStatus);
   };
 
   const handleConfirmDeleteService = () => {
@@ -83,6 +60,10 @@ function MyAIServiceCard({ service }: { service: AIService }) {
         toast.error("Delete AI service failed");
       },
     });
+  };
+
+  const handleResubmitService = () => {
+    resubmitAIServiceMutation.mutate(service.serviceId);
   };
 
   return (
@@ -151,6 +132,13 @@ function MyAIServiceCard({ service }: { service: AIService }) {
               </span>
               <span>{hasProductFile ? "Product file ready" : "No product file"}</span>
             </div>
+
+            {service.rejectionReason ? (
+              <div className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                <p className="font-bold">Reject reason</p>
+                <p className="mt-1 leading-6">{service.rejectionReason}</p>
+              </div>
+            ) : null}
           </div>
 
           <div className="flex flex-col justify-between gap-3 border-t bg-muted/35 p-5 md:col-span-2 xl:col-span-1 xl:border-l xl:border-t-0">
@@ -168,25 +156,26 @@ function MyAIServiceCard({ service }: { service: AIService }) {
                 <FilePenLine className="size-4" />
                 Edit Service
               </Button>
+              {canResubmit ? (
+                <Button
+                  type="button"
+                  className="w-full"
+                  disabled={resubmitAIServiceMutation.isPending}
+                  onClick={handleResubmitService}
+                >
+                  <RefreshCcw
+                    className={
+                      resubmitAIServiceMutation.isPending
+                        ? "size-4 animate-spin"
+                        : "size-4"
+                    }
+                  />
+                  Resubmit
+                </Button>
+              ) : null}
             </div>
 
-            <div className="grid grid-cols-[1fr_auto] gap-2">
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button type="button" variant="outline" className="w-full">
-                    <Pencil className="size-4" />
-                    Status
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="min-w-44">
-                  <MyAIServiceStatusMenu
-                    currentStatus={service.serviceStatus}
-                    isPending={updateStatusMutation.isPending}
-                    onStatusChange={handleUpdateStatus}
-                  />
-                </DropdownMenuContent>
-              </DropdownMenu>
-
+            <div className="flex justify-end">
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button type="button" variant="outline" size="icon">

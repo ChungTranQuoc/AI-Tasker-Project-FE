@@ -9,7 +9,8 @@ export type NotificationType =
   | "WITHDRAW"
   | "DISPUTE"
   | "REPORT"
-  | "SYSTEM";
+  | "SYSTEM"
+  | "EXPERT_SERVICE";
 
 export type ReferenceType =
   | "JOB_POST"
@@ -23,6 +24,7 @@ export type ReferenceType =
   | "DISPUTE"
   | "CONVERSATION"
   | "REPORT"
+  | "EXPERT_SERVICE"
   | "NONE";
 
 export type NotificationResponse = {

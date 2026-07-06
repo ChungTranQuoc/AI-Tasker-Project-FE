@@ -1,6 +1,16 @@
 import { useEffect, useState } from "react";
-import { ExternalLink, FileCheck2, RefreshCcw, ShieldCheck } from "lucide-react";
+import {
+  ExternalLink,
+  FileCheck2,
+  FileText,
+  RefreshCcw,
+  ShieldCheck,
+  Upload,
+  X,
+} from "lucide-react";
+import { isAxiosError } from "axios";
 import { useDispatch, useSelector } from "react-redux";
+import { toast } from "react-toastify";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,6 +25,7 @@ import { Input } from "@/components/ui/input";
 import { setCurrentUser } from "@/redux/features/currentUserSlice";
 import type { RootState } from "@/redux/store";
 import { useResubmitExpertCertificate } from "@/hooks/useExpertVerification";
+import { uploadExpertCertificate } from "@/services/uploadExpertCertificate";
 import { cn } from "@/lib/utils";
 import {
   getExpertVerificationMessage,
@@ -33,36 +44,46 @@ function ExpertVerificationStatusCard() {
   const dispatch = useDispatch();
   const verification = user?.expertProfile?.verification ?? null;
   const status = getExpertVerificationStatus(user?.expertProfile) ?? "UNKNOWN";
-  const [certificateUrl, setCertificateUrl] = useState(
-    verification?.certificateUrl ?? "",
-  );
+  const [certificateFile, setCertificateFile] = useState<File | null>(null);
+  const [isUploadingCertificate, setIsUploadingCertificate] = useState(false);
   const resubmitMutation = useResubmitExpertCertificate();
   const canResubmit = status !== "VERIFIED";
 
   useEffect(() => {
-    setCertificateUrl(verification?.certificateUrl ?? "");
+    setCertificateFile(null);
   }, [verification?.certificateUrl]);
 
-  const handleResubmit = () => {
+  const handleResubmit = async () => {
     const expertProfile = user?.expertProfile;
-    if (!user || !expertProfile || !certificateUrl.trim()) return;
+    if (!user || !expertProfile || !certificateFile) {
+      toast.error("Please upload your certificate PDF.");
+      return;
+    }
 
-    resubmitMutation.mutate(
-      { certificateUrl: certificateUrl.trim() },
-      {
-        onSuccess: (nextVerification) => {
-          dispatch(
-            setCurrentUser({
-              ...user,
-              expertProfile: {
-                ...expertProfile,
-                verification: nextVerification,
-              },
-            }),
-          );
-        },
-      },
-    );
+    try {
+      setIsUploadingCertificate(true);
+      const certificateUrl = await uploadExpertCertificate(certificateFile);
+      const nextVerification = await resubmitMutation.mutateAsync({
+        certificateUrl,
+      });
+
+      dispatch(
+        setCurrentUser({
+          ...user,
+          expertProfile: {
+            ...expertProfile,
+            verification: nextVerification,
+          },
+        }),
+      );
+      setCertificateFile(null);
+    } catch (error) {
+      if (!isAxiosError(error) && error instanceof Error) {
+        toast.error(error.message);
+      }
+    } finally {
+      setIsUploadingCertificate(false);
+    }
   };
 
   return (
@@ -110,19 +131,56 @@ function ExpertVerificationStatusCard() {
         {canResubmit ? (
           <div className="space-y-3 rounded-md border bg-muted/35 p-3">
             <label className="text-sm font-semibold text-foreground">
-              Certificate URL
+              New certificate PDF
             </label>
-            <Input
-              value={certificateUrl}
-              onChange={(event) => setCertificateUrl(event.target.value)}
-              placeholder="https://..."
-            />
+            <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed bg-background px-4 py-5 text-center transition-colors hover:border-primary hover:bg-primary/5">
+              <Input
+                type="file"
+                accept="application/pdf,.pdf"
+                className="hidden"
+                onChange={(event) => {
+                  const file = event.target.files?.[0] ?? null;
+                  setCertificateFile(file);
+                  event.target.value = "";
+                }}
+              />
+              <Upload className="size-5 text-primary" />
+              <span className="text-sm font-semibold text-foreground">
+                {certificateFile ? "Change PDF" : "Upload PDF certificate"}
+              </span>
+              <span className="text-xs text-muted-foreground">
+                PDF only, maximum 10MB.
+              </span>
+            </label>
+
+            {certificateFile ? (
+              <div className="flex items-center justify-between gap-3 rounded-md border bg-card px-3 py-2 text-sm">
+                <div className="flex min-w-0 items-center gap-2">
+                  <FileText className="size-4 shrink-0 text-primary" />
+                  <span className="truncate">{certificateFile.name}</span>
+                </div>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  onClick={() => setCertificateFile(null)}
+                >
+                  <X className="size-4" />
+                  <span className="sr-only">Remove certificate</span>
+                </Button>
+              </div>
+            ) : null}
+
             <Button
               type="button"
-              disabled={resubmitMutation.isPending || !certificateUrl.trim()}
+              disabled={
+                resubmitMutation.isPending ||
+                isUploadingCertificate ||
+                !certificateFile
+              }
               onClick={handleResubmit}
             >
-              {resubmitMutation.isPending ? (
+              {resubmitMutation.isPending || isUploadingCertificate ? (
                 <RefreshCcw className="size-4 animate-spin" />
               ) : (
                 <FileCheck2 className="size-4" />

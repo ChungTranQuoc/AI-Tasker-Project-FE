@@ -27,8 +27,11 @@ function MyAIServices() {
     const open = services.filter(
       (service) => service.serviceStatus === "OPEN",
     ).length;
-    const closed = services.filter(
-      (service) => service.serviceStatus === "CLOSED",
+    const pending = services.filter(
+      (service) => service.serviceStatus === "PENDING_REVIEW",
+    ).length;
+    const rejected = services.filter(
+      (service) => service.serviceStatus === "REJECTED",
     ).length;
     const filesReady = services.filter((service) =>
       Boolean(service.serviceFileResponse?.productFile),
@@ -46,9 +49,14 @@ function MyAIServices() {
         hint: "Visible in marketplace",
       },
       {
-        label: "Closed",
-        value: closed,
-        hint: "Temporarily unavailable",
+        label: "Pending review",
+        value: pending,
+        hint: "Waiting for admin",
+      },
+      {
+        label: "Rejected",
+        value: rejected,
+        hint: "Needs resubmission",
       },
       {
         label: "Product files",

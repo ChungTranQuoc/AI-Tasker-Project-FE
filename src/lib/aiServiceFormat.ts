@@ -24,8 +24,12 @@ export function getAIServiceStatusBadgeClassName(status?: string) {
   switch (status) {
     case "OPEN":
       return "border-emerald-200 bg-emerald-50 text-emerald-700";
-    case "CLOSED":
+    case "PENDING_REVIEW":
+      return "border-amber-200 bg-amber-50 text-amber-700";
+    case "REJECTED":
       return "border-red-200 bg-red-50 text-red-700";
+    case "DRAFT":
+      return "border-slate-200 bg-slate-50 text-slate-700";
     case "DELETED":
       return "border-slate-300 bg-slate-100 text-slate-600";
     default:

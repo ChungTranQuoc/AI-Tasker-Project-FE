@@ -36,6 +36,7 @@ import { conversationApi } from "@/services/conversationApi";
 import { myJobPostApi } from "@/services/myJobPostApi";
 import { notificationApi } from "@/services/notificationApi";
 import { projectApi } from "@/services/projectApi";
+import { isExpertVerified } from "@/utils/expertProfile";
 
 type DashboardSidebarProps = {
   role: User["role"];
@@ -52,18 +53,29 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
   const userId = useSelector(
     (state: RootState) => state.currentUser?.userId ?? null,
   );
+  const expertProfile = useSelector(
+    (state: RootState) => state.currentUser?.expertProfile ?? null,
+  );
   const [seenVersion, setSeenVersion] = useState(0);
-  const navigationItems =
+  const expertBlocked = role === "EXPERT" && !isExpertVerified(expertProfile);
+  const baseNavigationItems =
     role === "ADMIN"
       ? adminNavigationItems
       : role === "CLIENT"
         ? clientNavigationItems
         : expertNavigationItems;
+  const navigationItems = expertBlocked
+    ? baseNavigationItems.filter((item) =>
+        ["Verification", "Review Center", "Profile"].includes(item.title),
+      )
+    : baseNavigationItems;
   const actionUrl =
     role === "CLIENT"
       ? `${ROUTES.CLIENT_PAGE}/${ROUTES.CREATEJOBPOST}`
       : role === "EXPERT"
-        ? `${ROUTES.EXPERT_PAGE}/${ROUTES.CREATEAISERVICE}`
+        ? expertBlocked
+          ? null
+          : `${ROUTES.EXPERT_PAGE}/${ROUTES.CREATEAISERVICE}`
         : null;
   const actionLabel = role === "CLIENT" ? "Post a Job" : "Create Service";
 
@@ -75,12 +87,12 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
   const conversationsQuery = useQuery({
     queryKey: ["conversations"],
     queryFn: conversationApi.getMyConversations,
-    enabled: role !== "ADMIN",
+    enabled: role !== "ADMIN" && !expertBlocked,
   });
   const projectsQuery = useQuery({
     queryKey: [...myProjectsQueryKey, ""],
     queryFn: () => projectApi.getMyProjects(""),
-    enabled: role !== "ADMIN",
+    enabled: role !== "ADMIN" && !expertBlocked,
   });
   const myJobPostsQuery = useQuery({
     queryKey: ["my-job-posts"],

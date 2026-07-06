@@ -6,6 +6,26 @@ const expertRegisterUserSchema = userSchema.omit({
   role: true,
 });
 
+const certificatePdfSchema = z
+  .custom<File | null>(
+    (value) => value === null || value instanceof File,
+    "Certificate must be a PDF file",
+  )
+  .refine((file) => file instanceof File, {
+    message: errorForms.FIELD_REQUIRED("Certificate PDF"),
+  })
+  .refine(
+    (file) =>
+      file instanceof File &&
+      (file.type === "application/pdf" ||
+        file.name.toLowerCase().endsWith(".pdf")),
+    "Certificate must be a PDF file",
+  )
+  .refine(
+    (file) => file instanceof File && file.size <= 10 * 1024 * 1024,
+    "Certificate PDF must be 10MB or smaller",
+  );
+
 export const expertRegisterValidation = z.object({
   user: expertRegisterUserSchema,
 
@@ -26,14 +46,7 @@ export const expertRegisterValidation = z.object({
     .number()
     .min(0, "years of experience must be at least 0"),
 
-  portfolioUrl: z.string().url().nullable().optional().or(z.literal("")),
-
-  certificateUrl: z
-    .string()
-    .min(1, errorForms.FIELD_REQUIRED("Certificate URL"))
-    .url("Certificate URL must be a valid URL"),
+  certificateFile: certificatePdfSchema,
 });
 
-export type ExpertRegisterFormValues = z.infer<
-  typeof expertRegisterValidation
->;
+export type ExpertRegisterFormValues = z.input<typeof expertRegisterValidation>;

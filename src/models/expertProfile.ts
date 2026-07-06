@@ -9,7 +9,7 @@ export interface ExpertProfile {
   skills: string | Skill[] | null;
   yearsOfExperience?: number;
   yearOfExperience?: number;
-  portfolioUrl: string;
+  portfolioUrl?: string | null;
   rating: number;
   completedProjects: number;
   verification?: ExpertVerificationResponse | null;

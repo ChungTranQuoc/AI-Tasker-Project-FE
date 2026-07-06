@@ -2,6 +2,7 @@
   FileText,
   FolderOpen,
   LayoutDashboard,
+  ListChecks,
   MessageSquare,
   Newspaper,
   ReceiptText,
@@ -9,6 +10,7 @@
   ShieldCheck,
   Sparkles,
   Store,
+  Users,
   Wallet,
   type LucideIcon,
 } from "lucide-react"
@@ -28,11 +30,6 @@ const expertPath = (page: string) => `${ROUTES.EXPERT_PAGE}/${page}`
 const adminPath = (page: string) => `${ROUTES.ADMIN_PAGE}/${page}`
 
 export const clientNavigationItems: NavigationItem[] = [
-  {
-    title: "Dashboard",
-    url: clientPath(ROUTES.DASHBOARD_PAGE),
-    icon: LayoutDashboard,
-  },
   { title: "Browse Jobs", url: clientPath("client-Browse-Jobs"),icon: Search },
   { title: "AI Services", url: clientPath(ROUTES.AISERVICES), icon: Store },
   { title: "My Services", url: clientPath(ROUTES.MYAISERVICES), icon: Sparkles },
@@ -54,11 +51,10 @@ export const clientNavigationItems: NavigationItem[] = [
 
 export const expertNavigationItems: NavigationItem[] = [
   {
-    title: "Dashboard",
-    url: expertPath(ROUTES.DASHBOARD_PAGE),
-    icon: LayoutDashboard,
+    title: "Verification",
+    url: expertPath(ROUTES.EXPERT_VERIFICATION),
+    icon: ShieldCheck,
   },
-  // { title: "Profile", url: expertPath(ROUTES.PROFILE_PAGE), icon: User },
   { title: "Browse Jobs", url: expertPath("expert-Browse-Jobs"), icon: Search },
   { title: "AI Services", url: expertPath(ROUTES.AISERVICES), icon: Store },
   {
@@ -66,6 +62,7 @@ export const expertNavigationItems: NavigationItem[] = [
     url: expertPath(ROUTES.MYAISERVICES),
     icon: Sparkles,
   },
+  { title: "Review Center", url: expertPath(ROUTES.REVIEW_CENTER), icon: ListChecks },
   { title: "Projects", url: expertPath(ROUTES.PROJECTS_DASHBOARD), icon: FolderOpen },
   {
     title: "Invitations",
@@ -83,9 +80,17 @@ export const adminNavigationItems: NavigationItem[] = [
     icon: LayoutDashboard,
 
   },{
+    title: "Users",
+    url: adminPath(ROUTES.ADMIN_USERS),
+    icon: Users,
+  },{
     title: "Expert Verifications",
     url: adminPath(ROUTES.ADMIN_EXPERT_VERIFICATIONS),
     icon: ShieldCheck,
+  },{
+    title: "AI Service Reviews",
+    url: adminPath(ROUTES.ADMIN_AI_SERVICE_REVIEWS),
+    icon: ListChecks,
   },{
     title: "Withdrawal Requests",
     url: adminPath(ROUTES.ADMIN_WITHDRAWAL_REQUESTS),

@@ -142,6 +142,24 @@ export const useDashboardRealtime = ({
       });
     };
 
+    const invalidateAdminReviews = () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-dashboard"] });
+      queryClient.invalidateQueries({
+        queryKey: ["admin", "expert-verifications", "submitted"],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["admin", "ai-service-reviews"],
+      });
+    };
+
+    const invalidateAIServiceReviews = () => {
+      queryClient.invalidateQueries({ queryKey: ["my-ai-services"] });
+      queryClient.invalidateQueries({ queryKey: ["ai-services"] });
+      queryClient.invalidateQueries({
+        queryKey: ["admin", "ai-service-reviews"],
+      });
+    };
+
     const handleRealtimeEvent = (event: RealtimeEvent | null) => {
       if (!event) return;
 
@@ -174,6 +192,17 @@ export const useDashboardRealtime = ({
       }
 
       if (
+        referenceType === "EXPERT_SERVICE" ||
+        eventType.includes("EXPERT_SERVICE")
+      ) {
+        invalidateAIServiceReviews();
+      }
+
+      if (referenceType === "NONE" || eventType.includes("SYSTEM")) {
+        queryClient.invalidateQueries({ queryKey: ["expert-profile"] });
+      }
+
+      if (
         referenceType === "WITHDRAW" ||
         eventType.includes("WALLET") ||
         eventType.includes("WITHDRAWAL") ||
@@ -188,6 +217,10 @@ export const useDashboardRealtime = ({
         eventType.includes("WITHDRAWAL")
       ) {
         invalidateWithdrawals();
+      }
+
+      if (role === "ADMIN") {
+        invalidateAdminReviews();
       }
 
       if (walletId) {
@@ -298,6 +331,9 @@ export const useDashboardRealtime = ({
 
         if (role === "ADMIN") {
           stomp.subscribe("/topic/admin/withdrawals", (frame) => {
+            handleRealtimeEvent(parseSocketBody<RealtimeEvent>(frame.body));
+          });
+          stomp.subscribe("/topic/admin/dashboard", (frame) => {
             handleRealtimeEvent(parseSocketBody<RealtimeEvent>(frame.body));
           });
         }

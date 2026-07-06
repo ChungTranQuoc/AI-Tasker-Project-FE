@@ -27,6 +27,7 @@ import AIServiceMarketplacePage from "@/pages/AIServiceMarketplacePage";
 import AIServiceDetailPage from "@/pages/AIServiceDetailPage";
 import ClientProfilePage from "@/pages/ClientProfilePage";
 import ExpertProfilePage from "@/pages/ExpertProfilePage";
+import ExpertVerificationPage from "@/pages/ExpertVerificationPage";
 import JobPostPage from "@/pages/JobPostPage";
 import MyAIServicesPage from "@/pages/MyAIServicesPage";
 import MyJobPostsPage from "@/pages/MyJobPostsPage";
@@ -46,7 +47,10 @@ import ClientInvitationsPages from "@/pages/ClientInvitationsPages";
 import AdminWithdrawalRequestsPage from "@/pages/AdminWithdrawalRequestsPage";
 import AdminDashboardPage from "@/pages/AdminDashboardPage";
 import AdminExpertVerificationsPage from "@/pages/AdminExpertVerificationsPage";
+import AdminAIServiceReviewsPage from "@/pages/AdminAIServiceReviewsPage";
+import AdminUsersPage from "@/pages/AdminUsersPage";
 import InvoicesPage from "@/pages/InvoicesPage";
+import ReviewCenterPage from "@/pages/ReviewCenterPage";
 
 export const router = createBrowserRouter([
   {
@@ -188,6 +192,14 @@ export const router = createBrowserRouter([
         element: <ExpertProfilePage />,
       },
       {
+        path: ROUTES.EXPERT_VERIFICATION,
+        element: <ExpertVerificationPage />,
+      },
+      {
+        path: ROUTES.REVIEW_CENTER,
+        element: <ReviewCenterPage />,
+      },
+      {
         path: ROUTES.EXPERTBROWSEJOB,
         element: <JobPostPage />,
       },
@@ -245,8 +257,16 @@ export const router = createBrowserRouter([
       element: <AdminDashboardPage />,
     },
       {
+        path: ROUTES.ADMIN_USERS,
+        element: <AdminUsersPage />,
+      },
+      {
         path: ROUTES.ADMIN_EXPERT_VERIFICATIONS,
         element: <AdminExpertVerificationsPage />,
+      },
+      {
+        path: ROUTES.ADMIN_AI_SERVICE_REVIEWS,
+        element: <AdminAIServiceReviewsPage />,
       },
       {
         path: ROUTES.ADMIN_WITHDRAWAL_REQUESTS,

@@ -133,14 +133,18 @@ function isFundedProject(project: ProjectCardType) {
 
 function ClientInvitationDatesCell({
   invitation,
+  fundedProject,
   onPaymentDeadlineExpire,
 }: {
   invitation: InvitationResponse;
+  fundedProject?: ProjectCardType | null;
   onPaymentDeadlineExpire: () => void;
 }) {
   const paymentDeadline = getPaymentDeadline(invitation);
   const shouldCountDownPayment =
-    invitation.invitationStatus === "ACCEPTED" && Boolean(paymentDeadline);
+    invitation.invitationStatus === "ACCEPTED" &&
+    Boolean(paymentDeadline) &&
+    !fundedProject;
   const paymentCountdown = useInvitationDeadlineCountdown({
     deadline: paymentDeadline,
     enabled: shouldCountDownPayment,
@@ -161,7 +165,11 @@ function ClientInvitationDatesCell({
           Responded: {formatDateTime(invitation.respondedAt)}
         </div>
       )}
-      {paymentDeadline && canHavePaymentDeadline(invitation) && (
+      {fundedProject ? (
+        <div className="mt-2 font-semibold text-emerald-700">
+          Escrow paid. Workspace is ready.
+        </div>
+      ) : paymentDeadline && canHavePaymentDeadline(invitation) ? (
         <div className="mt-2">
           Payment deadline: {formatDateTime(paymentDeadline)}
           {shouldCountDownPayment ? (
@@ -170,7 +178,7 @@ function ClientInvitationDatesCell({
             </span>
           ) : null}
         </div>
-      )}
+      ) : null}
     </td>
   );
 }
@@ -473,6 +481,7 @@ function ClientProjectInvitationsDashboard() {
 
                         <ClientInvitationDatesCell
                           invitation={invitation}
+                          fundedProject={fundedProject}
                           onPaymentDeadlineExpire={handlePaymentDeadlineExpired}
                         />
 
@@ -654,7 +663,9 @@ function ClientInvitationDetailDialog({
 }: ClientInvitationDetailDialogProps) {
   const paymentDeadline = invitation ? getPaymentDeadline(invitation) : null;
   const shouldCountDownPayment =
-    invitation?.invitationStatus === "ACCEPTED" && Boolean(paymentDeadline);
+    invitation?.invitationStatus === "ACCEPTED" &&
+    Boolean(paymentDeadline) &&
+    !fundedProject;
   const paymentCountdown = useInvitationDeadlineCountdown({
     deadline: paymentDeadline,
     enabled: shouldCountDownPayment,
@@ -751,9 +762,17 @@ function ClientInvitationDetailDialog({
             </div>
 
             <div>
-              <p className="text-muted-foreground">Payment deadline</p>
-              <p className="font-medium">{formatDateTime(paymentDeadline)}</p>
-              {shouldCountDownPayment ? (
+              <p className="text-muted-foreground">
+                {fundedProject ? "Payment" : "Payment deadline"}
+              </p>
+              <p className="font-medium">
+                {fundedProject ? "Escrow paid" : formatDateTime(paymentDeadline)}
+              </p>
+              {fundedProject ? (
+                <p className="mt-1 text-xs font-semibold text-emerald-700">
+                  Workspace is ready.
+                </p>
+              ) : shouldCountDownPayment ? (
                 <p className="mt-1 text-xs font-semibold text-orange-700">
                   Time left: {paymentCountdown.isExpired ? "Checking..." : paymentCountdown.label}
                 </p>

@@ -158,4 +158,43 @@ export const aiServiceApi = {
       fileName: getDownloadFileName(response.headers["content-disposition"]),
     };
   },
+
+  getAdminReviewQueue: async (): Promise<AIService[]> => {
+    const res = await api.get<APIResponse<AIService[]>>(
+      "/expert-Service/admin/review-queue",
+    );
+
+    return res.data.result ?? [];
+  },
+
+  approveAIService: async (serviceId: number): Promise<AIService> => {
+    const res = await api.patch<APIResponse<AIService>>(
+      `/expert-Service/admin/${serviceId}/accept`,
+    );
+
+    return res.data.result;
+  },
+
+  rejectAIService: async ({
+    serviceId,
+    rejectionReason,
+  }: {
+    serviceId: number;
+    rejectionReason: string;
+  }): Promise<AIService> => {
+    const res = await api.patch<APIResponse<AIService>>(
+      `/expert-Service/admin/${serviceId}/reject`,
+      { rejectionReason },
+    );
+
+    return res.data.result;
+  },
+
+  resubmitAIService: async (serviceId: number): Promise<AIService> => {
+    const res = await api.patch<APIResponse<AIService>>(
+      `/expert-Service/${serviceId}/resubmit`,
+    );
+
+    return res.data.result;
+  },
 };

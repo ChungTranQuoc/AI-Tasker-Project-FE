@@ -1,4 +1,4 @@
-import { supabase } from "@/lib/supabase"
+import { supabase } from "@/configs/supabase"
 import { useEffect } from "react"
 
 export const GoogleCallback = () => {

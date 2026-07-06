@@ -33,11 +33,6 @@ export const expertProfileValidation = z.object({
     .number()
     .min(0, "years of experience must be at least 0"),
 
-  portfolioUrl: z
-    .string()
-    .nullable()
-    .optional(),
-
   rating: z.number().optional(),
   completedProjects: z.number().optional(),
 });

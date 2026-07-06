@@ -9,7 +9,6 @@ import {
   FileText,
   RefreshCcw,
   Search,
-  ShieldCheck,
   Users,
 } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -322,17 +321,6 @@ function AdminDashboardForm() {
               </Button>
             </div>
           </div>
-        </CardContent>
-      </Card>
-
-      <Card className="border-dashed">
-        <CardContent className="flex items-start gap-3 p-4 text-sm text-muted-foreground">
-          <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" />
-          <p>
-            Pending verification, open disputes, and system audit log are
-            skipped because the backend does not expose dashboard APIs for them
-            yet.
-          </p>
         </CardContent>
       </Card>
     </section>

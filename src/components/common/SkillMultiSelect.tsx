@@ -45,7 +45,12 @@ function SkillMultiSelect({
   triggerClassName,
 }: SkillMultiSelectProps) {
   // Danh sách option sau khi tải được đặt tên là skills.
-  const { data: skills = [], isLoading } = useQuery<Skill[]>({
+  const {
+    data: skills = [],
+    isError,
+    isLoading,
+    refetch,
+  } = useQuery<Skill[]>({
     queryKey: ["skills"],
     queryFn: skillApi.getSkills,
   });
@@ -83,7 +88,7 @@ function SkillMultiSelect({
               "h-auto min-h-11 w-full items-start justify-between rounded-md bg-card px-3 py-2 text-left font-normal",
               triggerClassName,
             )}
-            disabled={disabled || isLoading}
+            disabled={disabled || isLoading || isError}
           >
             <div className="flex max-h-32 min-w-0 flex-1 flex-wrap gap-2 overflow-y-auto pr-1">
               {selectedSkills.length > 0 ? (
@@ -104,7 +109,11 @@ function SkillMultiSelect({
                 ))
               ) : (
                 <span className="text-muted-foreground">
-                  {isLoading ? "Loading skills..." : placeholder}
+                  {isLoading
+                    ? "Loading skills..."
+                    : isError
+                      ? "Could not load skills"
+                      : placeholder}
                 </span>
               )}
             </div>
@@ -153,7 +162,20 @@ function SkillMultiSelect({
         </PopoverContent>
       </Popover>
 
-      {!error && selectedSkills.length > 0 && (
+      {isError ? (
+        <p className="text-sm text-destructive">
+          Could not load skills from database.{" "}
+          <button
+            type="button"
+            className="font-semibold underline underline-offset-4"
+            onClick={() => void refetch()}
+          >
+            Retry
+          </button>
+        </p>
+      ) : null}
+
+      {!error && !isError && selectedSkills.length > 0 && (
         <p className="text-xs text-muted-foreground">
           {selectedSkills.length} skill
           {selectedSkills.length > 1 ? "s" : ""} selected. You can choose multiple skills.

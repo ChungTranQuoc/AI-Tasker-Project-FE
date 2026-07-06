@@ -1,7 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatNumber } from "./adminHepter";
-import { Progress } from "@/components/ui/progress";
-
 
 function RoleDistribution({
   clients,
@@ -19,20 +17,36 @@ function RoleDistribution({
   }
 
   const total = clients + experts + admins || 1;
+  const clientPercent = (clients / total) * 100;
+  const expertPercent = (experts / total) * 100;
+  const adminPercent = (admins / total) * 100;
+  const donutBackground =
+    clients + experts + admins === 0
+      ? "conic-gradient(#e2e8f0 0deg 360deg)"
+      : `conic-gradient(
+          #2563eb 0deg ${clientPercent * 3.6}deg,
+          #059669 ${clientPercent * 3.6}deg ${(clientPercent + expertPercent) * 3.6}deg,
+          #dc2626 ${(clientPercent + expertPercent) * 3.6}deg ${(clientPercent + expertPercent + adminPercent) * 3.6}deg
+        )`;
 
   const rows = [
-    { label: "Clients", value: clients, className: "bg-blue-600" },
-    { label: "Experts", value: experts, className: "bg-emerald-600" },
-    { label: "Admins", value: admins, className: "bg-red-600" },
+    { label: "Clients", value: clients, className: "bg-blue-600", barClassName: "bg-blue-600" },
+    { label: "Experts", value: experts, className: "bg-emerald-600", barClassName: "bg-emerald-600" },
+    { label: "Admins", value: admins, className: "bg-red-600", barClassName: "bg-red-600" },
   ];
 
   return (
     <div className="space-y-5">
       <div className="flex justify-center">
-        <div className="flex size-28 items-center justify-center rounded-full border-[14px] border-blue-600 bg-background shadow-inner">
-          <div className="text-center">
+        <div
+          className="flex size-28 items-center justify-center rounded-full p-[14px]"
+          style={{ background: donutBackground }}
+        >
+          <div className="flex size-full items-center justify-center rounded-full bg-background text-center shadow-inner">
+            <div>
             <div className="text-xl font-bold">{formatNumber(total)}</div>
             <div className="text-xs text-muted-foreground">users</div>
+            </div>
           </div>
         </div>
       </div>
@@ -48,7 +62,12 @@ function RoleDistribution({
               <span className="font-medium">{formatNumber(row.value)}</span>
             </div>
 
-            <Progress value={(row.value / total) * 100} />
+            <div className="h-2 overflow-hidden rounded-full bg-muted">
+              <div
+                className={`h-full rounded-full ${row.barClassName}`}
+                style={{ width: `${(row.value / total) * 100}%` }}
+              />
+            </div>
           </div>
         ))}
       </div>

@@ -3,7 +3,7 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, FileText, Upload, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
@@ -16,6 +16,7 @@ import { Textarea } from "@/components/ui/textarea";
 import type { ExpertProfile } from "@/models/expertProfile";
 import { ROUTES } from "@/models/routePath";
 import { expertRegisterApi } from "@/services/expertApi";
+import { uploadExpertCertificate } from "@/services/uploadExpertCertificate";
 import type { ExpertRegisterRequest } from "@/types/expert.type";
 import {
   expertRegisterValidation,
@@ -42,7 +43,7 @@ const getErrorMessage = (error: Error) => {
 
 function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
   const [showPassword, setShowPassword] = useState(false);
-  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
+  const [isSubmittingFiles, setIsSubmittingFiles] = useState(false);
   const navigate = useNavigate();
 
   const expertRegister = useMutation<
@@ -76,15 +77,22 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
       bio: "",
       selectedSkillIds: [],
       yearsOfExperience: 0,
-      portfolioUrl: null,
-      certificateUrl: "",
+      certificateFile: null,
     },
   });
 
   const onSubmit = async (data: ExpertRegisterFormValues) => {
     try {
-      setIsUploadingAvatar(true);
-      const avatarUrl = getAvatarUrl ? await getAvatarUrl() : null;
+      if (!data.certificateFile) {
+        toast.error("Please upload your certificate PDF.");
+        return;
+      }
+
+      setIsSubmittingFiles(true);
+      const [avatarUrl, certificateUrl] = await Promise.all([
+        getAvatarUrl ? getAvatarUrl() : Promise.resolve(null),
+        uploadExpertCertificate(data.certificateFile),
+      ]);
 
       const request: ExpertRegisterRequest = {
         username: data.user.username,
@@ -97,15 +105,20 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         bio: data.bio,
         skillIds: data.selectedSkillIds,
         yearOfExperience: data.yearsOfExperience,
-        portfolioUrl: data.portfolioUrl || "",
-        certificateUrl: data.certificateUrl,
+        certificateUrl,
       };
 
-      expertRegister.mutate(request);
-    } catch {
-      toast.error("Failed to upload avatar. Please try again.");
+      await expertRegister.mutateAsync(request);
+    } catch (error) {
+      if (!isAxiosError(error)) {
+        toast.error(
+          error instanceof Error
+            ? error.message
+            : "Failed to upload certificate. Please try again.",
+        );
+      }
     } finally {
-      setIsUploadingAvatar(false);
+      setIsSubmittingFiles(false);
     }
   };
 
@@ -268,33 +281,49 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
       />
 
       <Controller
-        name="portfolioUrl"
-        control={formRegister.control}
-        render={({ field, fieldState }) => (
-          <Field className="sm:col-span-2">
-            <FieldLabel>Portfolio URL</FieldLabel>
-            <Input
-              {...field}
-              value={field.value || ""}
-              placeholder="https://portfolio.com"
-              aria-invalid={fieldState.invalid}
-            />
-            <FieldError errors={[fieldState.error]} />
-          </Field>
-        )}
-      />
-
-      <Controller
-        name="certificateUrl"
+        name="certificateFile"
         control={formRegister.control}
         render={({ field, fieldState }) => (
           <Field className="sm:col-span-2" data-invalid={fieldState.invalid}>
-            <FieldLabel>Certificate URL</FieldLabel>
-            <Input
-              {...field}
-              placeholder="https://..."
-              aria-invalid={fieldState.invalid}
-            />
+            <FieldLabel>Certificate PDF</FieldLabel>
+            <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed bg-muted/35 px-4 py-5 text-center transition-colors hover:border-primary hover:bg-primary/5">
+              <Input
+                type="file"
+                accept="application/pdf,.pdf"
+                className="hidden"
+                onChange={(event) => {
+                  const file = event.target.files?.[0] ?? null;
+                  field.onChange(file);
+                  event.target.value = "";
+                }}
+              />
+              <Upload className="size-5 text-primary" />
+              <span className="text-sm font-semibold text-foreground">
+                {field.value ? "Change certificate PDF" : "Upload certificate PDF"}
+              </span>
+              <span className="text-xs text-muted-foreground">
+                PDF only, maximum 10MB.
+              </span>
+            </label>
+
+            {field.value ? (
+              <div className="flex items-center justify-between gap-3 rounded-md border bg-card px-3 py-2 text-sm">
+                <div className="flex min-w-0 items-center gap-2">
+                  <FileText className="size-4 shrink-0 text-primary" />
+                  <span className="truncate">{field.value.name}</span>
+                </div>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  onClick={() => field.onChange(null)}
+                >
+                  <X className="size-4" />
+                  <span className="sr-only">Remove certificate</span>
+                </Button>
+              </div>
+            ) : null}
+
             <FieldError errors={[fieldState.error]} />
           </Field>
         )}
@@ -302,10 +331,10 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
 
       <Button
         type="submit"
-        disabled={isUploadingAvatar || expertRegister.isPending}
+        disabled={isSubmittingFiles || expertRegister.isPending}
         className="mt-2 h-10 sm:col-span-2"
       >
-        {isUploadingAvatar || expertRegister.isPending
+        {isSubmittingFiles || expertRegister.isPending
           ? "Registering..."
           : "Register"}
       </Button>

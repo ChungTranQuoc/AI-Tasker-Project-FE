@@ -5,6 +5,6 @@ import type { Skill } from "@/types/skill";
 export const skillApi = {
   getSkills: async (): Promise<Skill[]> => {
     const res = await api.get<APIResponse<Skill[]>>("/skill");
-    return res.data.result ?? res.data;
+    return Array.isArray(res.data.result) ? res.data.result : [];
   },
 };

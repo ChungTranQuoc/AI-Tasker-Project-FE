@@ -13,6 +13,8 @@
   ADMIN_DASHBOARD: "Admin-dashboard",
   DASHBOARD_PAGE: "dashboard",
   PROFILE_PAGE: "profile",
+  EXPERT_VERIFICATION: "verification",
+  REVIEW_CENTER: "review-center",
   CLIENTBROWSEJOB: "client-Browse-Jobs",
   CLIENTMYJOBPOST: "my-job-posts",
   EDITJOBPOST: "my-job-posts/:jobPostId/edit",
@@ -39,8 +41,10 @@
   PAYMENT_ERROR_PAGE: "/payment/error",
   WALLET: "wallet",
   INVOICES: "invoices",
+  ADMIN_USERS: "users",
   ADMIN_WITHDRAWAL_REQUESTS: "withdrawal-requests",
   ADMIN_EXPERT_VERIFICATIONS: "expert-verifications",
+  ADMIN_AI_SERVICE_REVIEWS: "ai-service-reviews",
   
   NOTFOUND_PAGE: "*",
 };
