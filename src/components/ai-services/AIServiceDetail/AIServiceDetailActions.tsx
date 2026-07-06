@@ -3,9 +3,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
+import AIServiceSepayPaymentDialog from "@/components/payments/AIServiceSepayPaymentDialog";
 import InvoiceSummary from "@/components/payments/InvoiceSummary";
 import PaymentMethodDialog from "@/components/payments/PaymentMethodDialog";
-import SepayPaymentResponseCard from "@/components/payments/SepayPaymentResponseCard";
 import { myPurchasedAIServicesQueryKey } from "@/hooks/useMyPurchasedAIServices";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -57,6 +57,7 @@ function AIServiceDetailActions({
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [isPaymentOpen, setIsPaymentOpen] = useState(false);
+  const [isSepayPaymentOpen, setIsSepayPaymentOpen] = useState(false);
   const [purchaseResult, setPurchaseResult] = useState<PurchaseResponse | null>(
     null,
   );
@@ -107,6 +108,7 @@ function AIServiceDetailActions({
     mutationFn: paymentApi.createSepayAIServicePayment,
     onSuccess: (response) => {
       setSepayPayment(response);
+      setIsSepayPaymentOpen(true);
       setIsPaymentOpen(false);
       toast.success("SePay AI service payment created");
     },
@@ -196,15 +198,18 @@ function AIServiceDetailActions({
               </Button>
             </>
           ) : null}
+          {sepayPayment ? (
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full rounded-md font-bold"
+              onClick={() => setIsSepayPaymentOpen(true)}
+            >
+              View SePay payment
+            </Button>
+          ) : null}
         </CardContent>
       </Card>
-
-      {sepayPayment ? (
-        <SepayPaymentResponseCard
-          payment={sepayPayment}
-          title="AI service SePay payment"
-        />
-      ) : null}
 
       <PaymentMethodDialog
         open={isPaymentOpen}
@@ -215,6 +220,12 @@ function AIServiceDetailActions({
         currency={service.currency}
         isSubmitting={purchaseMutation.isPending || sepayPurchaseMutation.isPending}
         onConfirm={handlePaymentMethod}
+      />
+
+      <AIServiceSepayPaymentDialog
+        open={isSepayPaymentOpen}
+        onOpenChange={setIsSepayPaymentOpen}
+        payment={sepayPayment}
       />
     </>
   );
