@@ -9,6 +9,7 @@ import InfiniteScrollSentinel from "../common/InfiniteScrollSentinel";
 type JobPostListProps = {
   jobPosts: JobPost[];
   viewerRole: User["role"];
+  canSendProposal?: boolean;
   isLoading: boolean;
   isFetchingNextPage: boolean;
   hasNextPage: boolean;
@@ -19,6 +20,7 @@ type JobPostListProps = {
 function JobPostList({
   jobPosts,
   viewerRole,
+  canSendProposal = true,
   isLoading,
   isFetchingNextPage,
   hasNextPage,
@@ -59,6 +61,7 @@ function JobPostList({
           key={jobPost.jobPostId}
           jobPost={jobPost}
           viewerRole={viewerRole}
+          canSendProposal={canSendProposal}
           onSendProposal={onSendProposal}
         />
       ))}

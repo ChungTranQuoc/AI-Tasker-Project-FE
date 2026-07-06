@@ -28,6 +28,7 @@ type DetailDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   isResponding: boolean;
+  canAccept: boolean;
   onAccept: (invitation: InvitationResponse) => void;
   onReject: (invitation: InvitationResponse) => void;
   onDeadlineExpire?: () => void;
@@ -69,6 +70,7 @@ function InvitationDetailDialog({
   open,
   onOpenChange,
   isResponding,
+  canAccept,
   onAccept,
   onReject,
   onDeadlineExpire,
@@ -183,7 +185,12 @@ function InvitationDetailDialog({
             </Button>
             <Button
               type="button"
-              disabled={isResponding}
+              disabled={isResponding || !canAccept}
+              title={
+                canAccept
+                  ? "Accept invitation"
+                  : "Expert verification is required"
+              }
               onClick={() => onAccept(invitation)}
             >
               Accept

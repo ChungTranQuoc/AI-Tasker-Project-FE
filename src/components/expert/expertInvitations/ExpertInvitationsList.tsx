@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { useSelector } from "react-redux";
 import {
   Building2,
   CalendarDays,
@@ -21,6 +22,11 @@ import {
 import { useInvitationDeadlineCountdown } from "@/hooks/useInvitationDeadlineCountdown";
 import { cn } from "@/lib/utils";
 import type { InvitationResponse } from "@/types/invitation.type";
+import type { RootState } from "@/redux/store";
+import {
+  getExpertVerificationMessage,
+  isExpertVerified,
+} from "@/utils/expertProfile";
 
 import {
   formatDate,
@@ -79,6 +85,10 @@ function ExpertInvitationsList() {
   const acceptInvitation = useAcceptInvitation();
   const rejectInvitation = useRejectInvitation();
   const deleteInvitation = useDeleteInvitation();
+  const expertProfile = useSelector(
+    (state: RootState) => state.currentUser?.expertProfile,
+  );
+  const verified = isExpertVerified(expertProfile);
 
   const isResponding =
     acceptInvitation.isPending || rejectInvitation.isPending;
@@ -113,6 +123,10 @@ function ExpertInvitationsList() {
   };
 
   const handleAccept = (invitation: InvitationResponse) => {
+    if (!verified) {
+      return;
+    }
+
     acceptInvitation.mutate(invitation.invitationId, {
       onSuccess: (updatedInvitation) => {
         setSelectedInvitation((current) =>
@@ -192,6 +206,14 @@ function ExpertInvitationsList() {
           </CardContent>
         </Card>
       )}
+
+      {!verified ? (
+        <Card className="border-amber-200 bg-amber-50">
+          <CardContent className="p-4 text-sm font-medium text-amber-800">
+            {getExpertVerificationMessage(expertProfile)}
+          </CardContent>
+        </Card>
+      ) : null}
 
       <Card className="overflow-hidden">
         <CardContent className="p-0">
@@ -301,7 +323,12 @@ function ExpertInvitationsList() {
                                 <Button
                                   type="button"
                                   size="sm"
-                                  disabled={isResponding}
+                                  disabled={isResponding || !verified}
+                                  title={
+                                    verified
+                                      ? "Accept invitation"
+                                      : "Expert verification is required"
+                                  }
                                   onClick={() => handleAccept(invitation)}
                                 >
                                   {currentResponding &&
@@ -369,6 +396,7 @@ function ExpertInvitationsList() {
         open={detailOpen}
         onOpenChange={setDetailOpen}
         isResponding={isResponding}
+        canAccept={verified}
         onAccept={handleAccept}
         onReject={handleReject}
         onDeadlineExpire={handleInvitationExpired}

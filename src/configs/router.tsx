@@ -45,6 +45,8 @@ import WalletPage from "@/pages/WalletPage";
 import ClientInvitationsPages from "@/pages/ClientInvitationsPages";
 import AdminWithdrawalRequestsPage from "@/pages/AdminWithdrawalRequestsPage";
 import AdminDashboardPage from "@/pages/AdminDashboardPage";
+import AdminExpertVerificationsPage from "@/pages/AdminExpertVerificationsPage";
+import InvoicesPage from "@/pages/InvoicesPage";
 
 export const router = createBrowserRouter([
   {
@@ -167,6 +169,10 @@ export const router = createBrowserRouter([
         path: ROUTES.WALLET,
         element: <WalletPage />,
       },
+      {
+        path: ROUTES.INVOICES,
+        element: <InvoicesPage />,
+      },
     ],
   },
   {
@@ -238,6 +244,10 @@ export const router = createBrowserRouter([
       path: ROUTES.ADMIN_DASHBOARD,
       element: <AdminDashboardPage />,
     },
+      {
+        path: ROUTES.ADMIN_EXPERT_VERIFICATIONS,
+        element: <AdminExpertVerificationsPage />,
+      },
       {
         path: ROUTES.ADMIN_WITHDRAWAL_REQUESTS,
         element: <AdminWithdrawalRequestsPage />,

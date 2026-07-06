@@ -14,21 +14,24 @@ export const expertRegisterValidation = z.object({
     .min(5, errorForms.MIN("bio", 5))
     .max(500, errorForms.MAX("bio", 500)),
 
-  category: z
-    .string()
-    .min(5, errorForms.MIN("category", 5))
-    .max(200, errorForms.MAX("category", 200)),
+  selectedCategoryId: z
+    .number()
+    .min(1, errorForms.FIELD_REQUIRED("Category")),
 
-  skills: z
-    .string()
-    .min(5, errorForms.MIN("skills", 5))
-    .max(500, errorForms.MAX("skills", 500)),
+  selectedSkillIds: z
+    .array(z.number())
+    .min(1, errorForms.FIELD_REQUIRED("Skills")),
 
   yearsOfExperience: z
     .number()
     .min(0, "years of experience must be at least 0"),
 
   portfolioUrl: z.string().url().nullable().optional().or(z.literal("")),
+
+  certificateUrl: z
+    .string()
+    .min(1, errorForms.FIELD_REQUIRED("Certificate URL"))
+    .url("Certificate URL must be a valid URL"),
 });
 
 export type ExpertRegisterFormValues = z.infer<

@@ -6,6 +6,7 @@
   Newspaper,
   ReceiptText,
   Search,
+  ShieldCheck,
   Sparkles,
   Store,
   Wallet,
@@ -46,6 +47,7 @@ export const clientNavigationItems: NavigationItem[] = [
     icon: FileText,
   },
   { title: "Projects", url: clientPath(ROUTES.PROJECTS_DASHBOARD), icon: FolderOpen },
+  { title: "Invoices", url: clientPath(ROUTES.INVOICES), icon: ReceiptText },
   { title: "Messages", url: clientPath("messages"), icon: MessageSquare },
   { title: "Wallet", url: clientPath("wallet"), icon: Wallet },
 ];
@@ -80,6 +82,10 @@ export const adminNavigationItems: NavigationItem[] = [
     url: adminPath(ROUTES.ADMIN_DASHBOARD),
     icon: LayoutDashboard,
 
+  },{
+    title: "Expert Verifications",
+    url: adminPath(ROUTES.ADMIN_EXPERT_VERIFICATIONS),
+    icon: ShieldCheck,
   },{
     title: "Withdrawal Requests",
     url: adminPath(ROUTES.ADMIN_WITHDRAWAL_REQUESTS),

@@ -6,10 +6,11 @@ export interface ExpertRegisterRequest {
   phone: string;
   avatarUrl: string | null;
   bio: string;
-  category: string;
-  skills: string;
+  categoryId: number;
+  skillIds: number[];
   yearOfExperience: number;
   portfolioUrl: string;
+  certificateUrl: string;
 }
 
 export interface UpdateExpertProfileRequest {

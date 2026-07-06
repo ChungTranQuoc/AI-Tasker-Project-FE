@@ -16,9 +16,17 @@ import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useInfiniteJobPosts } from "@/hooks/useInfiniteJobPosts";
 import type { RootState } from "@/redux/store";
 import type { JobPostFilter, SortDirection } from "@/types/jobpost.type";
+import {
+  getExpertVerificationMessage,
+  isExpertVerified,
+} from "@/utils/expertProfile";
+import { toast } from "react-toastify";
 
 function JobPostPage() {
-  const role = useSelector((state: RootState) => state.currentUser?.role);
+  const currentUser = useSelector((state: RootState) => state.currentUser);
+  const role = currentUser?.role;
+  const canSendProposal =
+    role !== "EXPERT" || isExpertVerified(currentUser?.expertProfile);
   const [search, setSearch] = useState("");
   const [sortDirection, setSortDirection] =
     useState<SortDirection>("DESCENDING");
@@ -89,11 +97,17 @@ function JobPostPage() {
         <JobPostList
           jobPosts={jobPosts}
           viewerRole={role as "CLIENT" | "EXPERT"}
+          canSendProposal={canSendProposal}
           isLoading={isLoading}
           isFetchingNextPage={isFetchingNextPage}
           hasNextPage={Boolean(hasNextPage)}
           fetchNextPage={fetchNextPage}
           onSendProposal={(jobPostId) => {
+            if (!canSendProposal) {
+              toast.error(getExpertVerificationMessage(currentUser?.expertProfile));
+              return;
+            }
+
             setSelectedJobPostId(jobPostId);
           }}
         />

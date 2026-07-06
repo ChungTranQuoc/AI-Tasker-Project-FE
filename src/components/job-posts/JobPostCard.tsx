@@ -12,12 +12,14 @@ import { Card } from "../ui/card";
 type JobPostCardProps = {
   jobPost: JobPost;
   viewerRole?: User["role"];
+  canSendProposal?: boolean;
   onSendProposal?: (jobPostId: number) => void;
 };
 
 function JobPostCard({
   jobPost,
   viewerRole,
+  canSendProposal = true,
   onSendProposal,
 }: JobPostCardProps) {
   return (
@@ -96,7 +98,13 @@ function JobPostCard({
             <Button
               type="button"
               className="mt-5 w-full rounded-md font-bold"
+              disabled={!canSendProposal}
               onClick={() => onSendProposal?.(jobPost.jobPostId)}
+              title={
+                canSendProposal
+                  ? "Send proposal"
+                  : "Expert verification is required"
+              }
             >
               <Send className="size-4" />
               Send Proposal

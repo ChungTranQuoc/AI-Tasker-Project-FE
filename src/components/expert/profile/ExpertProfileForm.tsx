@@ -29,9 +29,14 @@ import {
 import { uploadAvatar } from "@/services/uploadAvatar";
 import type { UpdateExpertProfileRequest } from "@/types/expert.type";
 import {
+  formatExpertCategory,
+  formatExpertSkills,
+} from "@/utils/expertProfile";
+import {
   expertProfileValidation,
   type ExpertProfileFormValues,
 } from "@/validation/expert.profile";
+import ExpertVerificationStatusCard from "./ExpertVerificationStatusCard";
 
 function getProfileFormValues(user: RootState["currentUser"]) {
   const expertProfile = user?.expertProfile;
@@ -46,8 +51,8 @@ function getProfileFormValues(user: RootState["currentUser"]) {
     },
     expertProfileId: expertProfile?.expertProfileId ?? 0,
     bio: expertProfile?.bio ?? "",
-    category: expertProfile?.category ?? "",
-    skills: expertProfile?.skills ?? "",
+    category: formatExpertCategory(expertProfile?.category ?? null),
+    skills: formatExpertSkills(expertProfile?.skills ?? null),
     yearsOfExperience:
       expertProfile?.yearsOfExperience ?? expertProfile?.yearOfExperience ?? 0,
     portfolioUrl: expertProfile?.portfolioUrl ?? "",
@@ -284,6 +289,8 @@ function ExpertProfileForm() {
               />
             </CardContent>
           </Card>
+
+          <ExpertVerificationStatusCard />
         </div>
 
         <Card className="flex h-full flex-col">

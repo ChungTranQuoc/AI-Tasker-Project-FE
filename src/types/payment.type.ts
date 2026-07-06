@@ -77,8 +77,14 @@ export type BankAccountOtpVerifyRequest = {
 export type InvoiceResponse = {
     invoiceId: number;
     invoiceCode: string;
+    clientId?: number | null;
+    expertId?: number | null;
     invoiceType: string;
     invoiceStatus: string;
+    projectId?: number | null;
+    projectEscrowId?: number | null;
+    serviceOrderId?: number | null;
+    paymentTransactionId?: number | null;
     subtotalAmount: number;
     platformFee: number;
     taxAmount: number;
@@ -89,6 +95,7 @@ export type InvoiceResponse = {
     description?: string | null;
     paidAt?: string | null;
     createAt?: string | null;
+    createdAt?: string | null;
 }
 
 export type PurchaseResponse = {

@@ -2,13 +2,20 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 
 import CreateAIServiceFields from "@/components/expert/create-service/CreateAIServiceFields";
 import CreateAIServiceHeader from "@/components/expert/create-service/CreateAIServiceHeader";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { ROUTES } from "@/models/routePath";
+import type { RootState } from "@/redux/store";
 import { aiServiceApi } from "@/services/aiServiceApi";
+import {
+  getExpertVerificationMessage,
+  isExpertVerified,
+} from "@/utils/expertProfile";
 import {
   createAIServiceSchema,
   type CreateAIServiceFormValues,
@@ -17,6 +24,10 @@ import {
 function CreateAIService() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const expertProfile = useSelector(
+    (state: RootState) => state.currentUser?.expertProfile,
+  );
+  const verified = isExpertVerified(expertProfile);
 
   const form = useForm<CreateAIServiceFormValues>({
     resolver: zodResolver(createAIServiceSchema),
@@ -61,12 +72,25 @@ function CreateAIService() {
   });
 
   const onSubmit = (values: CreateAIServiceFormValues) => {
+    if (!verified) {
+      toast.error(getExpertVerificationMessage(expertProfile));
+      return;
+    }
+
     createServiceMutation.mutate(values);
   };
 
   return (
     <div className="mx-auto w-full max-w-6xl px-8 py-8">
       <CreateAIServiceHeader />
+
+      {!verified ? (
+        <Card className="mb-6 border-amber-200 bg-amber-50">
+          <CardContent className="p-4 text-sm font-medium text-amber-800">
+            {getExpertVerificationMessage(expertProfile)}
+          </CardContent>
+        </Card>
+      ) : null}
 
       <form
         id="create-ai-service-form"
@@ -82,7 +106,7 @@ function CreateAIService() {
 
           <Button
             type="submit"
-            disabled={createServiceMutation.isPending}
+            disabled={createServiceMutation.isPending || !verified}
             className="bg-primary text-primary-foreground hover:bg-primary-dark"
           >
             {createServiceMutation.isPending

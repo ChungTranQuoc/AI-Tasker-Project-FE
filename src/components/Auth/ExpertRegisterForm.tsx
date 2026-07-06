@@ -7,6 +7,8 @@ import { Eye, EyeOff } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
+import CategorySelect from "@/components/CategorySelect";
+import SkillSelect from "@/components/SkillSelect";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -70,11 +72,12 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         email: "",
         avatarUrl: null,
       },
-      category: "",
+      selectedCategoryId: 0,
       bio: "",
-      skills: "",
+      selectedSkillIds: [],
       yearsOfExperience: 0,
       portfolioUrl: null,
+      certificateUrl: "",
     },
   });
 
@@ -90,11 +93,12 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         fullName: data.user.fullName,
         phone: data.user.phone,
         avatarUrl,
-        category: data.category,
+        categoryId: data.selectedCategoryId,
         bio: data.bio,
-        skills: data.skills,
+        skillIds: data.selectedSkillIds,
         yearOfExperience: data.yearsOfExperience,
         portfolioUrl: data.portfolioUrl || "",
+        certificateUrl: data.certificateUrl,
       };
 
       expertRegister.mutate(request);
@@ -209,21 +213,12 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         )}
       />
 
-      <Controller
-        name="category"
-        control={formRegister.control}
-        render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Category</FieldLabel>
-            <Input
-              {...field}
-              placeholder="AI Automation"
-              aria-invalid={fieldState.invalid}
-            />
-            {fieldState.error && <FieldError errors={[fieldState.error]} />}
-          </Field>
-        )}
-      />
+      <div className="sm:col-span-2">
+        <CategorySelect<ExpertRegisterFormValues>
+          control={formRegister.control}
+          name="selectedCategoryId"
+        />
+      </div>
 
       <Controller
         name="bio"
@@ -242,21 +237,12 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         )}
       />
 
-      <Controller
-        name="skills"
-        control={formRegister.control}
-        render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Skills</FieldLabel>
-            <Input
-              {...field}
-              placeholder="Chatbot, Python, Automation..."
-              aria-invalid={fieldState.invalid}
-            />
-            {fieldState.error && <FieldError errors={[fieldState.error]} />}
-          </Field>
-        )}
-      />
+      <div className="sm:col-span-2">
+        <SkillSelect<ExpertRegisterFormValues>
+          control={formRegister.control}
+          name="selectedSkillIds"
+        />
+      </div>
 
       <Controller
         name="yearsOfExperience"
@@ -291,6 +277,22 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
               {...field}
               value={field.value || ""}
               placeholder="https://portfolio.com"
+              aria-invalid={fieldState.invalid}
+            />
+            <FieldError errors={[fieldState.error]} />
+          </Field>
+        )}
+      />
+
+      <Controller
+        name="certificateUrl"
+        control={formRegister.control}
+        render={({ field, fieldState }) => (
+          <Field className="sm:col-span-2" data-invalid={fieldState.invalid}>
+            <FieldLabel>Certificate URL</FieldLabel>
+            <Input
+              {...field}
+              placeholder="https://..."
               aria-invalid={fieldState.invalid}
             />
             <FieldError errors={[fieldState.error]} />

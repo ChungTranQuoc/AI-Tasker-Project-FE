@@ -38,7 +38,9 @@
   PAYMENT_CANCEL_PAGE: "/payment/cancel",
   PAYMENT_ERROR_PAGE: "/payment/error",
   WALLET: "wallet",
+  INVOICES: "invoices",
   ADMIN_WITHDRAWAL_REQUESTS: "withdrawal-requests",
+  ADMIN_EXPERT_VERIFICATIONS: "expert-verifications",
   
   NOTFOUND_PAGE: "*",
 };
