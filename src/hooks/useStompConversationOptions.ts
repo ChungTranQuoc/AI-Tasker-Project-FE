@@ -5,6 +5,7 @@ import type {
 import { useEffect, useRef, useState } from "react";
 import { Client } from "@stomp/stompjs";
 import SockJS from "sockjs-client";
+import { getAccessToken } from "@/utils/authSession";
 
 type UseStompConversationOptions = {
   conversationId?: number;
@@ -31,7 +32,7 @@ export const useStompConversation = ({
   useEffect(() => {
     if (!conversationId) return;
 
-    const token = localStorage.getItem("accessToken");
+    const token = getAccessToken();
     const stomp = new Client({
       webSocketFactory: () => new SockJS(getSocketUrl()),
 

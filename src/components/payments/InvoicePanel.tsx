@@ -72,14 +72,17 @@ const InvoiceAmountRow = ({
   label,
   value,
   currency,
+  hideWhenZero = false,
   strong = false,
 }: {
   currency: string;
+  hideWhenZero?: boolean;
   label: string;
   strong?: boolean;
   value?: number | null;
 }) => {
   if (value == null) return null;
+  if (hideWhenZero && Number(value) === 0) return null;
 
   return (
     <div
@@ -104,6 +107,31 @@ const InvoicePanel = ({ className, invoice, title = "Invoice" }: InvoicePanelPro
   const issuedAt = formatInvoiceDate(invoice.createdAt ?? invoice.createAt);
   const currency = invoice.currency || "VND";
   const totalAmount = formatWalletMoney(invoice.totalAmount, currency);
+  const amountRows = [
+    {
+      label: "Subtotal",
+      value: invoice.subtotalAmount,
+      hideWhenZero: true,
+    },
+    {
+      label: "Platform fee",
+      value: invoice.platformFee,
+      hideWhenZero: true,
+    },
+    {
+      label: "Tax",
+      value: invoice.taxAmount,
+      hideWhenZero: true,
+    },
+    {
+      label: "Discount",
+      value: invoice.discountAmount,
+      hideWhenZero: true,
+    },
+  ].filter(
+    (row) =>
+      row.value != null && (!row.hideWhenZero || Number(row.value) !== 0),
+  );
 
   return (
     <section className={cn("overflow-hidden rounded-lg border border-border bg-card shadow-sm", className)}>
@@ -156,26 +184,15 @@ const InvoicePanel = ({ className, invoice, title = "Invoice" }: InvoicePanelPro
         )}
 
         <div className="rounded-md border border-border bg-background p-4">
-          <InvoiceAmountRow
-            label="Subtotal"
-            value={invoice.subtotalAmount}
-            currency={currency}
-          />
-          <InvoiceAmountRow
-            label="Platform fee"
-            value={invoice.platformFee}
-            currency={currency}
-          />
-          <InvoiceAmountRow
-            label="Tax"
-            value={invoice.taxAmount}
-            currency={currency}
-          />
-          <InvoiceAmountRow
-            label="Discount"
-            value={invoice.discountAmount}
-            currency={currency}
-          />
+          {amountRows.map((row) => (
+            <InvoiceAmountRow
+              key={row.label}
+              label={row.label}
+              value={row.value}
+              currency={currency}
+              hideWhenZero={row.hideWhenZero}
+            />
+          ))}
           <InvoiceAmountRow
             label="Total paid"
             value={invoice.totalAmount}

@@ -595,6 +595,10 @@ function ClientProjectInvitationsDashboard() {
         title="Payment escrow"
         description="Choose how you want to fund this accepted invitation."
         amount={paymentInvitation?.finalOfferedPrice}
+        paymentSubject={paymentInvitation?.projectTitle}
+        paymentDescription={paymentInvitation?.expertName ?? undefined}
+        referenceLabel="Invitation"
+        referenceValue={paymentInvitation?.invitationId}
         isSubmitting={paymentMutation.isPending || walletPaymentMutation.isPending}
         onConfirm={handlePaymentMethod}
       />
@@ -603,6 +607,7 @@ function ClientProjectInvitationsDashboard() {
         <SepayPaymentResponseCard
           payment={latestSepayPayment}
           title="Project escrow SePay payment"
+          itemTitle="Project escrow payment"
         />
       ) : null}
 

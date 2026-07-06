@@ -16,6 +16,7 @@ import { ROUTES } from "@/models/routePath";
 import { clearAuth } from "@/redux/features/authSlice";
 import { clearCurrentUser } from "@/redux/features/currentUserSlice";
 import type { RootState } from "@/redux/store";
+import { clearAuthTokens } from "@/utils/authSession";
 
 type AvatarDropdownProps = {
   avatarUrl?: string;
@@ -30,8 +31,7 @@ export function AvatarDropdown({ avatarUrl }: AvatarDropdownProps) {
   const handleLogout = () => {
     dispatch(clearAuth());
     dispatch(clearCurrentUser());
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("refreshToken");
+    clearAuthTokens();
     navigate(ROUTES.HOME_PAGE);
   };
 

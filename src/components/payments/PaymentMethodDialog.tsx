@@ -1,5 +1,11 @@
-import { Landmark, ReceiptText, ShieldCheck, WalletCards } from "lucide-react";
+import {
+  Landmark,
+  ReceiptText,
+  ShieldCheck,
+  WalletCards,
+} from "lucide-react";
 import type React from "react";
+import { useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -20,6 +26,10 @@ type PaymentMethodDialogProps = {
   description?: string;
   amount?: number | null;
   currency?: string | null;
+  paymentSubject?: string | null;
+  paymentDescription?: string | null;
+  referenceLabel?: string;
+  referenceValue?: string | number | null;
   walletDisabledReason?: string;
   sepayDisabledReason?: string;
   isSubmitting?: boolean;
@@ -27,7 +37,7 @@ type PaymentMethodDialogProps = {
 };
 
 function formatPaymentAmount(amount?: number | null, currency = "VND") {
-  if (amount == null) return "N/A";
+  if (amount == null) return null;
 
   return new Intl.NumberFormat("vi-VN", {
     style: "currency",
@@ -39,114 +49,177 @@ function formatPaymentAmount(amount?: number | null, currency = "VND") {
 function PaymentMethodDialog({
   open,
   onOpenChange,
-  title = "Choose payment method",
-  description = "Select how you want to complete this payment.",
+  title = "Payment invoice",
+  description = "Review this payment before submitting it.",
   amount,
   currency,
+  paymentSubject,
+  paymentDescription,
+  referenceLabel = "Reference",
+  referenceValue,
   walletDisabledReason,
   sepayDisabledReason,
   isSubmitting = false,
   onConfirm,
 }: PaymentMethodDialogProps) {
+  const [selectedMethod, setSelectedMethod] = useState<PaymentMethod | null>(
+    null,
+  );
   const displayAmount = formatPaymentAmount(amount, currency ?? "VND");
-  const invoiceRows = [
-    { label: "Subtotal", value: displayAmount },
-    { label: "Platform fee", value: "Included on invoice" },
-    { label: "Total due", value: displayAmount, strong: true },
-  ];
+
+  const summaryRows = useMemo(
+    () =>
+      [
+        { label: "Amount", value: displayAmount },
+        { label: "Total due", value: displayAmount, strong: true },
+      ].filter((row) => Boolean(row.value)),
+    [displayAmount],
+  );
+
+  const selectedDisabledReason =
+    selectedMethod === "WALLET" ? walletDisabledReason : sepayDisabledReason;
+
+  const handleSubmit = () => {
+    if (!selectedMethod || selectedDisabledReason) return;
+    onConfirm(selectedMethod);
+  };
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (!nextOpen) {
+      setSelectedMethod(null);
+    }
+
+    onOpenChange(nextOpen);
+  };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto p-0 sm:max-w-xl">
         <DialogHeader className="border-b px-6 py-5">
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle className="flex items-center gap-2 text-xl">
             <ReceiptText className="size-5 text-primary" />
             {title}
           </DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
 
-        <div className="mx-6 mt-5 overflow-hidden rounded-lg border bg-card shadow-sm">
-          <div className="flex items-start justify-between gap-4 border-b bg-muted/35 p-4">
-            <div>
-              <p className="text-xs font-bold uppercase text-muted-foreground">
-                Payment invoice
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Review the amount before choosing a payment method.
-              </p>
-            </div>
-            <div className="rounded-md bg-primary/10 px-3 py-2 text-right">
-              <p className="text-xs font-bold uppercase text-primary">Due</p>
-              <p className="mt-1 whitespace-nowrap text-lg font-extrabold text-primary">
-                {displayAmount}
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-2 p-4 text-sm">
-            {invoiceRows.map((row) => (
-              <div
-                key={row.label}
-                className={cn(
-                  "flex items-center justify-between gap-4",
-                  row.strong && "border-t pt-3 text-base font-extrabold",
-                )}
-              >
-                <span
-                  className={cn(
-                    row.strong ? "text-foreground" : "text-muted-foreground",
-                  )}
-                >
-                  {row.label}
-                </span>
-                <span
-                  className={cn(
-                    "text-right font-bold",
-                    row.strong ? "text-primary" : "text-foreground",
-                  )}
-                >
-                  {row.value}
-                </span>
+        <div className="space-y-5 px-6 py-5">
+          <section className="rounded-lg border bg-card">
+            <div className="flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-start sm:justify-between">
+              <div className="min-w-0">
+                {paymentSubject ? (
+                  <h3 className="truncate text-base font-bold text-foreground">
+                    {paymentSubject}
+                  </h3>
+                ) : null}
+                {paymentDescription ? (
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {paymentDescription}
+                  </p>
+                ) : null}
+                {referenceValue != null && referenceValue !== "" ? (
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    {referenceLabel}:{" "}
+                    <span className="font-semibold text-foreground">
+                      {referenceValue}
+                    </span>
+                  </p>
+                ) : null}
               </div>
-            ))}
-          </div>
+              {displayAmount ? (
+                <div className="shrink-0 text-left sm:text-right">
+                  <p className="text-xs font-bold uppercase text-muted-foreground">
+                    Due
+                  </p>
+                  <p className="mt-1 whitespace-nowrap text-xl font-extrabold text-primary">
+                    {displayAmount}
+                  </p>
+                </div>
+              ) : null}
+            </div>
+
+            {summaryRows.length ? (
+              <div className="space-y-1 bg-muted/25 p-4">
+                {summaryRows.map((row) => (
+                  <div
+                    key={row.label}
+                    className={cn(
+                      "flex items-center justify-between gap-4 py-1 text-sm",
+                      row.strong && "border-t pt-3 text-base",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        row.strong
+                          ? "font-extrabold text-foreground"
+                          : "text-muted-foreground",
+                      )}
+                    >
+                      {row.label}
+                    </span>
+                    <span
+                      className={cn(
+                        "text-right font-bold",
+                        row.strong && "text-primary",
+                      )}
+                    >
+                      {row.value}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </section>
+
+          <section className="space-y-3">
+            <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
+              <ShieldCheck className="size-4 text-primary" />
+              Select a method, then submit. The backend creates the real invoice
+              only after payment succeeds.
+            </div>
+
+            <PaymentMethodOption
+              icon={<WalletCards className="size-5" />}
+              title="System wallet"
+              description="Use your platform wallet balance."
+              selected={selectedMethod === "WALLET"}
+              disabled={Boolean(walletDisabledReason) || isSubmitting}
+              disabledReason={walletDisabledReason}
+              onClick={() => setSelectedMethod("WALLET")}
+            />
+
+            <PaymentMethodOption
+              icon={<Landmark className="size-5" />}
+              title="SePay bank transfer"
+              description="Pay from your bank through SePay."
+              selected={selectedMethod === "SEPAY"}
+              disabled={Boolean(sepayDisabledReason) || isSubmitting}
+              disabledReason={sepayDisabledReason}
+              onClick={() => setSelectedMethod("SEPAY")}
+            />
+          </section>
         </div>
 
-        <div className="grid gap-3 px-6 py-5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-            <ShieldCheck className="size-4 text-primary" />
-            Choose one method to continue. The final invoice uses the same
-            payment record.
-          </div>
-
-          <PaymentMethodOption
-            icon={<WalletCards className="size-5" />}
-            title="System wallet"
-            description="Use your platform wallet balance."
-            disabled={Boolean(walletDisabledReason) || isSubmitting}
-            disabledReason={walletDisabledReason}
-            onClick={() => onConfirm("WALLET")}
-          />
-
-          <PaymentMethodOption
-            icon={<Landmark className="size-5" />}
-            title="SePay bank transfer"
-            description="Pay directly from your bank through SePay."
-            disabled={Boolean(sepayDisabledReason) || isSubmitting}
-            disabledReason={sepayDisabledReason}
-            onClick={() => onConfirm("SEPAY")}
-          />
-        </div>
-
-        <DialogFooter className="border-t bg-muted/30 px-6 py-4">
+        <DialogFooter className="gap-2 border-t bg-muted/30 px-6 py-4 sm:justify-between">
           <Button
             type="button"
             variant="outline"
             className="rounded-md font-bold"
-            onClick={() => onOpenChange(false)}
+            onClick={() => handleOpenChange(false)}
           >
             Cancel
+          </Button>
+          <Button
+            type="button"
+            className="rounded-md font-bold"
+            disabled={!selectedMethod || Boolean(selectedDisabledReason) || isSubmitting}
+            onClick={handleSubmit}
+          >
+            {isSubmitting
+              ? "Submitting..."
+              : selectedMethod === "SEPAY"
+                ? "Create SePay payment"
+                : "Pay with wallet"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -158,6 +231,7 @@ type PaymentMethodOptionProps = {
   icon: React.ReactNode;
   title: string;
   description: string;
+  selected: boolean;
   disabled: boolean;
   disabledReason?: string;
   onClick: () => void;
@@ -167,6 +241,7 @@ function PaymentMethodOption({
   icon,
   title,
   description,
+  selected,
   disabled,
   disabledReason,
   onClick,
@@ -178,6 +253,7 @@ function PaymentMethodOption({
       onClick={onClick}
       className={cn(
         "flex w-full items-start gap-3 rounded-lg border bg-background p-4 text-left transition-colors hover:border-primary/30 hover:bg-muted/50",
+        selected && "border-primary bg-primary/5",
         disabled && "cursor-not-allowed opacity-60 hover:bg-background",
       )}
     >

@@ -7,6 +7,7 @@ import {
   Inbox,
   Loader2,
   MessageSquareText,
+  Sparkles,
   WalletCards,
 } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -72,6 +73,10 @@ function getNotificationPath(
       return role === "EXPERT"
         ? `${ROUTES.EXPERT_PAGE}/${ROUTES.EXPERTINVITATIONS}`
         : `${ROUTES.CLIENT_PAGE}/${ROUTES.PROJECTS_DASHBOARD}`;
+    case "EXPERT_SERVICE":
+      return role === "EXPERT"
+        ? `${ROUTES.EXPERT_PAGE}/${ROUTES.MYAISERVICES}`
+        : `${ROUTES.CLIENT_PAGE}/${ROUTES.MYAISERVICES}`;
     default:
       return "";
   }
@@ -88,6 +93,8 @@ function getNotificationIcon(notification: NotificationResponse) {
     case "APPLICATION":
     case "JOB_POST":
       return BriefcaseBusiness;
+    case "EXPERT_SERVICE":
+      return Sparkles;
     case "WITHDRAW":
       return WalletCards;
     default:

@@ -8,5 +8,8 @@ export function useMyAIServices(enabled = true) {
     queryKey: myAIServiceQueryKey,
     queryFn: aiServiceApi.getMyAIServices,
     enabled,
+    staleTime: 0,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: true,
   });
 }

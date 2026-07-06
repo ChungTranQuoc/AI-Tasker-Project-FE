@@ -99,10 +99,14 @@ export type InvoiceResponse = {
 }
 
 export type PurchaseResponse = {
-    message: string;
+    message?: string;
     paymentTransactionId?: number | null;
     invoice?: InvoiceResponse | null;
     clientServiceId?: number | null;
+    amount?: number | null;
+    currency?: string | null;
+    paymentMethod?: string | null;
+    paymentStatus?: PaymentStatus | string | null;
 }
 
 export type SepayPaymentResponse = {

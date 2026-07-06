@@ -276,6 +276,8 @@ function JobPostApplicationsDialog({
                 <SepayPaymentResponseCard
                   payment={latestSepayPayment}
                   title="Proposal SePay payment"
+                  itemTitle="Proposal unlock payment"
+                  itemDescription={jobPost.title}
                 />
               </div>
             ) : null}
@@ -304,6 +306,10 @@ function JobPostApplicationsDialog({
         title="Unlock proposal"
         description="Choose how you want to pay to unlock this proposal."
         amount={paymentApplication?.proposal?.priceToUnlock}
+        paymentSubject={paymentApplication?.proposal?.title ?? jobPost.title}
+        paymentDescription={paymentApplication?.expertName ?? undefined}
+        referenceLabel="Proposal"
+        referenceValue={paymentApplication?.proposal?.proposalId}
         isSubmitting={unlockMutation.isPending || sepayUnlockMutation.isPending}
         onConfirm={handlePaymentMethod}
       />

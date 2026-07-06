@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import SockJS from "sockjs-client";
 
 import type { NotificationResponse } from "@/types/notification.type";
+import { getAccessToken } from "@/utils/authSession";
 
 type UseStompNotificationsOptions = {
   userId?: number;
@@ -25,7 +26,7 @@ export function useStompNotifications({
   const [isConnected, setIsConnected] = useState(false);
 
   useEffect(() => {
-    const token = localStorage.getItem("accessToken");
+    const token = getAccessToken();
 
     if (!enabled || !userId || !token) return;
 

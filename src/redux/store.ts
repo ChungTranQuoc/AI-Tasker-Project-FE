@@ -1,14 +1,16 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { persistReducer, persistStore } from "redux-persist";
-import storage from "redux-persist/es/storage";
+import storageSession from "redux-persist/es/storage/session";
 import rootReducer from "./rootReducer";
 import { FLUSH, PAUSE, PERSIST, PURGE, REGISTER, REHYDRATE } from "redux-persist/lib/constants";
+import { clearLegacyAuthPersistence } from "@/utils/authSession";
 
+clearLegacyAuthPersistence();
 
 
 const persistConfig = {
   key: "root",
-  storage,
+  storage: storageSession,
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

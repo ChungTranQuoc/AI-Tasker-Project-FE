@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import SockJS from "sockjs-client";
 
 import { myProjectsQueryKey } from "@/hooks/useMyProjects";
+import { myPurchasedAIServicesQueryKey } from "@/hooks/useMyPurchasedAIServices";
 import {
   projectDeliverablesQueryKey,
   projectMilestoneQueryKey,
@@ -15,6 +16,7 @@ import type {
   NotificationResponse,
   ReferenceType,
 } from "@/types/notification.type";
+import { getAccessToken } from "@/utils/authSession";
 
 const getSocketUrl = () => {
   const apiUrl = import.meta.env.VITE_API_URL as string;
@@ -84,7 +86,7 @@ export const useDashboardRealtime = ({
   const stompRef = useRef<Client | null>(null);
 
   useEffect(() => {
-    const token = localStorage.getItem("accessToken");
+    const token = getAccessToken();
 
     if (!enabled || !userId || !token) return;
 
@@ -154,6 +156,7 @@ export const useDashboardRealtime = ({
 
     const invalidateAIServiceReviews = () => {
       queryClient.invalidateQueries({ queryKey: ["my-ai-services"] });
+      queryClient.invalidateQueries({ queryKey: myPurchasedAIServicesQueryKey });
       queryClient.invalidateQueries({ queryKey: ["ai-services"] });
       queryClient.invalidateQueries({
         queryKey: ["admin", "ai-service-reviews"],

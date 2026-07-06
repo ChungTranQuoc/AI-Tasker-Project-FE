@@ -19,6 +19,7 @@ import { setAuth } from "@/redux/features/authSlice";
 import { setCurrentUser } from "@/redux/features/currentUserSlice";
 import { authLogin } from "@/services/authService";
 import type { AuthenticationResponse, LoginRequest } from "@/types/auth";
+import { setAuthTokens } from "@/utils/authSession";
 import { getDashboardRouteForRole } from "@/utils/dashboardRoutes";
 
 function LoginForm() {
@@ -34,8 +35,7 @@ function LoginForm() {
         return;
       }
 
-      localStorage.setItem("accessToken", data.auth.accessToken);
-      localStorage.setItem("refreshToken", data.auth.refreshToken);
+      setAuthTokens(data.auth.accessToken, data.auth.refreshToken);
       dispatch(setAuth(data.auth));
       dispatch(setCurrentUser(data.currentUser));
       toast.success("Login Success");

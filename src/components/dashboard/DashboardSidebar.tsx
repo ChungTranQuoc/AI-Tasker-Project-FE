@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { HelpCircle, Plus } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { NavLink, useLocation } from "react-router-dom";
 
@@ -56,7 +56,7 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
   const expertProfile = useSelector(
     (state: RootState) => state.currentUser?.expertProfile ?? null,
   );
-  const [seenVersion, setSeenVersion] = useState(0);
+  const [, setSeenVersion] = useState(0);
   const expertBlocked = role === "EXPERT" && !isExpertVerified(expertProfile);
   const baseNavigationItems =
     role === "ADMIN"
@@ -111,20 +111,17 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
         String(project.workflowStatus ?? project.projectStatus ?? ""),
       ),
     ).length ?? 0;
-  const jobApplicationCount = useMemo(
-    () =>
-      myJobPostsQuery.data?.reduce(
-        (sum, jobPost) =>
-          sum +
-          getUnseenApplicationCount(
-            userId,
-            jobPost.jobPostId,
-            jobPost.applicationCount ?? 0,
-          ),
-        0,
-      ) ?? 0,
-    [myJobPostsQuery.data, seenVersion, userId],
-  );
+  const jobApplicationCount =
+    myJobPostsQuery.data?.reduce(
+      (sum, jobPost) =>
+        sum +
+        getUnseenApplicationCount(
+          userId,
+          jobPost.jobPostId,
+          jobPost.applicationCount ?? 0,
+        ),
+      0,
+    ) ?? 0;
   const unreadNotificationCount =
     unreadNotificationsQuery.data?.unreadCount ?? 0;
 

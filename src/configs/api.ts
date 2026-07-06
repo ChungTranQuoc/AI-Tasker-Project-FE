@@ -2,6 +2,12 @@ import { ROUTES } from "@/models/routePath";
 import { clearAuth } from "@/redux/features/authSlice";
 import { clearCurrentUser } from "@/redux/features/currentUserSlice";
 import { persistor, store } from "@/redux/store";
+import {
+  clearAuthTokens,
+  getAccessToken,
+  getRefreshToken,
+  setAuthTokens,
+} from "@/utils/authSession";
 import axios, { type AxiosError, type AxiosRequestConfig } from "axios";
 import { toast } from "react-toastify";
 
@@ -17,7 +23,7 @@ const isPublicAuthEndpoint = (url?: string) => {
 
 api.interceptors.request.use(
   function (config) {
-    const token = localStorage.getItem("accessToken");
+    const token = getAccessToken();
 
     if (isPublicAuthEndpoint(config.url)) {
       const headers = config.headers as
@@ -61,8 +67,7 @@ const processQueue = (error: any, token: string | null) => {
 const redirectToLogin = async () => {
   store.dispatch(clearAuth());
   store.dispatch(clearCurrentUser());
-  localStorage.removeItem("accessToken");
-  localStorage.removeItem("refreshToken");
+  clearAuthTokens();
   delete api.defaults.headers.common["Authorization"];
   await persistor.flush();
   window.location.replace(`${ROUTES.AUTH_PAGE}/${ROUTES.LOGIN_PAGE}`);
@@ -96,7 +101,7 @@ api.interceptors.response.use(
       originalRequest._retry = true;
       isRefreshing = true;
       try {
-        const refreshToken = localStorage.getItem("refreshToken");
+        const refreshToken = getRefreshToken();
         if (!refreshToken) throw new Error("No refresh token found");
 
         // Gửi yêu cầu refresh token.
@@ -111,8 +116,7 @@ api.interceptors.response.use(
           res.data.result;
 
         // Lưu lại token mới.
-        localStorage.setItem("accessToken", newToken);
-        localStorage.setItem("refreshToken", newRefreshToken);
+        setAuthTokens(newToken, newRefreshToken);
 
         // Cập nhật header mặc định cho axios.
         api.defaults.headers.common["Authorization"] = `Bearer ${newToken}`;

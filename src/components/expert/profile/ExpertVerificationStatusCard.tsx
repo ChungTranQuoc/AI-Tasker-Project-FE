@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   ExternalLink,
   FileCheck2,
@@ -48,10 +48,6 @@ function ExpertVerificationStatusCard() {
   const [isUploadingCertificate, setIsUploadingCertificate] = useState(false);
   const resubmitMutation = useResubmitExpertCertificate();
   const canResubmit = status !== "VERIFIED";
-
-  useEffect(() => {
-    setCertificateFile(null);
-  }, [verification?.certificateUrl]);
 
   const handleResubmit = async () => {
     const expertProfile = user?.expertProfile;

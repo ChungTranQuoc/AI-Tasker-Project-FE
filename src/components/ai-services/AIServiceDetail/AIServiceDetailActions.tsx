@@ -12,10 +12,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatServiceFee } from "@/lib/aiServiceFormat";
 import { ROUTES } from "@/models/routePath";
 import { aiServiceApi } from "@/services/aiServiceApi";
+import { invoiceApi } from "@/services/invoiceApi";
 import { paymentApi } from "@/services/paymentApi";
 import type { ApiError } from "@/types/ApiError.type";
 import type { AIService } from "@/types/aiService.type";
 import type {
+  InvoiceResponse,
   PaymentMethod,
   PurchaseResponse,
   SepayPurchasePaymentResponse,
@@ -47,6 +49,24 @@ function ExpertNotice() {
   );
 }
 
+async function findIssuedServiceInvoice(
+  paymentTransactionId?: number | null,
+): Promise<InvoiceResponse | null> {
+  if (!paymentTransactionId) return null;
+
+  try {
+    const invoices = await invoiceApi.getMyInvoices("SERVICE_ORDER");
+
+    return (
+      invoices.find(
+        (invoice) => invoice.paymentTransactionId === paymentTransactionId,
+      ) ?? null
+    );
+  } catch {
+    return null;
+  }
+}
+
 function AIServiceDetailActions({
   isExpert,
   isPurchaseStatusLoading = false,
@@ -76,18 +96,23 @@ function AIServiceDetailActions({
 
   const purchaseMutation = useMutation<PurchaseResponse, ApiError, number>({
     mutationFn: aiServiceApi.purchaseAIService,
-    onSuccess: (response) => {
-      setPurchaseResult(response);
+    onSuccess: async (response) => {
+      const issuedInvoice =
+        response.invoice ??
+        (await findIssuedServiceInvoice(response.paymentTransactionId));
+
+      setPurchaseResult({
+        ...response,
+        invoice: issuedInvoice,
+      });
       setIsPaymentOpen(false);
+      setSepayPayment(null);
       void queryClient.invalidateQueries({
         queryKey: myPurchasedAIServicesQueryKey,
       });
       void queryClient.invalidateQueries({ queryKey: ["ai-services"] });
       toast.success(response.message || "AI service purchased");
       onBuy?.();
-      navigate(ROUTES.CLIENT_PAGE + "/" + ROUTES.MYAISERVICES, {
-        state: { purchasedClientServiceId: response.clientServiceId ?? null },
-      });
     },
     onError: (error) => {
       const message = getPaymentErrorMessage(error);
@@ -129,7 +154,7 @@ function AIServiceDetailActions({
     return <ExpertNotice />;
   }
 
-  if (isPurchased) {
+  if (isPurchased && !purchaseResult) {
     return (
       <Card className="border-emerald-200 bg-emerald-50">
         <CardContent className="space-y-4 p-5">
@@ -181,15 +206,27 @@ function AIServiceDetailActions({
           >
             {isPurchaseStatusLoading ? "Checking service..." : "Buy Service"}
           </Button>
-          {purchaseResult?.invoice ? (
+          {purchaseResult ? (
             <>
-              <InvoiceSummary invoice={purchaseResult.invoice} />
+              {purchaseResult.invoice ? (
+                <InvoiceSummary invoice={purchaseResult.invoice} />
+              ) : (
+                <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
+                  Payment completed. The invoice will appear in Billing after
+                  the backend finishes issuing it.
+                </div>
+              )}
               <Button
                 type="button"
                 variant="outline"
                 className="w-full"
                 onClick={() =>
-                  navigate(`${ROUTES.CLIENT_PAGE}/${ROUTES.MYAISERVICES}`)
+                  navigate(`${ROUTES.CLIENT_PAGE}/${ROUTES.MYAISERVICES}`, {
+                    state: {
+                      purchasedClientServiceId:
+                        purchaseResult.clientServiceId ?? null,
+                    },
+                  })
                 }
               >
                 Go to My Services
@@ -203,6 +240,8 @@ function AIServiceDetailActions({
         <SepayPaymentResponseCard
           payment={sepayPayment}
           title="AI service SePay payment"
+          itemTitle={service.serviceName}
+          itemDescription={summary}
         />
       ) : null}
 
@@ -213,6 +252,10 @@ function AIServiceDetailActions({
         description="Choose how you want to pay for this service."
         amount={service.serviceFee}
         currency={service.currency}
+        paymentSubject={service.serviceName}
+        paymentDescription={summary}
+        referenceLabel="Service"
+        referenceValue={service.serviceId}
         isSubmitting={purchaseMutation.isPending || sepayPurchaseMutation.isPending}
         onConfirm={handlePaymentMethod}
       />

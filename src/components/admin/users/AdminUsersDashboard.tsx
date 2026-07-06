@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Ban,
   CheckCircle2,
@@ -125,10 +125,6 @@ function AdminUsersDashboard() {
 
   const users = usersQuery.data?.content ?? [];
   const meta = usersQuery.data?.metaData;
-
-  useEffect(() => {
-    setFormState(getEditFormState(editDetailQuery.data ?? editTarget));
-  }, [editDetailQuery.data, editTarget]);
 
   const resetToFirstPage = () => setPage(0);
 

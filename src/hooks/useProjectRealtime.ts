@@ -8,6 +8,7 @@ import {
   projectMilestoneQueryKey,
 } from "@/hooks/useProjectWorkspace";
 import { myProjectsQueryKey } from "@/hooks/useMyProjects";
+import { getAccessToken } from "@/utils/authSession";
 
 const getSocketUrl = () => {
   const apiUrl = import.meta.env.VITE_API_URL as string;
@@ -20,7 +21,7 @@ export const useProjectRealtime = (projectId?: number) => {
   const stompRef = useRef<Client | null>(null);
 
   useEffect(() => {
-    const token = localStorage.getItem("accessToken");
+    const token = getAccessToken();
 
     if (!projectId || !token) return;
 
