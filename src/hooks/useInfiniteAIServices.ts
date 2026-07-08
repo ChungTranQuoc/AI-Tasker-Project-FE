@@ -12,6 +12,18 @@ type Params = {
   size?: number;
 };
 
+export const aiServicesQueryKeys = {
+  all: ["ai-services"] as const,
+  lists: () => [...aiServicesQueryKeys.all, "list"] as const,
+  list: ({ search, filter, sortDirection, size = 10 }: Params) =>
+    [
+      ...aiServicesQueryKeys.lists(),
+      { search, filter, sortDirection, size },
+    ] as const,
+  detail: (serviceId: number) =>
+    [...aiServicesQueryKeys.all, "detail", serviceId] as const,
+};
+
 export function useInfiniteAIServices({
   search,
   filter,
@@ -19,7 +31,7 @@ export function useInfiniteAIServices({
   size = 10,
 }: Params) {
   const query = useInfiniteQuery({
-    queryKey: ["ai-services", search, filter, size, sortDirection],
+    queryKey: aiServicesQueryKeys.list({ search, filter, sortDirection, size }),
     initialPageParam: 0,
     queryFn: ({ pageParam }) =>
       aiServiceApi.filterPublicAIServices({
@@ -35,6 +47,9 @@ export function useInfiniteAIServices({
           feeTo: filter.feeTo > 0 ? filter.feeTo : null,
         },
       }),
+    staleTime: 0,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: true,
     getNextPageParam: (lastPage) => {
       if (!lastPage.metaData.hasNext) return undefined;
       return lastPage.metaData.page + 1;

@@ -1,8 +1,8 @@
-import PaymentNotificationPage from "./PaymentNotificationPage";
+import PaymentNotificationView from "@/components/payment-notification/PaymentNotificationView";
 
 function PaymentErrorPage() {
   return (
-    <PaymentNotificationPage
+    <PaymentNotificationView
       variant="error"
       title="Payment failed"
       description="The transaction could not be completed. Please check your wallet or try again."

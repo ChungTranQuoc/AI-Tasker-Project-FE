@@ -1,8 +1,8 @@
-import PaymentNotificationPage from "./PaymentNotificationPage";
+import PaymentNotificationView from "@/components/payment-notification/PaymentNotificationView";
 
 function PaymentCancelPage() {
   return (
-    <PaymentNotificationPage
+    <PaymentNotificationView
       variant="cancel"
       title="Payment canceled"
       description="You canceled the checkout. No wallet balance was changed."

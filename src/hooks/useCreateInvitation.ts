@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 
+import { clientInvitationsQueryKey } from "@/hooks/useInvitations";
 import { invitationApi } from "@/services/invitationApi";
 import type { ApiError } from "@/types/ApiError.type";
 import type {
@@ -31,7 +32,7 @@ export function useCreateInvitation(
 
       await Promise.all([
         queryClient.invalidateQueries({
-          queryKey: ["client-invitations"],
+          queryKey: clientInvitationsQueryKey,
         }),
         queryClient.invalidateQueries({
           queryKey: [

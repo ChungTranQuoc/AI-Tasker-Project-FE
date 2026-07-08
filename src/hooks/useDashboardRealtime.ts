@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { toast } from "react-toastify";
 import SockJS from "sockjs-client";
 
+import { aiServicesQueryKeys } from "@/hooks/useInfiniteAIServices";
 import { myProjectsQueryKey } from "@/hooks/useMyProjects";
 import { myPurchasedAIServicesQueryKey } from "@/hooks/useMyPurchasedAIServices";
 import {
@@ -157,7 +158,7 @@ export const useDashboardRealtime = ({
     const invalidateAIServiceReviews = () => {
       queryClient.invalidateQueries({ queryKey: ["my-ai-services"] });
       queryClient.invalidateQueries({ queryKey: myPurchasedAIServicesQueryKey });
-      queryClient.invalidateQueries({ queryKey: ["ai-services"] });
+      queryClient.invalidateQueries({ queryKey: aiServicesQueryKeys.all });
       queryClient.invalidateQueries({
         queryKey: ["admin", "ai-service-reviews"],
       });

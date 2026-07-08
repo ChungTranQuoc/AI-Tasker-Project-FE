@@ -25,6 +25,7 @@ const ClientActionCard = ({
 }: ClientActionCardProps) => {
   const canReview = milestone?.status === "WAITING_CLIENT_REVIEW";
   const isFinalStep = milestone?.currentStep === "FINAL_CONFIRMATION";
+  const canRequestRevision = canReview && !isFinalStep;
   const approveLabel = isFinalStep
     ? "Confirm Completion & Release Escrow"
     : "Approve";
@@ -58,20 +59,22 @@ const ClientActionCard = ({
               {isApproving ? <Spinner /> : <Check className="size-4" />}
               {approveLabel}
             </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="w-full rounded-md"
-              disabled={isRequestingRevision}
-              onClick={onRequestRevision}
-            >
-              {isRequestingRevision ? (
-                <Spinner />
-              ) : (
-                <RotateCcw className="size-4" />
-              )}
-              Request Revision
-            </Button>
+            {canRequestRevision && (
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full rounded-md"
+                disabled={isRequestingRevision}
+                onClick={onRequestRevision}
+              >
+                {isRequestingRevision ? (
+                  <Spinner />
+                ) : (
+                  <RotateCcw className="size-4" />
+                )}
+                Request Revision
+              </Button>
+            )}
           </>
         ) : (
           <EmptyInline

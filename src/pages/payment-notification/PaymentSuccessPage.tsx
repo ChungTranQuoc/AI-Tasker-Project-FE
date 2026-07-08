@@ -1,8 +1,8 @@
-import PaymentNotificationPage from "./PaymentNotificationPage";
+import PaymentNotificationView from "@/components/payment-notification/PaymentNotificationView";
 
 function PaymentSuccessPage() {
   return (
-    <PaymentNotificationPage
+    <PaymentNotificationView
       variant="success"
       title="Payment successful"
       description="Your transaction has been processed successfully."

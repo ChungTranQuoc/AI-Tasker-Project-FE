@@ -6,6 +6,8 @@ import { toast } from "react-toastify";
 import InvoiceSummary from "@/components/payments/InvoiceSummary";
 import PaymentMethodDialog from "@/components/payments/PaymentMethodDialog";
 import SepayPaymentResponseCard from "@/components/payments/SepayPaymentResponseCard";
+import ExpertNotice from "@/components/ai-services/AIServiceDetail/ExpertNotice";
+import { aiServicesQueryKeys } from "@/hooks/useInfiniteAIServices";
 import { myPurchasedAIServicesQueryKey } from "@/hooks/useMyPurchasedAIServices";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -34,20 +36,6 @@ type AIServiceDetailActionsProps = {
   isPurchaseStatusLoading?: boolean;
   onBuy?: () => void;
 };
-
-function ExpertNotice() {
-  return (
-    <Card>
-      <CardContent className="p-5 text-sm text-muted-foreground">
-        <p>You are viewing this AI service as an expert.</p>
-        <p className="mt-2">
-          You can review the public information here. Buying is not available
-          for expert accounts.
-        </p>
-      </CardContent>
-    </Card>
-  );
-}
 
 async function findIssuedServiceInvoice(
   paymentTransactionId?: number | null,
@@ -110,7 +98,7 @@ function AIServiceDetailActions({
       void queryClient.invalidateQueries({
         queryKey: myPurchasedAIServicesQueryKey,
       });
-      void queryClient.invalidateQueries({ queryKey: ["ai-services"] });
+      void queryClient.invalidateQueries({ queryKey: aiServicesQueryKeys.all });
       toast.success(response.message || "AI service purchased");
       onBuy?.();
     },

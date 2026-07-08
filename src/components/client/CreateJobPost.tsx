@@ -1,5 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Bot } from "lucide-react";
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -24,6 +25,7 @@ import {
 function CreateJobPost() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const [hasUsedAiAssistant, setHasUsedAiAssistant] = useState(false);
   const [searchParams] = useSearchParams(); // Dùng để lấy parameter trên URL.
 
   const mode = searchParams.get("mode") ?? "manual";
@@ -85,6 +87,7 @@ function CreateJobPost() {
           [],
       });
 
+      setHasUsedAiAssistant(true);
       toast.success("AI created a draft. Please review before posting.");
     },
     onError: () => {
@@ -122,7 +125,7 @@ function CreateJobPost() {
           </p>
         </div>
 
-        {isAiMode && (
+        {isAiMode && !hasUsedAiAssistant && (
           <Button
             type="button" // Nếu không ghi loại nút thì button sẽ gửi cả form.
             onClick={handleUseAI}

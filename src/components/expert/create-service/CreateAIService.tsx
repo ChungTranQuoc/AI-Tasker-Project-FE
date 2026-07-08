@@ -9,6 +9,7 @@ import CreateAIServiceFields from "@/components/expert/create-service/CreateAISe
 import CreateAIServiceHeader from "@/components/expert/create-service/CreateAIServiceHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { aiServicesQueryKeys } from "@/hooks/useInfiniteAIServices";
 import { ROUTES } from "@/models/routePath";
 import type { RootState } from "@/redux/store";
 import { aiServiceApi } from "@/services/aiServiceApi";
@@ -60,7 +61,7 @@ function CreateAIService() {
     mutationFn: aiServiceApi.createAIService,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["my-ai-services"] });
-      queryClient.invalidateQueries({ queryKey: ["ai-services"] });
+      queryClient.invalidateQueries({ queryKey: aiServicesQueryKeys.all });
       toast.success("AI service submitted for admin review");
       navigate(`${ROUTES.EXPERT_PAGE}/${ROUTES.REVIEW_CENTER}`);
     },

@@ -7,10 +7,13 @@ import { toast } from "react-toastify";
 export const clientInvitationsQueryKey = ["client-invitations", "my"] as const;
 export const expertInvitationsQueryKey = ["expert-invitations", "my"] as const;
 
-export const useClientInvitations = () => {
+export const useClientInvitations = (enabled = true) => {
   return useQuery({
     queryKey: clientInvitationsQueryKey,
     queryFn: invitationApi.getMyClientInvitations,
+    enabled,
+    staleTime: 0,
+    refetchOnMount: "always",
   });
 };
 

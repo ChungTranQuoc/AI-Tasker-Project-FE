@@ -8,7 +8,7 @@ import type { RootState } from "@/redux/store";
 
 type PaymentNotificationVariant = "success" | "cancel" | "error";
 
-type PaymentNotificationPageProps = {
+type PaymentNotificationViewProps = {
   variant: PaymentNotificationVariant;
   eyebrow?: string;
   title: string;
@@ -24,7 +24,7 @@ const iconMap = {
   error: X,
 };
 
-function PaymentNotificationPage({
+function PaymentNotificationView({
   variant,
   eyebrow = "Payment Service",
   title,
@@ -32,7 +32,7 @@ function PaymentNotificationPage({
   primaryAction,
   secondaryAction,
   supportText,
-}: PaymentNotificationPageProps) {
+}: PaymentNotificationViewProps) {
   const Icon = iconMap[variant];
   const navigate = useNavigate();
   const userInfo = useSelector((state: RootState) => state.currentUser);
@@ -111,4 +111,4 @@ function PaymentNotificationPage({
   );
 }
 
-export default PaymentNotificationPage;
+export default PaymentNotificationView;

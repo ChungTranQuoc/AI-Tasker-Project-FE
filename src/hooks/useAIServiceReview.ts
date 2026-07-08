@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 
+import { aiServicesQueryKeys } from "@/hooks/useInfiniteAIServices";
 import { aiServiceApi } from "@/services/aiServiceApi";
 import type { ApiError } from "@/types/ApiError.type";
 import type { AIService } from "@/types/aiService.type";
@@ -33,7 +34,7 @@ export function useApproveAIService() {
         queryClient.invalidateQueries({
           queryKey: adminAIServiceReviewQueryKey,
         }),
-        queryClient.invalidateQueries({ queryKey: ["ai-services"] }),
+        queryClient.invalidateQueries({ queryKey: aiServicesQueryKeys.all }),
         queryClient.invalidateQueries({ queryKey: myAIServiceQueryKey }),
       ]);
     },

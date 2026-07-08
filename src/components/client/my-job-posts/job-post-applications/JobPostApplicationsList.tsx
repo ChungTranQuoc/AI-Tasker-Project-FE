@@ -18,6 +18,8 @@ type JobPostApplicationsListProps = {
   isLoading: boolean;
   isError: boolean;
   isReadOnly: boolean;
+  invitedApplicationIds: Set<number>;
+  isCheckingInvitations: boolean;
   onRetry: () => void;
   onUnlock: UnlockApplicationHandler;
 };
@@ -32,6 +34,8 @@ function JobPostApplicationsList({
   isLoading,
   isError,
   isReadOnly,
+  invitedApplicationIds,
+  isCheckingInvitations,
   onRetry,
   onUnlock,
 }: JobPostApplicationsListProps) {
@@ -55,6 +59,11 @@ function JobPostApplicationsList({
           jobPost={jobPost}
           application={application}
           isReadOnly={isReadOnly}
+          isInvited={
+            application.applicationId != null &&
+            invitedApplicationIds.has(application.applicationId)
+          }
+          isCheckingInvitation={isCheckingInvitations}
           onUnlock={onUnlock}
         />
       ))}

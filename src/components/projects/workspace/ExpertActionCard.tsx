@@ -26,6 +26,7 @@ const ExpertActionCard = ({
 }: ExpertActionCardProps) => {
   const canSubmit =
     milestone &&
+    milestone.currentStep !== "FINAL_CONFIRMATION" &&
     (milestone.status === "WAITING_EXPERT_SUBMIT" ||
       milestone.status === "REVISION_REQUESTED");
 

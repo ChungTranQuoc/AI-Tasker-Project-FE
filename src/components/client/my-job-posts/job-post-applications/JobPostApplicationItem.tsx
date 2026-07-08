@@ -25,6 +25,8 @@ type JobPostApplicationItemProps = {
   jobPost: JobPostBasicInfo;
   application: ExpertApplicationResponse;
   isReadOnly: boolean;
+  isInvited: boolean;
+  isCheckingInvitation: boolean;
   onUnlock: UnlockApplicationHandler;
 };
 
@@ -36,6 +38,8 @@ function JobPostApplicationItem({
   jobPost,
   application,
   isReadOnly,
+  isInvited,
+  isCheckingInvitation,
   onUnlock,
 }: JobPostApplicationItemProps) {
   const [isInvitationOpen, setIsInvitationOpen] = useState(false);
@@ -79,6 +83,12 @@ function JobPostApplicationItem({
                   Proposal unlocked
                 </Badge>
               ) : null}
+              {isInvited ? (
+                <Badge className="border border-blue-200 bg-blue-50 text-blue-700">
+                  <Send className="size-3.5" />
+                  Invited
+                </Badge>
+              ) : null}
             </div>
 
             {shortMessage && (
@@ -103,16 +113,18 @@ function JobPostApplicationItem({
               <span>{isOpeningMessage ? "Opening..." : "Message"}</span>
             </Button>
 
-            <Button
-              type="button"
-              size="sm"
-              className="h-9 rounded-md font-semibold"
-              disabled={application.applicationId == null}
-              onClick={() => setIsInvitationOpen(true)}
-            >
-              <Send className="size-4" />
-              <span>Invite</span>
-            </Button>
+            {!isInvited && !isCheckingInvitation ? (
+              <Button
+                type="button"
+                size="sm"
+                className="h-9 rounded-md font-semibold"
+                disabled={application.applicationId == null}
+                onClick={() => setIsInvitationOpen(true)}
+              >
+                <Send className="size-4" />
+                <span>Invite</span>
+              </Button>
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -148,12 +160,14 @@ function JobPostApplicationItem({
         </div>
       ) : null}
 
-      <InvitationDialog
-        jobPost={jobPost}
-        application={application}
-        open={isInvitationOpen}
-        onOpenChange={setIsInvitationOpen}
-      />
+      {!isInvited ? (
+        <InvitationDialog
+          jobPost={jobPost}
+          application={application}
+          open={isInvitationOpen}
+          onOpenChange={setIsInvitationOpen}
+        />
+      ) : null}
     </Card>
   );
 }

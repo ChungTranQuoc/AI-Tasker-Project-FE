@@ -119,8 +119,13 @@ export const getLatestDeliverable = (
     return deliverables[0];
   }
 
+  const deliverableStep =
+    milestone.currentStep === "FINAL_CONFIRMATION"
+      ? "SOURCE_CODE"
+      : milestone.currentStep;
+
   return deliverables.find(
-    (deliverable) => deliverable.step === milestone.currentStep,
+    (deliverable) => deliverable.step === deliverableStep,
   );
 };
 
@@ -138,16 +143,16 @@ export const getExpertWaitingText = (milestone?: ProjectMilestone) => {
     return "Milestone data is loading.";
   }
 
-  if (milestone.status === "WAITING_CLIENT_REVIEW") {
-    return "Your latest deliverable is waiting for client review.";
-  }
-
   if (milestone.status === "COMPLETED") {
     return "This project is completed.";
   }
 
   if (milestone.currentStep === "FINAL_CONFIRMATION") {
-    return "Final deliverable is waiting for submission.";
+    return "Final acceptance is waiting for client confirmation.";
+  }
+
+  if (milestone.status === "WAITING_CLIENT_REVIEW") {
+    return "Your latest deliverable is waiting for client review.";
   }
 
   return "No upload action is available in the current status.";
@@ -156,6 +161,16 @@ export const getExpertWaitingText = (milestone?: ProjectMilestone) => {
 export const getClientWaitingText = (milestone?: ProjectMilestone) => {
   if (!milestone) {
     return "Milestone data is loading.";
+  }
+
+  if (milestone.status === "COMPLETED") {
+    return "This project is completed.";
+  }
+
+  if (milestone.currentStep === "FINAL_CONFIRMATION") {
+    return milestone.status === "WAITING_CLIENT_REVIEW"
+      ? "Review the approved source code one final time, then confirm completion to release escrow."
+      : "Final acceptance is waiting for client confirmation.";
   }
 
   const waitingByStatus: Record<MilestoneStatus, string> = {

@@ -9,5 +9,8 @@ export const useMyPurchasedAIServices = (enabled = true) => {
     queryKey: myPurchasedAIServicesQueryKey,
     queryFn: aiServiceApi.getMyPurchasedAIServices,
     enabled,
+    staleTime: 0,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: true,
   });
 };

@@ -14,6 +14,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
+import { useClientInvitations } from "@/hooks/useInvitations";
 import { useJobPostApplications } from "@/hooks/useJobPostApplications";
 import { ROUTES } from "@/models/routePath";
 import { applicationApi } from "@/services/applicationApi";
@@ -39,6 +40,8 @@ import { filterApplicationsByTab } from "../../../../utils/jobPostApplications.u
 import JobPostApplicationsList from "./JobPostApplicationsList";
 import JobPostApplicationsTabs from "./JobPostApplicationsTabs";
 import type { ApplicationsTab } from "./jobPostApplications.types";
+
+const activeInvitationStatuses = new Set(["PENDING", "ACCEPTED"]);
 
 type JobPostApplicationsDialogProps = {
   jobPost: JobPostBasicInfo;
@@ -68,6 +71,7 @@ function JobPostApplicationsDialog({
     jobPostId: jobPost.jobPostId,
     enabled: open,
   });
+  const clientInvitationsQuery = useClientInvitations(open);
 
   const unlockMutation = useMutation<
     ExpertApplicationResponse,
@@ -163,6 +167,17 @@ function JobPostApplicationsDialog({
     () => filterApplicationsByTab(applications, activeTab),
     [applications, activeTab],
   );
+  const invitedApplicationIds = useMemo(() => {
+    return new Set(
+      (clientInvitationsQuery.data ?? [])
+        .filter(
+          (invitation) =>
+            invitation.jobPostId === jobPost.jobPostId &&
+            activeInvitationStatuses.has(invitation.invitationStatus),
+        )
+        .map((invitation) => invitation.applicationId),
+    );
+  }, [clientInvitationsQuery.data, jobPost.jobPostId]);
   const projectWorkflowStatus = String(
     relatedProject?.workflowStatus ?? relatedProject?.projectStatus ?? "",
   ).toUpperCase();
@@ -290,6 +305,8 @@ function JobPostApplicationsDialog({
                 isLoading={isLoading}
                 isError={isError}
                 isReadOnly={isReadOnly}
+                invitedApplicationIds={invitedApplicationIds}
+                isCheckingInvitations={clientInvitationsQuery.isLoading}
                 onRetry={() => {
                   void refetch();
                 }}

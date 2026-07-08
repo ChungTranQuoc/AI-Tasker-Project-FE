@@ -1,7 +1,7 @@
-﻿import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { aiServicesQueryKeys } from "@/hooks/useInfiniteAIServices";
 import { deleteAIServiceApi } from "@/services/deleteAIServiceApi";
-
 
 export function useDeleteAIService() {
   const queryClient = useQueryClient();
@@ -10,7 +10,7 @@ export function useDeleteAIService() {
     mutationFn: deleteAIServiceApi.deleteAIService,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["my-ai-services"] });
-      queryClient.invalidateQueries({ queryKey: ["ai-services"] });
+      queryClient.invalidateQueries({ queryKey: aiServicesQueryKeys.all });
     },
   });
 }
