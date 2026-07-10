@@ -25,6 +25,7 @@ function FormField() {
   const navigate = useNavigate();
 
   const role = location.state?.role;
+  const shouldRestoreGoogleDraft = location.state?.fromGoogle === true;
   const isValidRole = role === "CLIENT" || role === "EXPERT";
 
   const { avatarFile, avatarPreviewUrl, selectAvatar, clearAvatar } =
@@ -76,8 +77,16 @@ function FormField() {
           </div>
         </CardHeader>
 
-        <CardContent className="flex-1 overflow-y-auto px-8 pb-8">
-          <div className="mb-6 flex flex-col items-center">
+        <CardContent
+          className={`flex-1 overflow-y-auto px-8 ${
+            role === "CLIENT" ? "pb-4" : "pb-8"
+          }`}
+        >
+          <div
+            className={`${
+              role === "CLIENT" ? "mb-3" : "mb-6"
+            } flex flex-col items-center`}
+          >
             <Label className="cursor-pointer">
               <Input
                 type="file"
@@ -86,7 +95,11 @@ function FormField() {
                 onChange={handleAvatarChange}
               />
 
-              <div className="flex size-32 items-center justify-center overflow-hidden rounded-full border-2 border-dashed bg-muted text-xs text-muted-foreground transition-colors hover:border-foreground hover:text-foreground">
+              <div
+                className={`flex items-center justify-center overflow-hidden rounded-full border-2 border-dashed bg-muted text-xs text-muted-foreground transition-colors hover:border-foreground hover:text-foreground ${
+                  role === "CLIENT" ? "size-24" : "size-32"
+                }`}
+              >
                 {avatarPreviewUrl ? (
                   <img
                     src={avatarPreviewUrl}
@@ -113,16 +126,26 @@ function FormField() {
                 Remove avatar
               </Button>
             ) : (
-              <p className="mt-2 text-xs font-bold uppercase text-muted-foreground">
+              <p
+                className={`${
+                  role === "CLIENT" ? "mt-1" : "mt-2"
+                } text-xs font-bold uppercase text-muted-foreground`}
+              >
                 Change your profile picture
               </p>
             )}
           </div>
 
           {role === "CLIENT" ? (
-            <ClientRegisterForm getAvatarUrl={getAvatarUrl} />
+            <ClientRegisterForm
+              getAvatarUrl={getAvatarUrl}
+              restoreGoogleDraft={shouldRestoreGoogleDraft}
+            />
           ) : (
-            <ExpertRegisterForm getAvatarUrl={getAvatarUrl} />
+            <ExpertRegisterForm
+              getAvatarUrl={getAvatarUrl}
+              restoreGoogleDraft={shouldRestoreGoogleDraft}
+            />
           )}
         </CardContent>
       </Card>

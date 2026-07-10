@@ -46,6 +46,7 @@ import WalletPage from "@/pages/WalletPage";
 import ClientInvitationsPages from "@/pages/ClientInvitationsPages";
 import AdminWithdrawalRequestsPage from "@/pages/AdminWithdrawalRequestsPage";
 import AdminDashboardPage from "@/pages/AdminDashboardPage";
+import { GoogleCallback } from "@/components/GoogleCallBack";
 import AdminExpertVerificationsPage from "@/pages/AdminExpertVerificationsPage";
 import AdminAIServiceReviewsPage from "@/pages/AdminAIServiceReviewsPage";
 import AdminUsersPage from "@/pages/AdminUsersPage";
@@ -102,6 +103,10 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.FORM_FIELD,
         element: <FormField />,
+      },
+      {
+        path: ROUTES.GOOGLE_CALLBACK,
+        element: <GoogleCallback />,
       },
     ],
   },

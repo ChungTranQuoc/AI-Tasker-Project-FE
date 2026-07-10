@@ -8,6 +8,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { toast } from "react-toastify";
 
 import AppLogo from "@/components/AppLogo";
+import GoogleAuthButton from "@/components/Auth/GoogleAuthButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -135,6 +136,14 @@ function LoginForm() {
           >
             {loginMutation.isPending ? "Logging in..." : "Log in"}
           </Button>
+
+          <div className="flex items-center gap-3 text-xs uppercase text-muted-foreground">
+            <span className="h-px flex-1 bg-border" />
+            or
+            <span className="h-px flex-1 bg-border" />
+          </div>
+
+          <GoogleAuthButton intent="login" label="Log in with Google" />
 
           <p className="text-center text-sm text-muted-foreground">
             Don&apos;t have an account?{" "}
