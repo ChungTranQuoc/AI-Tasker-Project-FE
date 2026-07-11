@@ -28,6 +28,15 @@ const CurrentMilestoneCard = ({
   milestone,
   latestDeliverable,
 }: CurrentMilestoneCardProps) => {
+  const headerLabel =
+    milestone?.status === "COMPLETED"
+      ? "Project completed"
+      : milestone?.currentStep === "FINAL_CONFIRMATION"
+        ? "Final acceptance"
+        : latestDeliverable
+          ? "Latest deliverable"
+          : "No deliverable yet";
+
   if (isLoading) {
     return (
       <Card className="border-border bg-card shadow-sm">
@@ -48,7 +57,7 @@ const CurrentMilestoneCard = ({
             Current Milestone
           </CardTitle>
           <span className="text-xs font-bold uppercase text-muted-foreground">
-            1 active deliverable
+            {headerLabel}
           </span>
         </div>
       </CardHeader>
