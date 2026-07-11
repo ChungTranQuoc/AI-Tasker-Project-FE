@@ -25,7 +25,6 @@ function FormField() {
   const navigate = useNavigate();
 
   const role = location.state?.role;
-  const shouldRestoreGoogleDraft = location.state?.fromGoogle === true;
   const isValidRole = role === "CLIENT" || role === "EXPERT";
 
   const { avatarFile, avatarPreviewUrl, selectAvatar, clearAvatar } =
@@ -137,15 +136,9 @@ function FormField() {
           </div>
 
           {role === "CLIENT" ? (
-            <ClientRegisterForm
-              getAvatarUrl={getAvatarUrl}
-              restoreGoogleDraft={shouldRestoreGoogleDraft}
-            />
+            <ClientRegisterForm getAvatarUrl={getAvatarUrl} />
           ) : (
-            <ExpertRegisterForm
-              getAvatarUrl={getAvatarUrl}
-              restoreGoogleDraft={shouldRestoreGoogleDraft}
-            />
+            <ExpertRegisterForm getAvatarUrl={getAvatarUrl} />
           )}
         </CardContent>
       </Card>
