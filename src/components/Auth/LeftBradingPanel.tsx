@@ -15,7 +15,7 @@ function LeftBradingPanel() {
   const navigate = useNavigate();
 
   return (
-    <section className="hidden select-none flex-col justify-between overflow-hidden bg-primary-dark p-12 text-primary-foreground lg:flex lg:w-[42%]">
+    <section className="hidden min-h-dvh select-none flex-col justify-between overflow-hidden bg-primary-dark p-12 text-primary-foreground lg:flex">
       <div className="flex items-center justify-between">
         <AppLogo
           className="text-primary-foreground hover:opacity-90"

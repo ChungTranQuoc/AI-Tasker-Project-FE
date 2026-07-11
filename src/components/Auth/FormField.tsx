@@ -50,8 +50,8 @@ function FormField() {
   }, [isValidRole, navigate]);
 
   return (
-    <section className="flex min-h-screen items-center justify-center px-4 py-4">
-      <Card className="flex h-[calc(100vh-32px)] w-full max-w-[640px] flex-col overflow-hidden">
+    <section className="flex w-full items-center justify-center">
+      <Card className="flex max-h-[calc(100dvh-3rem)] w-full max-w-[640px] flex-col overflow-hidden">
         <CardHeader className="shrink-0">
           <Button
             type="button"
@@ -76,7 +76,7 @@ function FormField() {
           </div>
         </CardHeader>
 
-        <CardContent className="flex-1 overflow-y-auto px-8 pb-8">
+        <CardContent className="min-h-0 flex-1 overflow-y-auto px-8 pb-8">
           <div className="mb-6 flex flex-col items-center">
             <Label className="cursor-pointer">
               <Input

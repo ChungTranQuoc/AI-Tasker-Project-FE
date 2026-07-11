@@ -12,7 +12,6 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -94,8 +93,8 @@ function PaymentMethodDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto p-0 sm:max-w-xl">
-        <DialogHeader className="border-b px-6 py-5">
+      <DialogContent className="grid max-h-[calc(100dvh-2rem)] !w-[min(720px,calc(100vw-2rem))] !max-w-none grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden overflow-x-hidden p-0">
+        <DialogHeader className="min-w-0 border-b px-6 py-5">
           <DialogTitle className="flex items-center gap-2 text-xl">
             <ReceiptText className="size-5 text-primary" />
             {title}
@@ -103,17 +102,17 @@ function PaymentMethodDialog({
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-5 px-6 py-5">
-          <section className="rounded-lg border bg-card">
+        <div className="min-h-0 min-w-0 space-y-5 overflow-y-auto overflow-x-hidden px-6 py-5">
+          <section className="min-w-0 rounded-lg border bg-card">
             <div className="flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0">
                 {paymentSubject ? (
-                  <h3 className="truncate text-base font-bold text-foreground">
+                  <h3 className="break-words text-base font-bold text-foreground">
                     {paymentSubject}
                   </h3>
                 ) : null}
                 {paymentDescription ? (
-                  <p className="mt-1 text-sm text-muted-foreground">
+                  <p className="mt-1 break-words text-sm text-muted-foreground">
                     {paymentDescription}
                   </p>
                 ) : null}
@@ -200,7 +199,8 @@ function PaymentMethodDialog({
           </section>
         </div>
 
-        <DialogFooter className="gap-2 border-t bg-muted/30 px-6 py-4 sm:justify-between">
+        <div className="min-w-0 overflow-x-hidden border-t bg-muted/30 px-6 py-4">
+          <div className="flex min-w-0 flex-col-reverse gap-2 sm:flex-row sm:justify-between">
           <Button
             type="button"
             variant="outline"
@@ -221,7 +221,8 @@ function PaymentMethodDialog({
                 ? "Create SePay payment"
                 : "Pay with wallet"}
           </Button>
-        </DialogFooter>
+          </div>
+        </div>
       </DialogContent>
     </Dialog>
   );
