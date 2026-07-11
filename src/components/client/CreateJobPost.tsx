@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ROUTES } from "@/models/routePath";
 import { jobPostApi } from "@/services/jobPostApi";
+import { getApiErrorMessage } from "@/utils/apiErrorMessage";
 import { buildCreateJobPostPayload } from "@/utils/jobPostForm.utils";
 import { parseTimeline } from "@/utils/timeline";
 import { formatVndInput, parseVndInput } from "@/utils/vndFormat";
@@ -62,8 +63,8 @@ function CreateJobPost() {
       toast.success("Create job post successfully");
       navigate(`${ROUTES.CLIENT_PAGE}/${ROUTES.CLIENTBROWSEJOB}`);
     },
-    onError: () => {
-      toast.error("Create job post failed");
+    onError: (error) => {
+      toast.error(getApiErrorMessage(error, "Create job post failed"));
     },
   });
 
@@ -90,8 +91,8 @@ function CreateJobPost() {
       setHasUsedAiAssistant(true);
       toast.success("AI created a draft. Please review before posting.");
     },
-    onError: () => {
-      toast.error("AI draft failed");
+    onError: (error) => {
+      toast.error(getApiErrorMessage(error, "AI draft failed"));
     },
   });
 

@@ -4,11 +4,11 @@ import { Outlet } from "react-router-dom";
 
 function AuthLayout() {
   return (
-    <main className="flex h-screen w-full flex-col overflow-hidden bg-background lg:flex-row">
+    <main className="min-h-dvh w-full overflow-x-hidden bg-background lg:grid lg:grid-cols-[minmax(320px,42%)_minmax(0,1fr)]">
       <ScrollToTop />
       <LeftBradingPanel />
 
-      <section className="flex min-h-screen w-screen items-center justify-center bg-muted/50 px-6">
+      <section className="flex min-h-dvh min-w-0 items-center justify-center bg-muted/50 px-4 py-6 sm:px-6">
         <Outlet />
       </section>
     </main>

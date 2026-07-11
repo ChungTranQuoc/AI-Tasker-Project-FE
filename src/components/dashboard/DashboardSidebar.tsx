@@ -33,8 +33,8 @@ import type { User } from "@/models/user";
 import { ROUTES } from "@/models/routePath";
 import type { RootState } from "@/redux/store";
 import { conversationApi } from "@/services/conversationApi";
+import { invitationApi } from "@/services/invitationApi";
 import { myJobPostApi } from "@/services/myJobPostApi";
-import { notificationApi } from "@/services/notificationApi";
 import { projectApi } from "@/services/projectApi";
 import { isExpertVerified } from "@/utils/expertProfile";
 
@@ -79,10 +79,18 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
         : null;
   const actionLabel = role === "CLIENT" ? "Post a Job" : "Create Service";
 
-  const unreadNotificationsQuery = useQuery({
-    queryKey: ["notifications", "my", "unread-count", "sidebar"],
-    queryFn: notificationApi.countMyUnreadNotifications,
-    enabled: role !== "ADMIN",
+  const invitationsQuery = useQuery({
+    queryKey:
+      role === "CLIENT"
+        ? ["client-invitations", "my", "sidebar"]
+        : ["expert-invitations", "my", "sidebar"],
+    queryFn:
+      role === "CLIENT"
+        ? invitationApi.getMyClientInvitations
+        : invitationApi.getMyExpertInvitations,
+    enabled: role !== "ADMIN" && !expertBlocked,
+    staleTime: 0,
+    refetchOnMount: "always",
   });
   const conversationsQuery = useQuery({
     queryKey: ["conversations"],
@@ -122,8 +130,12 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
         ),
       0,
     ) ?? 0;
-  const unreadNotificationCount =
-    unreadNotificationsQuery.data?.unreadCount ?? 0;
+  const invitationBadgeCount =
+    invitationsQuery.data?.filter((invitation) =>
+      role === "EXPERT"
+        ? invitation.invitationStatus === "PENDING"
+        : ["PENDING", "ACCEPTED"].includes(invitation.invitationStatus),
+    ).length ?? 0;
 
   useEffect(() => {
     const handleSeenChange = () => {
@@ -147,7 +159,7 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
     if (title === "Messages") return unreadMessageCount;
     if (title === "Projects") return activeProjectCount;
     if (title === "My Job Posts") return jobApplicationCount;
-    if (title === "Invitations") return unreadNotificationCount;
+    if (title === "Invitations") return invitationBadgeCount;
 
     return 0;
   };
