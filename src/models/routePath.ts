@@ -4,6 +4,7 @@
   LOGIN_PAGE: "login",
   REGISTER_PAGE: "register",
   FORM_FIELD: "form",
+  GOOGLE_CALLBACK: "google/callback",
   MARKETPLACE_PAGE: "/marketplace",
   CLIENTS_PUBLIC_PAGE: "/clients",
   EXPERTS_PUBLIC_PAGE: "/experts",
@@ -28,6 +29,7 @@
   EXPERTINVITATIONS: "expertInvitations",
   CLIENTINVITATIONS: "clientInvitations",
   CREATEAISERVICE: "create-AI-Service",
+
   EDITAISERVICE: "my-ai-services/:serviceId/edit",
   AISERVICE_DETAIL: "ai-services/:serviceId",
   PROJECTS_PAGE: "/projects",

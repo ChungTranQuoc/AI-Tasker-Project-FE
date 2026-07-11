@@ -1,20 +1,30 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { Eye, EyeOff } from "lucide-react";
+import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
+import RegisterGoogleButton from "@/components/Auth/RegisterGoogleButton";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import type { ClientProfile } from "@/models/clientProfile";
-import { ROUTES } from "@/models/routePath";
-import { clientRegisterApi } from "@/services/clientApi";
-import type { ClientRegisterRequest } from "@/types/client.type";
+import { setAuth } from "@/redux/features/authSlice";
+import { setCurrentUser } from "@/redux/features/currentUserSlice";
+import {
+  GOOGLE_CLIENT_REGISTER_DRAFT_KEY,
+  GOOGLE_REGISTER_PROFILE_KEY,
+  googleClientRegisterApi,
+  type GoogleClientRegisterRequest,
+  type GoogleRegisterProfile,
+} from "@/services/googleAuthApi";
+import type { AuthenticationResponse } from "@/types/auth";
+import { setAuthTokens } from "@/utils/authSession";
+import { getDashboardRouteForRole } from "@/utils/dashboardRoutes";
 import {
   clientRegisterValidation,
   type ClientRegisterFormValues,
@@ -22,22 +32,37 @@ import {
 
 type ClientRegisterFormProps = {
   getAvatarUrl?: () => Promise<string | null>;
+  restoreGoogleDraft?: boolean;
 };
 
-function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
+function ClientRegisterForm({
+  getAvatarUrl,
+  restoreGoogleDraft = false,
+}: ClientRegisterFormProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
+  const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const clientRegister = useMutation<
-    ClientProfile,
+    AuthenticationResponse,
     Error,
-    ClientRegisterRequest
+    GoogleClientRegisterRequest
   >({
-    mutationFn: clientRegisterApi,
-    onSuccess: () => {
+    mutationFn: googleClientRegisterApi,
+    onSuccess: (data) => {
+      if (!data?.auth?.accessToken || !data.currentUser?.role) {
+        toast.error("Register response is invalid");
+        return;
+      }
+
+      setAuthTokens(data.auth.accessToken, data.auth.refreshToken);
+      dispatch(setAuth(data.auth));
+      dispatch(setCurrentUser(data.currentUser));
+      window.sessionStorage.removeItem(GOOGLE_REGISTER_PROFILE_KEY);
+      window.sessionStorage.removeItem(GOOGLE_CLIENT_REGISTER_DRAFT_KEY);
       toast.success("Register Success");
-      navigate(ROUTES.HOME_PAGE);
+      navigate(getDashboardRouteForRole(data.currentUser.role));
     },
     onError: (error) => {
       const message = isAxiosError<{ messages?: string }>(error)
@@ -68,15 +93,73 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
     },
   });
 
+  useEffect(() => {
+    if (!restoreGoogleDraft) {
+      window.sessionStorage.removeItem(GOOGLE_CLIENT_REGISTER_DRAFT_KEY);
+      window.sessionStorage.removeItem(GOOGLE_REGISTER_PROFILE_KEY);
+      return;
+    }
+
+    const rawDraft = window.sessionStorage.getItem(
+      GOOGLE_CLIENT_REGISTER_DRAFT_KEY,
+    );
+
+    if (rawDraft) {
+      try {
+        formRegister.reset(JSON.parse(rawDraft) as ClientRegisterFormValues);
+      } catch {
+        window.sessionStorage.removeItem(GOOGLE_CLIENT_REGISTER_DRAFT_KEY);
+      }
+    }
+
+    const rawProfile = window.sessionStorage.getItem(
+      GOOGLE_REGISTER_PROFILE_KEY,
+    );
+
+    if (!rawProfile) return;
+
+    try {
+      const profile = JSON.parse(rawProfile) as GoogleRegisterProfile;
+
+      if (profile.intent !== "register-client") return;
+
+      formRegister.setValue("user.email", profile.email, {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+
+      if (profile.fullName && !formRegister.getValues("user.fullName")) {
+        formRegister.setValue("user.fullName", profile.fullName);
+      }
+    } catch {
+      window.sessionStorage.removeItem(GOOGLE_REGISTER_PROFILE_KEY);
+    }
+  }, [formRegister, restoreGoogleDraft]);
+
   const onSubmit = async (data: ClientRegisterFormValues) => {
     try {
+      const rawProfile = window.sessionStorage.getItem(
+        GOOGLE_REGISTER_PROFILE_KEY,
+      );
+      const googleProfile = rawProfile
+        ? (JSON.parse(rawProfile) as GoogleRegisterProfile)
+        : null;
+
+      if (
+        !googleProfile?.accessToken ||
+        googleProfile.intent !== "register-client"
+      ) {
+        toast.error("Please connect your Google account before registering.");
+        return;
+      }
+
       setIsUploadingAvatar(true);
       const avatarUrl = getAvatarUrl ? await getAvatarUrl() : null;
 
-      const request: ClientRegisterRequest = {
+      const request: GoogleClientRegisterRequest = {
+        accessToken: googleProfile.accessToken,
         username: data.user.username,
         password: data.user.password,
-        email: data.user.email,
         fullName: data.user.fullName,
         phone: data.user.phone,
         avatarUrl,
@@ -98,7 +181,8 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
   return (
     <form
       onSubmit={formRegister.handleSubmit(onSubmit)}
-      className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2"
+      autoComplete="off"
+      className="grid grid-cols-1 gap-x-5 gap-y-3 sm:grid-cols-2"
     >
       <Controller
         name="user.fullName"
@@ -108,7 +192,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
             <FieldLabel>Full Name</FieldLabel>
             <Input
               {...field}
-              placeholder="Le Minh Quang"
+              autoComplete="off"
               aria-invalid={fieldState.invalid} // Báo lỗi cho controller.
             />
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -124,7 +208,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
             <FieldLabel>Username</FieldLabel>
             <Input
               {...field}
-              placeholder="quanglm"
+              autoComplete="one-time-code"
               aria-invalid={fieldState.invalid} // Báo lỗi cho controller.
             />
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -142,7 +226,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
               <Input
                 {...field}
                 type={showPassword ? "text" : "password"}
-                placeholder="At least 8 characters"
+                autoComplete="new-password"
                 aria-invalid={fieldState.invalid}
                 className="pr-10"
               />
@@ -174,7 +258,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
             <FieldLabel>Phone</FieldLabel>
             <Input
               {...field}
-              placeholder="0947750802"
+              autoComplete="off"
               aria-invalid={fieldState.invalid}
             />
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -186,14 +270,23 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
         name="user.email"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Email</FieldLabel>
-            <Input
-              {...field}
-              type="email"
-              placeholder="client@gmail.com"
-              aria-invalid={fieldState.invalid}
-            />
+          <Field data-invalid={fieldState.invalid} className="sm:col-span-2">
+            <FieldLabel>Google Email</FieldLabel>
+            <div className="flex items-center gap-3">
+              <RegisterGoogleButton
+                intent="register-client"
+                connected={Boolean(field.value)}
+                beforeRedirect={() => {
+                  window.sessionStorage.setItem(
+                    GOOGLE_CLIENT_REGISTER_DRAFT_KEY,
+                    JSON.stringify(formRegister.getValues()),
+                  );
+                }}
+              />
+              <span className="whitespace-nowrap text-base font-medium text-foreground">
+                {field.value || "Connect Google account"}
+              </span>
+            </div>
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
@@ -207,7 +300,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
             <FieldLabel>Company Name</FieldLabel>
             <Input
               {...field}
-              placeholder="AITasker Company"
+              autoComplete="off"
               aria-invalid={fieldState.invalid}
             />
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -223,7 +316,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
             <FieldLabel>Contact Name</FieldLabel>
             <Input
               {...field}
-              placeholder="Mr. Quang"
+              autoComplete="off"
               aria-invalid={fieldState.invalid}
             />
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -239,7 +332,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
             <FieldLabel>Business Field</FieldLabel>
             <Input
               {...field}
-              placeholder="Technology, Education..."
+              autoComplete="off"
               aria-invalid={fieldState.invalid}
             />
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -255,7 +348,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
             <FieldLabel>Address</FieldLabel>
             <Input
               {...field}
-              placeholder="Ho Chi Minh City"
+              autoComplete="off"
               aria-invalid={fieldState.invalid}
             />
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -271,9 +364,8 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
             <FieldLabel>Description</FieldLabel>
             <Textarea
               {...field}
-              placeholder="Describe your company..."
               aria-invalid={fieldState.invalid}
-              className="min-h-24 resize-none"
+              className="min-h-20 resize-none"
             />
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
@@ -283,7 +375,7 @@ function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
       <Button
         type="submit"
         disabled={isUploadingAvatar || clientRegister.isPending}
-        className="mt-2 h-10 sm:col-span-2"
+        className="mt-1 h-10 sm:col-span-2"
       >
         {isUploadingAvatar || clientRegister.isPending
           ? "Registering..."

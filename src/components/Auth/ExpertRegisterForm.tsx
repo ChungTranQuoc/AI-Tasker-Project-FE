@@ -1,23 +1,33 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { Eye, EyeOff, FileText, Upload, X } from "lucide-react";
+import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import CategorySelect from "@/components/CategorySelect";
+import RegisterGoogleButton from "@/components/Auth/RegisterGoogleButton";
 import SkillSelect from "@/components/SkillSelect";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import type { ExpertProfile } from "@/models/expertProfile";
-import { ROUTES } from "@/models/routePath";
-import { expertRegisterApi } from "@/services/expertApi";
+import { setAuth } from "@/redux/features/authSlice";
+import { setCurrentUser } from "@/redux/features/currentUserSlice";
+import {
+  GOOGLE_EXPERT_REGISTER_DRAFT_KEY,
+  GOOGLE_REGISTER_PROFILE_KEY,
+  googleExpertRegisterApi,
+  type GoogleExpertRegisterRequest,
+  type GoogleRegisterProfile,
+} from "@/services/googleAuthApi";
 import { uploadExpertCertificate } from "@/services/uploadExpertCertificate";
-import type { ExpertRegisterRequest } from "@/types/expert.type";
+import type { AuthenticationResponse } from "@/types/auth";
+import { setAuthTokens } from "@/utils/authSession";
+import { getDashboardRouteForRole } from "@/utils/dashboardRoutes";
 import {
   expertRegisterValidation,
   type ExpertRegisterFormValues,
@@ -25,6 +35,7 @@ import {
 
 type ExpertRegisterFormProps = {
   getAvatarUrl?: () => Promise<string | null>;
+  restoreGoogleDraft?: boolean;
 };
 
 const getErrorMessage = (error: Error) => {
@@ -41,20 +52,34 @@ const getErrorMessage = (error: Error) => {
   return messages || "Register failed";
 };
 
-function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
+function ExpertRegisterForm({
+  getAvatarUrl,
+  restoreGoogleDraft = false,
+}: ExpertRegisterFormProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmittingFiles, setIsSubmittingFiles] = useState(false);
+  const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const expertRegister = useMutation<
-    ExpertProfile,
+    AuthenticationResponse,
     Error,
-    ExpertRegisterRequest
+    GoogleExpertRegisterRequest
   >({
-    mutationFn: expertRegisterApi,
-    onSuccess: () => {
+    mutationFn: googleExpertRegisterApi,
+    onSuccess: (data) => {
+      if (!data?.auth?.accessToken || !data.currentUser?.role) {
+        toast.error("Register response is invalid");
+        return;
+      }
+
+      setAuthTokens(data.auth.accessToken, data.auth.refreshToken);
+      dispatch(setAuth(data.auth));
+      dispatch(setCurrentUser(data.currentUser));
+      window.sessionStorage.removeItem(GOOGLE_REGISTER_PROFILE_KEY);
+      window.sessionStorage.removeItem(GOOGLE_EXPERT_REGISTER_DRAFT_KEY);
       toast.success("Register Success");
-      navigate(ROUTES.HOME_PAGE);
+      navigate(getDashboardRouteForRole(data.currentUser.role));
     },
     onError: (error) => {
       toast.error(getErrorMessage(error));
@@ -81,8 +106,67 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
     },
   });
 
+  useEffect(() => {
+    if (!restoreGoogleDraft) {
+      window.sessionStorage.removeItem(GOOGLE_EXPERT_REGISTER_DRAFT_KEY);
+      window.sessionStorage.removeItem(GOOGLE_REGISTER_PROFILE_KEY);
+      return;
+    }
+
+    const rawDraft = window.sessionStorage.getItem(
+      GOOGLE_EXPERT_REGISTER_DRAFT_KEY,
+    );
+
+    if (rawDraft) {
+      try {
+        const draft = JSON.parse(rawDraft) as ExpertRegisterFormValues;
+        formRegister.reset(draft);
+      } catch {
+        window.sessionStorage.removeItem(GOOGLE_EXPERT_REGISTER_DRAFT_KEY);
+      }
+    }
+
+    const rawProfile = window.sessionStorage.getItem(
+      GOOGLE_REGISTER_PROFILE_KEY,
+    );
+
+    if (!rawProfile) return;
+
+    try {
+      const profile = JSON.parse(rawProfile) as GoogleRegisterProfile;
+
+      if (profile.intent !== "register-expert") return;
+
+      formRegister.setValue("user.email", profile.email, {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+
+      if (profile.fullName && !formRegister.getValues("user.fullName")) {
+        formRegister.setValue("user.fullName", profile.fullName);
+      }
+    } catch {
+      window.sessionStorage.removeItem(GOOGLE_REGISTER_PROFILE_KEY);
+    }
+  }, [formRegister, restoreGoogleDraft]);
+
   const onSubmit = async (data: ExpertRegisterFormValues) => {
     try {
+      const rawProfile = window.sessionStorage.getItem(
+        GOOGLE_REGISTER_PROFILE_KEY,
+      );
+      const googleProfile = rawProfile
+        ? (JSON.parse(rawProfile) as GoogleRegisterProfile)
+        : null;
+
+      if (
+        !googleProfile?.accessToken ||
+        googleProfile.intent !== "register-expert"
+      ) {
+        toast.error("Please connect your Google account before registering.");
+        return;
+      }
+
       if (!data.certificateFile) {
         toast.error("Please upload your certificate PDF.");
         return;
@@ -94,10 +178,10 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         uploadExpertCertificate(data.certificateFile),
       ]);
 
-      const request: ExpertRegisterRequest = {
+      const request: GoogleExpertRegisterRequest = {
+        accessToken: googleProfile.accessToken,
         username: data.user.username,
         password: data.user.password,
-        email: data.user.email,
         fullName: data.user.fullName,
         phone: data.user.phone,
         avatarUrl,
@@ -125,6 +209,7 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
   return (
     <form
       onSubmit={formRegister.handleSubmit(onSubmit)}
+      autoComplete="off"
       className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2"
     >
       <Controller
@@ -135,7 +220,7 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
             <FieldLabel>Full Name</FieldLabel>
             <Input
               {...field}
-              placeholder="Le Minh Quang"
+              autoComplete="off"
               aria-invalid={fieldState.invalid}
             />
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -151,7 +236,7 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
             <FieldLabel>Username</FieldLabel>
             <Input
               {...field}
-              placeholder="leminhquang"
+              autoComplete="one-time-code"
               aria-invalid={fieldState.invalid}
             />
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -169,7 +254,7 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
               <Input
                 {...field}
                 type={showPassword ? "text" : "password"}
-                placeholder="At least 8 characters"
+                autoComplete="new-password"
                 aria-invalid={fieldState.invalid}
                 className="pr-10"
               />
@@ -201,7 +286,7 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
             <FieldLabel>Phone</FieldLabel>
             <Input
               {...field}
-              placeholder="0947750802"
+              autoComplete="off"
               aria-invalid={fieldState.invalid}
             />
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -213,14 +298,27 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="user.email"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Email</FieldLabel>
-            <Input
-              {...field}
-              type="email"
-              placeholder="expert@gmail.com"
-              aria-invalid={fieldState.invalid}
-            />
+          <Field data-invalid={fieldState.invalid} className="sm:col-span-2">
+            <FieldLabel>Google Email</FieldLabel>
+            <div className="flex items-center gap-3">
+              <RegisterGoogleButton
+                intent="register-expert"
+                connected={Boolean(field.value)}
+                beforeRedirect={() => {
+                  const draft = {
+                    ...formRegister.getValues(),
+                    certificateFile: null,
+                  };
+                  window.sessionStorage.setItem(
+                    GOOGLE_EXPERT_REGISTER_DRAFT_KEY,
+                    JSON.stringify(draft),
+                  );
+                }}
+              />
+              <span className="whitespace-nowrap text-base font-medium text-foreground">
+                {field.value || "Connect Google account"}
+              </span>
+            </div>
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
@@ -241,7 +339,6 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
             <FieldLabel>Bio</FieldLabel>
             <Textarea
               {...field}
-              placeholder="Introduce yourself..."
               aria-invalid={fieldState.invalid}
               className="min-h-24 resize-none"
             />
@@ -272,7 +369,6 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
                 );
               }}
               value={field.value === 0 ? "" : field.value}
-              placeholder="0"
               aria-invalid={fieldState.invalid}
             />
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
