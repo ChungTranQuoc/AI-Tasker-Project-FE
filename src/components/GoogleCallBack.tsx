@@ -23,6 +23,8 @@ import { getDashboardRouteForRole } from "@/utils/dashboardRoutes";
 const getRegisterRole = (intent: GoogleAuthIntent) =>
   intent === "register-expert" ? "EXPERT" : "CLIENT";
 
+let isCallbackHandling = false;
+
 export const GoogleCallback = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -32,10 +34,18 @@ export const GoogleCallback = () => {
     if (hasHandledAuthRef.current) return;
     hasHandledAuthRef.current = true;
 
+    if (isCallbackHandling) return;
+    isCallbackHandling = true;
+
     const handleAuth = async () => {
-      const intent = window.sessionStorage.getItem(
-        GOOGLE_AUTH_INTENT_KEY,
+      const popupIntent = new URLSearchParams(window.location.search).get(
+        "intent",
       ) as GoogleAuthIntent | null;
+      const intent =
+        popupIntent ??
+        (window.sessionStorage.getItem(
+          GOOGLE_AUTH_INTENT_KEY,
+        ) as GoogleAuthIntent | null);
       const { data, error } = await supabase.auth.getSession();
 
       if (error || !data.session?.access_token) {
@@ -58,8 +68,14 @@ export const GoogleCallback = () => {
         intent: intent ?? "login",
       };
 
-      if (window.opener) {
-        window.opener.postMessage(profile, window.location.origin);
+      if (
+        window.opener &&
+        (intent === "register-client" || intent === "register-expert")
+      ) {
+        window.opener.postMessage(
+          { type: "google-register-profile", profile },
+          window.location.origin,
+        );
         window.close();
         return;
       }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
@@ -16,7 +16,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { setAuth } from "@/redux/features/authSlice";
 import { setCurrentUser } from "@/redux/features/currentUserSlice";
 import {
-  GOOGLE_CLIENT_REGISTER_DRAFT_KEY,
   GOOGLE_REGISTER_PROFILE_KEY,
   googleClientRegisterApi,
   type GoogleClientRegisterRequest,
@@ -32,13 +31,9 @@ import {
 
 type ClientRegisterFormProps = {
   getAvatarUrl?: () => Promise<string | null>;
-  restoreGoogleDraft?: boolean;
 };
 
-function ClientRegisterForm({
-  getAvatarUrl,
-  restoreGoogleDraft = false,
-}: ClientRegisterFormProps) {
+function ClientRegisterForm({ getAvatarUrl }: ClientRegisterFormProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
   const dispatch = useDispatch();
@@ -60,7 +55,6 @@ function ClientRegisterForm({
       dispatch(setAuth(data.auth));
       dispatch(setCurrentUser(data.currentUser));
       window.sessionStorage.removeItem(GOOGLE_REGISTER_PROFILE_KEY);
-      window.sessionStorage.removeItem(GOOGLE_CLIENT_REGISTER_DRAFT_KEY);
       toast.success("Register Success");
       navigate(getDashboardRouteForRole(data.currentUser.role));
     },
@@ -92,49 +86,6 @@ function ClientRegisterForm({
       address: "",
     },
   });
-
-  useEffect(() => {
-    if (!restoreGoogleDraft) {
-      window.sessionStorage.removeItem(GOOGLE_CLIENT_REGISTER_DRAFT_KEY);
-      window.sessionStorage.removeItem(GOOGLE_REGISTER_PROFILE_KEY);
-      return;
-    }
-
-    const rawDraft = window.sessionStorage.getItem(
-      GOOGLE_CLIENT_REGISTER_DRAFT_KEY,
-    );
-
-    if (rawDraft) {
-      try {
-        formRegister.reset(JSON.parse(rawDraft) as ClientRegisterFormValues);
-      } catch {
-        window.sessionStorage.removeItem(GOOGLE_CLIENT_REGISTER_DRAFT_KEY);
-      }
-    }
-
-    const rawProfile = window.sessionStorage.getItem(
-      GOOGLE_REGISTER_PROFILE_KEY,
-    );
-
-    if (!rawProfile) return;
-
-    try {
-      const profile = JSON.parse(rawProfile) as GoogleRegisterProfile;
-
-      if (profile.intent !== "register-client") return;
-
-      formRegister.setValue("user.email", profile.email, {
-        shouldDirty: true,
-        shouldValidate: true,
-      });
-
-      if (profile.fullName && !formRegister.getValues("user.fullName")) {
-        formRegister.setValue("user.fullName", profile.fullName);
-      }
-    } catch {
-      window.sessionStorage.removeItem(GOOGLE_REGISTER_PROFILE_KEY);
-    }
-  }, [formRegister, restoreGoogleDraft]);
 
   const onSubmit = async (data: ClientRegisterFormValues) => {
     try {
@@ -267,32 +218,6 @@ function ClientRegisterForm({
       />
 
       <Controller
-        name="user.email"
-        control={formRegister.control}
-        render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid} className="sm:col-span-2">
-            <FieldLabel>Google Email</FieldLabel>
-            <div className="flex items-center gap-3">
-              <RegisterGoogleButton
-                intent="register-client"
-                connected={Boolean(field.value)}
-                beforeRedirect={() => {
-                  window.sessionStorage.setItem(
-                    GOOGLE_CLIENT_REGISTER_DRAFT_KEY,
-                    JSON.stringify(formRegister.getValues()),
-                  );
-                }}
-              />
-              <span className="whitespace-nowrap text-base font-medium text-foreground">
-                {field.value || "Connect Google account"}
-              </span>
-            </div>
-            {fieldState.error && <FieldError errors={[fieldState.error]} />}
-          </Field>
-        )}
-      />
-
-      <Controller
         name="companyName"
         control={formRegister.control}
         render={({ field, fieldState }) => (
@@ -367,6 +292,42 @@ function ClientRegisterForm({
               aria-invalid={fieldState.invalid}
               className="min-h-20 resize-none"
             />
+            {fieldState.error && <FieldError errors={[fieldState.error]} />}
+          </Field>
+        )}
+      />
+
+      <Controller
+        name="user.email"
+        control={formRegister.control}
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid} className="sm:col-span-2">
+            <FieldLabel>Google Email</FieldLabel>
+            <div className="flex items-center gap-3">
+              <RegisterGoogleButton
+                intent="register-client"
+                connected={Boolean(field.value)}
+                onProfile={(profile) => {
+                  window.sessionStorage.setItem(
+                    GOOGLE_REGISTER_PROFILE_KEY,
+                    JSON.stringify(profile),
+                  );
+                  formRegister.setValue("user.email", profile.email, {
+                    shouldDirty: true,
+                    shouldValidate: true,
+                  });
+                  if (
+                    profile.fullName &&
+                    !formRegister.getValues("user.fullName")
+                  ) {
+                    formRegister.setValue("user.fullName", profile.fullName);
+                  }
+                }}
+              />
+              <span className="whitespace-nowrap text-base font-medium text-foreground">
+                {field.value || "Connect Google account"}
+              </span>
+            </div>
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}

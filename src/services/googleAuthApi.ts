@@ -5,8 +5,6 @@ import type { ClientRegisterRequest } from "@/types/client.type";
 import type { ExpertRegisterRequest } from "@/types/expert.type";
 
 export const GOOGLE_REGISTER_PROFILE_KEY = "googleRegisterProfile";
-export const GOOGLE_CLIENT_REGISTER_DRAFT_KEY = "googleClientRegisterDraft";
-export const GOOGLE_EXPERT_REGISTER_DRAFT_KEY = "googleExpertRegisterDraft";
 
 export type GoogleTokenPayload = {
   accessToken: string;
