@@ -36,6 +36,7 @@ export const GoogleCallback = () => {
       const intent = window.sessionStorage.getItem(
         GOOGLE_AUTH_INTENT_KEY,
       ) as GoogleAuthIntent | null;
+      
       const { data, error } = await supabase.auth.getSession();
 
       if (error || !data.session?.access_token) {

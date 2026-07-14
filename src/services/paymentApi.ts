@@ -56,6 +56,13 @@ export const paymentApi = {
     return response.data.result;
   },
 
+  getAdminWalletBalance: async (): Promise<UserWalletResponse> => {
+    const response = await api.get<APIResponse<UserWalletResponse>>(
+      "/wallet/admin/balance",
+    );
+    return response.data.result;
+  },
+
   getMyTransactions: async (): Promise<PaymentTransactionResponse[]> => {
     const response = await api.get<APIResponse<PaymentTransactionResponse[]>>(
       "/wallet/transactions/my",

@@ -4,7 +4,7 @@ import { formatNumber } from "./adminHepter";
 
 type StatCardProps = {
   title: string;
-  value: number;
+  value: number | string;
   caption: string;
   icon: React.ElementType;
   tone: "blue" | "emerald" | "violet" | "orange";
@@ -37,7 +37,7 @@ function DashboardStatCard({
               <Skeleton className="mt-3 h-8 w-24" />
             ) : (
               <div className="mt-2 text-3xl font-bold tracking-tight">
-                {formatNumber(value)}
+                {typeof value === "number" ? formatNumber(value) : value}
               </div>
             )}
 
