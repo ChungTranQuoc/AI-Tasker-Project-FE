@@ -10,6 +10,7 @@ import {
   RefreshCcw,
   Search,
   Users,
+  Wallet,
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import DashboardStatCard from "./DashboardStatCard";
@@ -19,6 +20,7 @@ import UserGrowthChart from "./UserGrowthChart";
 import RoleDistribution from "./RoleDistribution";
 import ProjectStatusPanel from "./ProjectStatusPanel";
 import { Input } from "@/components/ui/input";
+import { formatWalletMoney } from "@/components/wallet/walletFormat";
 import {
   Select,
   SelectContent,
@@ -53,25 +55,36 @@ function AdminDashboardForm() {
     [page, search, role, status, minutes],
   );
 
-  const { summaryQuery, growthQuery, recentAccountsQuery } = useAdminDashboard(
-    currentYear,
-    recentAccountsRequest,
-  );
+  const {
+    summaryQuery,
+    growthQuery,
+    adminWalletBalanceQuery,
+    recentAccountsQuery,
+  } = useAdminDashboard(currentYear, recentAccountsRequest);
 
   const summary = summaryQuery.data;
+  const adminWallet = adminWalletBalanceQuery.data;
   const recentPage = recentAccountsQuery.data;
   const recentAccounts = recentPage?.content ?? [];
   const meta = recentPage?.metaData;
 
   const isLoadingSummary = summaryQuery.isLoading;
+  const isLoadingAdminWallet = adminWalletBalanceQuery.isLoading;
   const isLoadingGrowth = growthQuery.isLoading;
   const isLoadingRecent = recentAccountsQuery.isLoading;
 
   const refreshAll = () => {
     void summaryQuery.refetch();
+    void adminWalletBalanceQuery.refetch();
     void growthQuery.refetch();
     void recentAccountsQuery.refetch();
   };
+
+  const isRefreshing =
+    summaryQuery.isFetching ||
+    adminWalletBalanceQuery.isFetching ||
+    growthQuery.isFetching ||
+    recentAccountsQuery.isFetching;
 
   return (
     <section className="space-y-6">
@@ -86,27 +99,17 @@ function AdminDashboardForm() {
         <Button
           type="button"
           variant="outline"
-          disabled={
-            summaryQuery.isFetching ||
-            growthQuery.isFetching ||
-            recentAccountsQuery.isFetching
-          }
+          disabled={isRefreshing}
           onClick={refreshAll}
         >
           <RefreshCcw
-            className={
-              summaryQuery.isFetching ||
-              growthQuery.isFetching ||
-              recentAccountsQuery.isFetching
-                ? "size-4 animate-spin"
-                : "size-4"
-            }
+            className={isRefreshing ? "size-4 animate-spin" : "size-4"}
           />
           Refresh
         </Button>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
         <DashboardStatCard
           title="Total Accounts"
           value={summary?.users.total ?? 0}
@@ -125,6 +128,15 @@ function AdminDashboardForm() {
           icon={Activity}
           tone="emerald"
           loading={isLoadingSummary}
+        />
+
+        <DashboardStatCard
+          title="Admin Balance"
+          value={formatWalletMoney(adminWallet?.balance ?? 0, adminWallet?.currency)}
+          caption="Total platform wallet balance"
+          icon={Wallet}
+          tone="emerald"
+          loading={isLoadingAdminWallet}
         />
 
         <DashboardStatCard
