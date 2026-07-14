@@ -1,5 +1,4 @@
-import { Check, Clock, Flag, RotateCcw, UserRound } from "lucide-react";
-import { toast } from "react-toastify";
+import { AlertTriangle, Check, Clock, Flag, RotateCcw, UserRound } from "lucide-react";
 
 import { EmptyInline } from "@/components/projects/workspace/WorkspaceEmptyState";
 import { getClientWaitingText } from "@/components/projects/workspace/workspaceHelpers";
@@ -12,16 +11,22 @@ type ClientActionCardProps = {
   milestone?: ProjectMilestone;
   isApproving: boolean;
   isRequestingRevision: boolean;
+  isDisputed?: boolean;
+  canOpenDispute?: boolean;
   onApprove: () => void;
   onRequestRevision: () => void;
+  onOpenDispute: () => void;
 };
 
 const ClientActionCard = ({
   milestone,
   isApproving,
   isRequestingRevision,
+  isDisputed = false,
+  canOpenDispute = false,
   onApprove,
   onRequestRevision,
+  onOpenDispute,
 }: ClientActionCardProps) => {
   const canReview = milestone?.status === "WAITING_CLIENT_REVIEW";
   const isFinalStep = milestone?.currentStep === "FINAL_CONFIRMATION";
@@ -39,17 +44,14 @@ const ClientActionCard = ({
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
-        {canReview ? (
+        {isDisputed ? (
+          <EmptyInline
+            icon={AlertTriangle}
+            title="Project under dispute"
+            description="Admin is reviewing this project. Client actions are paused until the dispute is closed."
+          />
+        ) : canReview ? (
           <>
-            <Button
-              type="button"
-              variant="outline"
-              className="w-full rounded-md"
-              onClick={() => toast.info("Report flow will be connected next.")}
-            >
-              <Flag className="size-4" />
-              Report
-            </Button>
             <Button
               type="button"
               className="w-full rounded-md font-bold"
@@ -83,6 +85,19 @@ const ClientActionCard = ({
             description={getClientWaitingText(milestone)}
           />
         )}
+
+        {!isDisputed && canOpenDispute ? (
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full rounded-md"
+            disabled={isApproving || isRequestingRevision}
+            onClick={onOpenDispute}
+          >
+            <Flag className="size-4" />
+            Open Dispute
+          </Button>
+        ) : null}
       </CardContent>
     </Card>
   );

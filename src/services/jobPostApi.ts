@@ -1,6 +1,7 @@
 import api from "@/configs/api";
 import type { APIResponse } from "@/types/auth";
 import type {
+  CreateJobPostAiDraftPayload,
   CreateJobPostPayload,
   JobPost,
   JobPostDraft,
@@ -20,7 +21,7 @@ export const jobPostApi = {
   },
 
   createJobPostByAIDraft: async (
-    payload: CreateJobPostPayload,
+    payload: CreateJobPostAiDraftPayload,
   ): Promise<JobPostDraftResponse> => {
     const res = await api.post<APIResponse<JobPostDraft>>(
       "/job-posts/ai/draft",

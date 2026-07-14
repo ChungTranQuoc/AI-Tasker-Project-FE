@@ -177,6 +177,13 @@ export const useDashboardRealtime = ({
         invalidateConversations(conversationId);
       }
 
+      if (referenceType === "DISPUTE" || eventType.includes("DISPUTE")) {
+        if (event.projectId) {
+          invalidateProjects(event.projectId);
+        }
+        queryClient.invalidateQueries({ queryKey: ["admin", "disputes"] });
+      }
+
       if (
         referenceType === "PROJECT" ||
         referenceType === "DELIVERABLE" ||
@@ -335,6 +342,9 @@ export const useDashboardRealtime = ({
 
         if (role === "ADMIN") {
           stomp.subscribe("/topic/admin/withdrawals", (frame) => {
+            handleRealtimeEvent(parseSocketBody<RealtimeEvent>(frame.body));
+          });
+          stomp.subscribe("/topic/admin/disputes", (frame) => {
             handleRealtimeEvent(parseSocketBody<RealtimeEvent>(frame.body));
           });
           stomp.subscribe("/topic/admin/dashboard", (frame) => {

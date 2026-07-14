@@ -21,6 +21,8 @@ export type CreateJobPostPayload = {
   selectedSkillIds: number[];
 };
 
+export type CreateJobPostAiDraftPayload = Pick<CreateJobPostPayload, "title">;
+
 export type JobPostDraft = CreateJobPostPayload & {
   skills?: Array<{ skillId: number }>;
 };

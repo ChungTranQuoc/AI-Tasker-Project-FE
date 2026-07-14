@@ -47,6 +47,7 @@
   ADMIN_WITHDRAWAL_REQUESTS: "withdrawal-requests",
   ADMIN_EXPERT_VERIFICATIONS: "expert-verifications",
   ADMIN_AI_SERVICE_REVIEWS: "ai-service-reviews",
+  ADMIN_DISPUTES: "disputes",
   
   NOTFOUND_PAGE: "*",
 };

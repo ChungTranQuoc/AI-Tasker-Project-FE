@@ -17,4 +17,11 @@ export const createJobPostSchema = z.object({
   selectedSkillIds: z.array(z.number()).min(1, errorForms.FIELD_REQUIRED("Required skills")),
 });
 
+export const createJobPostAiDraftSchema = createJobPostSchema.pick({
+  title: true,
+});
+
 export type CreateJobPostFormValues = z.infer<typeof createJobPostSchema>;
+export type CreateJobPostAiDraftFormValues = z.infer<
+  typeof createJobPostAiDraftSchema
+>;

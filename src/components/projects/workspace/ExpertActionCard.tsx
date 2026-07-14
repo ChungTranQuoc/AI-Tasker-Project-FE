@@ -1,4 +1,4 @@
-import { Clock, Send, UploadCloud } from "lucide-react";
+import { AlertTriangle, Clock, Flag, Send, UploadCloud } from "lucide-react";
 
 import { EmptyInline } from "@/components/projects/workspace/WorkspaceEmptyState";
 import { stepLabels } from "@/components/projects/workspace/workspaceConstants";
@@ -13,16 +13,22 @@ type ExpertActionCardProps = {
   milestone?: ProjectMilestone;
   selectedFile: File | null;
   isSubmitting: boolean;
+  isDisputed?: boolean;
+  canOpenDispute?: boolean;
   onFileChange: (file: File | null) => void;
   onSubmit: () => void;
+  onOpenDispute: () => void;
 };
 
 const ExpertActionCard = ({
   milestone,
   selectedFile,
   isSubmitting,
+  isDisputed = false,
+  canOpenDispute = false,
   onFileChange,
   onSubmit,
+  onOpenDispute,
 }: ExpertActionCardProps) => {
   const canSubmit =
     milestone &&
@@ -39,7 +45,13 @@ const ExpertActionCard = ({
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        {canSubmit ? (
+        {isDisputed ? (
+          <EmptyInline
+            icon={AlertTriangle}
+            title="Project under dispute"
+            description="Admin is reviewing this project. Expert actions are paused until the dispute is closed."
+          />
+        ) : canSubmit ? (
           <>
             <div className="rounded-lg border border-dashed bg-muted/35 p-4">
               <p className="text-sm font-semibold">
@@ -79,6 +91,19 @@ const ExpertActionCard = ({
             description={getExpertWaitingText(milestone)}
           />
         )}
+
+        {!isDisputed && canOpenDispute ? (
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full rounded-md"
+            disabled={isSubmitting}
+            onClick={onOpenDispute}
+          >
+            <Flag className="size-4" />
+            Open Dispute
+          </Button>
+        ) : null}
       </CardContent>
     </Card>
   );

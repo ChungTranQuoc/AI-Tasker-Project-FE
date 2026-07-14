@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
+import { AlertTriangle } from "lucide-react";
 import { useSelector } from "react-redux";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -10,6 +11,7 @@ import EscrowCard from "@/components/projects/workspace/EscrowCard";
 import ExpertActionCard from "@/components/projects/workspace/ExpertActionCard";
 import MilestoneStepperCard from "@/components/projects/workspace/MilestoneStepperCard";
 import ProjectMessagesCard from "@/components/projects/workspace/ProjectMessagesCard";
+import ProjectDisputeDialog from "@/components/projects/workspace/ProjectDisputeDialog";
 import ProjectSummaryCard from "@/components/projects/workspace/ProjectSummaryCard";
 import ProjectWorkspaceHeader from "@/components/projects/workspace/ProjectWorkspaceHeader";
 import ProjectWorkspaceInvalidState from "@/components/projects/workspace/ProjectWorkspaceInvalidState";
@@ -23,6 +25,7 @@ import { useConversationMessages } from "@/hooks/useConversationMessages";
 import { useMyProjects } from "@/hooks/useMyProjects";
 import {
   useApproveProjectMilestone,
+  useCreateProjectDispute,
   useProjectConversation,
   useProjectDeliverables,
   useProjectMilestone,
@@ -34,6 +37,7 @@ import { useStompConversation } from "@/hooks/useStompConversationOptions";
 import { ROUTES } from "@/models/routePath";
 import type { RootState } from "@/redux/store";
 import { messageApi } from "@/services/messagesApi";
+import type { CreateDisputeRequest } from "@/types/dispute.type";
 import type { MessageResponse } from "@/types/message.type";
 
 const ProjectWorkspaceDashboard = () => {
@@ -53,7 +57,8 @@ const ProjectWorkspaceDashboard = () => {
   const submitMutation = useSubmitProjectMilestone(projectId);
   const approveMutation = useApproveProjectMilestone(projectId);
   const revisionMutation = useRequestProjectRevision(projectId);
-  const projectsQuery = useMyProjects("", !projectFromState);
+  const disputeMutation = useCreateProjectDispute(projectId);
+  const projectsQuery = useMyProjects("", true);
   const projectConversationQuery = useProjectConversation(projectId || undefined);
 
   useProjectRealtime(projectId || undefined);
@@ -61,11 +66,12 @@ const ProjectWorkspaceDashboard = () => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [messageText, setMessageText] = useState("");
   const [liveMessages, setLiveMessages] = useState<MessageResponse[]>([]);
+  const [isDisputeDialogOpen, setIsDisputeDialogOpen] = useState(false);
 
   const project = useMemo(
     () =>
-      projectFromState ??
       projectsQuery.data?.find((item) => item.projectId === projectId) ??
+      projectFromState ??
       null,
     [projectFromState, projectId, projectsQuery.data],
   );
@@ -80,6 +86,11 @@ const ProjectWorkspaceDashboard = () => {
   const projectConversation = projectConversationQuery.data;
   const conversationId = projectConversation?.conversationId;
   const messagesQuery = useConversationMessages(conversationId);
+  const projectWorkflowStatus = String(
+    project?.workflowStatus ?? project?.projectStatus ?? "",
+  );
+  const isProjectDisputed = projectWorkflowStatus === "DISPUTED";
+  const canOpenDispute = projectWorkflowStatus === "ACTIVE";
 
   const handleIncomingMessage = useCallback((message: MessageResponse) => {
     setLiveMessages((current) =>
@@ -129,6 +140,11 @@ const ProjectWorkspaceDashboard = () => {
   };
 
   const handleSubmitDeliverable = () => {
+    if (isProjectDisputed) {
+      toast.error("Project actions are paused while admin reviews the dispute");
+      return;
+    }
+
     if (!selectedFile) {
       toast.error("Please choose a file first");
       return;
@@ -140,7 +156,27 @@ const ProjectWorkspaceDashboard = () => {
   };
 
   const handleApproveMilestone = () => {
+    if (isProjectDisputed) {
+      toast.error("Project actions are paused while admin reviews the dispute");
+      return;
+    }
+
     approveMutation.mutate();
+  };
+
+  const handleRequestRevision = () => {
+    if (isProjectDisputed) {
+      toast.error("Project actions are paused while admin reviews the dispute");
+      return;
+    }
+
+    revisionMutation.mutate();
+  };
+
+  const handleSubmitDispute = (payload: CreateDisputeRequest) => {
+    disputeMutation.mutate(payload, {
+      onSuccess: () => setIsDisputeDialogOpen(false),
+    });
   };
 
   const handleSendProjectMessage = () => {
@@ -177,6 +213,19 @@ const ProjectWorkspaceDashboard = () => {
         onBack={handleBack}
         onRefresh={handleRefresh}
       />
+
+      {isProjectDisputed ? (
+        <div className="mb-5 flex gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+          <AlertTriangle className="mt-0.5 size-5 shrink-0" />
+          <div>
+            <p className="font-semibold">Project paused by dispute</p>
+            <p className="mt-1 text-amber-800">
+              Deliverable, approval, revision, and escrow actions are locked
+              until admin closes the dispute.
+            </p>
+          </div>
+        </div>
+      ) : null}
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-5">
@@ -219,16 +268,22 @@ const ProjectWorkspaceDashboard = () => {
               milestone={milestone}
               selectedFile={selectedFile}
               isSubmitting={submitMutation.isPending}
+              isDisputed={isProjectDisputed}
+              canOpenDispute={canOpenDispute}
               onFileChange={setSelectedFile}
               onSubmit={handleSubmitDeliverable}
+              onOpenDispute={() => setIsDisputeDialogOpen(true)}
             />
           ) : (
             <ClientActionCard
               milestone={milestone}
               isApproving={approveMutation.isPending}
               isRequestingRevision={revisionMutation.isPending}
+              isDisputed={isProjectDisputed}
+              canOpenDispute={canOpenDispute}
               onApprove={handleApproveMilestone}
-              onRequestRevision={() => revisionMutation.mutate()}
+              onRequestRevision={handleRequestRevision}
+              onOpenDispute={() => setIsDisputeDialogOpen(true)}
             />
           )}
 
@@ -236,6 +291,17 @@ const ProjectWorkspaceDashboard = () => {
           <EscrowCard project={project} />
         </div>
       </div>
+
+      {isDisputeDialogOpen ? (
+        <ProjectDisputeDialog
+          open={isDisputeDialogOpen}
+          onOpenChange={setIsDisputeDialogOpen}
+          projectTitle={project?.title}
+          latestDeliverableId={latestDeliverable?.deliverableId}
+          isSubmitting={disputeMutation.isPending}
+          onSubmit={handleSubmitDispute}
+        />
+      ) : null}
     </div>
   );
 };

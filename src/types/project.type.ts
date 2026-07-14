@@ -1,4 +1,9 @@
-export type ProjectStatus = "WAITING_ESCROW" | "ACTIVE" | "COMPLETED" | "CANCELED";
+export type ProjectStatus =
+  | "WAITING_ESCROW"
+  | "ACTIVE"
+  | "DISPUTED"
+  | "COMPLETED"
+  | "CANCELED";
 
 export type InvitationStatus =
   | "PENDING"
@@ -18,10 +23,7 @@ export type ProjectSourceType = "PROJECT" | "INVITATION";
 
 export type ProjectStepStatus = "DONE" | "CURRENT" | "LOCKED";
 
-export type MilestoneStep =
-  | "DOCUMENT"
-  | "SOURCE_CODE"
-  | "FINAL_CONFIRMATION";
+export type MilestoneStep = "DOCUMENT" | "SOURCE_CODE" | "FINAL_CONFIRMATION";
 
 export type MilestoneStatus =
   | "WAITING_EXPERT_SUBMIT"

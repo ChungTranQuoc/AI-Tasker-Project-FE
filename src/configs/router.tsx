@@ -50,6 +50,7 @@ import { GoogleCallback } from "@/components/GoogleCallBack";
 import AdminExpertVerificationsPage from "@/pages/AdminExpertVerificationsPage";
 import AdminAIServiceReviewsPage from "@/pages/AdminAIServiceReviewsPage";
 import AdminUsersPage from "@/pages/AdminUsersPage";
+import AdminDisputesPage from "@/pages/AdminDisputesPage";
 import InvoicesPage from "@/pages/InvoicesPage";
 import ReviewCenterPage from "@/pages/ReviewCenterPage";
 
@@ -276,6 +277,10 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.ADMIN_WITHDRAWAL_REQUESTS,
         element: <AdminWithdrawalRequestsPage />,
+      },
+      {
+        path: ROUTES.ADMIN_DISPUTES,
+        element: <AdminDisputesPage />,
       },
     ],
   },

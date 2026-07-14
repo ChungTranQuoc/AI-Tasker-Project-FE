@@ -6,6 +6,7 @@
   MessageSquare,
   Newspaper,
   ReceiptText,
+  Scale,
   Search,
   ShieldCheck,
   Sparkles,
@@ -95,6 +96,10 @@ export const adminNavigationItems: NavigationItem[] = [
     title: "Withdrawal Requests",
     url: adminPath(ROUTES.ADMIN_WITHDRAWAL_REQUESTS),
     icon: ReceiptText,
+  },{
+    title: "Disputes",
+    url: adminPath(ROUTES.ADMIN_DISPUTES),
+    icon: Scale,
   },
 ];
 

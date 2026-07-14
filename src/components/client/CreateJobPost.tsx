@@ -19,6 +19,7 @@ import { buildCreateJobPostPayload } from "@/utils/jobPostForm.utils";
 import { parseTimeline } from "@/utils/timeline";
 import { formatVndInput, parseVndInput } from "@/utils/vndFormat";
 import {
+  createJobPostAiDraftSchema,
   createJobPostSchema,
   type CreateJobPostFormValues,
 } from "@/validation/createJobPost";
@@ -31,6 +32,7 @@ function CreateJobPost() {
 
   const mode = searchParams.get("mode") ?? "manual";
   const isAiMode = mode === "ai"; // Đúng khi đang ở chế độ AI.
+  const isAiDraftStep = isAiMode && !hasUsedAiAssistant;
 
   const form = useForm<CreateJobPostFormValues>({
     resolver: zodResolver(createJobPostSchema), // Form sẽ kiểm tra dữ liệu theo schema này.
@@ -96,15 +98,28 @@ function CreateJobPost() {
     },
   });
 
-  const handleUseAI = async () => {
-    const isValid = await form.trigger(); // React Hook Form kiểm tra toàn bộ form tại thời điểm hiện tại.
+  const handleUseAI = () => {
+    const aiDraftValues = createJobPostAiDraftSchema.safeParse({
+      title: form.getValues("title"),
+    });
 
-    if (!isValid) {
-      toast.error("Please fill all required fields before using AI");
+    if (!aiDraftValues.success) {
+      const titleError =
+        aiDraftValues.error.flatten().fieldErrors.title?.[0] ??
+        "Please enter a job title before using AI";
+
+      form.setError("title", {
+        type: "manual",
+        message: titleError,
+      });
+      toast.error(titleError);
       return;
     }
 
-    aiDraftMutation.mutate(buildCreateJobPostPayload(form.getValues()));
+    form.clearErrors("title");
+    aiDraftMutation.mutate({
+      title: aiDraftValues.data.title.trim(),
+    });
   };
 
   const onSubmit = (values: CreateJobPostFormValues) => {
@@ -122,25 +137,22 @@ function CreateJobPost() {
           </h1>
 
           <p className="mt-2 text-sm text-muted-foreground">
-            Define the scope and requirements to find the perfect AI expert.
+            {isAiDraftStep
+              ? "Enter a job title and AI will prepare the full draft for review."
+              : "Define the scope and requirements to find the perfect AI expert."}
           </p>
         </div>
-
-        {isAiMode && !hasUsedAiAssistant && (
-          <Button
-            type="button" // Nếu không ghi loại nút thì button sẽ gửi cả form.
-            onClick={handleUseAI}
-            disabled={aiDraftMutation.isPending} // Khóa nút khi đang gọi API AI.
-            className="gap-2 bg-accent text-accent-foreground hover:bg-accent/80"
-          >
-            <Bot className="size-4" />
-            {aiDraftMutation.isPending ? "Analyzing..." : "Use AI Assistant"}
-          </Button>
-        )}
       </div>
 
       <form
-        onSubmit={form.handleSubmit(onSubmit)}
+        onSubmit={
+          isAiDraftStep
+            ? (event) => {
+                event.preventDefault();
+                handleUseAI();
+              }
+            : form.handleSubmit(onSubmit)
+        }
         className="rounded-xl border bg-card p-8 shadow-sm"
       >
         <Controller
@@ -162,130 +174,146 @@ function CreateJobPost() {
           )}
         />
 
-        <Controller
-          name="requirementDescription"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <Field className="mt-5" data-invalid={fieldState.invalid}>
-              <FieldLabel>Requirement description</FieldLabel>
+        {!isAiDraftStep && (
+          <>
+            <Controller
+              name="requirementDescription"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field className="mt-5" data-invalid={fieldState.invalid}>
+                  <FieldLabel>Requirement description</FieldLabel>
 
-              <Textarea
-                {...field}
-                aria-invalid={fieldState.invalid}
-                placeholder="Describe the problem, data available, and expected deliverables..."
-                className="resize-none border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
-              />
+                  <Textarea
+                    {...field}
+                    aria-invalid={fieldState.invalid}
+                    placeholder="Describe the problem, data available, and expected deliverables..."
+                    className="resize-none border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
+                  />
 
-              {fieldState.error && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
-        />
+                  {fieldState.error && <FieldError errors={[fieldState.error]} />}
+                </Field>
+              )}
+            />
 
-        <Controller
-          name="businessGoal"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <Field className="mt-5" data-invalid={fieldState.invalid}>
-              <FieldLabel>Business goal</FieldLabel>
+            <Controller
+              name="businessGoal"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field className="mt-5" data-invalid={fieldState.invalid}>
+                  <FieldLabel>Business goal</FieldLabel>
 
-              <Textarea
-                {...field}
-                aria-invalid={fieldState.invalid}
-                placeholder="e.g. Improve customer experience and increase sales..."
-                className="resize-none border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
-              />
+                  <Textarea
+                    {...field}
+                    aria-invalid={fieldState.invalid}
+                    placeholder="e.g. Improve customer experience and increase sales..."
+                    className="resize-none border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
+                  />
 
-              {fieldState.error && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
-        />
+                  {fieldState.error && <FieldError errors={[fieldState.error]} />}
+                </Field>
+              )}
+            />
 
-        <Controller
-          name="mainFeatures"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <Field className="mt-5" data-invalid={fieldState.invalid}>
-              <FieldLabel>Main features</FieldLabel>
+            <Controller
+              name="mainFeatures"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field className="mt-5" data-invalid={fieldState.invalid}>
+                  <FieldLabel>Main features</FieldLabel>
 
-              <Textarea
-                {...field}
-                aria-invalid={fieldState.invalid}
-                rows={3}
-                placeholder="e.g. AI chatbot, product recommendation, order tracking..."
-                className="resize-none border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
-              />
+                  <Textarea
+                    {...field}
+                    aria-invalid={fieldState.invalid}
+                    rows={3}
+                    placeholder="e.g. AI chatbot, product recommendation, order tracking..."
+                    className="resize-none border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
+                  />
 
-              {fieldState.error && <FieldError errors={[fieldState.error]} />}
-            </Field>
-          )}
-        />
+                  {fieldState.error && <FieldError errors={[fieldState.error]} />}
+                </Field>
+              )}
+            />
 
-        <div className="my-8 border-t" />
-        {/* Truyền form cho component con để quản lý field selectedSkillIds. */}
-        <SkillSelect control={form.control} name="selectedSkillIds" />
+            <div className="my-8 border-t" />
+            {/* Truyền form cho component con để quản lý field selectedSkillIds. */}
+            <SkillSelect control={form.control} name="selectedSkillIds" />
 
-        <div className="my-8 border-t" />
-        <div className="grid gap-4 md:grid-cols-2">
-          <Controller
-            name="budgets"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
-                <FieldLabel>Budget (VND)</FieldLabel>
-
-                <Input
-                  name={field.name}
-                  ref={field.ref}
-                  inputMode="numeric"
-                  value={formatVndInput(field.value)}
-                  onBlur={field.onBlur}
-                  onChange={(event) =>
-                    field.onChange(parseVndInput(event.target.value, 0))
-                  }
-                  aria-invalid={fieldState.invalid}
-                  placeholder="e.g. 5.000.000"
-                  className="h-11 border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
-                />
-
-                {fieldState.error && <FieldError errors={[fieldState.error]} />}
-              </Field>
-            )}
-          />
-
-          <Controller
-            name="timeLineValue"
-            control={form.control}
-            render={({ field: valueField, fieldState: valueState }) => (
+            <div className="my-8 border-t" />
+            <div className="grid gap-4 md:grid-cols-2">
               <Controller
-                name="timeLineUnit"
+                name="budgets"
                 control={form.control}
-                render={({ field: unitField, fieldState: unitState }) => (
-                  <TimelineInput
-                    value={valueField.value}
-                    unit={unitField.value}
-                    onValueChange={valueField.onChange}
-                    onUnitChange={unitField.onChange}
-                    valueError={valueState.error?.message}
-                    unitError={unitState.error?.message}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel>Budget (VND)</FieldLabel>
+
+                    <Input
+                      name={field.name}
+                      ref={field.ref}
+                      inputMode="numeric"
+                      value={formatVndInput(field.value)}
+                      onBlur={field.onBlur}
+                      onChange={(event) =>
+                        field.onChange(parseVndInput(event.target.value, 0))
+                      }
+                      aria-invalid={fieldState.invalid}
+                      placeholder="e.g. 5.000.000"
+                      className="h-11 border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
+                    />
+
+                    {fieldState.error && <FieldError errors={[fieldState.error]} />}
+                  </Field>
+                )}
+              />
+
+              <Controller
+                name="timeLineValue"
+                control={form.control}
+                render={({ field: valueField, fieldState: valueState }) => (
+                  <Controller
+                    name="timeLineUnit"
+                    control={form.control}
+                    render={({ field: unitField, fieldState: unitState }) => (
+                      <TimelineInput
+                        value={valueField.value}
+                        unit={unitField.value}
+                        onValueChange={valueField.onChange}
+                        onUnitChange={unitField.onChange}
+                        valueError={valueState.error?.message}
+                        unitError={unitState.error?.message}
+                      />
+                    )}
                   />
                 )}
               />
-            )}
-          />
-        </div>
-        <div className="my-8 border-t" />
+            </div>
+            <div className="my-8 border-t" />
+          </>
+        )}
+
         <div className="flex justify-end gap-3">
           <Button type="button" variant="ghost" onClick={() => navigate(-1)}>
             Cancel
           </Button>
 
-          <Button
-            type="submit"
-            disabled={createJobPostMutation.isPending}
-            className="bg-primary text-primary-foreground hover:bg-primary-dark"
-          >
-            {createJobPostMutation.isPending ? "Posting..." : "Post Job"}
-          </Button>
+          {isAiDraftStep ? (
+            <Button
+              type="submit"
+              disabled={aiDraftMutation.isPending}
+              className="gap-2 bg-accent text-accent-foreground hover:bg-accent/80"
+            >
+              <Bot className="size-4" />
+              {aiDraftMutation.isPending ? "Generating..." : "Generate Draft"}
+            </Button>
+          ) : (
+            <Button
+              type="submit"
+              disabled={createJobPostMutation.isPending}
+              className="bg-primary text-primary-foreground hover:bg-primary-dark"
+            >
+              {createJobPostMutation.isPending ? "Posting..." : "Post Job"}
+            </Button>
+          )}
         </div>
       </form>
     </div>

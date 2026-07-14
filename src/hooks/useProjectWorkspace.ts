@@ -3,9 +3,14 @@ import { toast } from "react-toastify";
 
 import { myProjectsQueryKey } from "@/hooks/useMyProjects";
 import { conversationApi } from "@/services/conversationApi";
+import { disputeApi } from "@/services/disputeApi";
 import { projectApi } from "@/services/projectApi";
 import type { ApiError } from "@/types/ApiError.type";
 import type { ConversationResponse } from "@/types/message.type";
+import type {
+  CreateDisputeRequest,
+  DisputeResponse,
+} from "@/types/dispute.type";
 import type { ProjectMilestone } from "@/types/project.type";
 
 export const projectMilestoneQueryKey = (projectId: number) =>
@@ -94,6 +99,22 @@ export function useRequestProjectRevision(projectId: number) {
     },
     onError: (error) => {
       toast.error(getWorkspaceErrorMessage(error, "Request revision failed"));
+    },
+  });
+}
+
+export function useCreateProjectDispute(projectId: number) {
+  const queryClient = useQueryClient();
+
+  return useMutation<DisputeResponse, ApiError, CreateDisputeRequest>({
+    mutationFn: (payload) => disputeApi.createProjectDispute(projectId, payload),
+    onSuccess: async () => {
+      toast.success("Dispute submitted for admin review");
+      await invalidateWorkspaceQueries(queryClient, projectId);
+      await queryClient.invalidateQueries({ queryKey: ["admin", "disputes"] });
+    },
+    onError: (error) => {
+      toast.error(getWorkspaceErrorMessage(error, "Create dispute failed"));
     },
   });
 }
