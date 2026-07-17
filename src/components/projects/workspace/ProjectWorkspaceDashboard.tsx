@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Scale } from "lucide-react";
 import { useSelector } from "react-redux";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -15,6 +15,7 @@ import ProjectDisputeDialog from "@/components/projects/workspace/ProjectDispute
 import ProjectSummaryCard from "@/components/projects/workspace/ProjectSummaryCard";
 import ProjectWorkspaceHeader from "@/components/projects/workspace/ProjectWorkspaceHeader";
 import ProjectWorkspaceInvalidState from "@/components/projects/workspace/ProjectWorkspaceInvalidState";
+import { Button } from "@/components/ui/button";
 import {
   buildWorkspaceSteps,
   getLatestDeliverable,
@@ -22,10 +23,10 @@ import {
   getProjectFromState,
 } from "@/components/projects/workspace/workspaceHelpers";
 import { useConversationMessages } from "@/hooks/useConversationMessages";
-import { useMyProjects } from "@/hooks/useMyProjects";
 import {
   useApproveProjectMilestone,
   useCreateProjectDispute,
+  useProjectDetail,
   useProjectConversation,
   useProjectDeliverables,
   useProjectMilestone,
@@ -58,7 +59,7 @@ const ProjectWorkspaceDashboard = () => {
   const approveMutation = useApproveProjectMilestone(projectId);
   const revisionMutation = useRequestProjectRevision(projectId);
   const disputeMutation = useCreateProjectDispute(projectId);
-  const projectsQuery = useMyProjects("", true);
+  const projectDetailQuery = useProjectDetail(projectId || undefined);
   const projectConversationQuery = useProjectConversation(projectId || undefined);
 
   useProjectRealtime(projectId || undefined);
@@ -69,11 +70,8 @@ const ProjectWorkspaceDashboard = () => {
   const [isDisputeDialogOpen, setIsDisputeDialogOpen] = useState(false);
 
   const project = useMemo(
-    () =>
-      projectsQuery.data?.find((item) => item.projectId === projectId) ??
-      projectFromState ??
-      null,
-    [projectFromState, projectId, projectsQuery.data],
+    () => projectDetailQuery.data ?? projectFromState ?? null,
+    [projectDetailQuery.data, projectFromState],
   );
   const milestone = milestoneQuery.data;
   const deliverables = deliverablesQuery.data ?? [];
@@ -90,7 +88,28 @@ const ProjectWorkspaceDashboard = () => {
     project?.workflowStatus ?? project?.projectStatus ?? "",
   );
   const isProjectDisputed = projectWorkflowStatus === "DISPUTED";
-  const canOpenDispute = projectWorkflowStatus === "ACTIVE";
+  const isProjectClosed = ["CANCELED", "COMPLETED"].includes(
+    projectWorkflowStatus,
+  );
+  const isFinalConfirmationStep =
+    milestone?.currentStep === "FINAL_CONFIRMATION";
+  const isProjectActionLocked =
+    Boolean(project) &&
+    (isProjectDisputed || isProjectClosed || projectWorkflowStatus !== "ACTIVE");
+  const lockTitle = isProjectDisputed
+    ? "Project under dispute"
+    : isProjectClosed
+      ? "Project is closed"
+      : "Project is not active";
+  const lockDescription = isProjectDisputed
+    ? "Admin is reviewing this project. Actions are paused until the dispute is closed."
+    : isProjectClosed
+      ? "This project has been closed. Deliverable, approval, revision, dispute, and message actions are disabled."
+      : "Escrow must be funded and the project must be active before workspace actions are available.";
+  const canOpenDispute =
+    (project?.canOpenDispute ?? projectWorkflowStatus === "ACTIVE") &&
+    !isProjectActionLocked &&
+    !isFinalConfirmationStep;
 
   const handleIncomingMessage = useCallback((message: MessageResponse) => {
     setLiveMessages((current) =>
@@ -130,18 +149,23 @@ const ProjectWorkspaceDashboard = () => {
   });
 
   const handleBack = () => navigate(-1);
+  const handleOpenStatusReport = () => {
+    const basePath = role === "EXPERT" ? ROUTES.EXPERT_PAGE : ROUTES.CLIENT_PAGE;
+
+    navigate(`${basePath}/${ROUTES.DISPUTE_REPORTS}`);
+  };
 
   const handleRefresh = () => {
     void milestoneQuery.refetch();
     void deliverablesQuery.refetch();
-    void projectsQuery.refetch();
+    void projectDetailQuery.refetch();
     void projectConversationQuery.refetch();
     void messagesQuery.refetch();
   };
 
   const handleSubmitDeliverable = () => {
-    if (isProjectDisputed) {
-      toast.error("Project actions are paused while admin reviews the dispute");
+    if (isProjectActionLocked) {
+      toast.error(lockDescription);
       return;
     }
 
@@ -156,8 +180,8 @@ const ProjectWorkspaceDashboard = () => {
   };
 
   const handleApproveMilestone = () => {
-    if (isProjectDisputed) {
-      toast.error("Project actions are paused while admin reviews the dispute");
+    if (isProjectActionLocked) {
+      toast.error(lockDescription);
       return;
     }
 
@@ -165,8 +189,8 @@ const ProjectWorkspaceDashboard = () => {
   };
 
   const handleRequestRevision = () => {
-    if (isProjectDisputed) {
-      toast.error("Project actions are paused while admin reviews the dispute");
+    if (isProjectActionLocked) {
+      toast.error(lockDescription);
       return;
     }
 
@@ -183,6 +207,11 @@ const ProjectWorkspaceDashboard = () => {
     const content = messageText.trim();
 
     if (!content) return;
+
+    if (isProjectActionLocked) {
+      toast.error(lockDescription);
+      return;
+    }
 
     if (!conversationId) {
       toast.error("Project conversation is not available yet");
@@ -215,14 +244,49 @@ const ProjectWorkspaceDashboard = () => {
       />
 
       {isProjectDisputed ? (
-        <div className="mb-5 flex gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          <AlertTriangle className="mt-0.5 size-5 shrink-0" />
-          <div>
-            <p className="font-semibold">Project paused by dispute</p>
-            <p className="mt-1 text-amber-800">
-              Deliverable, approval, revision, and escrow actions are locked
-              until admin closes the dispute.
-            </p>
+        <div className="mb-5 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 shadow-sm">
+          <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+            <div className="flex gap-3">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-amber-100">
+                <AlertTriangle className="size-5 text-amber-700" />
+              </div>
+              <div className="min-w-0">
+                <p className="font-bold">Project is under dispute</p>
+                <p className="mt-1 break-words text-amber-800">
+                  Work is paused at{" "}
+                  <span className="font-semibold">
+                    {project?.currentStepTitle ?? "the current milestone"}
+                  </span>
+                  . Deliverable, approval, revision, and escrow actions are
+                  locked until admin posts a decision.
+                </p>
+              </div>
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              className="shrink-0 border-amber-300 bg-white text-amber-900 hover:bg-amber-100"
+              onClick={handleOpenStatusReport}
+            >
+              <Scale className="size-4" />
+              Status report
+            </Button>
+          </div>
+        </div>
+      ) : null}
+
+      {!isProjectDisputed && isProjectClosed ? (
+        <div className="mb-5 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-800 shadow-sm">
+          <div className="flex gap-3">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white">
+              <AlertTriangle className="size-5 text-slate-600" />
+            </div>
+            <div className="min-w-0">
+              <p className="font-bold">{lockTitle}</p>
+              <p className="mt-1 break-words text-slate-600">
+                {lockDescription}
+              </p>
+            </div>
           </div>
         </div>
       ) : null}
@@ -257,6 +321,8 @@ const ProjectWorkspaceDashboard = () => {
             isConnected={isConnected}
             isSending={sendMessageMutation.isPending}
             hasConversation={Boolean(conversationId)}
+            isLocked={isProjectActionLocked}
+            lockMessage={lockDescription}
             onValueChange={setMessageText}
             onSubmit={handleSendProjectMessage}
           />
@@ -268,7 +334,9 @@ const ProjectWorkspaceDashboard = () => {
               milestone={milestone}
               selectedFile={selectedFile}
               isSubmitting={submitMutation.isPending}
-              isDisputed={isProjectDisputed}
+              isLocked={isProjectActionLocked}
+              lockTitle={lockTitle}
+              lockDescription={lockDescription}
               canOpenDispute={canOpenDispute}
               onFileChange={setSelectedFile}
               onSubmit={handleSubmitDeliverable}
@@ -279,7 +347,9 @@ const ProjectWorkspaceDashboard = () => {
               milestone={milestone}
               isApproving={approveMutation.isPending}
               isRequestingRevision={revisionMutation.isPending}
-              isDisputed={isProjectDisputed}
+              isLocked={isProjectActionLocked}
+              lockTitle={lockTitle}
+              lockDescription={lockDescription}
               canOpenDispute={canOpenDispute}
               onApprove={handleApproveMilestone}
               onRequestRevision={handleRequestRevision}

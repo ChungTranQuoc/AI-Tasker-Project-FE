@@ -5,12 +5,16 @@ import { toast } from "react-toastify";
 import SockJS from "sockjs-client";
 
 import { aiServicesQueryKeys } from "@/hooks/useInfiniteAIServices";
+import { adminDisputesQueryKey, myDisputesQueryKey } from "@/hooks/useDisputes";
 import { myProjectsQueryKey } from "@/hooks/useMyProjects";
 import { myPurchasedAIServicesQueryKey } from "@/hooks/useMyPurchasedAIServices";
+import { notificationQueryKeys } from "@/hooks/useNotificationReads";
 import {
   projectDeliverablesQueryKey,
+  projectDetailQueryKey,
   projectMilestoneQueryKey,
 } from "@/hooks/useProjectWorkspace";
+import { getWebSocketUrl } from "@/configs/getWebSocketUrl";
 import { walletQueryKeys } from "@/hooks/useWalletDashboard";
 import type { MessageResponse } from "@/types/message.type";
 import type {
@@ -18,12 +22,6 @@ import type {
   ReferenceType,
 } from "@/types/notification.type";
 import { getAccessToken } from "@/utils/authSession";
-
-const getSocketUrl = () => {
-  const apiUrl = import.meta.env.VITE_API_URL as string;
-
-  return apiUrl.replace(/\/api\/?$/, "") + "/ws";
-};
 
 const notificationsQueryKey = (userId: number) =>
   ["notifications", "my", userId] as const;
@@ -99,7 +97,10 @@ export const useDashboardRealtime = ({
         queryKey: unreadCountQueryKey(userId),
       });
       queryClient.invalidateQueries({
-        queryKey: ["notifications", "my", "unread-count", "sidebar"],
+        queryKey: notificationQueryKeys.sidebarUnreadCount,
+      });
+      queryClient.invalidateQueries({
+        queryKey: notificationQueryKeys.sidebarUnread,
       });
     };
 
@@ -120,6 +121,9 @@ export const useDashboardRealtime = ({
       queryClient.invalidateQueries({ queryKey: ["my-job-posts"] });
 
       if (projectId) {
+        queryClient.invalidateQueries({
+          queryKey: projectDetailQueryKey(projectId),
+        });
         queryClient.invalidateQueries({
           queryKey: projectMilestoneQueryKey(projectId),
         });
@@ -178,10 +182,9 @@ export const useDashboardRealtime = ({
       }
 
       if (referenceType === "DISPUTE" || eventType.includes("DISPUTE")) {
-        if (event.projectId) {
-          invalidateProjects(event.projectId);
-        }
-        queryClient.invalidateQueries({ queryKey: ["admin", "disputes"] });
+        invalidateProjects(event.projectId);
+        queryClient.invalidateQueries({ queryKey: adminDisputesQueryKey });
+        queryClient.invalidateQueries({ queryKey: myDisputesQueryKey });
       }
 
       if (
@@ -284,8 +287,28 @@ export const useDashboardRealtime = ({
           increaseUnread,
         );
         queryClient.setQueryData<{ unreadCount: number }>(
-          ["notifications", "my", "unread-count", "sidebar"],
+          notificationQueryKeys.sidebarUnreadCount,
           increaseUnread,
+        );
+        queryClient.setQueryData<NotificationResponse[]>(
+          notificationQueryKeys.sidebarUnread,
+          (currentNotifications = []) => {
+            if (
+              currentNotifications.some(
+                (item) => item.notificationId === notification.notificationId,
+              )
+            ) {
+              return sortNotifications(
+                currentNotifications.map((item) =>
+                  item.notificationId === notification.notificationId
+                    ? notification
+                    : item,
+                ),
+              );
+            }
+
+            return sortNotifications([notification, ...currentNotifications]);
+          },
         );
       }
 
@@ -306,11 +329,13 @@ export const useDashboardRealtime = ({
     };
 
     const stomp = new Client({
-      webSocketFactory: () => new SockJS(getSocketUrl()),
+      webSocketFactory: () => new SockJS(getWebSocketUrl()),
       connectHeaders: {
-        Authorization: `Bearer ${token}`,
+        Authorization: token ? `Bearer ${token}` : "",
       },
       reconnectDelay: 5000,
+      heartbeatIncoming: 4000,
+      heartbeatOutgoing: 4000,
       onConnect: () => {
         stomp.subscribe("/user/queue/notifications", (frame) => {
           const payload = parseSocketBody<unknown>(frame.body);
@@ -351,6 +376,9 @@ export const useDashboardRealtime = ({
             handleRealtimeEvent(parseSocketBody<RealtimeEvent>(frame.body));
           });
         }
+      },
+      onStompError: (frame) => {
+        console.error("STOMP error:", frame);
       },
     });
 

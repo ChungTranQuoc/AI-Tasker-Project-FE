@@ -1,7 +1,8 @@
-﻿import { ArrowRight, type LucideIcon } from "lucide-react";
+import { ArrowRight, type LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { Card, CardContent } from "@/components/ui/card";
+
 type ValueCardProps = {
   title: string;
   description: string;
@@ -12,19 +13,24 @@ type ValueCardProps = {
 
 function ValueCard({ title, description, icon: Icon, href, action }: ValueCardProps) {
   return (
-    <Card className="group flex h-full flex-col justify-between overflow-hidden transition-all hover:shadow-lg">
-      <CardContent className="flex h-full flex-col gap-5 p-7">
+    <Card className="group flex h-full flex-col justify-between overflow-hidden rounded-md border-border bg-card shadow-sm transition-all hover:-translate-y-1 hover:shadow-[0_18px_44px_rgb(15_23_42/0.1)]">
+      <CardContent className="flex h-full flex-col gap-5 p-6">
         {Icon && (
-          <div className="flex size-10 items-center justify-center rounded-lg border bg-muted text-foreground">
+          <div className="flex size-11 items-center justify-center rounded-md border border-[#FF8A00]/20 bg-[#FFF7ED] text-[#EA580C]">
             <Icon className="size-5" />
           </div>
         )}
-        <div>
-          <h3 className="mb-2 text-base font-bold text-foreground">{title}</h3>
-          <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
+        <div className="flex-1">
+          <h3 className="text-base font-black text-foreground">{title}</h3>
+          <p className="mt-2 text-sm font-medium leading-6 text-muted-foreground">
+            {description}
+          </p>
         </div>
         {href && action && (
-          <Link to={href} className="hidden">
+          <Link
+            to={href}
+            className="inline-flex items-center gap-2 text-sm font-extrabold text-primary"
+          >
             {action}
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </Link>

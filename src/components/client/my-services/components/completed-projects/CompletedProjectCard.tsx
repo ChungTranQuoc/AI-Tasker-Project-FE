@@ -29,12 +29,17 @@ const CompletedProjectCard = ({
   onOpenWorkspace,
   onRetryDeliverables,
   project,
-}: CompletedProjectCardProps) => (
+}: CompletedProjectCardProps) => {
+  const status = project.workflowStatus ?? project.projectStatus;
+  const isClosed = status === "CANCELED";
+
+  return (
   <article
     id={project.projectId ? "completed-project-" + project.projectId : undefined}
     className={cn(
       "flex min-h-full flex-col rounded-md border bg-card p-4 shadow-sm transition-colors",
       isHighlighted ? "border-primary ring-2 ring-primary/15" : "border-border",
+      isClosed && "bg-amber-50/40",
     )}
   >
     <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -43,8 +48,14 @@ const CompletedProjectCard = ({
           <h2 className="truncate text-base font-extrabold text-foreground">
             {project.title}
           </h2>
-          <Badge className="border-emerald-200 bg-emerald-100 text-emerald-700">
-            Completed
+          <Badge
+            className={
+              isClosed
+                ? "border-amber-200 bg-amber-100 text-amber-800"
+                : "border-emerald-200 bg-emerald-100 text-emerald-700"
+            }
+          >
+            {isClosed ? "Closed" : "Completed"}
           </Badge>
         </div>
         <p className="mt-2 line-clamp-2 text-sm leading-5 text-muted-foreground">
@@ -86,7 +97,7 @@ const CompletedProjectCard = ({
       <div className="min-w-0 rounded-md border border-border bg-muted/30 p-3">
         <p className="flex items-center gap-2 text-xs font-bold uppercase text-muted-foreground">
           <CalendarCheck2 className="size-3.5" />
-          Completed
+          {isClosed ? "Closed" : "Completed"}
         </p>
         <p className="mt-1 truncate font-bold text-foreground">
           {formatDate(project.completedAt ?? project.updateAt)}
@@ -96,7 +107,7 @@ const CompletedProjectCard = ({
 
     <div className="mt-4 flex flex-wrap items-center gap-2">
       <Badge variant="outline">
-        {formatStatus(project.workflowStatus ?? project.projectStatus)}
+        {formatStatus(status)}
       </Badge>
       <Badge variant="outline">
         {deliverables.length} deliverable
@@ -115,6 +126,7 @@ const CompletedProjectCard = ({
       />
     </div>
   </article>
-);
+  );
+};
 
 export default CompletedProjectCard;

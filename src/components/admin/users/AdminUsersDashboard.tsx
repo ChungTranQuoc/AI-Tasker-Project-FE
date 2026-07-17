@@ -273,22 +273,22 @@ function AdminUsersDashboard() {
         </CardHeader>
 
         <CardContent className="p-0">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[1040px] text-sm">
+          <div className="app-contained-table">
+            <table className="w-full text-[13px]">
               <thead className="bg-muted/50">
                 <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  <th className="px-6 py-4">User</th>
-                  <th className="px-6 py-4">Contact</th>
-                  <th className="px-6 py-4">Role</th>
-                  <th className="px-6 py-4">Status</th>
-                  <th className="px-6 py-4">Created</th>
-                  <th className="px-6 py-4 text-right">Action</th>
+                  <th className="px-4 py-4">User</th>
+                  <th className="px-4 py-4">Contact</th>
+                  <th className="px-4 py-4">Role</th>
+                  <th className="px-4 py-4">Status</th>
+                  <th className="px-4 py-4">Created</th>
+                  <th className="px-4 py-4 text-right">Action</th>
                 </tr>
               </thead>
               <tbody>
                 {usersQuery.isLoading ? (
                   <tr>
-                    <td colSpan={6} className="px-6 py-10">
+                    <td colSpan={6} className="px-4 py-10">
                       <div className="flex items-center gap-2 text-muted-foreground">
                         <Spinner />
                         Loading users...
@@ -301,7 +301,7 @@ function AdminUsersDashboard() {
                   <tr>
                     <td
                       colSpan={6}
-                      className="px-6 py-14 text-center text-muted-foreground"
+                      className="px-4 py-14 text-center text-muted-foreground"
                     >
                       No users found.
                     </td>
@@ -318,7 +318,7 @@ function AdminUsersDashboard() {
                       key={user.userId}
                       className="border-t transition-colors hover:bg-muted/30"
                     >
-                      <td className="px-6 py-5">
+                      <td className="px-4 py-5">
                         <div className="flex items-center gap-3">
                           <Avatar>
                             <AvatarImage src={user.avatarUrl ?? undefined} />
@@ -327,38 +327,38 @@ function AdminUsersDashboard() {
                             </AvatarFallback>
                           </Avatar>
                           <div className="min-w-0">
-                            <div className="truncate font-semibold">
+                            <div className="break-words font-semibold">
                               {displayName}
                             </div>
-                            <div className="truncate text-xs text-muted-foreground">
+                            <div className="break-words text-xs text-muted-foreground">
                               @{user.username || "no-username"} · #{user.userId}
                             </div>
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-5 text-muted-foreground">
+                      <td className="px-4 py-5 text-muted-foreground">
                         <div>{user.email}</div>
                         <div className="mt-1 text-xs">
                           {user.phone || "No phone"}
                         </div>
                       </td>
-                      <td className="px-6 py-5">
+                      <td className="px-4 py-5">
                         <Badge className={getRoleBadgeClass(user.role)}>
                           {user.role}
                         </Badge>
                       </td>
-                      <td className="px-6 py-5">
+                      <td className="px-4 py-5">
                         <Badge
                           className={getStatusBadgeClass(user.userStatus)}
                         >
                           {user.userStatus}
                         </Badge>
                       </td>
-                      <td className="px-6 py-5 text-muted-foreground">
+                      <td className="px-4 py-5 text-muted-foreground">
                         {formatDate(user.createAt)}
                       </td>
-                      <td className="px-6 py-5">
-                        <div className="flex justify-end gap-2">
+                      <td className="px-4 py-5">
+                        <div className="flex flex-wrap justify-end gap-2">
                           <Button
                             type="button"
                             variant="outline"
@@ -455,7 +455,7 @@ function AdminUsersDashboard() {
           if (!open) closeEditDialog();
         }}
       >
-        <DialogContent className="sm:max-w-2xl">
+        <DialogContent className="max-h-[92vh] !w-[min(900px,calc(100vw-2rem))] !max-w-none overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Edit Account</DialogTitle>
             <DialogDescription>

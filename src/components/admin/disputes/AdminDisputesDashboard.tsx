@@ -2,7 +2,9 @@ import { useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  AlertTriangle,
   CheckCircle2,
+  FileArchive,
   RefreshCcw,
   Scale,
   Search,
@@ -32,8 +34,11 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { formatWalletMoney } from "@/components/wallet/walletFormat";
+import { adminDisputesQueryKey, myDisputesQueryKey } from "@/hooks/useDisputes";
 import { myProjectsQueryKey } from "@/hooks/useMyProjects";
+import { useMarkNotificationsReadByReference } from "@/hooks/useNotificationReads";
 import { walletQueryKeys } from "@/hooks/useWalletDashboard";
+import { cn } from "@/lib/utils";
 import { disputeApi } from "@/services/disputeApi";
 import type { ApiError } from "@/types/ApiError.type";
 import type {
@@ -43,10 +48,12 @@ import type {
   DisputeStatus,
   ResolveDisputeRequest,
 } from "@/types/dispute.type";
+import type { ReferenceType } from "@/types/notification.type";
 import type { PaginationResult } from "@/types/pagination.type";
+import { richTextToPlainText } from "@/utils/richText";
 
-const adminDisputesQueryKey = ["admin", "disputes"] as const;
 const PAGE_SIZE = 20;
+const DISPUTE_REFERENCE_TYPES: ReferenceType[] = ["DISPUTE"];
 
 type DisputeStatusFilter = DisputeStatus | "ALL";
 
@@ -77,7 +84,7 @@ const decisionLabels: Record<DisputeDecision, string> = {
   RELEASE_EXPERT: "Release all to expert",
   REFUND_CLIENT: "Refund all to client",
   SPLIT: "Split escrow",
-  REJECT: "Reject dispute",
+  REJECT: "Reject and continue project",
 };
 
 const statusClassNames: Record<DisputeStatus, string> = {
@@ -107,6 +114,17 @@ const getDisputeErrorMessage = (error: ApiError) =>
   error.response?.data?.message ??
   "Dispute action failed";
 
+const formatMoneyInput = (value: number) =>
+  new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 }).format(
+    Math.max(0, Math.round(value || 0)),
+  );
+
+const parseMoneyInput = (value: string) => {
+  const digits = value.replace(/[^\d]/g, "");
+
+  return digits ? Number(digits) : 0;
+};
+
 type ResolveDisputeDialogProps = {
   dispute: DisputeResponse | null;
   open: boolean;
@@ -125,26 +143,37 @@ const ResolveDisputeDialog = ({
   const heldAmount = dispute?.escrowHeldAmount ?? 0;
   const [decision, setDecision] =
     useState<DisputeDecision>("RELEASE_EXPERT");
-  const [refundAmount, setRefundAmount] = useState("0");
-  const [releaseAmount, setReleaseAmount] = useState(String(heldAmount));
+  const [refundAmount, setRefundAmount] = useState(formatMoneyInput(0));
+  const [releaseAmount, setReleaseAmount] = useState(
+    formatMoneyInput(heldAmount),
+  );
   const [response, setResponse] = useState("");
+  const recentMessages = (dispute?.messages ?? []).slice(-5);
 
   const applyDecision = (nextDecision: DisputeDecision) => {
     setDecision(nextDecision);
 
     if (nextDecision === "RELEASE_EXPERT") {
-      setRefundAmount("0");
-      setReleaseAmount(String(heldAmount));
+      setRefundAmount(formatMoneyInput(0));
+      setReleaseAmount(formatMoneyInput(heldAmount));
     }
 
     if (nextDecision === "REFUND_CLIENT") {
-      setRefundAmount(String(heldAmount));
-      setReleaseAmount("0");
+      setRefundAmount(formatMoneyInput(heldAmount));
+      setReleaseAmount(formatMoneyInput(0));
+    }
+
+    if (nextDecision === "SPLIT") {
+      const refund = Math.floor(heldAmount / 2);
+      const release = heldAmount - refund;
+
+      setRefundAmount(formatMoneyInput(refund));
+      setReleaseAmount(formatMoneyInput(release));
     }
 
     if (nextDecision === "REJECT") {
-      setRefundAmount("0");
-      setReleaseAmount("0");
+      setRefundAmount(formatMoneyInput(0));
+      setReleaseAmount(formatMoneyInput(0));
     }
   };
 
@@ -178,8 +207,8 @@ const ResolveDisputeDialog = ({
       return;
     }
 
-    const refund = Number(refundAmount);
-    const release = Number(releaseAmount);
+    const refund = parseMoneyInput(refundAmount);
+    const release = parseMoneyInput(releaseAmount);
 
     if (
       !Number.isFinite(refund) ||
@@ -208,16 +237,18 @@ const ResolveDisputeDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-xl">
+      <DialogContent className="grid max-h-[min(94vh,900px)] w-[min(1160px,calc(100vw-2rem))] max-w-none grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden p-0">
         <DialogHeader>
-          <DialogTitle>Resolve dispute</DialogTitle>
-          <DialogDescription>
-            Choose who receives the escrow. This action closes the dispute and
-            notifies both project participants.
-          </DialogDescription>
+          <div className="border-b px-6 py-5">
+            <DialogTitle>Resolve dispute</DialogTitle>
+            <DialogDescription>
+            Release, refund, or split closes the project. Reject keeps escrow
+            held and allows the project to continue.
+            </DialogDescription>
+          </div>
         </DialogHeader>
 
-        <div className="space-y-4">
+        <div className="min-h-0 space-y-4 overflow-y-auto px-6 py-5">
           <div className="rounded-md border bg-muted/40 p-3 text-sm">
             <div className="font-semibold">
               {dispute?.projectTitle ?? "Project"}
@@ -225,6 +256,100 @@ const ResolveDisputeDialog = ({
             <div className="mt-1 text-muted-foreground">
               Held escrow: {formatWalletMoney(heldAmount)}
             </div>
+            <div className="mt-1 text-xs text-muted-foreground">
+              Project #{dispute?.projectId ?? "N/A"}
+              {dispute?.project?.jobPostId
+                ? ` | Job post #${dispute.project.jobPostId}`
+                : ""}
+              {dispute?.conversationId
+                ? ` | Conversation #${dispute.conversationId}`
+                : ""}
+            </div>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              <div className="rounded-md border bg-background p-2">
+                <p className="text-xs font-semibold text-muted-foreground">
+                  Disputed milestone
+                </p>
+                <p className="mt-1 break-words">
+                  {dispute?.disputedStepTitle ??
+                    dispute?.project?.currentStepTitle ??
+                    "N/A"}
+                </p>
+              </div>
+              <div className="rounded-md border bg-background p-2">
+                <p className="text-xs font-semibold text-muted-foreground">
+                  Current project status
+                </p>
+                <p className="mt-1 break-words">
+                  {dispute?.project?.milestoneStatus ??
+                    dispute?.project?.projectStatus ??
+                    "N/A"}
+                </p>
+              </div>
+            </div>
+            {dispute?.deliverables?.length ? (
+              <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
+                <FileArchive className="size-4" />
+                {dispute.deliverables.length} deliverable version
+                {dispute.deliverables.length === 1 ? "" : "s"} submitted
+              </div>
+            ) : null}
+            {dispute?.project?.description || dispute?.project?.expectedOutput ? (
+              <div className="mt-3 grid gap-2 text-xs text-muted-foreground sm:grid-cols-2">
+                {dispute.project.description ? (
+                  <div className="rounded-md border bg-background p-2">
+                    <p className="font-semibold text-foreground">Requirement</p>
+                    <p className="mt-1 line-clamp-3 break-words">
+                      {dispute.project.description}
+                    </p>
+                  </div>
+                ) : null}
+                {dispute.project.expectedOutput ? (
+                  <div className="rounded-md border bg-background p-2">
+                    <p className="font-semibold text-foreground">Expected output</p>
+                    <p className="mt-1 line-clamp-3 break-words">
+                      {dispute.project.expectedOutput}
+                    </p>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+            <div className="mt-3 rounded-md border bg-background p-2 text-xs">
+              <p className="font-semibold text-foreground">Dispute details</p>
+              <p className="mt-1 break-words text-muted-foreground">
+                {richTextToPlainText(dispute?.reason)}
+              </p>
+              {dispute?.evidence ? (
+                <p className="mt-2 break-words text-muted-foreground">
+                  Evidence: {richTextToPlainText(dispute.evidence)}
+                </p>
+              ) : null}
+            </div>
+            {recentMessages.length ? (
+              <div className="mt-3 rounded-md border bg-background p-2 text-xs">
+                <p className="font-semibold text-foreground">
+                  Recent project messages
+                </p>
+                <div className="mt-2 space-y-2">
+                  {recentMessages.map((message) => (
+                    <div
+                      key={message.messageId}
+                      className="rounded-md bg-muted/40 p-2"
+                    >
+                      <p className="font-medium text-foreground">
+                        {message.senderName ?? `User #${message.senderId}`}
+                        <span className="ml-2 font-normal text-muted-foreground">
+                          {formatDateTime(message.sendAt)}
+                        </span>
+                      </p>
+                      <p className="mt-1 whitespace-pre-wrap break-words text-muted-foreground">
+                        {message.content}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </div>
 
           <label className="space-y-2">
@@ -253,23 +378,27 @@ const ResolveDisputeDialog = ({
             <label className="space-y-2">
               <span className="text-sm font-semibold">Refund to client</span>
               <Input
-                type="number"
-                min={0}
-                step={1000}
+                inputMode="numeric"
                 value={refundAmount}
                 disabled={isPending || !amountsEditable}
-                onChange={(event) => setRefundAmount(event.target.value)}
+                onChange={(event) =>
+                  setRefundAmount(
+                    formatMoneyInput(parseMoneyInput(event.target.value)),
+                  )
+                }
               />
             </label>
             <label className="space-y-2">
               <span className="text-sm font-semibold">Release to expert</span>
               <Input
-                type="number"
-                min={0}
-                step={1000}
+                inputMode="numeric"
                 value={releaseAmount}
                 disabled={isPending || !amountsEditable}
-                onChange={(event) => setReleaseAmount(event.target.value)}
+                onChange={(event) =>
+                  setReleaseAmount(
+                    formatMoneyInput(parseMoneyInput(event.target.value)),
+                  )
+                }
               />
             </label>
           </div>
@@ -293,7 +422,7 @@ const ResolveDisputeDialog = ({
           </label>
         </div>
 
-        <DialogFooter>
+        <DialogFooter className="border-t bg-muted/25 px-6 py-4">
           <Button
             type="button"
             variant="outline"
@@ -314,6 +443,7 @@ const ResolveDisputeDialog = ({
 
 function AdminDisputesDashboard() {
   const queryClient = useQueryClient();
+  useMarkNotificationsReadByReference(DISPUTE_REFERENCE_TYPES);
   const [status, setStatus] = useState<DisputeStatusFilter>("ALL");
   const [searchDraft, setSearchDraft] = useState("");
   const [search, setSearch] = useState("");
@@ -349,6 +479,7 @@ function AdminDisputesDashboard() {
       setResolveTarget(null);
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: adminDisputesQueryKey }),
+        queryClient.invalidateQueries({ queryKey: myDisputesQueryKey }),
         queryClient.invalidateQueries({ queryKey: myProjectsQueryKey }),
         queryClient.invalidateQueries({ queryKey: walletQueryKeys.myWallet }),
         queryClient.invalidateQueries({ queryKey: walletQueryKeys.transactions }),
@@ -443,23 +574,23 @@ function AdminDisputesDashboard() {
 
       <Card className="overflow-hidden">
         <CardContent className="p-0">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[1120px] text-sm">
+          <div className="app-contained-table">
+            <table className="w-full text-[13px]">
               <thead className="bg-muted/50">
                 <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  <th className="px-6 py-4">Case</th>
-                  <th className="px-6 py-4">Parties</th>
-                  <th className="px-6 py-4">Reason</th>
-                  <th className="px-6 py-4">Escrow</th>
-                  <th className="px-6 py-4">Status</th>
-                  <th className="px-6 py-4">Created</th>
-                  <th className="px-6 py-4 text-right">Action</th>
+                  <th className="px-4 py-4">Case</th>
+                  <th className="px-4 py-4">Parties</th>
+                  <th className="px-4 py-4">Reason</th>
+                  <th className="px-4 py-4">Escrow</th>
+                  <th className="px-4 py-4">Status</th>
+                  <th className="px-4 py-4">Created</th>
+                  <th className="px-4 py-4 text-right">Action</th>
                 </tr>
               </thead>
               <tbody>
                 {disputesQuery.isLoading ? (
                   <tr>
-                    <td colSpan={7} className="px-6 py-10">
+                    <td colSpan={7} className="px-4 py-10">
                       <div className="flex items-center gap-2 text-muted-foreground">
                         <Spinner />
                         Loading disputes...
@@ -470,7 +601,7 @@ function AdminDisputesDashboard() {
 
                 {!disputesQuery.isLoading && disputes.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-6 py-16">
+                    <td colSpan={7} className="px-4 py-16">
                       <div className="flex flex-col items-center text-center">
                         <div className="flex size-12 items-center justify-center rounded-full bg-muted">
                           <Scale className="size-6 text-muted-foreground" />
@@ -494,8 +625,8 @@ function AdminDisputesDashboard() {
                       key={dispute.disputeId}
                       className="border-t transition-colors hover:bg-muted/30"
                     >
-                      <td className="px-6 py-5">
-                        <div className="font-semibold">
+                      <td className="px-4 py-5">
+                        <div className="break-words font-semibold">
                           #{dispute.disputeId} - {dispute.projectTitle}
                         </div>
                         <div className="mt-1 text-xs text-muted-foreground">
@@ -504,8 +635,34 @@ function AdminDisputesDashboard() {
                             ? ` | Deliverable #${dispute.deliverableId}`
                             : ""}
                         </div>
+                        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                          {dispute.disputedStepTitle ||
+                          dispute.project?.currentStepTitle ? (
+                            <Badge
+                              variant="outline"
+                              className="max-w-full border-blue-200 bg-blue-50 text-blue-700 whitespace-normal"
+                            >
+                              <span className="break-words">
+                                Disputed:{" "}
+                                {dispute.disputedStepTitle ??
+                                  dispute.project?.currentStepTitle}
+                              </span>
+                            </Badge>
+                          ) : null}
+                          {dispute.project?.milestoneStatus ? (
+                            <Badge variant="secondary">
+                              {dispute.project.milestoneStatus}
+                            </Badge>
+                          ) : null}
+                        </div>
+                        {dispute.deliverables?.length ? (
+                          <div className="mt-2 flex items-center gap-1 text-xs text-muted-foreground">
+                            <FileArchive className="size-3.5" />
+                            {dispute.deliverables.length} deliverable versions
+                          </div>
+                        ) : null}
                       </td>
-                      <td className="px-6 py-5">
+                      <td className="px-4 py-5">
                         <div className="font-medium">
                           Reporter: {dispute.reporterName ?? "Unknown"}
                         </div>
@@ -513,17 +670,23 @@ function AdminDisputesDashboard() {
                           Against: {dispute.reportedAgainstName ?? "Unknown"}
                         </div>
                       </td>
-                      <td className="max-w-[320px] px-6 py-5">
-                        <p className="line-clamp-2 leading-5">
-                          {dispute.reason}
+                      <td className="px-4 py-5">
+                        <p className="line-clamp-3 break-words leading-5">
+                          {richTextToPlainText(dispute.reason)}
                         </p>
                         {dispute.evidence ? (
-                          <p className="mt-2 line-clamp-1 text-xs text-muted-foreground">
-                            Evidence: {dispute.evidence}
+                          <p className="mt-2 line-clamp-2 break-words text-xs text-muted-foreground">
+                            Evidence: {richTextToPlainText(dispute.evidence)}
+                          </p>
+                        ) : null}
+                        {dispute.projectOutcome === "PENDING_ADMIN_REVIEW" ? (
+                          <p className="mt-2 flex items-start gap-1 text-xs font-medium text-amber-700">
+                            <AlertTriangle className="size-3.5" />
+                            Project paused for admin review
                           </p>
                         ) : null}
                       </td>
-                      <td className="px-6 py-5">
+                      <td className="px-4 py-5">
                         <div className="font-semibold text-primary">
                           Held: {formatWalletMoney(dispute.escrowHeldAmount ?? 0)}
                         </div>
@@ -533,8 +696,13 @@ function AdminDisputesDashboard() {
                           Release {formatWalletMoney(dispute.releaseAmount ?? 0)}
                         </div>
                       </td>
-                      <td className="px-6 py-5">
-                        <Badge className={statusClassNames[dispute.disputeStatus]}>
+                      <td className="px-4 py-5">
+                        <Badge
+                          className={cn(
+                            "whitespace-normal",
+                            statusClassNames[dispute.disputeStatus],
+                          )}
+                        >
                           {statusLabels[dispute.disputeStatus]}
                         </Badge>
                         {dispute.disputeDecision ? (
@@ -542,12 +710,17 @@ function AdminDisputesDashboard() {
                             {decisionLabels[dispute.disputeDecision]}
                           </div>
                         ) : null}
+                        {dispute.projectOutcome ? (
+                          <div className="mt-1 text-xs text-muted-foreground">
+                            Outcome: {dispute.projectOutcome}
+                          </div>
+                        ) : null}
                       </td>
-                      <td className="px-6 py-5 text-muted-foreground">
+                      <td className="px-4 py-5 text-muted-foreground">
                         {formatDateTime(dispute.createdAt)}
                       </td>
-                      <td className="px-6 py-5">
-                        <div className="flex justify-end">
+                      <td className="px-4 py-5">
+                        <div className="flex flex-wrap justify-end gap-2">
                           <Button
                             type="button"
                             variant={isClosed ? "outline" : "default"}

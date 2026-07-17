@@ -1,6 +1,1 @@
-export type Skill = {
-  skillId: number;
-  skillName: string;
-  slug?: string;
-  description?: string;
-};
+export type { Skill } from "@/features/taxonomy/types/skill.type";

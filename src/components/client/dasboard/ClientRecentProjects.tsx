@@ -1,46 +1,57 @@
 import SectionCard from "@/components/dashboard/SectionCard";
 import { Badge } from "@/components/ui/badge";
+import { Spinner } from "@/components/ui/spinner";
+import type { ProjectCard } from "@/types/project.type";
 
-const recentProjects = [
-  {
-    name: "AI Chatbot Development",
-    description: "Conversational AI for SaaS platform",
-    status: "In Progress",
-  },
-  {
-    name: "Document Intelligence System",
-    description: "AI-powered document processing",
-    status: "Review",
-  },
-  {
-    name: "Predictive Analytics Model",
-    description: "Sales forecasting with machine learning",
-    status: "Completed",
-  },
-];
+type ClientRecentProjectsProps = {
+  projects: ProjectCard[];
+  isLoading?: boolean;
+};
 
-function ClientRecentProjects() {
+function formatStatus(value?: string | null) {
+  return value?.replaceAll("_", " ") ?? "Unknown";
+}
+
+function ClientRecentProjects({
+  projects,
+  isLoading = false,
+}: ClientRecentProjectsProps) {
+  const recentProjects = projects.slice(0, 4);
+
   return (
     <SectionCard title="Recent Projects" actionText="View all projects">
-      <div className="space-y-5">
+      {isLoading ? (
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Spinner />
+          Loading projects...
+        </div>
+      ) : recentProjects.length ? (
+        <div className="space-y-5">
         {recentProjects.map((project) => (
           <div
-            key={project.name}
+            key={project.projectId ?? project.invitationId}
             className="flex items-center justify-between rounded-lg border p-4"
           >
             <div>
               <h3 className="font-semibold text-foreground">
-                {project.name}
+                {project.title}
               </h3>
               <p className="text-sm text-muted-foreground">
-                {project.description}
+                {project.description || project.expectedOutput || "No description"}
               </p>
             </div>
 
-            <Badge variant="secondary">{project.status}</Badge>
+            <Badge variant="secondary">
+              {formatStatus(project.workflowStatus ?? project.projectStatus)}
+            </Badge>
           </div>
         ))}
-      </div>
+        </div>
+      ) : (
+        <p className="text-sm text-muted-foreground">
+          No projects yet. Paid projects will appear here.
+        </p>
+      )}
     </SectionCard>
   );
 }

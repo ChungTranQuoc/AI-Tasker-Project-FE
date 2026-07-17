@@ -70,7 +70,7 @@ const FileDownloadButton = ({
       type="button"
       variant="outline"
       size="sm"
-      className="max-w-full rounded-md"
+      className="h-auto min-h-9 w-full min-w-0 max-w-full justify-start rounded-md px-3 py-2 text-left"
       disabled={isDownloading}
       title={fileName}
       aria-label={`Download ${fileName}`}
@@ -81,7 +81,9 @@ const FileDownloadButton = ({
       ) : (
         <Download className="size-4" />
       )}
-      <span className="max-w-[11rem] truncate sm:max-w-52">{fileName}</span>
+      <span className="min-w-0 flex-1 whitespace-normal break-all leading-5">
+        {fileName}
+      </span>
     </Button>
   );
 };
@@ -104,7 +106,7 @@ const DeliverableItem = ({
         compact && "mt-3 bg-muted/35",
       )}
     >
-      <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(180px,auto)] md:items-start">
+      <div className="space-y-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="secondary">{stepLabels[deliverable.step]}</Badge>
@@ -120,7 +122,11 @@ const DeliverableItem = ({
           )}
         </div>
 
-        <div className="flex min-w-0 flex-wrap gap-2 md:justify-end">
+        <div className="min-w-0 border-t pt-3">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Files
+          </p>
+          <div className="grid min-w-0 gap-2 sm:grid-cols-2">
           {files.length > 0 ? (
             files.map((file) => (
               <FileDownloadButton
@@ -134,6 +140,7 @@ const DeliverableItem = ({
               No file attached
             </span>
           )}
+          </div>
         </div>
       </div>
     </div>

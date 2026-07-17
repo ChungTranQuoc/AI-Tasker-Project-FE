@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 
+import { adminDisputesQueryKey, myDisputesQueryKey } from "@/hooks/useDisputes";
 import { myProjectsQueryKey } from "@/hooks/useMyProjects";
 import { conversationApi } from "@/services/conversationApi";
 import { disputeApi } from "@/services/disputeApi";
@@ -13,6 +14,9 @@ import type {
 } from "@/types/dispute.type";
 import type { ProjectMilestone } from "@/types/project.type";
 
+export const projectDetailQueryKey = (projectId: number) =>
+  ["project-detail", projectId] as const;
+
 export const projectMilestoneQueryKey = (projectId: number) =>
   ["project-milestone", projectId] as const;
 
@@ -21,6 +25,14 @@ export const projectDeliverablesQueryKey = (projectId: number) =>
 
 export const projectConversationQueryKey = (projectId: number) =>
   ["project-conversation", projectId] as const;
+
+export function useProjectDetail(projectId?: number) {
+  return useQuery({
+    queryKey: projectId ? projectDetailQueryKey(projectId) : ["project-detail"],
+    queryFn: () => projectApi.getProject(projectId as number),
+    enabled: Boolean(projectId),
+  });
+}
 
 function getWorkspaceErrorMessage(error: ApiError, fallback: string) {
   return (
@@ -111,7 +123,10 @@ export function useCreateProjectDispute(projectId: number) {
     onSuccess: async () => {
       toast.success("Dispute submitted for admin review");
       await invalidateWorkspaceQueries(queryClient, projectId);
-      await queryClient.invalidateQueries({ queryKey: ["admin", "disputes"] });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: adminDisputesQueryKey }),
+        queryClient.invalidateQueries({ queryKey: myDisputesQueryKey }),
+      ]);
     },
     onError: (error) => {
       toast.error(getWorkspaceErrorMessage(error, "Create dispute failed"));
@@ -124,6 +139,7 @@ async function invalidateWorkspaceQueries(
   projectId: number,
 ) {
   await Promise.all([
+    queryClient.invalidateQueries({ queryKey: projectDetailQueryKey(projectId) }),
     queryClient.invalidateQueries({ queryKey: projectMilestoneQueryKey(projectId) }),
     queryClient.invalidateQueries({ queryKey: projectDeliverablesQueryKey(projectId) }),
     queryClient.invalidateQueries({ queryKey: myProjectsQueryKey }),

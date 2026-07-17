@@ -8,15 +8,15 @@ function SectionHeader({ eyebrow, title, description }: SectionHeaderProps) {
   return (
     <div className="mx-auto mb-10 max-w-3xl text-center">
       {eyebrow && (
-        <p className="mb-3 text-sm font-bold uppercase text-muted-foreground">
+        <p className="mb-3 inline-flex rounded-full border border-primary/15 bg-primary/10 px-3 py-1 text-xs font-black uppercase tracking-[0.16em] text-primary">
           {eyebrow}
         </p>
       )}
-      <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+      <h2 className="text-3xl font-black leading-tight tracking-tight text-foreground md:text-5xl">
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-base leading-7 text-muted-foreground">
+        <p className="mt-4 text-base font-medium leading-7 text-muted-foreground">
           {description}
         </p>
       )}

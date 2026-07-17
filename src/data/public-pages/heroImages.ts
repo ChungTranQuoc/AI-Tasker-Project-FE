@@ -1,6 +1,5 @@
-// Danh sách URL ảnh hero cho các trang công khai.
-// Đổi URL ở đây để thay ảnh hero cho từng trang công khai.
-// Trang Home không dùng file này.
+// Hero image URLs for public pages.
+// Home uses its own product-style preview instead of this list.
 export const publicHeroImages = {
   marketplace:
     "https://i.pinimg.com/736x/2a/48/ca/2a48cafdc540d67a43bffac964d26e7c.jpg",

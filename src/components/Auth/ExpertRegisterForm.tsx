@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
-import { Eye, EyeOff, FileText, Upload, X } from "lucide-react";
+import { Eye, EyeOff, FileText, UploadCloud, X } from "lucide-react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -33,8 +33,13 @@ import {
 } from "@/validation/expert.register";
 
 type ExpertRegisterFormProps = {
+  avatarControl?: ReactNode;
   getAvatarUrl?: () => Promise<string | null>;
 };
+
+const inputClassName =
+  "h-10 rounded-md border-input bg-background/70 px-3 text-sm placeholder:text-slate-400";
+const labelClassName = "text-xs font-bold text-foreground";
 
 const getErrorMessage = (error: Error) => {
   if (!isAxiosError<{ messages?: string; result?: string[] }>(error)) {
@@ -50,7 +55,10 @@ const getErrorMessage = (error: Error) => {
   return messages || "Register failed";
 };
 
-function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
+function ExpertRegisterForm({
+  avatarControl,
+  getAvatarUrl,
+}: ExpertRegisterFormProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmittingFiles, setIsSubmittingFiles] = useState(false);
   const dispatch = useDispatch();
@@ -160,149 +168,169 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
     <form
       onSubmit={formRegister.handleSubmit(onSubmit)}
       autoComplete="off"
-      className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2"
+      className="space-y-5"
     >
-      <Controller
-        name="user.fullName"
-        control={formRegister.control}
-        render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Full Name</FieldLabel>
-            <Input
-              {...field}
-              autoComplete="off"
-              aria-invalid={fieldState.invalid}
-            />
-            {fieldState.error && <FieldError errors={[fieldState.error]} />}
-          </Field>
-        )}
-      />
+      {avatarControl}
 
-      <Controller
-        name="user.username"
-        control={formRegister.control}
-        render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Username</FieldLabel>
-            <Input
-              {...field}
-              autoComplete="one-time-code"
-              aria-invalid={fieldState.invalid}
-            />
-            {fieldState.error && <FieldError errors={[fieldState.error]} />}
-          </Field>
-        )}
-      />
-
-      <Controller
-        name="user.password"
-        control={formRegister.control}
-        render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Password</FieldLabel>
-            <div className="relative">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Controller
+          name="user.fullName"
+          control={formRegister.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel className={labelClassName}>Full Name</FieldLabel>
               <Input
                 {...field}
-                type={showPassword ? "text" : "password"}
-                autoComplete="new-password"
+                autoComplete="off"
                 aria-invalid={fieldState.invalid}
-                className="pr-10"
+                placeholder="e.g. Julian Anderson"
+                className={inputClassName}
               />
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-sm"
-                onClick={() => setShowPassword((value) => !value)}
-                className="absolute right-1 top-1/2 -translate-y-1/2"
-              >
-                {showPassword ? (
-                  <EyeOff className="size-4" />
-                ) : (
-                  <Eye className="size-4" />
-                )}
-                <span className="sr-only">Toggle password visibility</span>
-              </Button>
-            </div>
-            {fieldState.error && <FieldError errors={[fieldState.error]} />}
-          </Field>
-        )}
-      />
+              {fieldState.error && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
 
-      <Controller
-        name="user.phone"
-        control={formRegister.control}
-        render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Phone</FieldLabel>
-            <Input
-              {...field}
-              autoComplete="off"
-              aria-invalid={fieldState.invalid}
-            />
-            {fieldState.error && <FieldError errors={[fieldState.error]} />}
-          </Field>
-        )}
-      />
-
-      <div className="sm:col-span-2">
-        <CategorySelect<ExpertRegisterFormValues>
+        <Controller
+          name="user.username"
           control={formRegister.control}
-          name="selectedCategoryId"
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel className={labelClassName}>Username</FieldLabel>
+              <Input
+                {...field}
+                autoComplete="one-time-code"
+                aria-invalid={fieldState.invalid}
+                placeholder="@ julian_ai"
+                className={inputClassName}
+              />
+              {fieldState.error && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+
+        <Controller
+          name="user.password"
+          control={formRegister.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel className={labelClassName}>Password</FieldLabel>
+              <div className="relative">
+                <Input
+                  {...field}
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="new-password"
+                  aria-invalid={fieldState.invalid}
+                  placeholder="Min. 8 characters"
+                  className={`${inputClassName} pr-10`}
+                />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  onClick={() => setShowPassword((value) => !value)}
+                  className="absolute right-1 top-1/2 -translate-y-1/2 text-muted-foreground"
+                >
+                  {showPassword ? (
+                    <EyeOff className="size-4" />
+                  ) : (
+                    <Eye className="size-4" />
+                  )}
+                  <span className="sr-only">Toggle password visibility</span>
+                </Button>
+              </div>
+              {fieldState.error && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+
+        <Controller
+          name="user.phone"
+          control={formRegister.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel className={labelClassName}>Phone</FieldLabel>
+              <Input
+                {...field}
+                autoComplete="off"
+                aria-invalid={fieldState.invalid}
+                placeholder="0912345678"
+                className={inputClassName}
+              />
+              {fieldState.error && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
         />
       </div>
+
+      <CategorySelect<ExpertRegisterFormValues>
+        control={formRegister.control}
+        name="selectedCategoryId"
+        label="Category"
+        placeholder="Select your specialization"
+        triggerClassName="h-10 rounded-md bg-background/70"
+      />
 
       <Controller
         name="bio"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field className="sm:col-span-2" data-invalid={fieldState.invalid}>
-            <FieldLabel>Bio</FieldLabel>
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel className={labelClassName}>Bio</FieldLabel>
             <Textarea
               {...field}
               aria-invalid={fieldState.invalid}
-              className="min-h-24 resize-none"
+              placeholder="Briefly describe your expertise and the value you bring to projects..."
+              className="min-h-28 resize-none rounded-md border-input bg-background/70 px-3 py-3 text-sm placeholder:text-slate-400"
             />
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
       />
 
-      <div className="sm:col-span-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <SkillSelect<ExpertRegisterFormValues>
           control={formRegister.control}
           name="selectedSkillIds"
+          label="Required skills"
+          placeholder="Type and press Enter"
+          triggerClassName="min-h-10 rounded-md bg-background/70"
+        />
+
+        <Controller
+          name="yearsOfExperience"
+          control={formRegister.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel className={labelClassName}>
+                Years Of Experience
+              </FieldLabel>
+              <Input
+                {...field}
+                type="number"
+                onChange={(event) => {
+                  field.onChange(
+                    event.target.value === "" ? 0 : event.target.valueAsNumber,
+                  );
+                }}
+                value={field.value === 0 ? "" : field.value}
+                aria-invalid={fieldState.invalid}
+                placeholder="e.g. 5"
+                className={inputClassName}
+              />
+              {fieldState.error && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
         />
       </div>
-
-      <Controller
-        name="yearsOfExperience"
-        control={formRegister.control}
-        render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid}>
-            <FieldLabel>Years Of Experience</FieldLabel>
-            <Input
-              {...field}
-              type="number"
-              onChange={(e) => {
-                field.onChange(
-                  e.target.value === "" ? 0 : e.target.valueAsNumber,
-                );
-              }}
-              value={field.value === 0 ? "" : field.value}
-              aria-invalid={fieldState.invalid}
-            />
-            {fieldState.error && <FieldError errors={[fieldState.error]} />}
-          </Field>
-        )}
-      />
 
       <Controller
         name="certificateFile"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field className="sm:col-span-2" data-invalid={fieldState.invalid}>
-            <FieldLabel>Certificate PDF</FieldLabel>
-            <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed bg-muted/35 px-4 py-5 text-center transition-colors hover:border-primary hover:bg-primary/5">
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel className={labelClassName}>Certificate PDF</FieldLabel>
+            <label className="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed border-slate-300 bg-background/40 px-4 py-6 text-center transition-colors hover:border-primary hover:bg-primary/5">
               <Input
                 type="file"
                 accept="application/pdf,.pdf"
@@ -313,12 +341,12 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
                   event.target.value = "";
                 }}
               />
-              <Upload className="size-5 text-primary" />
-              <span className="text-sm font-semibold text-foreground">
-                {field.value ? "Change certificate PDF" : "Upload certificate PDF"}
+              <UploadCloud className="size-7 text-slate-600" />
+              <span className="text-sm font-bold text-foreground">
+                {field.value ? "Change certificate PDF" : "Drop your certificate here"}
               </span>
               <span className="text-xs text-muted-foreground">
-                PDF only, maximum 10MB.
+                or <span className="font-semibold text-primary">browse files</span>
               </span>
             </label>
 
@@ -349,33 +377,29 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
         name="user.email"
         control={formRegister.control}
         render={({ field, fieldState }) => (
-          <Field data-invalid={fieldState.invalid} className="sm:col-span-2">
-            <FieldLabel>Google Email</FieldLabel>
-            <div className="flex items-center gap-3">
-              <RegisterGoogleButton
-                intent="register-expert"
-                connected={Boolean(field.value)}
-                onProfile={(profile) => {
-                  window.sessionStorage.setItem(
-                    GOOGLE_REGISTER_PROFILE_KEY,
-                    JSON.stringify(profile),
-                  );
-                  formRegister.setValue("user.email", profile.email, {
-                    shouldDirty: true,
-                    shouldValidate: true,
-                  });
-                  if (
-                    profile.fullName &&
-                    !formRegister.getValues("user.fullName")
-                  ) {
-                    formRegister.setValue("user.fullName", profile.fullName);
-                  }
-                }}
-              />
-              <span className="whitespace-nowrap text-base font-medium text-foreground">
-                {field.value || "Connect Google account"}
-              </span>
-            </div>
+          <Field data-invalid={fieldState.invalid}>
+            <RegisterGoogleButton
+              intent="register-expert"
+              connected={Boolean(field.value)}
+              onProfile={(profile) => {
+                window.sessionStorage.setItem(
+                  GOOGLE_REGISTER_PROFILE_KEY,
+                  JSON.stringify(profile),
+                );
+                formRegister.setValue("user.email", profile.email, {
+                  shouldDirty: true,
+                  shouldValidate: true,
+                });
+                if (profile.fullName && !formRegister.getValues("user.fullName")) {
+                  formRegister.setValue("user.fullName", profile.fullName);
+                }
+              }}
+            />
+            {field.value ? (
+              <p className="text-center text-xs text-muted-foreground">
+                Connected as {field.value}
+              </p>
+            ) : null}
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
         )}
@@ -384,12 +408,24 @@ function ExpertRegisterForm({ getAvatarUrl }: ExpertRegisterFormProps) {
       <Button
         type="submit"
         disabled={isSubmittingFiles || expertRegister.isPending}
-        className="mt-2 h-10 sm:col-span-2"
+        className="h-11 w-full rounded-md text-sm font-bold shadow-lg shadow-primary/20"
       >
         {isSubmittingFiles || expertRegister.isPending
           ? "Registering..."
           : "Register"}
       </Button>
+
+      <p className="text-center text-[11px] text-muted-foreground">
+        By registering, you agree to our{" "}
+        <a className="font-semibold text-primary" href="/about">
+          Terms of Service
+        </a>{" "}
+        and{" "}
+        <a className="font-semibold text-primary" href="/about">
+          Privacy Policy
+        </a>
+        .
+      </p>
     </form>
   );
 }

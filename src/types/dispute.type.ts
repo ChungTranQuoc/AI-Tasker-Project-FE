@@ -1,9 +1,16 @@
+import type { ProjectCard, ProjectDeliverable } from "@/types/project.type";
+import type { MessageResponse } from "@/types/message.type";
+
 export type DisputeStatus = "OPEN" | "UNDER_REVIEW" | "RESOLVED" | "REJECTED";
 export type DisputeDecision =
   | "REFUND_CLIENT"
   | "RELEASE_EXPERT"
   | "SPLIT"
   | "REJECT";
+export type DisputeProjectOutcome =
+  | "PENDING_ADMIN_REVIEW"
+  | "CONTINUE_PROJECT"
+  | "CLOSE_PROJECT";
 
 export type CreateDisputeRequest = {
   deliverableId?: number | null;
@@ -35,6 +42,10 @@ export type DisputeResponse = {
   projectId: number;
   projectTitle: string;
   deliverableId?: number | null;
+  disputedStep?: string | null;
+  disputedStepTitle?: string | null;
+  disputedDeliverableVersion?: number | null;
+  disputedDeliverableSubmittedAt?: string | null;
   reporterId: number;
   reporterName?: string | null;
   reportedAgainstId: number;
@@ -44,9 +55,15 @@ export type DisputeResponse = {
   response?: string | null;
   disputeStatus: DisputeStatus;
   disputeDecision?: DisputeDecision | null;
+  projectOutcome?: DisputeProjectOutcome | null;
   refundAmount: number;
   releaseAmount: number;
   escrowHeldAmount?: number | null;
+  escrowStatus?: string | null;
+  project?: ProjectCard | null;
+  deliverables?: ProjectDeliverable[] | null;
+  conversationId?: number | null;
+  messages?: MessageResponse[] | null;
   createdAt: string;
   resolvedAt?: string | null;
 };

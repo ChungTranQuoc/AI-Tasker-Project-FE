@@ -1,12 +1,14 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { ReceiptText } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
-import InvoiceSummary from "@/components/payments/InvoiceSummary";
+import InvoiceDialog from "@/components/payments/InvoiceDialog";
 import PaymentMethodDialog from "@/components/payments/PaymentMethodDialog";
 import SepayPaymentResponseCard from "@/components/payments/SepayPaymentResponseCard";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -62,6 +64,7 @@ function JobPostApplicationsDialog({
   const [latestInvoice, setLatestInvoice] = useState<InvoiceResponse | null>(
     null,
   );
+  const [isInvoiceOpen, setIsInvoiceOpen] = useState(false);
   const [latestSepayPayment, setLatestSepayPayment] =
     useState<SepayPurchasePaymentResponse | null>(null);
   const [paymentApplication, setPaymentApplication] =
@@ -127,7 +130,10 @@ function JobPostApplicationsDialog({
         mergeUnlockedApplication,
       );
 
-      setLatestInvoice(response.invoice ?? null);
+      const issuedInvoice = response.invoice ?? null;
+
+      setLatestInvoice(issuedInvoice);
+      setIsInvoiceOpen(Boolean(issuedInvoice));
       setPaymentApplication(null);
       setPaymentOpen(false);
       setActiveTab("unlocked");
@@ -192,6 +198,7 @@ function JobPostApplicationsDialog({
     if (!nextOpen) {
       setActiveTab("all");
       setLatestInvoice(null);
+      setIsInvoiceOpen(false);
       setLatestSepayPayment(null);
       setPaymentApplication(null);
       setPaymentOpen(false);
@@ -282,7 +289,23 @@ function JobPostApplicationsDialog({
 
             {latestInvoice ? (
               <div className="px-6 py-4">
-                <InvoiceSummary invoice={latestInvoice} />
+                <div className="flex flex-col gap-3 rounded-md border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <p className="font-semibold">Invoice issued</p>
+                    <p className="mt-1 text-emerald-700">
+                      The proposal unlock payment has been recorded.
+                    </p>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="border-emerald-300 bg-white text-emerald-800 hover:bg-emerald-100"
+                    onClick={() => setIsInvoiceOpen(true)}
+                  >
+                    <ReceiptText className="size-4" />
+                    View invoice
+                  </Button>
+                </div>
               </div>
             ) : null}
 
@@ -329,6 +352,15 @@ function JobPostApplicationsDialog({
         referenceValue={paymentApplication?.proposal?.proposalId}
         isSubmitting={unlockMutation.isPending || sepayUnlockMutation.isPending}
         onConfirm={handlePaymentMethod}
+      />
+
+      <InvoiceDialog
+        invoice={latestInvoice}
+        open={isInvoiceOpen}
+        onOpenChange={setIsInvoiceOpen}
+        title="Proposal unlock invoice"
+        panelTitle="Proposal invoice"
+        description="Review the invoice created for this proposal unlock payment."
       />
     </>
   );

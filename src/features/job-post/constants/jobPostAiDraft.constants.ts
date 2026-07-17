@@ -1,0 +1,1 @@
+export const JOB_POST_AI_MIN_SEARCH_TEXT_LENGTH = 45;

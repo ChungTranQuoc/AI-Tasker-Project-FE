@@ -1,10 +1,14 @@
-import api from "@/configs/api";
-import type { APIResponse } from "@/types/auth";
-import type { Skill } from "@/types/skill";
+import { createSkill } from "@/features/taxonomy/api/createSkill";
+import { deleteSkill } from "@/features/taxonomy/api/deleteSkill";
+import { getSkills } from "@/features/taxonomy/api/getSkills";
+import { updateSkill } from "@/features/taxonomy/api/updateSkill";
+import type { SkillPayload } from "@/features/taxonomy/types/skillPayload.type";
+
+export type { SkillPayload };
 
 export const skillApi = {
-  getSkills: async (): Promise<Skill[]> => {
-    const res = await api.get<APIResponse<Skill[]>>("/skill");
-    return Array.isArray(res.data.result) ? res.data.result : [];
-  },
+  getSkills,
+  createSkill,
+  updateSkill,
+  deleteSkill,
 };

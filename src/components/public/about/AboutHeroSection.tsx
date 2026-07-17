@@ -6,12 +6,19 @@ function AboutHeroSection() {
   return (
     <PageHero
       eyebrow="About AITasker"
-      title="About AITasker"
-      description="AITasker connects clients who need AI solutions with experts who can design, build, and deliver them."
+      title="A better way to buy and deliver AI work"
+      description="AITasker connects clients who need practical AI solutions with experts who can scope, build, manage, and hand off the work professionally."
       primaryAction={{ label: "Explore Marketplace", href: ROUTES.MARKETPLACE_PAGE }}
       secondaryAction={{ label: "Join Now", href: `${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}` }}
       imageUrl={publicHeroImages.about}
       imageAlt="AITasker collaboration"
+      stats={[
+        { value: "AI", label: "Specialized marketplace" },
+        { value: "2", label: "Client and expert roles" },
+        { value: "Trust", label: "Workflow-first platform" },
+      ]}
+      previewTitle="Platform mission"
+      previewItems={["Clear briefs", "Verified profiles", "Project workspace", "Safer handoff"]}
     />
   );
 }

@@ -2,6 +2,7 @@
   FileText,
   FolderOpen,
   LayoutDashboard,
+  FileSearch,
   ListChecks,
   MessageSquare,
   Newspaper,
@@ -11,6 +12,7 @@
   ShieldCheck,
   Sparkles,
   Store,
+  Tags,
   Users,
   Wallet,
   type LucideIcon,
@@ -31,6 +33,7 @@ const expertPath = (page: string) => `${ROUTES.EXPERT_PAGE}/${page}`
 const adminPath = (page: string) => `${ROUTES.ADMIN_PAGE}/${page}`
 
 export const clientNavigationItems: NavigationItem[] = [
+  { title: "Dashboard", url: clientPath(ROUTES.DASHBOARD_PAGE), icon: LayoutDashboard },
   { title: "Browse Jobs", url: clientPath("client-Browse-Jobs"),icon: Search },
   { title: "AI Services", url: clientPath(ROUTES.AISERVICES), icon: Store },
   { title: "My Services", url: clientPath(ROUTES.MYAISERVICES), icon: Sparkles },
@@ -45,12 +48,14 @@ export const clientNavigationItems: NavigationItem[] = [
     icon: FileText,
   },
   { title: "Projects", url: clientPath(ROUTES.PROJECTS_DASHBOARD), icon: FolderOpen },
+  { title: "Status Reports", url: clientPath(ROUTES.DISPUTE_REPORTS), icon: Scale },
   { title: "Invoices", url: clientPath(ROUTES.INVOICES), icon: ReceiptText },
   { title: "Messages", url: clientPath("messages"), icon: MessageSquare },
   { title: "Wallet", url: clientPath("wallet"), icon: Wallet },
 ];
 
 export const expertNavigationItems: NavigationItem[] = [
+  { title: "Dashboard", url: expertPath(ROUTES.DASHBOARD_PAGE), icon: LayoutDashboard },
   {
     title: "Verification",
     url: expertPath(ROUTES.EXPERT_VERIFICATION),
@@ -65,6 +70,7 @@ export const expertNavigationItems: NavigationItem[] = [
   },
   { title: "Review Center", url: expertPath(ROUTES.REVIEW_CENTER), icon: ListChecks },
   { title: "Projects", url: expertPath(ROUTES.PROJECTS_DASHBOARD), icon: FolderOpen },
+  { title: "Status Reports", url: expertPath(ROUTES.DISPUTE_REPORTS), icon: Scale },
   {
     title: "Invitations",
     url: expertPath(ROUTES.EXPERTINVITATIONS),
@@ -100,6 +106,14 @@ export const adminNavigationItems: NavigationItem[] = [
     title: "Disputes",
     url: adminPath(ROUTES.ADMIN_DISPUTES),
     icon: Scale,
+  },{
+    title: "Taxonomy",
+    url: adminPath(ROUTES.ADMIN_TAXONOMY),
+    icon: Tags,
+  },{
+    title: "Content Moderation",
+    url: adminPath(ROUTES.ADMIN_CONTENT_MODERATION),
+    icon: FileSearch,
   },
 ];
 

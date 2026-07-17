@@ -37,7 +37,7 @@ export function useMarkJobPostApplicationNotificationsRead(jobPostId: number) {
       ),
     );
     await Promise.all([
-      queryClient.invalidateQueries({ queryKey: ["notifications", "my"] }),
+      queryClient.invalidateQueries({ queryKey: ["notifications"] }),
       queryClient.invalidateQueries({ queryKey: ["my-job-posts"] }),
     ]);
   }, [jobPostId, queryClient]);

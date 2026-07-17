@@ -20,8 +20,10 @@ import {
   useRejectInvitation,
 } from "@/hooks/useInvitations";
 import { useInvitationDeadlineCountdown } from "@/hooks/useInvitationDeadlineCountdown";
+import { useMarkNotificationsReadByReference } from "@/hooks/useNotificationReads";
 import { cn } from "@/lib/utils";
 import type { InvitationResponse } from "@/types/invitation.type";
+import type { ReferenceType } from "@/types/notification.type";
 import type { RootState } from "@/redux/store";
 import {
   getExpertVerificationMessage,
@@ -37,6 +39,8 @@ import {
 } from "./ExpertInvitationsHelperCode";
 import InvitationDetailDialog from "./InvitationDetailDialog";
 import InvitationRowsSkeleton from "./InvitationRowsSkeleton";
+
+const INVITATION_REFERENCE_TYPES: ReferenceType[] = ["INVITATION"];
 
 function canDeleteInvitation(invitation: InvitationResponse) {
   return invitation.invitationStatus !== "PENDING";
@@ -69,6 +73,7 @@ function InvitationExpiryCell({
 }
 
 function ExpertInvitationsList() {
+  useMarkNotificationsReadByReference(INVITATION_REFERENCE_TYPES);
   const [selectedInvitation, setSelectedInvitation] =
     useState<InvitationResponse | null>(null);
   const [deleteInvitationTarget, setDeleteInvitationTarget] =
@@ -217,15 +222,15 @@ function ExpertInvitationsList() {
 
       <Card className="overflow-hidden">
         <CardContent className="p-0">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[1060px] text-sm">
+          <div className="app-contained-table">
+            <table className="w-full text-[13px]">
               <thead className="bg-muted/50">
                 <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  <th className="px-6 py-4">Project & Client</th>
-                  <th className="px-6 py-4">Budget & Timeline</th>
-                  <th className="px-6 py-4">Status</th>
-                  <th className="px-6 py-4">Dates</th>
-                  <th className="px-6 py-4 text-right">Action</th>
+                  <th className="px-4 py-4">Project & Client</th>
+                  <th className="px-4 py-4">Budget & Timeline</th>
+                  <th className="px-4 py-4">Status</th>
+                  <th className="px-4 py-4">Dates</th>
+                  <th className="px-4 py-4 text-right">Action</th>
                 </tr>
               </thead>
 
@@ -249,7 +254,7 @@ function ExpertInvitationsList() {
                         key={invitation.invitationId}
                         className="border-t transition-colors hover:bg-muted/30"
                       >
-                        <td className="px-6 py-5">
+                        <td className="px-4 py-5">
                           <div className="font-semibold text-foreground">
                             {invitation.projectTitle}
                           </div>
@@ -259,7 +264,7 @@ function ExpertInvitationsList() {
                           </div>
                         </td>
 
-                        <td className="px-6 py-5">
+                        <td className="px-4 py-5">
                           <div className="font-semibold text-primary">
                             {formatMoney(invitation.finalOfferedPrice)}
                           </div>
@@ -269,7 +274,7 @@ function ExpertInvitationsList() {
                           </div>
                         </td>
 
-                        <td className="px-6 py-5">
+                        <td className="px-4 py-5">
                           <Badge
                             variant="secondary"
                             className={cn(
@@ -281,7 +286,7 @@ function ExpertInvitationsList() {
                           </Badge>
                         </td>
 
-                        <td className="px-6 py-5 text-xs text-muted-foreground">
+                        <td className="px-4 py-5 text-xs text-muted-foreground">
                           <div className="flex items-center gap-2">
                             <CalendarDays className="size-4" />
                             <span>
@@ -294,8 +299,8 @@ function ExpertInvitationsList() {
                           />
                         </td>
 
-                        <td className="px-6 py-5">
-                          <div className="flex justify-end gap-2">
+                        <td className="px-4 py-5">
+                          <div className="flex flex-wrap justify-end gap-2">
                             <Button
                               type="button"
                               variant="outline"
@@ -362,7 +367,7 @@ function ExpertInvitationsList() {
 
                 {!isLoading && invitations.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="px-6 py-16">
+                    <td colSpan={5} className="px-4 py-16">
                       <div className="flex flex-col items-center justify-center text-center">
                         <div className="flex size-12 items-center justify-center rounded-full bg-muted">
                           <Inbox className="size-6 text-muted-foreground" />
@@ -383,7 +388,7 @@ function ExpertInvitationsList() {
           </div>
 
           {!isLoading && invitations.length > 0 && (
-            <div className="border-t px-6 py-4 text-xs text-muted-foreground">
+            <div className="border-t px-4 py-4 text-xs text-muted-foreground">
               Showing {invitations.length} invitation
               {invitations.length === 1 ? "" : "s"}
             </div>

@@ -26,6 +26,16 @@ const formatInvoiceDate = (value?: string | null) => {
   }).format(date);
 };
 
+const formatInvoiceToken = (value?: string | null) => {
+  if (!value) return null;
+
+  return value
+    .split("_")
+    .filter(Boolean)
+    .map((item) => item.charAt(0).toUpperCase() + item.slice(1).toLowerCase())
+    .join(" ");
+};
+
 const getStatusClassName = (status?: string | null) => {
   const normalized = status?.toUpperCase();
 
@@ -61,7 +71,7 @@ const InvoiceMeta = ({
         <Icon className="size-3.5" />
         {label}
       </p>
-      <p className="mt-1 truncate text-sm font-extrabold text-foreground">
+      <p className="mt-1 break-words text-sm font-bold text-foreground">
         {value}
       </p>
     </div>
@@ -87,8 +97,8 @@ const InvoiceAmountRow = ({
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-4 py-2 text-sm",
-        strong && "border-t border-border pt-3 text-base",
+        "flex items-center justify-between gap-4 py-2.5 text-sm",
+        strong && "mt-1 border-t border-border pt-4 text-base",
       )}
     >
       <span className={cn(strong ? "font-extrabold" : "text-muted-foreground")}>
@@ -107,6 +117,11 @@ const InvoicePanel = ({ className, invoice, title = "Invoice" }: InvoicePanelPro
   const issuedAt = formatInvoiceDate(invoice.createdAt ?? invoice.createAt);
   const currency = invoice.currency || "VND";
   const totalAmount = formatWalletMoney(invoice.totalAmount, currency);
+  const invoiceType = formatInvoiceToken(invoice.invoiceType) ?? invoice.invoiceType;
+  const paymentMethod =
+    formatInvoiceToken(invoice.paymentMethod) ?? invoice.paymentMethod;
+  const invoiceStatus =
+    formatInvoiceToken(invoice.invoiceStatus) ?? invoice.invoiceStatus;
   const amountRows = [
     {
       label: "Subtotal",
@@ -134,56 +149,62 @@ const InvoicePanel = ({ className, invoice, title = "Invoice" }: InvoicePanelPro
   );
 
   return (
-    <section className={cn("overflow-hidden rounded-lg border border-border bg-card shadow-sm", className)}>
-      <div className="border-b border-border bg-muted/35 p-4">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="min-w-0">
-            <p className="flex items-center gap-2 text-xs font-bold uppercase text-muted-foreground">
-              <ReceiptText className="size-3.5" />
-              {title}
-            </p>
-            <h3 className="mt-2 truncate text-xl font-extrabold text-foreground">
-              {code}
-            </h3>
-          </div>
-          <div className="flex shrink-0 items-center gap-3">
-            <div className="rounded-md bg-background px-4 py-2 text-right">
+    <section
+      className={cn(
+        "overflow-hidden rounded-md border border-border bg-card shadow-sm",
+        className,
+      )}
+    >
+      <div className="border-b border-border bg-primary/5 p-5">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+          <div className="flex min-w-0 gap-3">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
+              <ReceiptText className="size-5" />
+            </div>
+            <div className="min-w-0">
               <p className="text-xs font-bold uppercase text-muted-foreground">
-                Total
+                {title}
               </p>
-              <p className="mt-1 whitespace-nowrap text-lg font-extrabold text-primary">
+              <h3 className="mt-1 break-words text-2xl font-extrabold text-foreground">
+                {code}
+              </h3>
+              {invoice.description ? (
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+                  {invoice.description}
+                </p>
+              ) : null}
+            </div>
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-3 lg:justify-end">
+            {invoice.invoiceStatus && (
+              <Badge className={cn("border", getStatusClassName(invoice.invoiceStatus))}>
+                {invoiceStatus}
+              </Badge>
+            )}
+            <div className="rounded-md border border-border bg-background px-4 py-2 text-left lg:text-right">
+              <p className="text-xs font-bold uppercase text-muted-foreground">
+                Total paid
+              </p>
+              <p className="mt-1 whitespace-nowrap text-xl font-extrabold text-primary">
                 {totalAmount}
               </p>
             </div>
-            {invoice.invoiceStatus && (
-              <Badge className={cn("border", getStatusClassName(invoice.invoiceStatus))}>
-                {invoice.invoiceStatus}
-              </Badge>
-            )}
           </div>
         </div>
       </div>
 
-      <div className="space-y-4 p-4">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <InvoiceMeta icon={FileText} label="Type" value={invoice.invoiceType} />
-          <InvoiceMeta icon={CreditCard} label="Method" value={invoice.paymentMethod} />
+      <div className="grid gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <InvoiceMeta icon={FileText} label="Type" value={invoiceType} />
+          <InvoiceMeta icon={CreditCard} label="Method" value={paymentMethod} />
           <InvoiceMeta icon={CalendarCheck2} label="Paid at" value={paidAt} />
           <InvoiceMeta icon={CalendarCheck2} label="Issued at" value={issuedAt} />
         </div>
 
-        {invoice.description && (
-          <div className="rounded-md border border-border bg-background p-3">
-            <p className="text-xs font-bold uppercase text-muted-foreground">
-              Description
-            </p>
-            <p className="mt-1 text-sm leading-6 text-foreground">
-              {invoice.description}
-            </p>
-          </div>
-        )}
-
         <div className="rounded-md border border-border bg-background p-4">
+          <p className="mb-2 text-sm font-bold text-foreground">
+            Amount breakdown
+          </p>
           {amountRows.map((row) => (
             <InvoiceAmountRow
               key={row.label}

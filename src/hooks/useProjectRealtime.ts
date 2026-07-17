@@ -5,15 +5,16 @@ import SockJS from "sockjs-client";
 
 import {
   projectDeliverablesQueryKey,
+  projectDetailQueryKey,
   projectMilestoneQueryKey,
 } from "@/hooks/useProjectWorkspace";
+import { myDisputesQueryKey } from "@/hooks/useDisputes";
 import { myProjectsQueryKey } from "@/hooks/useMyProjects";
+import { getWebSocketUrl } from "@/configs/getWebSocketUrl";
 import { getAccessToken } from "@/utils/authSession";
 
 const getSocketUrl = () => {
-  const apiUrl = import.meta.env.VITE_API_URL as string;
-
-  return apiUrl.replace(/\/api\/?$/, "") + "/ws";
+  return getWebSocketUrl();
 };
 
 export const useProjectRealtime = (projectId?: number) => {
@@ -27,26 +28,35 @@ export const useProjectRealtime = (projectId?: number) => {
 
     const invalidateProject = () => {
       queryClient.invalidateQueries({
+        queryKey: projectDetailQueryKey(projectId),
+      });
+      queryClient.invalidateQueries({
         queryKey: projectMilestoneQueryKey(projectId),
       });
       queryClient.invalidateQueries({
         queryKey: projectDeliverablesQueryKey(projectId),
       });
       queryClient.invalidateQueries({ queryKey: myProjectsQueryKey });
+      queryClient.invalidateQueries({ queryKey: myDisputesQueryKey });
     };
 
     const stomp = new Client({
       webSocketFactory: () => new SockJS(getSocketUrl()),
       connectHeaders: {
-        Authorization: `Bearer ${token}`,
+        Authorization: token ? `Bearer ${token}` : "",
       },
       reconnectDelay: 5000,
+      heartbeatIncoming: 4000,
+      heartbeatOutgoing: 4000,
       onConnect: () => {
         stomp.subscribe(`/topic/projects/${projectId}`, invalidateProject);
         stomp.subscribe(
           `/topic/projects/${projectId}/milestone`,
           invalidateProject,
         );
+      },
+      onStompError: (frame) => {
+        console.error("STOMP error:", frame);
       },
     });
 

@@ -51,8 +51,11 @@ import AdminExpertVerificationsPage from "@/pages/AdminExpertVerificationsPage";
 import AdminAIServiceReviewsPage from "@/pages/AdminAIServiceReviewsPage";
 import AdminUsersPage from "@/pages/AdminUsersPage";
 import AdminDisputesPage from "@/pages/AdminDisputesPage";
+import AdminTaxonomyPage from "@/pages/AdminTaxonomyPage";
+import AdminContentModerationPage from "@/pages/AdminContentModerationPage";
 import InvoicesPage from "@/pages/InvoicesPage";
 import ReviewCenterPage from "@/pages/ReviewCenterPage";
+import DisputeReportsPage from "@/pages/DisputeReportsPage";
 
 export const router = createBrowserRouter([
   {
@@ -138,6 +141,10 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.PROJECT_WORKSPACE,
         element: <ProjectWorkspacePage />,
+      },
+      {
+        path: ROUTES.DISPUTE_REPORTS,
+        element: <DisputeReportsPage />,
       },
       {
         path: ROUTES.EDITJOBPOST,
@@ -226,6 +233,10 @@ export const router = createBrowserRouter([
         element: <ProjectWorkspacePage />,
       },
       {
+        path: ROUTES.DISPUTE_REPORTS,
+        element: <DisputeReportsPage />,
+      },
+      {
         path: ROUTES.CREATEAISERVICE,
         element: <CreateAIService />,
       },
@@ -281,6 +292,14 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.ADMIN_DISPUTES,
         element: <AdminDisputesPage />,
+      },
+      {
+        path: ROUTES.ADMIN_TAXONOMY,
+        element: <AdminTaxonomyPage />,
+      },
+      {
+        path: ROUTES.ADMIN_CONTENT_MODERATION,
+        element: <AdminContentModerationPage />,
       },
     ],
   },

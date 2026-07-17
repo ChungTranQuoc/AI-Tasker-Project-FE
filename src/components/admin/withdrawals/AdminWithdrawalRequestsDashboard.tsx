@@ -9,12 +9,15 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { formatWalletMoney } from "@/components/wallet/walletFormat";
+import { useMarkNotificationsReadByReference } from "@/hooks/useNotificationReads";
 import { paymentApi } from "@/services/paymentApi";
 import type { ApiError } from "@/types/ApiError.type";
+import type { ReferenceType } from "@/types/notification.type";
 import type { PaymentTransactionResponse, UserWalletResponse } from "@/types/payment.type";
 import { getPaymentErrorMessage } from "@/utils/paymentError";
 
 const withdrawalRequestsQueryKey = ["wallet", "withdrawal-requests"] as const;
+const WITHDRAW_REFERENCE_TYPES: ReferenceType[] = ["WITHDRAW"];
 
 const formatDate = (value?: string | null) => {
   if (!value) return "N/A";
@@ -33,6 +36,7 @@ const formatDate = (value?: string | null) => {
 
 function AdminWithdrawalRequestsDashboard() {
   const queryClient = useQueryClient();
+  useMarkNotificationsReadByReference(WITHDRAW_REFERENCE_TYPES);
   const [approvalTarget, setApprovalTarget] =
     useState<UserWalletResponse | null>(null);
   const [rejectionTarget, setRejectionTarget] =
@@ -104,23 +108,23 @@ function AdminWithdrawalRequestsDashboard() {
 
       <Card className="overflow-hidden">
         <CardContent className="p-0">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[1080px] text-sm">
+          <div className="app-contained-table">
+            <table className="w-full text-[13px]">
               <thead className="bg-muted/50">
                 <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  <th className="px-6 py-4">User</th>
-                  <th className="px-6 py-4">Wallet</th>
-                  <th className="px-6 py-4">Bank Account</th>
-                  <th className="px-6 py-4">Requested Amount</th>
-                  <th className="px-6 py-4">Status</th>
-                  <th className="px-6 py-4">Updated</th>
-                  <th className="px-6 py-4 text-right">Action</th>
+                  <th className="px-4 py-4">User</th>
+                  <th className="px-4 py-4">Wallet</th>
+                  <th className="px-4 py-4">Bank Account</th>
+                  <th className="px-4 py-4">Requested Amount</th>
+                  <th className="px-4 py-4">Status</th>
+                  <th className="px-4 py-4">Updated</th>
+                  <th className="px-4 py-4 text-right">Action</th>
                 </tr>
               </thead>
               <tbody>
                 {requestsQuery.isLoading ? (
                   <tr>
-                    <td colSpan={7} className="px-6 py-10">
+                    <td colSpan={7} className="px-4 py-10">
                       <div className="flex items-center gap-2 text-muted-foreground">
                         <Spinner />
                         Loading withdrawal requests...
@@ -131,7 +135,7 @@ function AdminWithdrawalRequestsDashboard() {
 
                 {!requestsQuery.isLoading && requests.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-6 py-16">
+                    <td colSpan={7} className="px-4 py-16">
                       <div className="flex flex-col items-center text-center">
                         <div className="flex size-12 items-center justify-center rounded-full bg-muted">
                           <ReceiptText className="size-6 text-muted-foreground" />
@@ -152,7 +156,7 @@ function AdminWithdrawalRequestsDashboard() {
                     key={wallet.userWalletId}
                     className="border-t transition-colors hover:bg-muted/30"
                   >
-                    <td className="px-6 py-5">
+                    <td className="px-4 py-5">
                       <div className="font-semibold">
                         {wallet.fullName || wallet.username || "Unknown user"}
                       </div>
@@ -160,13 +164,13 @@ function AdminWithdrawalRequestsDashboard() {
                         {wallet.email || "No email"}
                       </div>
                     </td>
-                    <td className="px-6 py-5">
+                    <td className="px-4 py-5">
                       <div className="font-medium">#{wallet.userWalletId}</div>
                       <div className="mt-1 text-xs text-muted-foreground">
                         Balance: {formatWalletMoney(wallet.balance, wallet.currency)}
                       </div>
                     </td>
-                    <td className="px-6 py-5">
+                    <td className="px-4 py-5">
                       {wallet.bankAccount ? (
                         <div className="space-y-1">
                           <div className="flex items-center gap-2 font-medium">
@@ -192,22 +196,22 @@ function AdminWithdrawalRequestsDashboard() {
                         </span>
                       )}
                     </td>
-                    <td className="px-6 py-5 font-semibold text-primary">
+                    <td className="px-4 py-5 font-semibold text-primary">
                       {formatWalletMoney(
                         wallet.amountRequestWithdrawal ?? 0,
                         wallet.currency,
                       )}
                     </td>
-                    <td className="px-6 py-5">
+                    <td className="px-4 py-5">
                       <Badge className="border border-orange-200 bg-orange-50 text-orange-700">
                         Pending
                       </Badge>
                     </td>
-                    <td className="px-6 py-5 text-muted-foreground">
+                    <td className="px-4 py-5 text-muted-foreground">
                       {formatDate(wallet.updateAt)}
                     </td>
-                    <td className="px-6 py-5">
-                      <div className="flex justify-end gap-2">
+                    <td className="px-4 py-5">
+                      <div className="flex flex-wrap justify-end gap-2">
                         <Button
                           type="button"
                           variant="outline"

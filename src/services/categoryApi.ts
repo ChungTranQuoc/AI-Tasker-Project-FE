@@ -1,10 +1,14 @@
-import api from "@/configs/api";
-import type { APIResponse } from "@/types/auth";
-import type { Category } from "@/types/category";
+import { createCategory } from "@/features/taxonomy/api/createCategory";
+import { deleteCategory } from "@/features/taxonomy/api/deleteCategory";
+import { getCategories } from "@/features/taxonomy/api/getCategories";
+import { updateCategory } from "@/features/taxonomy/api/updateCategory";
+import type { CategoryPayload } from "@/features/taxonomy/types/categoryPayload.type";
+
+export type { CategoryPayload };
 
 export const categoryApi = {
-  getCategories: async (): Promise<Category[]> => {
-    const res = await api.get<APIResponse<Category[]>>("/category");
-    return Array.isArray(res.data.result) ? res.data.result : [];
-  },
+  getCategories,
+  createCategory,
+  updateCategory,
+  deleteCategory,
 };

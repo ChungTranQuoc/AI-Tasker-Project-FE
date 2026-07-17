@@ -2,6 +2,7 @@ import { Client } from "@stomp/stompjs";
 import { useEffect, useRef, useState } from "react";
 import SockJS from "sockjs-client";
 
+import { getWebSocketUrl } from "@/configs/getWebSocketUrl";
 import type { NotificationResponse } from "@/types/notification.type";
 import { getAccessToken } from "@/utils/authSession";
 
@@ -12,9 +13,7 @@ type UseStompNotificationsOptions = {
 };
 
 const getSocketUrl = () => {
-  const apiUrl = import.meta.env.VITE_API_URL as string;
-
-  return apiUrl.replace(/\/api\/?$/, "") + "/ws";
+  return getWebSocketUrl();
 };
 
 export function useStompNotifications({
@@ -33,9 +32,11 @@ export function useStompNotifications({
     const stomp = new Client({
       webSocketFactory: () => new SockJS(getSocketUrl()),
       connectHeaders: {
-        Authorization: `Bearer ${token}`,
+        Authorization: token ? `Bearer ${token}` : "",
       },
       reconnectDelay: 5000,
+      heartbeatIncoming: 4000,
+      heartbeatOutgoing: 4000,
       onConnect: () => {
         setIsConnected(true);
 
@@ -50,7 +51,8 @@ export function useStompNotifications({
       onDisconnect: () => {
         setIsConnected(false);
       },
-      onStompError: () => {
+      onStompError: (frame) => {
+        console.error("STOMP error:", frame);
         setIsConnected(false);
       },
       onWebSocketClose: () => {

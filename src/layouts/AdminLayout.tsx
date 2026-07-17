@@ -26,10 +26,10 @@ function AdminLayout() {
       <ScrollToTop />
       <DashboardSidebar role="ADMIN" />
 
-      <main className="min-h-screen w-full bg-background">
+      <main className="min-h-screen min-w-0 flex-1 overflow-x-hidden bg-background">
         <DashboardTopbar />
 
-        <section className="p-5 lg:p-6">
+        <section className="min-w-0 max-w-full overflow-x-hidden p-5 lg:p-6">
           <Outlet />
         </section>
       </main>

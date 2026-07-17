@@ -6,12 +6,19 @@ function PricingHeroSection() {
   return (
     <PageHero
       eyebrow="Pricing"
-      title="Transparent AI project workflow"
-      description="AITasker focuses on clear project information, fair expert services, and organized collaboration between clients and experts."
+      title="Transparent project terms before work starts"
+      description="AITasker helps clients and experts understand scope, milestones, payment status, invoice details, and delivery expectations."
       primaryAction={{ label: "Get Started", href: `${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}` }}
       secondaryAction={{ label: "About", href: ROUTES.ABOUT_PAGE }}
       imageUrl={publicHeroImages.pricing}
       imageAlt="Transparent AI project workflow"
+      stats={[
+        { value: "0", label: "Hidden subscription copy" },
+        { value: "Escrow", label: "Payment clarity" },
+        { value: "Invoice", label: "Reusable dialog" },
+      ]}
+      previewTitle="Pricing confidence"
+      previewItems={["Scope clarity", "Milestone payment", "Invoice records", "Dispute support"]}
     />
   );
 }

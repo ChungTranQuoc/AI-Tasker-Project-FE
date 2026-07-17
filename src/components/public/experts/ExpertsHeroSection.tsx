@@ -6,12 +6,19 @@ function ExpertsHeroSection() {
   return (
     <PageHero
       eyebrow="For Experts"
-      title="Turn your AI skills into real projects"
-      description="Create a profile, offer AI services, and receive project opportunities from clients."
+      title="Turn AI skills into project-ready services"
+      description="Build a stronger expert profile, package your AI services, receive invitations, and manage client work with milestones."
       primaryAction={{ label: "Start as Expert", href: `${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}` }}
       secondaryAction={{ label: "View Projects", href: ROUTES.PROJECTS_PAGE }}
       imageUrl={publicHeroImages.experts}
       imageAlt="AI experts building projects"
+      stats={[
+        { value: "Profile", label: "Skills and proof" },
+        { value: "Service", label: "Packaged offers" },
+        { value: "Project", label: "Delivery workspace" },
+      ]}
+      previewTitle="Expert workspace"
+      previewItems={["Create profile", "List services", "Receive invites", "Deliver milestones"]}
     />
   );
 }

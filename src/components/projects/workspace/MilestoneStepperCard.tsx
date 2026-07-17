@@ -1,8 +1,18 @@
-import { Check, Clock, Lock, ShieldCheck } from "lucide-react";
+import {
+  BadgeCheck,
+  Braces,
+  CheckCircle2,
+  Clock,
+  ClipboardList,
+  Lock,
+  ShieldCheck,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { formatStatus } from "@/components/projects/workspace/workspaceHelpers";
+import { cn } from "@/lib/utils";
 import type { ProjectStep } from "@/types/project.type";
 
 type MilestoneStepperCardProps = {
@@ -11,26 +21,38 @@ type MilestoneStepperCardProps = {
   steps: ProjectStep[];
 };
 
-const StepIcon = ({ status }: { status: string }) => {
+const milestoneIcons: Record<string, LucideIcon> = {
+  DOCUMENT: ClipboardList,
+  SOURCE_CODE: Braces,
+  FINAL_CONFIRMATION: BadgeCheck,
+};
+
+const StepIcon = ({ code, status }: { code: string; status: string }) => {
+  const MilestoneIcon = milestoneIcons[code] ?? Clock;
+
   if (status === "DONE") {
     return (
-      <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
-        <Check className="size-4" />
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-emerald-300 bg-emerald-500 text-white shadow-sm shadow-emerald-200">
+        <CheckCircle2 className="size-4" />
       </span>
     );
   }
 
   if (status === "CURRENT") {
     return (
-      <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-        <Clock className="size-4" />
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-blue-300 bg-blue-600 text-white shadow-sm shadow-blue-200">
+        <MilestoneIcon className="size-5" />
       </span>
     );
   }
 
   return (
-    <span className="flex size-8 shrink-0 items-center justify-center rounded-full border bg-muted text-muted-foreground">
-      <Lock className="size-4" />
+    <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500">
+      {code in milestoneIcons ? (
+        <MilestoneIcon className="size-4" />
+      ) : (
+        <Lock className="size-4" />
+      )}
     </span>
   );
 };
@@ -61,9 +83,17 @@ const MilestoneStepperCard = ({
 
       <div className="grid gap-3 md:grid-cols-3">
         {steps.map((step) => (
-          <div key={step.code} className="rounded-lg border bg-muted/35 p-3">
+          <div
+            key={step.code}
+            className={cn(
+              "rounded-lg border p-3 transition-colors",
+              step.status === "DONE" && "border-emerald-200 bg-emerald-50",
+              step.status === "CURRENT" && "border-blue-200 bg-blue-50",
+              step.status === "LOCKED" && "border-slate-200 bg-slate-50",
+            )}
+          >
             <div className="flex gap-3">
-            <StepIcon status={step.status} />
+            <StepIcon code={step.code} status={step.status} />
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold" title={step.label}>
                 {step.label}

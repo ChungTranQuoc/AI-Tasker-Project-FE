@@ -1,21 +1,38 @@
 import { Card, CardContent } from "@/components/ui/card";
+import { Spinner } from "@/components/ui/spinner";
+import type { AIService } from "@/types/aiService.type";
 
-const performanceBars = [
-  { label: "Mon", className: "h-[45%]" },
-  { label: "Tue", className: "h-[70%]" },
-  { label: "Wed", className: "h-[62%]" },
-  { label: "Thu", className: "h-[95%]" },
-  { label: "Fri", className: "h-[75%]" },
-  { label: "Sat", className: "h-[45%]" },
-  { label: "Sun", className: "h-[70%]" },
-];
+type ExpertServicePerformanceProps = {
+  services: AIService[];
+  isLoading?: boolean;
+};
 
-const performanceMetrics = [
-  { label: "Service Views", value: "4,821" },
-  { label: "Total Orders", value: "28" },
-];
+function ExpertServicePerformance({
+  services,
+  isLoading = false,
+}: ExpertServicePerformanceProps) {
+  const openServices = services.filter(
+    (service) => service.serviceStatus === "OPEN",
+  ).length;
+  const pendingServices = services.filter(
+    (service) => service.serviceStatus === "PENDING_REVIEW",
+  ).length;
+  const totalFees = services.reduce(
+    (sum, service) => sum + (service.serviceFee ?? 0),
+    0,
+  );
+  const maxCount = Math.max(services.length, 1);
+  const performanceBars = [
+    { label: "Draft", value: services.filter((s) => s.serviceStatus === "DRAFT").length },
+    { label: "Review", value: pendingServices },
+    { label: "Open", value: openServices },
+    { label: "Rejected", value: services.filter((s) => s.serviceStatus === "REJECTED").length },
+  ];
+  const performanceMetrics = [
+    { label: "Services", value: String(services.length) },
+    { label: "Listed Value", value: `${totalFees.toLocaleString("vi-VN")} VND` },
+  ];
 
-function ExpertServicePerformance() {
   return (
     <Card>
       <CardContent className="p-6">
@@ -24,18 +41,31 @@ function ExpertServicePerformance() {
             Service Performance
           </p>
 
-          <p className="text-sm font-semibold text-foreground">Last 7 days</p>
+          <p className="text-sm font-semibold text-foreground">Live data</p>
         </div>
 
-        <div className="mt-8 flex h-36 items-end gap-3">
-          {performanceBars.map((bar) => (
-            <div
-              key={bar.label}
-              aria-label={bar.label}
-              className={`w-full rounded-t-sm bg-primary/20 ${bar.className}`}
-            />
-          ))}
-        </div>
+        {isLoading ? (
+          <div className="mt-8 flex h-36 items-center justify-center text-muted-foreground">
+            <Spinner />
+          </div>
+        ) : (
+          <div className="mt-8 flex h-36 items-end gap-3">
+            {performanceBars.map((bar) => (
+              <div key={bar.label} className="flex h-full w-full flex-col justify-end gap-2">
+                <div
+                  aria-label={bar.label}
+                  className="w-full rounded-t-sm bg-primary/25"
+                  style={{
+                    height: `${Math.max((bar.value / maxCount) * 100, bar.value ? 16 : 4)}%`,
+                  }}
+                />
+                <span className="text-center text-[11px] text-muted-foreground">
+                  {bar.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="mt-6 border-t pt-5">
           <div className="grid grid-cols-2 gap-5">

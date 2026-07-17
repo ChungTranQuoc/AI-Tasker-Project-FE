@@ -19,6 +19,8 @@ type ProjectMessagesCardProps = {
   isConnected: boolean;
   isSending: boolean;
   hasConversation: boolean;
+  isLocked?: boolean;
+  lockMessage?: string;
   onValueChange: (value: string) => void;
   onSubmit: () => void;
 };
@@ -32,6 +34,8 @@ const ProjectMessagesCard = ({
   isConnected,
   isSending,
   hasConversation,
+  isLocked = false,
+  lockMessage = "Messaging is paused for this project.",
   onValueChange,
   onSubmit,
 }: ProjectMessagesCardProps) => {
@@ -123,18 +127,26 @@ const ProjectMessagesCard = ({
           </div>
         )}
 
+        {isLocked ? (
+          <div className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800">
+            {lockMessage}
+          </div>
+        ) : null}
+
         <form onSubmit={handleSubmit} className="flex gap-2 rounded-lg border bg-white p-2">
           <Input
             value={value}
             onChange={(event) => onValueChange(event.target.value)}
-            placeholder="Type a message..."
-            disabled={!hasConversation || isSending}
+            placeholder={
+              isLocked ? "Messaging paused during dispute" : "Type a message..."
+            }
+            disabled={!hasConversation || isSending || isLocked}
           />
           <Button
             type="submit"
             size="icon"
             className="rounded-md"
-            disabled={!hasConversation || isSending || !value.trim()}
+            disabled={!hasConversation || isSending || isLocked || !value.trim()}
           >
             {isSending ? <Spinner /> : <Send className="size-4" />}
           </Button>

@@ -20,6 +20,10 @@ export type ServiceFileResponse = {
 
 export type AIService = {
   serviceId: number;
+  expertProfileId?: number;
+  expertUserId?: number;
+  expertName?: string | null;
+  expertEmail?: string | null;
   serviceName: string;
   serviceDescription: string;
   serviceFee: number;

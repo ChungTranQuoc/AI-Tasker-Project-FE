@@ -1,6 +1,1 @@
-export type Category = {
-  categoryId: number;
-  categoryName: string;
-  slug?: string;
-  description?: string;
-};
+export type { Category } from "@/features/taxonomy/types/category.type";

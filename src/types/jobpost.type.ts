@@ -1,5 +1,6 @@
 import type { Skill } from "./skill";
- 
+
+export type { CreateJobPostAiDraftPayload } from "@/features/job-post/types/createJobPostAiDraftPayload.type";
 
 export type JobPostStatus =
   | "DRAFT"
@@ -21,8 +22,6 @@ export type CreateJobPostPayload = {
   selectedSkillIds: number[];
 };
 
-export type CreateJobPostAiDraftPayload = Pick<CreateJobPostPayload, "title">;
-
 export type JobPostDraft = CreateJobPostPayload & {
   skills?: Array<{ skillId: number }>;
 };
@@ -31,6 +30,9 @@ export type JobPostDraft = CreateJobPostPayload & {
 export type JobPost = {
   jobPostId: number;
   clientId: number;
+  clientUserId?: number;
+  clientName?: string | null;
+  clientEmail?: string | null;
   title: string;
   requirementDescription: string;
   businessGoal: string;

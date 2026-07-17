@@ -7,6 +7,7 @@ import {
   Inbox,
   Loader2,
   MessageSquareText,
+  Scale,
   Sparkles,
   WalletCards,
 } from "lucide-react";
@@ -21,6 +22,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import { notificationQueryKeys } from "@/hooks/useNotificationReads";
 import { ROUTES } from "@/models/routePath";
 import type { RootState } from "@/redux/store";
 import { notificationApi } from "@/services/notificationApi";
@@ -32,16 +34,10 @@ const notificationsQueryKey = (userId: number) =>
 const unreadCountQueryKey = (userId: number) =>
   ["notifications", "my", "unread-count", userId] as const;
 
-const sidebarUnreadCountQueryKey = [
-  "notifications",
-  "my",
-  "unread-count",
-  "sidebar",
-] as const;
-
 function getDashboardBasePath(role?: string) {
   if (role === "CLIENT") return ROUTES.CLIENT_PAGE;
   if (role === "EXPERT") return ROUTES.EXPERT_PAGE;
+  if (role === "ADMIN") return ROUTES.ADMIN_PAGE;
 
   return "";
 }
@@ -55,6 +51,12 @@ function getNotificationPath(
   if (!dashboardBasePath) return "";
 
   switch (notification.referenceType) {
+    case "DISPUTE":
+      if (role === "ADMIN") {
+        return `${ROUTES.ADMIN_PAGE}/${ROUTES.ADMIN_DISPUTES}`;
+      }
+
+      return `${dashboardBasePath}/${ROUTES.DISPUTE_REPORTS}`;
     case "CONVERSATION":
       return notification.referenceId
         ? `${dashboardBasePath}/${ROUTES.MESSAGES}/${notification.referenceId}`
@@ -72,11 +74,27 @@ function getNotificationPath(
     case "INVITATION":
       return role === "EXPERT"
         ? `${ROUTES.EXPERT_PAGE}/${ROUTES.EXPERTINVITATIONS}`
-        : `${ROUTES.CLIENT_PAGE}/${ROUTES.PROJECTS_DASHBOARD}`;
+        : `${ROUTES.CLIENT_PAGE}/${ROUTES.CLIENTINVITATIONS}`;
     case "EXPERT_SERVICE":
+      if (role === "ADMIN") {
+        return `${ROUTES.ADMIN_PAGE}/${ROUTES.ADMIN_AI_SERVICE_REVIEWS}`;
+      }
+
       return role === "EXPERT"
         ? `${ROUTES.EXPERT_PAGE}/${ROUTES.MYAISERVICES}`
         : `${ROUTES.CLIENT_PAGE}/${ROUTES.MYAISERVICES}`;
+    case "WITHDRAW":
+      return role === "ADMIN"
+        ? `${ROUTES.ADMIN_PAGE}/${ROUTES.ADMIN_WITHDRAWAL_REQUESTS}`
+        : `${dashboardBasePath}/${ROUTES.WALLET}`;
+    case "NONE":
+      if (role === "EXPERT") {
+        return `${ROUTES.EXPERT_PAGE}/${ROUTES.EXPERT_VERIFICATION}`;
+      }
+
+      return role === "ADMIN"
+        ? `${ROUTES.ADMIN_PAGE}/${ROUTES.ADMIN_EXPERT_VERIFICATIONS}`
+        : dashboardBasePath;
     default:
       return "";
   }
@@ -90,6 +108,8 @@ function getNotificationIcon(notification: NotificationResponse) {
     case "DELIVERABLE":
     case "ESCROW":
       return FolderKanban;
+    case "DISPUTE":
+      return Scale;
     case "APPLICATION":
     case "JOB_POST":
       return BriefcaseBusiness;
@@ -196,11 +216,20 @@ function NotificationBell() {
             unreadCount: Math.max((currentCount?.unreadCount ?? 1) - 1, 0),
           }),
         );
-        queryClient.setQueryData<{ unreadCount: number }>(
-          sidebarUnreadCountQueryKey,
+      queryClient.setQueryData<{ unreadCount: number }>(
+          notificationQueryKeys.sidebarUnreadCount,
           (currentCount) => ({
             unreadCount: Math.max((currentCount?.unreadCount ?? 1) - 1, 0),
           }),
+        );
+        queryClient.setQueryData<NotificationResponse[]>(
+          notificationQueryKeys.sidebarUnread,
+          (existingNotifications = []) =>
+            existingNotifications.filter(
+              (notification) =>
+                notification.notificationId !==
+                updatedNotification.notificationId,
+            ),
         );
       }
     },
@@ -223,8 +252,12 @@ function NotificationBell() {
         { unreadCount: 0 },
       );
       queryClient.setQueryData<{ unreadCount: number }>(
-        sidebarUnreadCountQueryKey,
+        notificationQueryKeys.sidebarUnreadCount,
         { unreadCount: 0 },
+      );
+      queryClient.setQueryData<NotificationResponse[]>(
+        notificationQueryKeys.sidebarUnread,
+        [],
       );
     },
   });

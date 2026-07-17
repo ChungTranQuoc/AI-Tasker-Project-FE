@@ -13,7 +13,9 @@ type ExpertActionCardProps = {
   milestone?: ProjectMilestone;
   selectedFile: File | null;
   isSubmitting: boolean;
-  isDisputed?: boolean;
+  isLocked?: boolean;
+  lockTitle?: string;
+  lockDescription?: string;
   canOpenDispute?: boolean;
   onFileChange: (file: File | null) => void;
   onSubmit: () => void;
@@ -24,7 +26,9 @@ const ExpertActionCard = ({
   milestone,
   selectedFile,
   isSubmitting,
-  isDisputed = false,
+  isLocked = false,
+  lockTitle = "Project actions locked",
+  lockDescription = "Actions are unavailable for the current project status.",
   canOpenDispute = false,
   onFileChange,
   onSubmit,
@@ -45,11 +49,11 @@ const ExpertActionCard = ({
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        {isDisputed ? (
+        {isLocked ? (
           <EmptyInline
             icon={AlertTriangle}
-            title="Project under dispute"
-            description="Admin is reviewing this project. Expert actions are paused until the dispute is closed."
+            title={lockTitle}
+            description={lockDescription}
           />
         ) : canSubmit ? (
           <>
@@ -92,7 +96,7 @@ const ExpertActionCard = ({
           />
         )}
 
-        {!isDisputed && canOpenDispute ? (
+        {!isLocked && canOpenDispute ? (
           <Button
             type="button"
             variant="outline"

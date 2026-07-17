@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { ReceiptText } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
-import InvoiceSummary from "@/components/payments/InvoiceSummary";
+import InvoiceDialog from "@/components/payments/InvoiceDialog";
 import PaymentMethodDialog from "@/components/payments/PaymentMethodDialog";
 import SepayPaymentResponseCard from "@/components/payments/SepayPaymentResponseCard";
 import ExpertNotice from "@/components/ai-services/AIServiceDetail/ExpertNotice";
@@ -68,6 +69,7 @@ function AIServiceDetailActions({
   const [purchaseResult, setPurchaseResult] = useState<PurchaseResponse | null>(
     null,
   );
+  const [isInvoiceOpen, setIsInvoiceOpen] = useState(false);
   const [sepayPayment, setSepayPayment] =
     useState<SepayPurchasePaymentResponse | null>(null);
 
@@ -93,6 +95,7 @@ function AIServiceDetailActions({
         ...response,
         invoice: issuedInvoice,
       });
+      setIsInvoiceOpen(Boolean(issuedInvoice));
       setIsPaymentOpen(false);
       setSepayPayment(null);
       void queryClient.invalidateQueries({
@@ -197,7 +200,25 @@ function AIServiceDetailActions({
           {purchaseResult ? (
             <>
               {purchaseResult.invoice ? (
-                <InvoiceSummary invoice={purchaseResult.invoice} />
+                <div className="rounded-md border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <p className="font-semibold">Invoice issued</p>
+                      <p className="mt-1 text-emerald-700">
+                        Your service purchase payment has been recorded.
+                      </p>
+                    </div>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="border-emerald-300 bg-white text-emerald-800 hover:bg-emerald-100"
+                      onClick={() => setIsInvoiceOpen(true)}
+                    >
+                      <ReceiptText className="size-4" />
+                      View invoice
+                    </Button>
+                  </div>
+                </div>
               ) : (
                 <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
                   Payment completed. The invoice will appear in Billing after
@@ -246,6 +267,15 @@ function AIServiceDetailActions({
         referenceValue={service.serviceId}
         isSubmitting={purchaseMutation.isPending || sepayPurchaseMutation.isPending}
         onConfirm={handlePaymentMethod}
+      />
+
+      <InvoiceDialog
+        invoice={purchaseResult?.invoice ?? null}
+        open={isInvoiceOpen}
+        onOpenChange={setIsInvoiceOpen}
+        title="AI service invoice"
+        panelTitle="Service invoice"
+        description="Review the invoice created for this AI service purchase."
       />
     </>
   );

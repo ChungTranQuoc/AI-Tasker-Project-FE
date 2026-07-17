@@ -5,6 +5,7 @@ import type {
 import { useEffect, useRef, useState } from "react";
 import { Client } from "@stomp/stompjs";
 import SockJS from "sockjs-client";
+import { getWebSocketUrl } from "@/configs/getWebSocketUrl";
 import { getAccessToken } from "@/utils/authSession";
 
 type UseStompConversationOptions = {
@@ -14,11 +15,7 @@ type UseStompConversationOptions = {
 };
 
 const getSocketUrl = () => {
-  const apiUrl = import.meta.env.VITE_API_URL as string;
-
-  // Nếu VITE_API_URL là http://localhost:8080/api,
-  // WebSocket URL phải là http://localhost:8080/ws.
-  return apiUrl.replace(/\/api\/?$/, "") + "/ws";
+  return getWebSocketUrl();
 };
 
 export const useStompConversation = ({
@@ -38,10 +35,12 @@ export const useStompConversation = ({
 
       // BE WebSocketAuthChannelInterceptor đọc Authorization từ frame CONNECT.
       connectHeaders: {
-        Authorization: `Bearer ${token}`,
+        Authorization: token ? `Bearer ${token}` : "",
       },
 
       reconnectDelay: 5000,
+      heartbeatIncoming: 4000,
+      heartbeatOutgoing: 4000,
 
       onConnect: () => {
         setIsConnected(true);
@@ -70,6 +69,9 @@ export const useStompConversation = ({
 
       onDisconnect: () => {
         setIsConnected(false);
+      },
+      onStompError: (frame) => {
+        console.error("STOMP error:", frame);
       },
     });
 

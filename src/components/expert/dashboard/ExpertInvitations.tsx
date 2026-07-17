@@ -1,34 +1,48 @@
 import { FileText } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Spinner } from "@/components/ui/spinner";
+import { ROUTES } from "@/models/routePath";
+import type { InvitationResponse } from "@/types/invitation.type";
 import { normalizeTimelineLabel } from "@/utils/timeline";
 
-const invitations = [
-  {
-    title: "LLM Fine-tuning for Fintech",
-    budget: "4.500.000 VND Budget",
-    timeline: "2 weeks",
-  },
-  {
-    title: "Predictive Supply Chain Model",
-    budget: "8.200.000 VND Budget",
-    timeline: "1 month",
-  },
-];
+type ExpertInvitationsProps = {
+  invitations: InvitationResponse[];
+  isLoading?: boolean;
+};
 
-function ExpertInvitations() {
+const formatMoney = (value: number) =>
+  `${value.toLocaleString("vi-VN")} VND`;
+
+function ExpertInvitations({
+  invitations,
+  isLoading = false,
+}: ExpertInvitationsProps) {
+  const navigate = useNavigate();
+  const pendingInvitations = invitations.filter(
+    (invitation) => invitation.invitationStatus === "PENDING",
+  );
+  const previewInvitations = pendingInvitations.slice(0, 2);
+
   return (
     <Card>
       <CardHeader className="flex-row items-center justify-between">
         <CardTitle className="text-xl">Active Invitations</CardTitle>
-        <Badge variant="secondary">{invitations.length} new</Badge>
+        <Badge variant="secondary">{pendingInvitations.length} new</Badge>
       </CardHeader>
 
       <CardContent className="space-y-4">
-        {invitations.map((item) => (
-          <div key={item.title} className="rounded-lg border p-4">
+        {isLoading ? (
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Spinner />
+            Loading invitations...
+          </div>
+        ) : previewInvitations.length ? (
+          previewInvitations.map((item) => (
+          <div key={item.invitationId} className="rounded-lg border p-4">
             <div className="flex gap-4">
               <div className="flex size-10 items-center justify-center rounded-md bg-muted">
                 <FileText className="size-5 text-foreground" />
@@ -36,25 +50,33 @@ function ExpertInvitations() {
 
               <div>
                 <h3 className="font-semibold text-foreground">
-                  {item.title}
+                  {item.projectTitle}
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  {item.budget} - {normalizeTimelineLabel(item.timeline)}
+                  {formatMoney(item.finalOfferedPrice)} Budget -{" "}
+                  {normalizeTimelineLabel(item.finalTimeline)}
                 </p>
               </div>
             </div>
 
             <div className="mt-4 flex gap-3">
-              <Button type="button" className="flex-1">
-                Accept
-              </Button>
-
-              <Button type="button" variant="outline" className="flex-1">
-                Decline
+              <Button
+                type="button"
+                className="flex-1"
+                onClick={() =>
+                  navigate(`${ROUTES.EXPERT_PAGE}/${ROUTES.EXPERTINVITATIONS}`)
+                }
+              >
+                Review
               </Button>
             </div>
           </div>
-        ))}
+        ))
+        ) : (
+          <p className="text-sm text-muted-foreground">
+            No pending invitations.
+          </p>
+        )}
       </CardContent>
     </Card>
   );

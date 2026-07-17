@@ -27,7 +27,7 @@ export const aboutValues = [
 ];
 
 export const aboutStats = [
-  { value: "6", label: "Public pages" },
-  { value: "2", label: "User roles" },
-  { value: "AI", label: "Main project focus" },
+  { value: "AI", label: "Specialized service focus" },
+  { value: "2 roles", label: "Client and expert workflows" },
+  { value: "1 place", label: "Briefs, chat, invoices, files" },
 ];

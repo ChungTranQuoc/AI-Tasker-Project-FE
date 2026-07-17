@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AlertTriangle, Flag } from "lucide-react";
 import { toast } from "react-toastify";
 
+import RichTextEditor from "@/components/common/RichTextEditor";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -12,9 +13,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Textarea } from "@/components/ui/textarea";
 import { Spinner } from "@/components/ui/spinner";
 import type { CreateDisputeRequest } from "@/types/dispute.type";
+import { richTextToPlainText } from "@/utils/richText";
 
 type ProjectDisputeDialogProps = {
   open: boolean;
@@ -40,7 +41,7 @@ const ProjectDisputeDialog = ({
   );
 
   const handleSubmit = () => {
-    const trimmedReason = reason.trim();
+    const trimmedReason = richTextToPlainText(reason);
 
     if (!trimmedReason) {
       toast.error("Please enter the dispute reason");
@@ -48,8 +49,8 @@ const ProjectDisputeDialog = ({
     }
 
     onSubmit({
-      reason: trimmedReason,
-      evidence: evidence.trim() || null,
+      reason: reason.trim(),
+      evidence: richTextToPlainText(evidence) ? evidence.trim() : null,
       deliverableId:
         attachDeliverable && latestDeliverableId ? latestDeliverableId : null,
     });
@@ -57,8 +58,8 @@ const ProjectDisputeDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
-        <DialogHeader>
+      <DialogContent className="grid max-h-[min(94vh,900px)] !w-[min(1180px,calc(100vw-2rem))] !max-w-none grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden p-0">
+        <DialogHeader className="border-b px-6 py-5 lg:px-8">
           <DialogTitle className="flex items-center gap-2">
             <Flag className="size-4" />
             Open Project Dispute
@@ -69,65 +70,73 @@ const ProjectDisputeDialog = ({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4">
-          {projectTitle ? (
-            <div className="rounded-md border bg-muted/40 px-3 py-2 text-sm">
-              <span className="font-semibold">Project:</span> {projectTitle}
+        <div className="min-h-0 overflow-y-auto px-6 py-5 lg:px-8">
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_390px]">
+            <div className="space-y-5 lg:order-2">
+              {projectTitle ? (
+                <div className="min-w-0 rounded-md border bg-muted/40 px-4 py-3 text-sm">
+                  <span className="font-semibold">Project:</span> {projectTitle}
+                </div>
+              ) : null}
+
+              {latestDeliverableId ? (
+                <label className="flex items-start gap-3 rounded-md border p-4 text-sm">
+                  <Checkbox
+                    checked={attachDeliverable}
+                    disabled={isSubmitting}
+                    onCheckedChange={(checked) =>
+                      setAttachDeliverable(checked === true)
+                    }
+                  />
+                  <span>
+                    <span className="block font-semibold">
+                      Attach latest deliverable #{latestDeliverableId}
+                    </span>
+                    <span className="text-muted-foreground">
+                      Admin can use this deliverable as dispute context.
+                    </span>
+                  </span>
+                </label>
+              ) : null}
+
+              <div className="flex gap-3 rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+                <AlertTriangle className="mt-0.5 size-4 shrink-0" />
+                <p>
+                  After submission, milestone actions are paused until admin
+                  rejects or resolves the dispute.
+                </p>
+              </div>
             </div>
-          ) : null}
 
-          <label className="space-y-2">
-            <span className="text-sm font-semibold">Reason</span>
-            <Textarea
-              rows={5}
-              value={reason}
-              disabled={isSubmitting}
-              placeholder="Describe what happened and what admin should review."
-              onChange={(event) => setReason(event.target.value)}
-            />
-          </label>
+            <div className="space-y-5 lg:order-1">
+              <div className="space-y-2">
+                <label className="text-sm font-semibold">Reason</label>
+                <RichTextEditor
+                  value={reason}
+                  disabled={isSubmitting}
+                  placeholder="Describe what happened and what admin should review."
+                  minHeightClassName="min-h-72"
+                  ariaLabel="Dispute reason"
+                  onChange={setReason}
+                />
+              </div>
 
-          <label className="space-y-2">
-            <span className="text-sm font-semibold">Evidence</span>
-            <Textarea
-              rows={4}
-              value={evidence}
-              disabled={isSubmitting}
-              placeholder="Links, notes, acceptance criteria, screenshots, or files already shared in messages."
-              onChange={(event) => setEvidence(event.target.value)}
-            />
-          </label>
-
-          {latestDeliverableId ? (
-            <label className="flex items-start gap-3 rounded-md border p-3 text-sm">
-              <Checkbox
-                checked={attachDeliverable}
-                disabled={isSubmitting}
-                onCheckedChange={(checked) =>
-                  setAttachDeliverable(checked === true)
-                }
-              />
-              <span>
-                <span className="block font-semibold">
-                  Attach latest deliverable #{latestDeliverableId}
-                </span>
-                <span className="text-muted-foreground">
-                  Admin can use this deliverable as dispute context.
-                </span>
-              </span>
-            </label>
-          ) : null}
-
-          <div className="flex gap-3 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0" />
-            <p>
-              After submission, milestone actions are paused until admin rejects
-              or resolves the dispute.
-            </p>
+              <div className="space-y-2">
+                <label className="text-sm font-semibold">Evidence</label>
+                <RichTextEditor
+                  value={evidence}
+                  disabled={isSubmitting}
+                  placeholder="Add links, notes, acceptance criteria, and copied message details."
+                  minHeightClassName="min-h-56"
+                  ariaLabel="Dispute evidence"
+                  onChange={setEvidence}
+                />
+              </div>
+            </div>
           </div>
         </div>
 
-        <DialogFooter>
+        <DialogFooter className="border-t bg-muted/25 px-6 py-4 lg:px-8">
           <Button
             type="button"
             variant="outline"

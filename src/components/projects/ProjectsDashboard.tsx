@@ -1,7 +1,10 @@
 import { useMemo, useState } from "react";
 import {
-  Check,
+  AlertTriangle,
+  BadgeCheck,
+  Braces,
   Circle,
+  ClipboardList,
   ExternalLink,
   Lock,
   ReceiptText,
@@ -16,14 +19,23 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { useDeleteInvitation } from "@/hooks/useInvitations";
 import { useDeleteProject, useMyProjects } from "@/hooks/useMyProjects";
+import { useMarkNotificationsReadByReference } from "@/hooks/useNotificationReads";
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/models/routePath";
+import type { ReferenceType } from "@/types/notification.type";
 import type { ProjectCard, ProjectStep } from "@/types/project.type";
+
+const PROJECT_REFERENCE_TYPES: ReferenceType[] = [
+  "PROJECT",
+  "ESCROW",
+  "DELIVERABLE",
+];
 
 const statusStyles: Record<string, string> = {
   WAITING_EXPERT_ACCEPT: "border-amber-200 bg-amber-100 text-amber-700",
   WAITING_ESCROW: "border-orange-200 bg-orange-100 text-orange-700",
   ACTIVE: "border-blue-200 bg-blue-100 text-blue-700",
+  DISPUTED: "border-amber-300 bg-amber-100 text-amber-800",
   COMPLETED: "border-emerald-200 bg-emerald-100 text-emerald-700",
   CANCELED: "border-red-200 bg-red-100 text-red-700",
   PAYMENT_EXPIRED: "border-red-200 bg-red-100 text-red-700",
@@ -36,6 +48,12 @@ const escrowStyles: Record<string, string> = {
   HELD: "border-cyan-200 bg-cyan-100 text-cyan-700",
   RELEASED: "border-emerald-200 bg-emerald-100 text-emerald-700",
   CANCELED: "border-red-200 bg-red-100 text-red-700",
+};
+
+const projectMilestoneIcons = {
+  DOCUMENT: ClipboardList,
+  SOURCE_CODE: Braces,
+  FINAL_CONFIRMATION: BadgeCheck,
 };
 
 function formatMoney(value?: number | null) {
@@ -87,6 +105,7 @@ function getDeleteBlockedMessage(project: ProjectCard) {
 }
 
 function ProjectsDashboard() {
+  useMarkNotificationsReadByReference(PROJECT_REFERENCE_TYPES);
   const [deleteProjectTarget, setDeleteProjectTarget] =
     useState<ProjectCard | null>(null);
   const location = useLocation();
@@ -250,9 +269,15 @@ function ProjectCardItem({
   isDeleting,
 }: ProjectCardItemProps) {
   const workflowStatus = getWorkflowStatus(project);
+  const isDisputed = workflowStatus === "DISPUTED";
 
   return (
-    <article className="rounded-lg border bg-background p-5 shadow-sm">
+    <article
+      className={cn(
+        "rounded-lg border bg-background p-5 shadow-sm transition-colors",
+        isDisputed && "border-amber-300 bg-amber-50/80",
+      )}
+    >
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_180px]">
         <div className="min-w-0 space-y-4">
           <div className="space-y-2">
@@ -281,6 +306,15 @@ function ProjectCardItem({
                 </Badge>
               )}
             </div>
+
+            {isDisputed ? (
+              <div className="inline-flex max-w-full items-center gap-2 rounded-md border border-amber-200 bg-white px-3 py-2 text-xs font-semibold text-amber-800">
+                <AlertTriangle className="size-3.5 shrink-0" />
+                <span className="break-words">
+                  Project actions are paused while admin reviews the dispute.
+                </span>
+              </div>
+            ) : null}
 
             <p className="line-clamp-2 text-sm leading-6 text-muted-foreground">
               {project.description || project.expectedOutput || "No project description"}
@@ -328,6 +362,25 @@ function ProjectProgress({ project }: { project: ProjectCard }) {
     "WAITING_ESCROW",
     "PAYMENT_EXPIRED",
   ].includes(workflowStatus);
+
+  if (workflowStatus === "DISPUTED") {
+    return (
+      <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        <div className="flex items-start gap-2">
+          <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-700" />
+          <div className="min-w-0">
+            <p className="font-semibold">
+              Current step: {project.currentStepTitle ?? "Project under dispute"}
+            </p>
+            <p className="mt-1 break-words text-xs leading-5 text-amber-800">
+              Admin is reviewing this project. Milestone, escrow, deliverable,
+              and message actions are locked until a decision is posted.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (isPendingFlow) {
     const isExpired = workflowStatus === "PAYMENT_EXPIRED";
@@ -383,6 +436,9 @@ function ProjectProgress({ project }: { project: ProjectCard }) {
 function MilestoneStepView({ step }: { step: ProjectStep }) {
   const isDone = step.status === "DONE";
   const isCurrent = step.status === "CURRENT";
+  const StepIcon =
+    projectMilestoneIcons[step.code as keyof typeof projectMilestoneIcons] ??
+    Circle;
 
   return (
     <div className="min-w-0 text-center">
@@ -395,11 +451,11 @@ function MilestoneStepView({ step }: { step: ProjectStep }) {
         )}
       >
         {isDone ? (
-          <Check className="size-4" />
+          <BadgeCheck className="size-4" />
         ) : step.status === "LOCKED" ? (
           <Lock className="size-3.5" />
         ) : (
-          <Circle className="size-3 fill-current" />
+          <StepIcon className="size-3.5" />
         )}
       </div>
       <p

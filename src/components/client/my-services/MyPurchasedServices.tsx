@@ -102,7 +102,7 @@ const MyPurchasedServices = () => {
           </p>
         </div>
 
-        <div className="grid gap-2 sm:grid-cols-3 lg:min-w-[420px]">
+        <div className="grid min-w-0 gap-2 sm:grid-cols-3 lg:w-full lg:max-w-[420px]">
           <div className="rounded-lg border border-border bg-card px-4 py-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase text-muted-foreground">
               <Archive className="size-3.5" />

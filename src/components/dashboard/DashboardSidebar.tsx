@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { HelpCircle, Plus } from "lucide-react";
-import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { NavLink, useLocation } from "react-router-dom";
 
@@ -24,18 +23,11 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { myProjectsQueryKey } from "@/hooks/useMyProjects";
-import {
-  getUnseenApplicationCount,
-  JOB_POST_APPLICATION_SEEN_EVENT,
-} from "@/lib/jobPostApplicationSeen";
+import { useSidebarUnreadNotifications } from "@/hooks/useNotificationReads";
 import type { User } from "@/models/user";
 import { ROUTES } from "@/models/routePath";
 import type { RootState } from "@/redux/store";
 import { conversationApi } from "@/services/conversationApi";
-import { invitationApi } from "@/services/invitationApi";
-import { myJobPostApi } from "@/services/myJobPostApi";
-import { projectApi } from "@/services/projectApi";
 import { isExpertVerified } from "@/utils/expertProfile";
 
 type DashboardSidebarProps = {
@@ -56,7 +48,6 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
   const expertProfile = useSelector(
     (state: RootState) => state.currentUser?.expertProfile ?? null,
   );
-  const [, setSeenVersion] = useState(0);
   const expertBlocked = role === "EXPERT" && !isExpertVerified(expertProfile);
   const baseNavigationItems =
     role === "ADMIN"
@@ -79,87 +70,71 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
         : null;
   const actionLabel = role === "CLIENT" ? "Post a Job" : "Create Service";
 
-  const invitationsQuery = useQuery({
-    queryKey:
-      role === "CLIENT"
-        ? ["client-invitations", "my", "sidebar"]
-        : ["expert-invitations", "my", "sidebar"],
-    queryFn:
-      role === "CLIENT"
-        ? invitationApi.getMyClientInvitations
-        : invitationApi.getMyExpertInvitations,
-    enabled: role !== "ADMIN" && !expertBlocked,
-    staleTime: 0,
-    refetchOnMount: "always",
-  });
   const conversationsQuery = useQuery({
     queryKey: ["conversations"],
     queryFn: conversationApi.getMyConversations,
     enabled: role !== "ADMIN" && !expertBlocked,
   });
-  const projectsQuery = useQuery({
-    queryKey: [...myProjectsQueryKey, ""],
-    queryFn: () => projectApi.getMyProjects(""),
-    enabled: role !== "ADMIN" && !expertBlocked,
-  });
-  const myJobPostsQuery = useQuery({
-    queryKey: ["my-job-posts"],
-    queryFn: myJobPostApi.getMyJobPosts,
-    enabled: role === "CLIENT",
-  });
+  const unreadNotificationsQuery = useSidebarUnreadNotifications(
+    Boolean(userId) && !expertBlocked,
+  );
 
   const unreadMessageCount =
     conversationsQuery.data?.reduce(
       (sum, conversation) => sum + (conversation.unreadCount ?? 0),
       0,
     ) ?? 0;
-  const activeProjectCount =
-    projectsQuery.data?.filter((project) =>
-      ["ACTIVE", "WAITING_ESCROW", "WAITING_EXPERT_ACCEPT"].includes(
-        String(project.workflowStatus ?? project.projectStatus ?? ""),
-      ),
-    ).length ?? 0;
-  const jobApplicationCount =
-    myJobPostsQuery.data?.reduce(
-      (sum, jobPost) =>
-        sum +
-        getUnseenApplicationCount(
-          userId,
-          jobPost.jobPostId,
-          jobPost.applicationCount ?? 0,
-        ),
-      0,
-    ) ?? 0;
-  const invitationBadgeCount =
-    invitationsQuery.data?.filter((invitation) =>
-      role === "EXPERT"
-        ? invitation.invitationStatus === "PENDING"
-        : ["PENDING", "ACCEPTED"].includes(invitation.invitationStatus),
-    ).length ?? 0;
+  const unreadNotifications = unreadNotificationsQuery.data ?? [];
+  const countUnreadByReference = (...referenceTypes: string[]) => {
+    const referenceTypeSet = new Set(referenceTypes);
 
-  useEffect(() => {
-    const handleSeenChange = () => {
-      setSeenVersion((currentVersion) => currentVersion + 1);
-    };
-
-    window.addEventListener(JOB_POST_APPLICATION_SEEN_EVENT, handleSeenChange);
-    window.addEventListener("storage", handleSeenChange);
-
-    return () => {
-      window.removeEventListener(
-        JOB_POST_APPLICATION_SEEN_EVENT,
-        handleSeenChange,
-      );
-      window.removeEventListener("storage", handleSeenChange);
-    };
-  }, []);
+    return unreadNotifications.filter((notification) =>
+      referenceTypeSet.has(notification.referenceType),
+    ).length;
+  };
+  const unreadDisputeNotificationCount = unreadNotifications.filter(
+    (notification) => notification.referenceType === "DISPUTE",
+  ).length;
+  const unreadProjectNotificationCount = countUnreadByReference(
+    "PROJECT",
+    "ESCROW",
+    "DELIVERABLE",
+  );
+  const unreadInvitationNotificationCount =
+    countUnreadByReference("INVITATION");
+  const unreadJobPostNotificationCount = countUnreadByReference("APPLICATION");
+  const unreadWithdrawalNotificationCount = unreadNotifications.filter(
+    (notification) => notification.referenceType === "WITHDRAW",
+  ).length;
+  const unreadAIServiceNotificationCount = unreadNotifications.filter(
+    (notification) => notification.referenceType === "EXPERT_SERVICE",
+  ).length;
+  const unreadExpertVerificationNotificationCount = unreadNotifications.filter(
+    (notification) =>
+      notification.referenceType === "NONE" &&
+      notification.notificationType === "SYSTEM",
+  ).length;
 
   const getRawBadgeCount = (title: string) => {
-    if (role === "ADMIN") return 0;
+    if (role === "ADMIN") {
+      if (title === "Disputes") return unreadDisputeNotificationCount;
+      if (title === "Withdrawal Requests") {
+        return unreadWithdrawalNotificationCount;
+      }
+      if (title === "AI Service Reviews") return unreadAIServiceNotificationCount;
+      if (title === "Expert Verifications") {
+        return unreadExpertVerificationNotificationCount;
+      }
+
+      return 0;
+    }
     if (title === "Messages") return unreadMessageCount;
-    if (title === "Projects") return activeProjectCount;
-    if (title === "My Job Posts") return jobApplicationCount;
-    if (title === "Invitations") return invitationBadgeCount;
+    if (title === "Projects") return unreadProjectNotificationCount;
+    if (title === "Status Reports") {
+      return unreadDisputeNotificationCount;
+    }
+    if (title === "My Job Posts") return unreadJobPostNotificationCount;
+    if (title === "Invitations") return unreadInvitationNotificationCount;
 
     return 0;
   };

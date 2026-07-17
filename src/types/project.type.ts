@@ -68,6 +68,7 @@ export type ProjectCard = {
   milestoneStatus?: string | null;
   canPayWithSepay: boolean;
   canOpenWorkspace: boolean;
+  canOpenDispute?: boolean | null;
   canViewPaymentStatus: boolean;
   canViewDetails: boolean;
   canViewSummary: boolean;
@@ -88,6 +89,8 @@ export type ProjectMilestone = {
   step1ApprovedAt?: string | null;
   step2ApprovedAt?: string | null;
   finalApprovedAt?: string | null;
+  canApprove?: boolean;
+  canRequestRevision?: boolean;
 };
 
 export type ProjectServiceFile = {

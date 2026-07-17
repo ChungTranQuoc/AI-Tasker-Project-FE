@@ -32,8 +32,8 @@ function RecentAccountsTable({
               </Avatar>
 
               <div className="min-w-0">
-                <div className="truncate font-medium">{displayName}</div>
-                <div className="truncate text-xs text-muted-foreground">
+                <div className="break-words font-medium">{displayName}</div>
+                <div className="break-words text-xs text-muted-foreground">
                   @{account.username || "no-username"}
                 </div>
               </div>
@@ -45,7 +45,9 @@ function RecentAccountsTable({
         accessorKey: "email",
         header: "Email",
         cell: ({ row }) => (
-          <span className="text-muted-foreground">{row.original.email}</span>
+          <span className="break-words text-muted-foreground">
+            {row.original.email}
+          </span>
         ),
       },
       {
@@ -92,8 +94,8 @@ function RecentAccountsTable({
   }
 
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[820px] text-sm">
+    <div className="app-contained-table">
+      <table className="w-full text-sm">
         <thead>
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id} className="border-b bg-muted/40">

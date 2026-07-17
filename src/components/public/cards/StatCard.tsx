@@ -7,10 +7,10 @@ type StatCardProps = {
 
 function StatCard({ value, label }: StatCardProps) {
   return (
-    <Card>
+    <Card className="rounded-md border-border bg-card shadow-sm">
       <CardContent className="p-6 text-center">
-        <p className="text-4xl font-bold text-foreground">{value}</p>
-        <p className="mt-2 text-sm text-muted-foreground">{label}</p>
+        <p className="text-4xl font-black tracking-tight text-foreground">{value}</p>
+        <p className="mt-2 text-sm font-bold text-muted-foreground">{label}</p>
       </CardContent>
     </Card>
   );

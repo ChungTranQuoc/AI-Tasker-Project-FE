@@ -89,5 +89,9 @@ export const getPurchasedSkills = (item: ClientServiceResponse) =>
 export const isCompletedProject = (project: ProjectCardType) =>
   project.workflowStatus === "COMPLETED" ||
   project.projectStatus === "COMPLETED" ||
+  ((project.workflowStatus === "CANCELED" ||
+    project.projectStatus === "CANCELED") &&
+    project.sourceType === "PROJECT" &&
+    Boolean(project.projectId)) ||
   project.milestoneStatus === "COMPLETED" ||
   Boolean(project.completedAt);

@@ -27,8 +27,12 @@ import {
   useRejectExpertVerification,
   useSubmittedExpertVerifications,
 } from "@/hooks/useExpertVerification";
+import { useMarkNotificationsReadByReference } from "@/hooks/useNotificationReads";
 import { cn } from "@/lib/utils";
 import type { ExpertVerificationResponse } from "@/types/expert-verification.type";
+import type { ReferenceType } from "@/types/notification.type";
+
+const SYSTEM_REFERENCE_TYPES: ReferenceType[] = ["NONE"];
 
 const formatDate = (value?: string | null) => {
   if (!value) return "N/A";
@@ -52,6 +56,7 @@ const statusClasses: Record<string, string> = {
 };
 
 function AdminExpertVerifications() {
+  useMarkNotificationsReadByReference(SYSTEM_REFERENCE_TYPES);
   const [approvalTarget, setApprovalTarget] =
     useState<ExpertVerificationResponse | null>(null);
   const [rejectionTarget, setRejectionTarget] =
@@ -117,21 +122,21 @@ function AdminExpertVerifications() {
 
       <Card className="overflow-hidden">
         <CardContent className="p-0">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[980px] text-sm">
+          <div className="app-contained-table">
+            <table className="w-full text-[13px]">
               <thead className="bg-muted/50">
                 <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  <th className="px-6 py-4">Expert</th>
-                  <th className="px-6 py-4">Certificate</th>
-                  <th className="px-6 py-4">Status</th>
-                  <th className="px-6 py-4">Submitted</th>
-                  <th className="px-6 py-4 text-right">Action</th>
+                  <th className="px-4 py-4">Expert</th>
+                  <th className="px-4 py-4">Certificate</th>
+                  <th className="px-4 py-4">Status</th>
+                  <th className="px-4 py-4">Submitted</th>
+                  <th className="px-4 py-4 text-right">Action</th>
                 </tr>
               </thead>
               <tbody>
                 {verificationsQuery.isLoading ? (
                   <tr>
-                    <td colSpan={5} className="px-6 py-10">
+                    <td colSpan={5} className="px-4 py-10">
                       <div className="flex items-center gap-2 text-muted-foreground">
                         <Spinner />
                         Loading submitted verifications...
@@ -142,7 +147,7 @@ function AdminExpertVerifications() {
 
                 {!verificationsQuery.isLoading && verifications.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-6 py-16">
+                    <td colSpan={5} className="px-4 py-16">
                       <div className="flex flex-col items-center text-center">
                         <div className="flex size-12 items-center justify-center rounded-full bg-muted">
                           <FileCheck2 className="size-6 text-muted-foreground" />
@@ -163,7 +168,7 @@ function AdminExpertVerifications() {
                     key={verification.verificationId}
                     className="border-t transition-colors hover:bg-muted/30"
                   >
-                    <td className="px-6 py-5">
+                    <td className="px-4 py-5">
                       <div className="font-semibold text-foreground">
                         {verification.expertName || "Unknown expert"}
                       </div>
@@ -174,8 +179,12 @@ function AdminExpertVerifications() {
                         Profile #{verification.expertProfileId ?? "N/A"}
                       </div>
                     </td>
-                    <td className="px-6 py-5">
-                      <Button variant="outline" asChild>
+                    <td className="px-4 py-5">
+                      <Button
+                        variant="outline"
+                        className="w-full justify-center whitespace-normal"
+                        asChild
+                      >
                         <a
                           href={verification.certificateUrl}
                           target="_blank"
@@ -186,7 +195,7 @@ function AdminExpertVerifications() {
                         </a>
                       </Button>
                     </td>
-                    <td className="px-6 py-5">
+                    <td className="px-4 py-5">
                       <Badge
                         className={cn(
                           "border",
@@ -196,11 +205,11 @@ function AdminExpertVerifications() {
                         {verification.verificationStatus}
                       </Badge>
                     </td>
-                    <td className="px-6 py-5 text-muted-foreground">
+                    <td className="px-4 py-5 text-muted-foreground">
                       {formatDate(verification.createdAt)}
                     </td>
-                    <td className="px-6 py-5">
-                      <div className="flex justify-end gap-2">
+                    <td className="px-4 py-5">
+                      <div className="flex flex-wrap justify-end gap-2">
                         <Button
                           type="button"
                           variant="outline"
@@ -257,7 +266,7 @@ function AdminExpertVerifications() {
           if (!open) closeRejectDialog();
         }}
       >
-        <DialogContent className="sm:max-w-lg">
+        <DialogContent className="!w-[min(720px,calc(100vw-2rem))] !max-w-none">
           <DialogHeader>
             <DialogTitle>Reject certificate</DialogTitle>
             <DialogDescription>

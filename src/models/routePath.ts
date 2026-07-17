@@ -24,6 +24,7 @@
   MYAISERVICES: "my-ai-services",
   PROJECTS_DASHBOARD: "projects",
   PROJECT_WORKSPACE: "projects/:projectId/workspace",
+  DISPUTE_REPORTS: "dispute-reports",
   CREATEJOBPOST: "create-Job-Post",
   FORMCREATEJOBPOST: "form-Create-Job-Post",
   EXPERTINVITATIONS: "expertInvitations",
@@ -48,6 +49,8 @@
   ADMIN_EXPERT_VERIFICATIONS: "expert-verifications",
   ADMIN_AI_SERVICE_REVIEWS: "ai-service-reviews",
   ADMIN_DISPUTES: "disputes",
+  ADMIN_TAXONOMY: "taxonomy",
+  ADMIN_CONTENT_MODERATION: "content-moderation",
   
   NOTFOUND_PAGE: "*",
 };

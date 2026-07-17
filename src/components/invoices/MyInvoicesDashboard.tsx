@@ -90,22 +90,22 @@ function MyInvoicesDashboard() {
 
       <Card className="overflow-hidden">
         <CardContent className="p-0">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[980px] text-sm">
+          <div className="app-contained-table">
+            <table className="w-full text-[13px]">
               <thead className="bg-muted/50">
                 <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  <th className="px-6 py-4">Invoice</th>
-                  <th className="px-6 py-4">Type</th>
-                  <th className="px-6 py-4">Amount</th>
-                  <th className="px-6 py-4">Paid</th>
-                  <th className="px-6 py-4">Issued</th>
-                  <th className="px-6 py-4 text-right">Action</th>
+                  <th className="px-4 py-4">Invoice</th>
+                  <th className="px-4 py-4">Type</th>
+                  <th className="px-4 py-4">Amount</th>
+                  <th className="px-4 py-4">Paid</th>
+                  <th className="px-4 py-4">Issued</th>
+                  <th className="px-4 py-4 text-right">Action</th>
                 </tr>
               </thead>
               <tbody>
                 {invoicesQuery.isLoading ? (
                   <tr>
-                    <td colSpan={6} className="px-6 py-10">
+                    <td colSpan={6} className="px-4 py-10">
                       <div className="flex items-center gap-2 text-muted-foreground">
                         <Spinner />
                         Loading invoices...
@@ -116,7 +116,7 @@ function MyInvoicesDashboard() {
 
                 {!invoicesQuery.isLoading && invoices.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-6 py-16">
+                    <td colSpan={6} className="px-4 py-16">
                       <div className="flex flex-col items-center text-center">
                         <div className="flex size-12 items-center justify-center rounded-full bg-muted">
                           <FileText className="size-6 text-muted-foreground" />
@@ -135,7 +135,7 @@ function MyInvoicesDashboard() {
                     key={invoice.invoiceId}
                     className="border-t transition-colors hover:bg-muted/30"
                   >
-                    <td className="px-6 py-5">
+                    <td className="px-4 py-5">
                       <div className="font-semibold text-foreground">
                         {invoice.invoiceCode || `#${invoice.invoiceId}`}
                       </div>
@@ -143,22 +143,22 @@ function MyInvoicesDashboard() {
                         Payment #{invoice.paymentTransactionId ?? "N/A"}
                       </div>
                     </td>
-                    <td className="px-6 py-5">
+                    <td className="px-4 py-5">
                       <Badge variant="outline">{invoice.invoiceType}</Badge>
                     </td>
-                    <td className="px-6 py-5 font-semibold text-primary">
+                    <td className="px-4 py-5 font-semibold text-primary">
                       {formatWalletMoney(invoice.totalAmount, invoice.currency)}
                     </td>
-                    <td className="px-6 py-5 text-muted-foreground">
+                    <td className="px-4 py-5 text-muted-foreground">
                       <div className="flex items-center gap-2">
                         <CalendarCheck2 className="size-4" />
                         {formatDate(invoice.paidAt)}
                       </div>
                     </td>
-                    <td className="px-6 py-5 text-muted-foreground">
+                    <td className="px-4 py-5 text-muted-foreground">
                       {formatDate(getInvoiceIssuedAt(invoice))}
                     </td>
-                    <td className="px-6 py-5 text-right">
+                    <td className="px-4 py-5 text-right">
                       <Button
                         type="button"
                         variant="outline"
@@ -177,6 +177,7 @@ function MyInvoicesDashboard() {
 
       <InvoiceDialog
         invoice={invoiceDetailQuery.data ?? null}
+        isLoading={invoiceDetailQuery.isLoading || invoiceDetailQuery.isFetching}
         open={Boolean(selectedInvoiceId)}
         onOpenChange={(open) => {
           if (!open) setSelectedInvoiceId(null);

@@ -18,6 +18,7 @@ import { buildCreateJobPostPayload } from "@/utils/jobPostForm.utils";
 import { parseTimeline } from "@/utils/timeline";
 import { formatVndInput, parseVndInput } from "@/utils/vndFormat";
 import {
+  JOB_POST_TITLE_MIN_WORDS,
   createJobPostSchema,
   type CreateJobPostFormValues,
 } from "@/validation/createJobPost";
@@ -139,9 +140,12 @@ function UpdateJobPost() {
               <Input
                 {...field}
                 aria-invalid={fieldState.invalid}
-                placeholder="e.g. Fine-tune LLaMA 3 for Customer Support"
+                placeholder="e.g. Build an AI support chatbot for ecommerce order tracking automation"
                 className="h-11 border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
               />
+              <p className="text-xs text-muted-foreground">
+                Use at least {JOB_POST_TITLE_MIN_WORDS} words.
+              </p>
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}

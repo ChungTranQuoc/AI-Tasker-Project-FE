@@ -27,7 +27,7 @@ function TechStackMarquee() {
           </h2>
         </div>
 
-        <div className="group relative overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950 py-6 shadow-sm">
+        <div className="group relative overflow-hidden rounded-md border border-zinc-800 bg-zinc-950 py-6 shadow-sm">
           <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-zinc-950 to-transparent" />
           <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-zinc-950 to-transparent" />
 

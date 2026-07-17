@@ -36,10 +36,10 @@ function UserGrowthChart({
       .join(" ");
 
   return (
-    <div className="w-full overflow-x-auto">
+    <div className="w-full overflow-hidden">
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="h-[280px] min-w-[640px] w-full"
+        className="h-[280px] w-full max-w-full"
         role="img"
         aria-label="User growth chart"
       >

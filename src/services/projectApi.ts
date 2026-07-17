@@ -29,6 +29,14 @@ export const projectApi = {
     return response.data.result ?? [];
   },
 
+  getProject: async (projectId: number): Promise<ProjectCard> => {
+    const response = await api.get<APIResponse<ProjectCard>>(
+      `/projects/${projectId}`,
+    );
+
+    return response.data.result;
+  },
+
   getProjectMilestone: async (projectId: number): Promise<ProjectMilestone> => {
     const response = await api.get<APIResponse<ProjectMilestone>>(
       `/projects/${projectId}/milestone`,

@@ -11,7 +11,9 @@ type ClientActionCardProps = {
   milestone?: ProjectMilestone;
   isApproving: boolean;
   isRequestingRevision: boolean;
-  isDisputed?: boolean;
+  isLocked?: boolean;
+  lockTitle?: string;
+  lockDescription?: string;
   canOpenDispute?: boolean;
   onApprove: () => void;
   onRequestRevision: () => void;
@@ -22,18 +24,21 @@ const ClientActionCard = ({
   milestone,
   isApproving,
   isRequestingRevision,
-  isDisputed = false,
+  isLocked = false,
+  lockTitle = "Project actions locked",
+  lockDescription = "Actions are unavailable for the current project status.",
   canOpenDispute = false,
   onApprove,
   onRequestRevision,
   onOpenDispute,
 }: ClientActionCardProps) => {
-  const canReview = milestone?.status === "WAITING_CLIENT_REVIEW";
+  const canApprove = milestone?.canApprove === true;
   const isFinalStep = milestone?.currentStep === "FINAL_CONFIRMATION";
-  const canRequestRevision = canReview && !isFinalStep;
+  const canRequestRevision = milestone?.canRequestRevision === true;
   const approveLabel = isFinalStep
     ? "Confirm Completion & Release Escrow"
     : "Approve";
+  const revisionLabel = isFinalStep ? "Reject Final Review" : "Request Revision";
 
   return (
     <Card className="border-primary/30 bg-card shadow-sm">
@@ -44,23 +49,25 @@ const ClientActionCard = ({
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
-        {isDisputed ? (
+        {isLocked ? (
           <EmptyInline
             icon={AlertTriangle}
-            title="Project under dispute"
-            description="Admin is reviewing this project. Client actions are paused until the dispute is closed."
+            title={lockTitle}
+            description={lockDescription}
           />
-        ) : canReview ? (
+        ) : canApprove || canRequestRevision ? (
           <>
-            <Button
-              type="button"
-              className="w-full rounded-md font-bold"
-              disabled={isApproving}
-              onClick={onApprove}
-            >
-              {isApproving ? <Spinner /> : <Check className="size-4" />}
-              {approveLabel}
-            </Button>
+            {canApprove && (
+              <Button
+                type="button"
+                className="w-full rounded-md font-bold"
+                disabled={isApproving}
+                onClick={onApprove}
+              >
+                {isApproving ? <Spinner /> : <Check className="size-4" />}
+                {approveLabel}
+              </Button>
+            )}
             {canRequestRevision && (
               <Button
                 type="button"
@@ -74,7 +81,7 @@ const ClientActionCard = ({
                 ) : (
                   <RotateCcw className="size-4" />
                 )}
-                Request Revision
+                {revisionLabel}
               </Button>
             )}
           </>
@@ -86,7 +93,7 @@ const ClientActionCard = ({
           />
         )}
 
-        {!isDisputed && canOpenDispute ? (
+        {!isLocked && canOpenDispute ? (
           <Button
             type="button"
             variant="outline"

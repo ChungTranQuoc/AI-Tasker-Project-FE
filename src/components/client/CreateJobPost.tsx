@@ -3,7 +3,7 @@ import { Bot } from "lucide-react";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 
 import SkillSelect from "@/components/SkillSelect";
@@ -12,17 +12,46 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { buildCreateJobPostAiDraftPayload } from "@/features/job-post/utils/buildCreateJobPostAiDraftPayload";
 import { ROUTES } from "@/models/routePath";
 import { jobPostApi } from "@/services/jobPostApi";
+import { skillApi } from "@/services/skillApi";
+import type { Skill } from "@/types/skill";
 import { getApiErrorMessage } from "@/utils/apiErrorMessage";
 import { buildCreateJobPostPayload } from "@/utils/jobPostForm.utils";
 import { parseTimeline } from "@/utils/timeline";
 import { formatVndInput, parseVndInput } from "@/utils/vndFormat";
 import {
+  JOB_POST_TITLE_MIN_WORDS,
   createJobPostAiDraftSchema,
   createJobPostSchema,
   type CreateJobPostFormValues,
 } from "@/validation/createJobPost";
+
+type JobPostAiDraftResult = {
+  title?: string | null;
+  requirementDescription?: string | null;
+  businessGoal?: string | null;
+  mainFeatures?: string | null;
+  budgets?: number | null;
+  timeLine?: string | null;
+  timeline?: string | null;
+  finalTimeline?: string | null;
+  skills?: Array<{ skillId: number }>;
+  selectedSkillIds?: number[];
+};
+
+function getAiDraftResult(response: unknown): JobPostAiDraftResult {
+  if (response && typeof response === "object" && "result" in response) {
+    return (response as { result: JobPostAiDraftResult }).result;
+  }
+
+  return response as JobPostAiDraftResult;
+}
+
+function getAiDraftTimeline(result: JobPostAiDraftResult) {
+  return result.timeLine ?? result.timeline ?? result.finalTimeline;
+}
 
 function CreateJobPost() {
   const navigate = useNavigate();
@@ -34,9 +63,15 @@ function CreateJobPost() {
   const isAiMode = mode === "ai"; // Đúng khi đang ở chế độ AI.
   const isAiDraftStep = isAiMode && !hasUsedAiAssistant;
 
+  const { data: skills = [] } = useQuery<Skill[]>({
+    queryKey: ["skills"],
+    queryFn: skillApi.getSkills,
+    enabled: isAiDraftStep,
+  });
+
   const form = useForm<CreateJobPostFormValues>({
     resolver: zodResolver(createJobPostSchema), // Form sẽ kiểm tra dữ liệu theo schema này.
-    mode: "onBlur",
+    mode: isAiDraftStep ? "onSubmit" : "onBlur",
     defaultValues: {
       // Giá trị ban đầu của form.
       title: "",
@@ -73,8 +108,8 @@ function CreateJobPost() {
   const aiDraftMutation = useMutation({
     mutationFn: jobPostApi.createJobPostByAIDraft,
     onSuccess: (response) => {
-      const result = "result" in response ? response.result : response; // Lấy data trả về.
-      const timeline = parseTimeline(result.timeLine);
+      const result = getAiDraftResult(response);
+      const timeline = parseTimeline(getAiDraftTimeline(result));
 
       form.reset({
         title: result.title ?? "",
@@ -99,27 +134,46 @@ function CreateJobPost() {
   });
 
   const handleUseAI = () => {
-    const aiDraftValues = createJobPostAiDraftSchema.safeParse({
-      title: form.getValues("title"),
-    });
+    if (aiDraftMutation.isPending) return;
+
+    const values = form.getValues();
+    const selectedSkillIds = new Set(values.selectedSkillIds);
+    const selectedSkills = skills.filter((skill) =>
+      selectedSkillIds.has(skill.skillId),
+    );
+    const aiDraftPayload = buildCreateJobPostAiDraftPayload(
+      values,
+      values.title,
+    );
+    const aiDraftValues =
+      createJobPostAiDraftSchema(selectedSkills).safeParse(aiDraftPayload);
 
     if (!aiDraftValues.success) {
-      const titleError =
-        aiDraftValues.error.flatten().fieldErrors.title?.[0] ??
-        "Please enter a job title before using AI";
+      const issue = aiDraftValues.error.issues[0];
+      const fieldName = issue?.path[0];
+      const formFieldName =
+        fieldName === "title"
+          ? "title"
+          : fieldName === "budgets"
+            ? "budgets"
+            : fieldName === "timeLine"
+              ? "timeLineValue"
+              : fieldName === "selectedSkillIds"
+                ? "selectedSkillIds"
+                : "requirementDescription";
+      const fieldError =
+        issue?.message ?? "Please check your job post details before using AI";
 
-      form.setError("title", {
+      form.setError(formFieldName, {
         type: "manual",
-        message: titleError,
+        message: fieldError,
       });
-      toast.error(titleError);
+      toast.error(fieldError);
       return;
     }
 
-    form.clearErrors("title");
-    aiDraftMutation.mutate({
-      title: aiDraftValues.data.title.trim(),
-    });
+    form.clearErrors();
+    aiDraftMutation.mutate(aiDraftValues.data);
   };
 
   const onSubmit = (values: CreateJobPostFormValues) => {
@@ -138,7 +192,7 @@ function CreateJobPost() {
 
           <p className="mt-2 text-sm text-muted-foreground">
             {isAiDraftStep
-              ? "Enter a job title and AI will prepare the full draft for review."
+              ? "Start with a clear title and any useful details, then let AI complete the draft."
               : "Define the scope and requirements to find the perfect AI expert."}
           </p>
         </div>
@@ -165,17 +219,19 @@ function CreateJobPost() {
               <Input
                 {...field} // Tương ứng với name, value, onChange, onBlur và ref.
                 aria-invalid={fieldState.invalid} // Báo cho UI biết field này có lỗi hay không.
-                placeholder="e.g. Fine-tune LLaMA 3 for Customer Support"
+                placeholder="e.g. Build an AI support chatbot for ecommerce order tracking automation"
                 className="h-11 border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
               />
+              <p className="text-xs text-muted-foreground">
+                Use at least {JOB_POST_TITLE_MIN_WORDS} words.
+              </p>
 
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}
         />
 
-        {!isAiDraftStep && (
-          <>
+        <>
             <Controller
               name="requirementDescription"
               control={form.control}
@@ -288,8 +344,7 @@ function CreateJobPost() {
               />
             </div>
             <div className="my-8 border-t" />
-          </>
-        )}
+        </>
 
         <div className="flex justify-end gap-3">
           <Button type="button" variant="ghost" onClick={() => navigate(-1)}>

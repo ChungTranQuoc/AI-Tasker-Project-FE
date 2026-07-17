@@ -1,41 +1,191 @@
-import { useEffect } from "react";
+import { useEffect, type ChangeEvent, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { ArrowLeft, Upload, X } from "lucide-react";
+import { Camera, X } from "lucide-react";
 
 import ClientRegisterForm from "./ClientRegisterForm";
 import ExpertRegisterForm from "./ExpertRegisterForm";
 
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 import { useAvatarPreview } from "@/hooks/useAvatarPreview";
 import { ROUTES } from "@/models/routePath";
 import { uploadAvatar } from "@/services/uploadAvatar";
+
+type RegisterRole = "CLIENT" | "EXPERT";
+
+type AvatarUploadProps = {
+  avatarPreviewUrl: string | null;
+  clearAvatar: () => void;
+  onAvatarChange: (event: ChangeEvent<HTMLInputElement>) => void;
+  role: RegisterRole;
+};
+
+function ClientAvatarUpload({
+  avatarPreviewUrl,
+  clearAvatar,
+  onAvatarChange,
+}: Omit<AvatarUploadProps, "role">) {
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <Label className="cursor-pointer">
+        <Input
+          type="file"
+          accept="image/*"
+          className="hidden"
+          onChange={onAvatarChange}
+        />
+        <span className="flex size-20 items-center justify-center overflow-hidden rounded-full border border-dashed border-slate-500 bg-muted/30 text-muted-foreground transition-colors hover:border-primary hover:text-primary">
+          {avatarPreviewUrl ? (
+            <img
+              src={avatarPreviewUrl}
+              alt="Profile preview"
+              className="size-full object-cover"
+            />
+          ) : (
+            <Camera className="size-6" />
+          )}
+        </span>
+      </Label>
+
+      <span className="text-center text-xs font-medium text-foreground">
+        Profile Picture
+      </span>
+
+      {avatarPreviewUrl ? (
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="h-7 gap-1 text-destructive hover:text-destructive"
+          onClick={clearAvatar}
+        >
+          <X className="size-3.5" />
+          Remove
+        </Button>
+      ) : null}
+    </div>
+  );
+}
+
+function ExpertAvatarUpload({
+  avatarPreviewUrl,
+  clearAvatar,
+  onAvatarChange,
+}: Omit<AvatarUploadProps, "role">) {
+  return (
+    <div className="rounded-md border bg-card p-6 shadow-sm">
+      <div className="flex items-center gap-5">
+        <Label className="cursor-pointer">
+          <Input
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={onAvatarChange}
+          />
+          <span className="flex size-20 items-center justify-center overflow-hidden rounded-full border border-dashed border-slate-500 bg-muted/30 text-muted-foreground transition-colors hover:border-primary hover:text-primary">
+            {avatarPreviewUrl ? (
+              <img
+                src={avatarPreviewUrl}
+                alt="Profile preview"
+                className="size-full object-cover"
+              />
+            ) : (
+              <Camera className="size-6" />
+            )}
+          </span>
+        </Label>
+
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-bold text-foreground">
+            Profile Picture Upload
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            JPG, PNG or SVG. Max 5MB.
+          </p>
+          <Label className="mt-3 inline-flex cursor-pointer text-xs font-semibold text-primary">
+            <Input
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={onAvatarChange}
+            />
+            Choose file
+          </Label>
+          {avatarPreviewUrl ? (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="ml-2 h-7 gap-1 text-destructive hover:text-destructive"
+              onClick={clearAvatar}
+            >
+              <X className="size-3.5" />
+              Remove
+            </Button>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AvatarUpload(props: AvatarUploadProps) {
+  if (props.role === "CLIENT") {
+    return <ClientAvatarUpload {...props} />;
+  }
+
+  return <ExpertAvatarUpload {...props} />;
+}
+
+function RegisterHeader({ role }: { role: RegisterRole }) {
+  if (role === "CLIENT") {
+    return (
+      <header className="space-y-2">
+        <h1 className="text-2xl font-extrabold tracking-tight text-foreground">
+          Create Client Account
+        </h1>
+        <p className="text-sm text-muted-foreground">
+          Start sourcing elite AI talent today.
+        </p>
+      </header>
+    );
+  }
+
+  return (
+    <header className="space-y-2">
+      <Badge className="w-fit border-blue-100 bg-blue-50 text-blue-700">
+        Expert Application
+      </Badge>
+      <h1 className="text-2xl font-extrabold tracking-tight text-foreground">
+        Create your expert profile
+      </h1>
+      <p className="text-sm text-muted-foreground">
+        Join the elite network of AI professionals delivering high-impact
+        solutions.
+      </p>
+    </header>
+  );
+}
 
 function FormField() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const role = location.state?.role;
+  const role = location.state?.role as RegisterRole | undefined;
   const isValidRole = role === "CLIENT" || role === "EXPERT";
 
   const { avatarFile, avatarPreviewUrl, selectAvatar, clearAvatar } =
     useAvatarPreview();
 
-  const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const handleAvatarChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
     if (!file) return;
 
     selectAvatar(file);
-    e.target.value = "";
+    event.target.value = "";
   };
 
   const getAvatarUrl = async () => {
@@ -49,101 +199,39 @@ function FormField() {
     }
   }, [isValidRole, navigate]);
 
+  if (!isValidRole || !role) return null;
+
+  const avatarControl: ReactNode = (
+    <AvatarUpload
+      role={role}
+      avatarPreviewUrl={avatarPreviewUrl}
+      clearAvatar={clearAvatar}
+      onAvatarChange={handleAvatarChange}
+    />
+  );
+
   return (
-    <section className="flex w-full items-center justify-center">
-      <Card className="flex max-h-[calc(100dvh-3rem)] w-full max-w-[640px] flex-col overflow-hidden">
-        <CardHeader className="shrink-0">
-          <Button
-            type="button"
-            variant="ghost"
-            className="mb-2 w-fit gap-2 px-0 text-muted-foreground hover:bg-transparent hover:text-foreground"
-            onClick={() =>
-              navigate(`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`)
-            }
-          >
-            <ArrowLeft className="size-4" />
-            Back to choose role
-          </Button>
+    <section
+      className={cn(
+        "w-full py-6",
+        role === "CLIENT" ? "max-w-[520px]" : "max-w-[760px]",
+      )}
+    >
+      <div className="space-y-7">
+        <RegisterHeader role={role} />
 
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <CardTitle>Complete registration</CardTitle>
-              <CardDescription>
-                Add account details and continue as {role?.toLowerCase()}.
-              </CardDescription>
-            </div>
-            {role && <Badge variant="secondary">{role}</Badge>}
-          </div>
-        </CardHeader>
-
-
-        <CardContent
-          className={`flex-1 overflow-y-auto px-8 ${
-            role === "CLIENT" ? "pb-4" : "pb-8"
-          }`}
-        >
-          <div
-            className={`${
-              role === "CLIENT" ? "mb-3" : "mb-6"
-            } flex flex-col items-center`}
-          >
-
-            <Label className="cursor-pointer">
-              <Input
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={handleAvatarChange}
-              />
-
-              <div
-                className={`flex items-center justify-center overflow-hidden rounded-full border-2 border-dashed bg-muted text-xs text-muted-foreground transition-colors hover:border-foreground hover:text-foreground ${
-                  role === "CLIENT" ? "size-24" : "size-32"
-                }`}
-              >
-                {avatarPreviewUrl ? (
-                  <img
-                    src={avatarPreviewUrl}
-                    alt="Avatar preview"
-                    className="size-full object-cover"
-                  />
-                ) : (
-                  <span className="flex items-center gap-2">
-                    <Upload className="size-4" />
-                    Upload
-                  </span>
-                )}
-              </div>
-            </Label>
-
-            {avatarPreviewUrl ? (
-              <Button
-                type="button"
-                variant="ghost"
-                className="mt-2 gap-2 text-destructive hover:text-destructive"
-                onClick={clearAvatar}
-              >
-                <X className="size-4" />
-                Remove avatar
-              </Button>
-            ) : (
-              <p
-                className={`${
-                  role === "CLIENT" ? "mt-1" : "mt-2"
-                } text-xs font-bold uppercase text-muted-foreground`}
-              >
-                Change your profile picture
-              </p>
-            )}
-          </div>
-
-          {role === "CLIENT" ? (
-            <ClientRegisterForm getAvatarUrl={getAvatarUrl} />
-          ) : (
-            <ExpertRegisterForm getAvatarUrl={getAvatarUrl} />
-          )}
-        </CardContent>
-      </Card>
+        {role === "CLIENT" ? (
+          <ClientRegisterForm
+            avatarControl={avatarControl}
+            getAvatarUrl={getAvatarUrl}
+          />
+        ) : (
+          <ExpertRegisterForm
+            avatarControl={avatarControl}
+            getAvatarUrl={getAvatarUrl}
+          />
+        )}
+      </div>
     </section>
   );
 }

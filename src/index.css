@@ -175,7 +175,33 @@ input[type="number"] {
 }
 
 .app-page-shell {
-  @apply mx-auto w-full max-w-7xl space-y-6;
+  @apply mx-auto w-full max-w-7xl min-w-0 space-y-6 overflow-x-hidden;
+}
+
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.app-contained-table {
+  @apply max-w-full overflow-hidden;
+}
+
+.app-contained-table table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.app-contained-table th,
+.app-contained-table td {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.app-contained-table td > * {
+  min-width: 0;
 }
 
 .app-page-header {

@@ -8,6 +8,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { toast } from "react-toastify";
 
 import AppLogo from "@/components/AppLogo";
+import ForgotPasswordDialog from "@/components/Auth/ForgotPasswordDialog";
 import GoogleAuthButton from "@/components/Auth/GoogleAuthButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -27,6 +28,7 @@ function LoginForm() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [forgotPasswordOpen, setForgotPasswordOpen] = useState(false);
 
   const loginMutation = useMutation<AuthenticationResponse, Error, LoginRequest>({
     mutationFn: authLogin,
@@ -65,6 +67,7 @@ function LoginForm() {
   };
 
   return (
+    <>
     <Card className="w-full max-w-[520px]">
       <CardHeader className="items-center text-center">
         <AppLogo
@@ -124,7 +127,12 @@ function LoginForm() {
               Remember me
             </Label>
 
-            <Button type="button" variant="link" className="h-auto p-0">
+            <Button
+              type="button"
+              variant="link"
+              className="h-auto p-0"
+              onClick={() => setForgotPasswordOpen(true)}
+            >
               Forgot password?
             </Button>
           </div>
@@ -155,7 +163,13 @@ function LoginForm() {
           </p>
         </form>
       </CardContent>
+
     </Card>
+    <ForgotPasswordDialog
+      open={forgotPasswordOpen}
+      onOpenChange={setForgotPasswordOpen}
+    />
+    </>
   );
 }
 

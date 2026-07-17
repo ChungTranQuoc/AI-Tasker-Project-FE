@@ -32,6 +32,12 @@ export const disputeApi = {
     return res.data.result;
   },
 
+  getMyDisputes: async (): Promise<DisputeResponse[]> => {
+    const res = await api.get<APIResponse<DisputeResponse[]>>("/disputes/my");
+
+    return res.data.result;
+  },
+
   resolveDispute: async ({
     disputeId,
     payload,

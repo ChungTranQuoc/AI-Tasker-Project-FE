@@ -11,8 +11,10 @@ import {
 import axios, { type AxiosError, type AxiosRequestConfig } from "axios";
 import { toast } from "react-toastify";
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || "/api";
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: API_BASE_URL,
 });
 
 const isPublicAuthEndpoint = (url?: string) => {
@@ -106,7 +108,7 @@ api.interceptors.response.use(
 
         // Gửi yêu cầu refresh token.
         const res = await axios.post(
-          `${import.meta.env.VITE_API_URL}/auth/refresh`,
+          `${API_BASE_URL}/auth/refresh`,
           {
             token: refreshToken,
           },
