@@ -1,4 +1,4 @@
-import { ArrowUpRight, Menu, Sparkles } from "lucide-react";
+import { ArrowUpRight, Menu } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 
 import AppLogo from "@/components/AppLogo";
@@ -21,14 +21,6 @@ function PublicNavbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-card/95 shadow-sm backdrop-blur-md">
-      <div className="flex min-h-10 w-full items-center justify-center gap-2 bg-[#070A12] px-4 py-2 text-center text-xs font-semibold text-white sm:text-sm">
-        <Sparkles className="size-4 shrink-0 text-[#FF9D12]" />
-        <span>
-          AI-Tasker public beta - post an AI project, compare expert plans, and
-          deliver with milestones.
-        </span>
-      </div>
-
       <div className="flex h-16 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
         <div className="flex min-w-0 flex-1 justify-start">
           <AppLogo iconClassName="size-10 rounded-md" textClassName="rounded-md" />

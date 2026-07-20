@@ -13,6 +13,7 @@ type PurchasedServicesSectionProps = {
   isError: boolean;
   isLoading: boolean;
   onRetry: () => void;
+  onReviewService: (service: ClientServiceResponse) => void;
   onSelectService: (service: ClientServiceResponse) => void;
   services: ClientServiceResponse[];
 };
@@ -21,6 +22,7 @@ const PurchasedServicesSection = ({
   isError,
   isLoading,
   onRetry,
+  onReviewService,
   onSelectService,
   services,
 }: PurchasedServicesSectionProps) => {
@@ -44,6 +46,7 @@ const PurchasedServicesSection = ({
         <PurchasedServiceCard
           key={item.clientServiceId ?? item.serviceId}
           item={item}
+          onReview={() => onReviewService(item)}
           onViewDetail={() => onSelectService(item)}
         />
       ))}

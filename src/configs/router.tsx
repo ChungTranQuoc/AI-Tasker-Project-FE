@@ -27,6 +27,7 @@ import AIServiceMarketplacePage from "@/pages/AIServiceMarketplacePage";
 import AIServiceDetailPage from "@/pages/AIServiceDetailPage";
 import ClientProfilePage from "@/pages/ClientProfilePage";
 import ExpertProfilePage from "@/pages/ExpertProfilePage";
+import ExpertPublicProfilePage from "@/pages/ExpertPublicProfilePage";
 import ExpertVerificationPage from "@/pages/ExpertVerificationPage";
 import JobPostPage from "@/pages/JobPostPage";
 import MyAIServicesPage from "@/pages/MyAIServicesPage";
@@ -56,7 +57,6 @@ import AdminContentModerationPage from "@/pages/AdminContentModerationPage";
 import InvoicesPage from "@/pages/InvoicesPage";
 import ReviewCenterPage from "@/pages/ReviewCenterPage";
 import DisputeReportsPage from "@/pages/DisputeReportsPage";
-
 export const router = createBrowserRouter([
   {
     path: ROUTES.HOME_PAGE,
@@ -163,6 +163,10 @@ export const router = createBrowserRouter([
         element: <AIServiceDetailPage />,
       },
       {
+        path: ROUTES.EXPERT_PUBLIC_PROFILE,
+        element: <ExpertPublicProfilePage />,
+      },
+      {
         path: ROUTES.CREATEJOBPOST,
         element: <ChooseModelForm />,
       },
@@ -251,6 +255,10 @@ export const router = createBrowserRouter([
       {
         path: ROUTES.AISERVICE_DETAIL,
         element: <AIServiceDetailPage />,
+      },
+      {
+        path: ROUTES.EXPERT_PUBLIC_PROFILE,
+        element: <ExpertPublicProfilePage />,
       },
       {
         path: ROUTES.WALLET,

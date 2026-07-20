@@ -1,4 +1,4 @@
-import { FolderCheck, Sparkles, type LucideIcon } from "lucide-react";
+import { FolderCheck, Sparkles, Star, type LucideIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,7 @@ type MyServicesTabsProps = {
   completedProjectCount: number;
   onTabChange: (tab: MyServicesTab) => void;
   purchasedServiceCount: number;
+  reviewCount: number;
 };
 
 const MyServicesTabs = ({
@@ -17,24 +18,35 @@ const MyServicesTabs = ({
   completedProjectCount,
   onTabChange,
   purchasedServiceCount,
+  reviewCount,
 }: MyServicesTabsProps) => {
   const tabs: {
     count: number;
     icon: LucideIcon;
     label: string;
+    shortLabel: string;
     value: MyServicesTab;
   }[] = [
     {
       count: purchasedServiceCount,
       icon: Sparkles,
       label: "AI services",
+      shortLabel: "Services",
       value: "ai-services",
     },
     {
       count: completedProjectCount,
       icon: FolderCheck,
       label: "Completed projects",
+      shortLabel: "Projects",
       value: "completed-projects",
+    },
+    {
+      count: reviewCount,
+      icon: Star,
+      label: "My Reviews",
+      shortLabel: "Reviews",
+      value: "my-reviews",
     },
   ];
 
@@ -55,14 +67,15 @@ const MyServicesTabs = ({
             aria-selected={isActive}
             onClick={() => onTabChange(tab.value)}
             className={cn(
-              "flex h-9 min-w-0 flex-1 items-center justify-center gap-2 rounded-md px-3 text-sm font-bold transition-colors sm:flex-none",
+              "flex h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-bold transition-colors sm:flex-none sm:gap-2 sm:px-3 sm:text-sm",
               isActive
                 ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >
             <Icon className="size-4" />
-            <span className="truncate">{tab.label}</span>
+            <span className="truncate sm:hidden">{tab.shortLabel}</span>
+            <span className="hidden truncate sm:inline">{tab.label}</span>
             <Badge
               variant={isActive ? "secondary" : "outline"}
               className={cn("shrink-0", isActive && "border-transparent")}

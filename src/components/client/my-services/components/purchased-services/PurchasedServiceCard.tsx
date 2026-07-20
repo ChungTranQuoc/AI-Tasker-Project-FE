@@ -1,10 +1,11 @@
-import { Download, Eye, ImageIcon } from "lucide-react";
+import { Check, Download, Eye, ImageIcon, Loader2, Star } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import AIServiceVideoDemoButton from "@/components/ai-services/AIServiceVideoDemoButton";
 import { getFileUrl } from "@/components/projects/workspace/workspaceHelpers";
+import { useMyClientServiceRating } from "@/hooks/useCreateClientServiceRating";
 import type { ClientServiceResponse } from "@/types/aiService.type";
 
 import {
@@ -23,11 +24,13 @@ import ServiceFileDownloadButton from "../shared/ServiceFileDownloadButton";
 
 type PurchasedServiceCardProps = {
   item: ClientServiceResponse;
+  onReview: () => void;
   onViewDetail: () => void;
 };
 
 const PurchasedServiceCard = ({
   item,
+  onReview,
   onViewDetail,
 }: PurchasedServiceCardProps) => {
   const description = getPurchasedDescription(item);
@@ -38,6 +41,8 @@ const PurchasedServiceCard = ({
   const skills = getPurchasedSkills(item).slice(0, 3);
   const serviceType = getPurchasedServiceType(item);
   const videoDemo = getPurchasedVideoDemo(item) ?? undefined;
+  const ratingQuery = useMyClientServiceRating(item.serviceId);
+  const isReviewed = Boolean(ratingQuery.data?.ratingId);
 
   return (
     <Card className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
@@ -64,10 +69,27 @@ const PurchasedServiceCard = ({
 
         <div className="flex min-w-0 flex-col gap-3 p-4">
           <div className="flex min-w-0 flex-col gap-2">
-            <div className="min-w-0">
+            <div className="flex min-w-0 items-start justify-between gap-3">
               <h2 className="truncate text-base font-extrabold text-foreground">
                 {item.serviceName}
               </h2>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-8 shrink-0 rounded-md border-primary/30 px-2.5 text-xs font-bold text-primary hover:bg-primary/5 hover:text-primary"
+                disabled={ratingQuery.isLoading || isReviewed}
+                onClick={onReview}
+              >
+                {ratingQuery.isLoading ? (
+                  <Loader2 className="size-3.5 animate-spin" />
+                ) : isReviewed ? (
+                  <Check className="size-3.5" />
+                ) : (
+                  <Star className="size-3.5" />
+                )}
+                {isReviewed ? "Reviewed" : "Review"}
+              </Button>
             </div>
 
             <p className="w-fit rounded-md border border-border bg-muted px-2 py-1 text-xs font-bold text-foreground">

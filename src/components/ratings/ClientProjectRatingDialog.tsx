@@ -1,0 +1,175 @@
+import { Loader2, Star } from "lucide-react";
+import { useState, type FormEvent } from "react";
+
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { useCreateClientProjectRating } from "@/hooks/useClientProjectRating";
+
+type ClientProjectRatingDialogProps = {
+  open: boolean;
+  projectId: number;
+  projectTitle: string;
+  onOpenChange: (open: boolean) => void;
+};
+
+const starValues = [1, 2, 3, 4, 5] as const;
+
+function ClientProjectRatingDialog({
+  open,
+  projectId,
+  projectTitle,
+  onOpenChange,
+}: ClientProjectRatingDialogProps) {
+  const [rating, setRating] = useState(0);
+  const [hoveredRating, setHoveredRating] = useState(0);
+  const [review, setReview] = useState("");
+  const [ratingError, setRatingError] = useState("");
+  const createRatingMutation = useCreateClientProjectRating();
+
+  const resetForm = () => {
+    setRating(0);
+    setHoveredRating(0);
+    setReview("");
+    setRatingError("");
+  };
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (createRatingMutation.isPending) return;
+    if (!nextOpen) resetForm();
+    onOpenChange(nextOpen);
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (rating < 1 || rating > 5) {
+      setRatingError("Please select a star rating");
+      return;
+    }
+
+    try {
+      await createRatingMutation.mutateAsync({
+        projectId,
+        payload: {
+          rating,
+          review: review.trim(),
+        },
+      });
+      resetForm();
+      onOpenChange(false);
+    } catch {
+      // The mutation displays the backend error message.
+    }
+  };
+
+  const visibleRating = hoveredRating || rating;
+
+  return (
+    <Dialog open={open} onOpenChange={handleOpenChange}>
+      <DialogContent className="sm:max-w-md">
+        <form onSubmit={handleSubmit}>
+          <DialogHeader>
+            <DialogTitle className="text-lg font-extrabold">
+              Review Expert
+            </DialogTitle>
+            <DialogDescription className="line-clamp-2 pr-7">
+              {projectTitle}
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-6 py-6">
+            <fieldset>
+              <legend className="text-sm font-bold text-foreground">
+                Your rating
+              </legend>
+              <div
+                className="mt-3 flex w-fit gap-1"
+                onMouseLeave={() => setHoveredRating(0)}
+              >
+                {starValues.map((value) => {
+                  const isActive = value <= visibleRating;
+
+                  return (
+                    <button
+                      key={value}
+                      type="button"
+                      className="rounded p-1 outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      aria-label={`${value} star${value > 1 ? "s" : ""}`}
+                      aria-pressed={rating === value}
+                      onMouseEnter={() => setHoveredRating(value)}
+                      onFocus={() => setHoveredRating(value)}
+                      onBlur={() => setHoveredRating(0)}
+                      onClick={() => {
+                        setRating(value);
+                        setRatingError("");
+                      }}
+                    >
+                      <Star
+                        className={
+                          isActive
+                            ? "size-8 fill-amber-400 text-amber-400"
+                            : "size-8 text-muted-foreground/45"
+                        }
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+              {ratingError ? (
+                <p className="mt-2 text-sm font-medium text-destructive">
+                  {ratingError}
+                </p>
+              ) : null}
+            </fieldset>
+
+            <div className="space-y-2">
+              <Label htmlFor={`client-project-review-${projectId}`}>
+                Your review
+              </Label>
+              <Textarea
+                id={`client-project-review-${projectId}`}
+                value={review}
+                className="min-h-28 resize-y"
+                placeholder="Share your experience working with this expert..."
+                disabled={createRatingMutation.isPending}
+                onChange={(event) => setReview(event.target.value)}
+              />
+            </div>
+          </div>
+
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={createRatingMutation.isPending}
+              onClick={() => handleOpenChange(false)}
+            >
+              Cancel
+            </Button>
+            <Button type="submit" disabled={createRatingMutation.isPending}>
+              {createRatingMutation.isPending ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <Star className="size-4" />
+              )}
+              {createRatingMutation.isPending
+                ? "Submitting..."
+                : "Submit review"}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+export default ClientProjectRatingDialog;

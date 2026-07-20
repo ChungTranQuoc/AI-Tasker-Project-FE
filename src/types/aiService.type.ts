@@ -24,6 +24,7 @@ export type AIService = {
   expertUserId?: number;
   expertName?: string | null;
   expertEmail?: string | null;
+  expertAvatarUrl?: string | null;
   serviceName: string;
   serviceDescription: string;
   serviceFee: number;
@@ -37,6 +38,8 @@ export type AIService = {
   reviewedById?: number | null;
   reviewedByName?: string | null;
   reviewCount?: number | null;
+  rating?: number | null;
+  ratingCount?: number | null;
   category?: Category;
   skills: Skill[];
   serviceFileResponse?: ServiceFileResponse;

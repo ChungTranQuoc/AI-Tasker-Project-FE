@@ -1,8 +1,19 @@
-import { CalendarCheck2, Eye, UserRound, WalletCards } from "lucide-react";
+import {
+  CalendarCheck2,
+  Check,
+  Eye,
+  Loader2,
+  Star,
+  UserRound,
+  WalletCards,
+} from "lucide-react";
+import { useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import ClientProjectRatingDialog from "@/components/ratings/ClientProjectRatingDialog";
+import { useMyClientProjectRating } from "@/hooks/useClientProjectRating";
 import type {
   ProjectCard as ProjectCardType,
   ProjectDeliverable,
@@ -32,6 +43,9 @@ const CompletedProjectCard = ({
 }: CompletedProjectCardProps) => {
   const status = project.workflowStatus ?? project.projectStatus;
   const isClosed = status === "CANCELED";
+  const [isReviewOpen, setIsReviewOpen] = useState(false);
+  const projectRatingQuery = useMyClientProjectRating(project.projectId);
+  const isReviewed = Boolean(projectRatingQuery.data?.ratingId);
 
   return (
   <article
@@ -63,16 +77,37 @@ const CompletedProjectCard = ({
         </p>
       </div>
 
-      <Button
-        type="button"
-        variant="outline"
-        className="rounded-md"
-        onClick={onOpenWorkspace}
-        disabled={!project.projectId}
-      >
-        <Eye className="size-4" />
-        Workspace
-      </Button>
+      <div className="grid shrink-0 gap-2 sm:w-36">
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full rounded-md"
+          onClick={onOpenWorkspace}
+          disabled={!project.projectId}
+        >
+          <Eye className="size-4" />
+          Workspace
+        </Button>
+
+        {!isClosed && project.projectId ? (
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full rounded-md border-primary/30 font-bold text-primary hover:bg-primary/5 hover:text-primary"
+            disabled={projectRatingQuery.isLoading || isReviewed}
+            onClick={() => setIsReviewOpen(true)}
+          >
+            {projectRatingQuery.isLoading ? (
+              <Loader2 className="size-4 animate-spin" />
+            ) : isReviewed ? (
+              <Check className="size-4" />
+            ) : (
+              <Star className="size-4" />
+            )}
+            {isReviewed ? "Reviewed" : "Review Expert"}
+          </Button>
+        ) : null}
+      </div>
     </div>
 
     <div className="mt-4 grid gap-2 text-sm sm:grid-cols-3">
@@ -125,6 +160,15 @@ const CompletedProjectCard = ({
         onRetry={onRetryDeliverables}
       />
     </div>
+
+    {project.projectId ? (
+      <ClientProjectRatingDialog
+        open={isReviewOpen}
+        projectId={project.projectId}
+        projectTitle={project.title}
+        onOpenChange={setIsReviewOpen}
+      />
+    ) : null}
   </article>
   );
 };

@@ -23,13 +23,15 @@ function ExpertLayout() {
   const verificationPath = `${ROUTES.EXPERT_PAGE}/${ROUTES.EXPERT_VERIFICATION}`;
   const profilePath = `${ROUTES.EXPERT_PAGE}/${ROUTES.PROFILE_PAGE}`;
   const reviewCenterPath = `${ROUTES.EXPERT_PAGE}/${ROUTES.REVIEW_CENTER}`;
+  const publicExpertProfilePath = `${ROUTES.EXPERT_PAGE}/experts/`;
   const isVerificationAllowedPath =
     location.pathname === verificationPath ||
     location.pathname.startsWith(`${verificationPath}/`) ||
     location.pathname === profilePath ||
     location.pathname.startsWith(`${profilePath}/`) ||
     location.pathname === reviewCenterPath ||
-    location.pathname.startsWith(`${reviewCenterPath}/`);
+    location.pathname.startsWith(`${reviewCenterPath}/`) ||
+    location.pathname.startsWith(publicExpertProfilePath);
 
   useDashboardRealtime({
     enabled: userInfo?.role === "EXPERT" && Boolean(userInfo?.userId),

@@ -8,6 +8,7 @@
   MARKETPLACE_PAGE: "/marketplace",
   CLIENTS_PUBLIC_PAGE: "/clients",
   EXPERTS_PUBLIC_PAGE: "/experts",
+  EXPERT_PUBLIC_PROFILE: "experts/:expertProfileId",
   CLIENT_PAGE: "/client",
   EXPERT_PAGE: "/expert",
   ADMIN_PAGE: "/admin",

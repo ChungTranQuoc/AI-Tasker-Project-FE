@@ -15,6 +15,7 @@ import {
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useInfiniteAIServices } from "@/hooks/useInfiniteAIServices";
 import { useMyPurchasedAIServices } from "@/hooks/useMyPurchasedAIServices";
+import { usePublicAIServiceAuthors } from "@/hooks/usePublicAIServiceAuthors";
 import { ROUTES } from "@/models/routePath";
 import type { RootState } from "@/redux/store";
 import type {
@@ -61,6 +62,30 @@ function AIServiceMarketplace() {
   const purchasedServicesQuery = useMyPurchasedAIServices(
     shouldLoadPurchasedServices,
   );
+  const publicAIServiceAuthorsQuery = usePublicAIServiceAuthors();
+
+  const servicesWithAuthors = useMemo(() => {
+    const authorByServiceId = new Map(
+      (publicAIServiceAuthorsQuery.data ?? []).map((service) => [
+        service.serviceId,
+        service,
+      ]),
+    );
+
+    return services.map((service) => {
+      const author = authorByServiceId.get(service.serviceId);
+
+      return {
+        ...service,
+        expertProfileId:
+          author?.expertProfileId ?? service.expertProfileId ?? undefined,
+        expertUserId: author?.expertUserId ?? service.expertUserId ?? undefined,
+        expertName: author?.expertName?.trim() || null,
+        expertAvatarUrl:
+          author?.expertAvatarUrl?.trim() || null,
+      };
+    });
+  }, [publicAIServiceAuthorsQuery.data, services]);
 
   const purchasedServiceIds = useMemo(
     () =>
@@ -75,12 +100,14 @@ function AIServiceMarketplace() {
   const availableServices = useMemo(
     () =>
       shouldLoadPurchasedServices && !purchasedServicesQuery.isError
-        ? services.filter((service) => !purchasedServiceIds.has(service.serviceId))
-        : services,
+        ? servicesWithAuthors.filter(
+            (service) => !purchasedServiceIds.has(service.serviceId),
+          )
+        : servicesWithAuthors,
     [
       purchasedServiceIds,
       purchasedServicesQuery.isError,
-      services,
+      servicesWithAuthors,
       shouldLoadPurchasedServices,
     ],
   );

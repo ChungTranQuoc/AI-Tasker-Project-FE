@@ -7,6 +7,9 @@ import { useMyProjects } from "@/hooks/useMyProjects";
 import { ROUTES } from "@/models/routePath";
 import type { ClientServiceResponse } from "@/types/aiService.type";
 import type { ProjectCard as ProjectCardType } from "@/types/project.type";
+import ClientServiceRatingDialog from "@/components/ratings/ClientServiceRatingDialog";
+import MyReviewsSection from "@/components/ratings/MyReviewsSection";
+import { useMyClientRatings } from "@/hooks/useMyClientRatings";
 
 import MyServicesTabs from "./components/MyServicesTabs";
 import CompletedProjectsSection from "./components/completed-projects/CompletedProjectsSection";
@@ -21,8 +24,12 @@ const MyPurchasedServices = () => {
   const requestedTab = searchParams.get("tab");
   const selectedProjectId = searchParams.get("projectId");
   const activeTab: MyServicesTab =
-    requestedTab === "completed-projects" ? "completed-projects" : "ai-services";
+    requestedTab === "completed-projects" || requestedTab === "my-reviews"
+      ? requestedTab
+      : "ai-services";
   const [selectedService, setSelectedService] =
+    useState<ClientServiceResponse | null>(null);
+  const [serviceToReview, setServiceToReview] =
     useState<ClientServiceResponse | null>(null);
 
   const purchasedServicesQuery = useMyPurchasedAIServices();
@@ -40,6 +47,10 @@ const MyPurchasedServices = () => {
         }),
     [projectsQuery.data],
   );
+  const clientRatings = useMyClientRatings({
+    projects: completedProjects,
+    services: purchasedServices,
+  });
 
   const handleOpenWorkspace = (project: ProjectCardType) => {
     if (!project.projectId) return;
@@ -127,7 +138,11 @@ const MyPurchasedServices = () => {
               Showing
             </div>
             <p className="mt-2 truncate text-sm font-extrabold text-foreground">
-              {activeTab === "ai-services" ? "AI services" : "Projects"}
+              {activeTab === "ai-services"
+                ? "AI services"
+                : activeTab === "completed-projects"
+                  ? "Projects"
+                  : "My reviews"}
             </p>
           </div>
         </div>
@@ -139,6 +154,7 @@ const MyPurchasedServices = () => {
           completedProjectCount={completedProjects.length}
           onTabChange={handleTabChange}
           purchasedServiceCount={purchasedServices.length}
+          reviewCount={clientRatings.reviews.length}
         />
       </div>
 
@@ -150,9 +166,10 @@ const MyPurchasedServices = () => {
           onRetry={() => {
             void purchasedServicesQuery.refetch();
           }}
+          onReviewService={setServiceToReview}
           onSelectService={setSelectedService}
         />
-      ) : (
+      ) : activeTab === "completed-projects" ? (
         <CompletedProjectsSection
           projects={completedProjects}
           isLoading={projectsQuery.isLoading}
@@ -163,6 +180,15 @@ const MyPurchasedServices = () => {
           onOpenWorkspace={handleOpenWorkspace}
           selectedProjectId={selectedProjectId}
         />
+      ) : (
+        <MyReviewsSection
+          reviews={clientRatings.reviews}
+          isLoading={clientRatings.isLoading}
+          isError={clientRatings.isError}
+          onRetry={() => {
+            void clientRatings.refetch();
+          }}
+        />
       )}
 
       <PurchasedServiceDetailDialog
@@ -170,6 +196,14 @@ const MyPurchasedServices = () => {
         open={Boolean(selectedService)}
         onOpenChange={(open) => {
           if (!open) setSelectedService(null);
+        }}
+      />
+
+      <ClientServiceRatingDialog
+        item={serviceToReview}
+        open={Boolean(serviceToReview)}
+        onOpenChange={(open) => {
+          if (!open) setServiceToReview(null);
         }}
       />
     </div>
