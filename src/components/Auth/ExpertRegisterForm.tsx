@@ -38,7 +38,7 @@ type ExpertRegisterFormProps = {
 };
 
 const inputClassName =
-  "h-10 rounded-md border-input bg-background/70 px-3 text-sm placeholder:text-slate-400";
+  "h-10 rounded-md border-input bg-background/70 px-3 text-sm placeholder:text-muted-foreground";
 const labelClassName = "text-xs font-bold text-foreground";
 
 const getErrorMessage = (error: Error) => {
@@ -281,7 +281,7 @@ function ExpertRegisterForm({
               {...field}
               aria-invalid={fieldState.invalid}
               placeholder="Briefly describe your expertise and the value you bring to projects..."
-              className="min-h-28 resize-none rounded-md border-input bg-background/70 px-3 py-3 text-sm placeholder:text-slate-400"
+              className="min-h-28 resize-none rounded-md border-input bg-background/70 px-3 py-3 text-sm placeholder:text-muted-foreground"
             />
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
           </Field>
@@ -330,7 +330,7 @@ function ExpertRegisterForm({
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
             <FieldLabel className={labelClassName}>Certificate PDF</FieldLabel>
-            <label className="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed border-slate-300 bg-background/40 px-4 py-6 text-center transition-colors hover:border-primary hover:bg-primary/5">
+            <label className="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed border-border bg-background/40 px-4 py-6 text-center transition-colors hover:border-primary hover:bg-primary/5">
               <Input
                 type="file"
                 accept="application/pdf,.pdf"
@@ -341,7 +341,7 @@ function ExpertRegisterForm({
                   event.target.value = "";
                 }}
               />
-              <UploadCloud className="size-7 text-slate-600" />
+              <UploadCloud className="size-7 text-muted-foreground" />
               <span className="text-sm font-bold text-foreground">
                 {field.value ? "Change certificate PDF" : "Drop your certificate here"}
               </span>

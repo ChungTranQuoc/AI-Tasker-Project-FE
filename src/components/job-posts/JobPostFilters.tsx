@@ -31,7 +31,7 @@ function JobPostFilters({ value, onChange }: JobPostFiltersProps) {
   const selectedSkillValue = value.skillIds[0]?.toString() ?? "all";
 
   return (
-    <aside className="w-full space-y-4 lg:sticky lg:top-40 lg:self-start">
+    <aside className="w-full space-y-4 lg:sticky lg:top-20 lg:z-20 lg:self-start">
       <Card className="border-border bg-card shadow-sm">
         <CardHeader className="border-b p-4">
           <CardTitle className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wide">

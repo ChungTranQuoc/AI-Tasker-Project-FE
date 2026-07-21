@@ -11,7 +11,7 @@ import { ROUTES } from "@/models/routePath";
 
 function ClientsHomePage() {
   return (
-    <div className="w-full overflow-hidden bg-background">
+    <div className="public-page w-full overflow-hidden bg-background">
       <ClientsHeroSection />
       <ClientsFeaturesSection />
       <ClientsProcessSection />
@@ -25,7 +25,7 @@ function ClientsHomePage() {
       <CTASection
         title="Post your AI project with a clearer brief"
         description="Start from the client flow and invite experts into a structured project workspace."
-        actionLabel="Start as Client"
+        actionLabel="Create client account"
         actionHref={`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`}
       />
     </div>

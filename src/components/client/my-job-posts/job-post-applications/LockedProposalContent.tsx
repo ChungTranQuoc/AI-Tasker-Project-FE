@@ -48,7 +48,7 @@ function LockedProposalContent({
       </div>
 
       {isReadOnly ? (
-        <p className="rounded-md border border-blue-100 bg-blue-50 px-3 py-2 text-center text-xs font-medium text-blue-700">
+        <p className="rounded-md border border-orange-100 bg-orange-50 px-3 py-2 text-center text-xs font-medium text-orange-700">
           This proposal is view-only because this job is no longer accepting
           actions.
         </p>

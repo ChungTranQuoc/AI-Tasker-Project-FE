@@ -269,7 +269,7 @@ function JobPostApplicationsDialog({
                 : "experts have applied to this post"}
             </p>
             {isReadOnly ? (
-              <p className="mt-2 rounded-md border border-blue-100 bg-blue-50 px-3 py-2 text-xs font-medium text-blue-700">
+              <p className="mt-2 rounded-md border border-orange-100 bg-orange-50 px-3 py-2 text-xs font-medium text-orange-700">
                 This application list is view-only because the job is closed or
                 already connected to an active project.
               </p>

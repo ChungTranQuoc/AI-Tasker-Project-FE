@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-
 import SectionHeader from "@/components/public/common/SectionHeader";
 import { publicCategoryLinks } from "@/data/public-pages/landing";
 
@@ -20,10 +18,9 @@ function CategoryShowcaseSection({
           const Icon = item.icon;
 
           return (
-            <Link
+            <article
               key={item.label}
-              to={item.href}
-              className="group flex items-center justify-between gap-4 rounded-md border border-border bg-card p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-[#FF8A00]/35 hover:shadow-[0_16px_42px_rgb(15_23_42/0.1)]"
+              className="group flex cursor-default items-center justify-between gap-4 rounded-md border border-border bg-card p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-[#FF8A00]/35 hover:shadow-[0_16px_42px_rgb(15_23_42/0.1)]"
             >
               <div className="flex min-w-0 items-center gap-4">
                 {Icon ? (
@@ -35,10 +32,7 @@ function CategoryShowcaseSection({
                   {item.label}
                 </span>
               </div>
-              <span className="text-sm font-black text-[#EA580C] transition-transform group-hover:translate-x-1">
-                View
-              </span>
-            </Link>
+            </article>
           );
         })}
       </div>

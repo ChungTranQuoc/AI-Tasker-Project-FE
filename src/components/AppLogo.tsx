@@ -18,7 +18,7 @@ function AppLogo({
       <span
         aria-hidden="true"
         className={cn(
-          "hidden h-10 w-14 shrink-0 items-center justify-center rounded-lg bg-primary text-2xl font-extrabold leading-none text-white shadow-sm ring-1 ring-white/20 group-data-[collapsible=icon]:flex",
+          "hidden h-10 w-14 shrink-0 items-center justify-center rounded-lg bg-[#0B5CFF] text-2xl font-extrabold leading-none text-white shadow-sm ring-1 ring-white/20 group-data-[collapsible=icon]:flex",
           iconClassName,
         )}
       >

@@ -75,10 +75,10 @@ function ExpertLayout() {
       <ScrollToTop />
       <DashboardSidebar role="EXPERT" />
 
-      <main className="min-h-screen min-w-0 flex-1 overflow-x-hidden bg-background">
+      <main className="min-h-screen min-w-0 flex-1 overflow-x-visible bg-background">
         <DashboardTopbar />
 
-        <section className="min-w-0 max-w-full overflow-x-hidden p-5 lg:p-6">
+        <section className="min-w-0 max-w-full overflow-x-visible p-5 lg:p-6">
           <Outlet />
         </section>
       </main>

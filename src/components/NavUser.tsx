@@ -49,9 +49,9 @@ export function AvatarDropdown({ avatarUrl }: AvatarDropdownProps) {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="size-14 rounded-full">
-          <Avatar className="size-12 border border-blue-100 bg-blue-50">
+          <Avatar className="size-12 border border-orange-100 bg-orange-50">
             <AvatarImage src={avatarUrl || user?.avatarUrl || ""} alt="avatar" />
-            <AvatarFallback className="text-base font-semibold text-blue-700">
+            <AvatarFallback className="text-base font-semibold text-orange-700">
               {fallback}
             </AvatarFallback>
           </Avatar>

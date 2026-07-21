@@ -58,7 +58,7 @@ const ProjectDisputeDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="grid max-h-[min(94vh,900px)] !w-[min(1180px,calc(100vw-2rem))] !max-w-none grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden p-0">
+      <DialogContent className="grid max-h-[min(94vh,900px)] !w-[min(820px,calc(100vw-2rem))] !max-w-none grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden p-0">
         <DialogHeader className="border-b px-6 py-5 lg:px-8">
           <DialogTitle className="flex items-center gap-2">
             <Flag className="size-4" />
@@ -71,67 +71,63 @@ const ProjectDisputeDialog = ({
         </DialogHeader>
 
         <div className="min-h-0 overflow-y-auto px-6 py-5 lg:px-8">
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_390px]">
-            <div className="space-y-5 lg:order-2">
-              {projectTitle ? (
-                <div className="min-w-0 rounded-md border bg-muted/40 px-4 py-3 text-sm">
-                  <span className="font-semibold">Project:</span> {projectTitle}
-                </div>
-              ) : null}
-
-              {latestDeliverableId ? (
-                <label className="flex items-start gap-3 rounded-md border p-4 text-sm">
-                  <Checkbox
-                    checked={attachDeliverable}
-                    disabled={isSubmitting}
-                    onCheckedChange={(checked) =>
-                      setAttachDeliverable(checked === true)
-                    }
-                  />
-                  <span>
-                    <span className="block font-semibold">
-                      Attach latest deliverable #{latestDeliverableId}
-                    </span>
-                    <span className="text-muted-foreground">
-                      Admin can use this deliverable as dispute context.
-                    </span>
-                  </span>
-                </label>
-              ) : null}
-
-              <div className="flex gap-3 rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-                <AlertTriangle className="mt-0.5 size-4 shrink-0" />
-                <p>
-                  After submission, milestone actions are paused until admin
-                  rejects or resolves the dispute.
-                </p>
+          <div className="space-y-5">
+            {projectTitle ? (
+              <div className="min-w-0 rounded-md border bg-muted/40 px-4 py-3 text-sm">
+                <span className="font-semibold">Project:</span> {projectTitle}
               </div>
+            ) : null}
+
+            {latestDeliverableId ? (
+              <label className="flex items-start gap-3 rounded-md border p-4 text-sm">
+                <Checkbox
+                  checked={attachDeliverable}
+                  disabled={isSubmitting}
+                  onCheckedChange={(checked) =>
+                    setAttachDeliverable(checked === true)
+                  }
+                />
+                <span>
+                  <span className="block font-semibold">
+                    Attach latest deliverable #{latestDeliverableId}
+                  </span>
+                  <span className="text-muted-foreground">
+                    Admin can use this deliverable as dispute context.
+                  </span>
+                </span>
+              </label>
+            ) : null}
+
+            <div className="flex gap-3 rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+              <AlertTriangle className="mt-0.5 size-4 shrink-0" />
+              <p>
+                After submission, milestone actions are paused until admin
+                rejects or resolves the dispute.
+              </p>
             </div>
 
-            <div className="space-y-5 lg:order-1">
-              <div className="space-y-2">
-                <label className="text-sm font-semibold">Reason</label>
-                <RichTextEditor
-                  value={reason}
-                  disabled={isSubmitting}
-                  placeholder="Describe what happened and what admin should review."
-                  minHeightClassName="min-h-72"
-                  ariaLabel="Dispute reason"
-                  onChange={setReason}
-                />
-              </div>
+            <div className="space-y-2">
+              <label className="text-sm font-semibold">Reason</label>
+              <RichTextEditor
+                value={reason}
+                disabled={isSubmitting}
+                placeholder="Describe what happened and what admin should review."
+                minHeightClassName="min-h-72"
+                ariaLabel="Dispute reason"
+                onChange={setReason}
+              />
+            </div>
 
-              <div className="space-y-2">
-                <label className="text-sm font-semibold">Evidence</label>
-                <RichTextEditor
-                  value={evidence}
-                  disabled={isSubmitting}
-                  placeholder="Add links, notes, acceptance criteria, and copied message details."
-                  minHeightClassName="min-h-56"
-                  ariaLabel="Dispute evidence"
-                  onChange={setEvidence}
-                />
-              </div>
+            <div className="space-y-2">
+              <label className="text-sm font-semibold">Evidence</label>
+              <RichTextEditor
+                value={evidence}
+                disabled={isSubmitting}
+                placeholder="Add links, notes, acceptance criteria, and copied message details."
+                minHeightClassName="min-h-56"
+                ariaLabel="Dispute evidence"
+                onChange={setEvidence}
+              />
             </div>
           </div>
         </div>
@@ -141,11 +137,17 @@ const ProjectDisputeDialog = ({
             type="button"
             variant="outline"
             disabled={isSubmitting}
+            className="h-11 min-w-28 rounded-md border-border bg-background px-5 text-sm font-semibold text-foreground hover:border-primary/40 hover:bg-orange-50"
             onClick={() => onOpenChange(false)}
           >
             Cancel
           </Button>
-          <Button type="button" disabled={isSubmitting} onClick={handleSubmit}>
+          <Button
+            type="button"
+            disabled={isSubmitting}
+            className="h-11 min-w-36 rounded-md px-5 text-sm font-bold shadow-md shadow-primary/25"
+            onClick={handleSubmit}
+          >
             {isSubmitting ? <Spinner /> : <Flag className="size-4" />}
             Submit Dispute
           </Button>

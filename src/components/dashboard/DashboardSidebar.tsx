@@ -242,7 +242,7 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
             <Button
               asChild
               className="
-                h-11 w-full rounded-md p-0 font-bold shadow-[0_12px_24px_rgb(11_92_255/0.24)] transition-transform duration-200
+                h-11 w-full rounded-md p-0 font-bold shadow-[0_12px_24px_rgb(255_138_0/0.24)] transition-transform duration-200
                 hover:scale-[1.02] active:scale-[0.98]
                 group-data-[collapsible=icon]:h-10 group-data-[collapsible=icon]:w-10
                 group-data-[collapsible=icon]:p-0

@@ -10,7 +10,7 @@ import { ROUTES } from "@/models/routePath";
 
 function ExpertsHomePage() {
   return (
-    <div className="w-full overflow-hidden bg-background">
+    <div className="public-page w-full overflow-hidden bg-background">
       <ExpertsHeroSection />
       <ExpertsFeaturesSection />
       <CategoryShowcaseSection
@@ -23,7 +23,7 @@ function ExpertsHomePage() {
       <CTASection
         title="Package your AI skills into a professional profile"
         description="Create an expert account and prepare services clients can understand and compare."
-        actionLabel="Start as Expert"
+        actionLabel="Create expert account"
         actionHref={`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`}
       />
     </div>

@@ -288,14 +288,14 @@ const ProjectWorkspaceDashboard = () => {
       ) : null}
 
       {!isProjectDisputed && isProjectClosed ? (
-        <div className="mb-5 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-800 shadow-sm">
+        <div className="mb-5 rounded-lg border border-border bg-muted p-4 text-sm text-foreground shadow-sm">
           <div className="flex gap-3">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white">
-              <AlertTriangle className="size-5 text-slate-600" />
+            <AlertTriangle className="size-5 text-muted-foreground" />
             </div>
             <div className="min-w-0">
               <p className="font-bold">{lockTitle}</p>
-              <p className="mt-1 break-words text-slate-600">
+              <p className="mt-1 break-words text-muted-foreground">
                 {lockDescription}
               </p>
             </div>

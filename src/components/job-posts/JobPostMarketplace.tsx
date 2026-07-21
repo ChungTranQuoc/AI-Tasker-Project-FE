@@ -67,7 +67,7 @@ function JobPostMarketplace() {
         </div>
       </div>
 
-      <div className="app-card sticky top-20 z-30 grid gap-3 bg-card/95 p-4 backdrop-blur md:grid-cols-[minmax(0,1fr)_180px]">
+      <div className="app-card grid gap-3 bg-card/95 p-4 backdrop-blur md:grid-cols-[minmax(0,1fr)_180px]">
         <SearchInput
           containerClassName="min-w-0"
           className="h-11 rounded-md bg-white"

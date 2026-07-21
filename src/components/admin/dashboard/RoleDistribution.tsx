@@ -24,13 +24,13 @@ function RoleDistribution({
     clients + experts + admins === 0
       ? "conic-gradient(#e2e8f0 0deg 360deg)"
       : `conic-gradient(
-          #2563eb 0deg ${clientPercent * 3.6}deg,
+          #FF8A00 0deg ${clientPercent * 3.6}deg,
           #059669 ${clientPercent * 3.6}deg ${(clientPercent + expertPercent) * 3.6}deg,
           #dc2626 ${(clientPercent + expertPercent) * 3.6}deg ${(clientPercent + expertPercent + adminPercent) * 3.6}deg
         )`;
 
   const rows = [
-    { label: "Clients", value: clients, className: "bg-blue-600", barClassName: "bg-blue-600" },
+    { label: "Clients", value: clients, className: "bg-orange-500", barClassName: "bg-orange-500" },
     { label: "Experts", value: experts, className: "bg-emerald-600", barClassName: "bg-emerald-600" },
     { label: "Admins", value: admins, className: "bg-red-600", barClassName: "bg-red-600" },
   ];

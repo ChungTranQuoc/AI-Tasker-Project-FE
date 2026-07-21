@@ -84,7 +84,7 @@ function JobPostApplicationItem({
                 </Badge>
               ) : null}
               {isInvited ? (
-                <Badge className="border border-blue-200 bg-blue-50 text-blue-700">
+                <Badge className="border border-orange-200 bg-orange-50 text-orange-700">
                   <Send className="size-3.5" />
                   Invited
                 </Badge>

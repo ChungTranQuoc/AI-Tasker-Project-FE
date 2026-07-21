@@ -208,7 +208,7 @@ function WalletBalanceCard({
           <Button
             type="button"
             variant="outline"
-            className="min-h-12 flex-1 rounded-2xl border-2 border-blue-100 bg-white text-lg font-extrabold shadow-sm hover:bg-blue-50"
+            className="min-h-12 flex-1 rounded-2xl border-2 border-orange-100 bg-white text-lg font-extrabold shadow-sm hover:bg-orange-50"
             disabled={
               !wallet ||
               isLoading ||
@@ -230,7 +230,7 @@ function WalletBalanceCard({
             <Button
               type="button"
               variant="outline"
-              className="min-h-12 flex-1 rounded-2xl border-2 border-blue-100 bg-white text-lg font-extrabold shadow-sm hover:bg-blue-50"
+              className="min-h-12 flex-1 rounded-2xl border-2 border-orange-100 bg-white text-lg font-extrabold shadow-sm hover:bg-orange-50"
               onClick={() => setIsBankDialogOpen(true)}
             >
               <Landmark className="size-6" /> Integrate

@@ -7,7 +7,7 @@ export const statusStyles: Record<InvitationStatus, string> = {
   PENDING: "border-amber-200 bg-amber-100 text-amber-700",
   ACCEPTED: "border-emerald-200 bg-emerald-100 text-emerald-700",
   REJECTED: "border-rose-200 bg-rose-100 text-rose-700",
-  EXPIRED: "border-slate-300 bg-slate-200 text-slate-700",
+  EXPIRED: "border-border bg-muted text-muted-foreground",
   PAYMENT_EXPIRED: "border-red-200 bg-red-100 text-red-700",
 };
 

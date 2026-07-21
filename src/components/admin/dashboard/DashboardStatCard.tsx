@@ -7,7 +7,7 @@ type StatCardProps = {
   value: number | string;
   caption: string;
   icon: React.ElementType;
-  tone: "blue" | "emerald" | "violet" | "orange";
+  tone: "orange" | "emerald" | "amber" | "rose";
   loading?: boolean;
 };
 
@@ -20,10 +20,10 @@ function DashboardStatCard({
   loading,
 }: StatCardProps) {
   const toneClassMap = {
-    blue: "bg-blue-50 text-blue-700",
-    emerald: "bg-emerald-50 text-emerald-700",
-    violet: "bg-violet-50 text-violet-700",
     orange: "bg-orange-50 text-orange-700",
+    emerald: "bg-emerald-50 text-emerald-700",
+    amber: "bg-amber-50 text-amber-700",
+    rose: "bg-rose-50 text-rose-700",
   };
 
   return (

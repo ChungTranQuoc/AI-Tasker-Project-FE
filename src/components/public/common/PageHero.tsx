@@ -54,7 +54,7 @@ function PageHero({
   children,
 }: PageHeroProps) {
   return (
-    <section className="relative isolate w-full overflow-hidden bg-[#070A12] px-4 py-14 text-white sm:px-6 lg:px-8 lg:py-20 xl:px-10 2xl:px-12">
+    <section data-public-surface="fixed" className="relative isolate w-full overflow-hidden bg-[#070A12] px-4 py-14 text-white sm:px-6 lg:px-8 lg:py-20 xl:px-10 2xl:px-12">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgb(255_157_18/0.18),transparent_32%),linear-gradient(135deg,#070A12_0%,#0B1220_46%,#081F45_100%)]" />
       <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[0.46fr_0.54fr] xl:gap-14">
         <div className="flex w-full flex-col items-start text-left">

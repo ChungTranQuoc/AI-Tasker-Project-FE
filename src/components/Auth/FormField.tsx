@@ -1,6 +1,6 @@
 import { useEffect, type ChangeEvent, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Camera, X } from "lucide-react";
+import { ArrowLeft, Camera, X } from "lucide-react";
 
 import ClientRegisterForm from "./ClientRegisterForm";
 import ExpertRegisterForm from "./ExpertRegisterForm";
@@ -9,7 +9,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
 import { useAvatarPreview } from "@/hooks/useAvatarPreview";
 import { ROUTES } from "@/models/routePath";
 import { uploadAvatar } from "@/services/uploadAvatar";
@@ -37,7 +36,7 @@ function ClientAvatarUpload({
           className="hidden"
           onChange={onAvatarChange}
         />
-        <span className="flex size-20 items-center justify-center overflow-hidden rounded-full border border-dashed border-slate-500 bg-muted/30 text-muted-foreground transition-colors hover:border-primary hover:text-primary">
+          <span className="flex size-20 items-center justify-center overflow-hidden rounded-full border border-dashed border-border bg-muted/30 text-muted-foreground transition-colors hover:border-primary hover:text-primary">
           {avatarPreviewUrl ? (
             <img
               src={avatarPreviewUrl}
@@ -85,7 +84,7 @@ function ExpertAvatarUpload({
             className="hidden"
             onChange={onAvatarChange}
           />
-          <span className="flex size-20 items-center justify-center overflow-hidden rounded-full border border-dashed border-slate-500 bg-muted/30 text-muted-foreground transition-colors hover:border-primary hover:text-primary">
+        <span className="flex size-20 items-center justify-center overflow-hidden rounded-full border border-dashed border-border bg-muted/30 text-muted-foreground transition-colors hover:border-primary hover:text-primary">
             {avatarPreviewUrl ? (
               <img
                 src={avatarPreviewUrl}
@@ -156,7 +155,7 @@ function RegisterHeader({ role }: { role: RegisterRole }) {
 
   return (
     <header className="space-y-2">
-      <Badge className="w-fit border-blue-100 bg-blue-50 text-blue-700">
+      <Badge className="w-fit border-orange-100 bg-orange-50 text-orange-700">
         Expert Application
       </Badge>
       <h1 className="text-2xl font-extrabold tracking-tight text-foreground">
@@ -212,12 +211,20 @@ function FormField() {
 
   return (
     <section
-      className={cn(
-        "w-full py-6",
-        role === "CLIENT" ? "max-w-[520px]" : "max-w-[760px]",
-      )}
+      className="w-full max-w-[600px] py-6"
     >
-      <div className="space-y-7">
+      <div className="space-y-7 rounded-md border border-border/70 bg-white p-5 shadow-sm sm:p-8">
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="h-9 w-fit gap-2 border-orange-200 bg-orange-50/70 px-3 font-semibold text-orange-700 shadow-sm hover:border-orange-300 hover:bg-orange-100 hover:text-orange-800"
+          onClick={() => navigate(`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`)}
+        >
+          <ArrowLeft className="size-4" />
+          Back to roles
+        </Button>
+
         <RegisterHeader role={role} />
 
         {role === "CLIENT" ? (

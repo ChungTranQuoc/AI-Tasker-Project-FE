@@ -9,7 +9,9 @@ function MainLayout() {
     <div className="flex min-h-screen flex-col bg-background text-foreground antialiased selection:bg-muted">
       <ScrollToTop />
       <PublicScrollReveal />
-      <PublicNavbar />
+      <div className="sticky top-0 z-50 shrink-0">
+        <PublicNavbar />
+      </div>
       <main className="w-full flex-1">
         <Outlet />
       </main>

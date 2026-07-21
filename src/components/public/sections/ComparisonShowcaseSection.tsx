@@ -47,7 +47,7 @@ function ComparisonShowcaseSection({
           </div>
           <ul className="space-y-4">
             {newWayItems.map((item) => (
-              <li key={item} className="flex gap-3 text-sm font-semibold leading-6 text-slate-700">
+              <li key={item} className="flex gap-3 text-sm font-semibold leading-6 text-muted-foreground">
                 <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-500" />
                 <span>{item}</span>
               </li>

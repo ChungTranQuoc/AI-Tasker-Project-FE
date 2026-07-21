@@ -13,7 +13,7 @@ type MissionSectionProps = {
 
 function MissionSection({ title, description }: MissionSectionProps) {
   return (
-    <section className="w-full bg-[#070A12] px-4 py-16 text-white sm:px-6 lg:px-8 lg:py-20 xl:px-10 2xl:px-12">
+    <section data-public-surface="fixed" className="w-full bg-[#070A12] px-4 py-16 text-white sm:px-6 lg:px-8 lg:py-20 xl:px-10 2xl:px-12">
       <div className="grid w-full grid-cols-1 gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:items-start">
         <div>
           <p className="mb-3 inline-flex rounded-full border border-white/10 bg-white/[0.08] px-3 py-1 text-xs font-black uppercase tracking-[0.16em] text-[#FFB454]">

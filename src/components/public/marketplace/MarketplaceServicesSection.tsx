@@ -1,11 +1,9 @@
 import { Search } from "lucide-react";
-import { Link } from "react-router-dom";
 
 import ServiceCard from "@/components/public/cards/ServiceCard";
 import SectionHeader from "@/components/public/common/SectionHeader";
 import { marketplaceServices } from "@/data/public-pages/marketplace";
 import { homePopularTasks } from "@/data/public-pages/landing";
-import { ROUTES } from "@/models/routePath";
 
 function MarketplaceServicesSection() {
   return (
@@ -16,27 +14,27 @@ function MarketplaceServicesSection() {
         description="Each card gives clients a clearer starting point and helps experts understand what kind of AI work is being requested."
       />
 
-      <div className="mx-auto mb-8 max-w-3xl rounded-md border border-border bg-card p-2 shadow-sm">
-        <Link
-          to={`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`}
-          className="flex min-h-12 items-center gap-3 rounded-md px-4 text-sm font-semibold text-muted-foreground transition-colors hover:bg-muted"
+      <div className="mx-auto mb-8 max-w-3xl rounded-md border border-border bg-card p-2 shadow-sm transition-shadow focus-within:shadow-[0_14px_32px_rgb(15_23_42/0.12)]">
+        <button
+          type="button"
+          aria-label="Search AI services after creating an account"
+          className="flex min-h-12 w-full cursor-default items-center gap-3 rounded-md px-4 text-left text-sm font-semibold text-muted-foreground transition-[background-color,box-shadow] hover:bg-muted hover:shadow-[0_10px_24px_rgb(15_23_42/0.1)] focus:outline-none focus:ring-2 focus:ring-primary/25"
         >
           <Search className="size-5 shrink-0" />
           <span className="truncate">
-            Search AI services, automations, chatbot builds, dashboards...
+            Create an account to search AI services, automations, chatbot builds, dashboards...
           </span>
-        </Link>
+        </button>
       </div>
 
       <div className="mb-8 flex flex-wrap justify-center gap-2">
         {homePopularTasks.map((task) => (
-          <Link
+          <span
             key={task.label}
-            to={task.href}
-            className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-bold text-muted-foreground transition-colors hover:border-primary/30 hover:text-primary"
+            className="cursor-default rounded-full border border-border bg-card px-3 py-1.5 text-xs font-bold text-muted-foreground"
           >
             {task.label}
-          </Link>
+          </span>
         ))}
       </div>
 

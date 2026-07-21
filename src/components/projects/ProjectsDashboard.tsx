@@ -34,7 +34,7 @@ const PROJECT_REFERENCE_TYPES: ReferenceType[] = [
 const statusStyles: Record<string, string> = {
   WAITING_EXPERT_ACCEPT: "border-amber-200 bg-amber-100 text-amber-700",
   WAITING_ESCROW: "border-orange-200 bg-orange-100 text-orange-700",
-  ACTIVE: "border-blue-200 bg-blue-100 text-blue-700",
+  ACTIVE: "border-orange-200 bg-orange-100 text-orange-700",
   DISPUTED: "border-amber-300 bg-amber-100 text-amber-800",
   COMPLETED: "border-emerald-200 bg-emerald-100 text-emerald-700",
   CANCELED: "border-red-200 bg-red-100 text-red-700",
@@ -45,7 +45,7 @@ const statusStyles: Record<string, string> = {
 
 const escrowStyles: Record<string, string> = {
   UNPAID: "border-red-200 bg-red-100 text-red-700",
-  HELD: "border-cyan-200 bg-cyan-100 text-cyan-700",
+  HELD: "border-amber-200 bg-amber-100 text-amber-700",
   RELEASED: "border-emerald-200 bg-emerald-100 text-emerald-700",
   CANCELED: "border-red-200 bg-red-100 text-red-700",
 };

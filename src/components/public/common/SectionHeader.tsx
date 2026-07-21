@@ -6,9 +6,9 @@
 
 function SectionHeader({ eyebrow, title, description }: SectionHeaderProps) {
   return (
-    <div className="mx-auto mb-10 max-w-3xl text-center">
+    <div data-public-section-header className="mx-auto mb-10 max-w-3xl text-center">
       {eyebrow && (
-        <p className="mb-3 inline-flex rounded-full border border-primary/15 bg-primary/10 px-3 py-1 text-xs font-black uppercase tracking-[0.16em] text-primary">
+        <p data-public-section-eyebrow className="mb-3 inline-flex rounded-full border border-primary/15 bg-primary/10 px-3 py-1 text-xs font-black uppercase tracking-[0.16em] text-primary">
           {eyebrow}
         </p>
       )}
@@ -16,7 +16,7 @@ function SectionHeader({ eyebrow, title, description }: SectionHeaderProps) {
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-base font-medium leading-7 text-muted-foreground">
+        <p data-public-section-description className="mt-4 text-base font-medium leading-7 text-muted-foreground">
           {description}
         </p>
       )}

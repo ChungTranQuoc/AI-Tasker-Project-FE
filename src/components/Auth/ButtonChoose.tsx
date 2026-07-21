@@ -45,7 +45,11 @@ function ButtonChoose() {
               key={role.value}
               type="button"
               variant="outline"
-              className="h-56 flex-col gap-4 p-6 text-center"
+              className={`h-56 flex-col gap-4 p-6 text-center ${
+                role.value === "CLIENT"
+                  ? "border-orange-200 bg-orange-50 hover:bg-orange-100"
+                  : "bg-white hover:bg-muted"
+              }`}
               onClick={() =>
                 navigate(`${ROUTES.AUTH_PAGE}/${ROUTES.FORM_FIELD}`, {
                   state: { role: role.value },

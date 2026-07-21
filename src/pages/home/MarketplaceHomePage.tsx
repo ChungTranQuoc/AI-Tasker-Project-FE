@@ -11,7 +11,7 @@ import { ROUTES } from "@/models/routePath";
 
 function MarketplaceHomePage() {
   return (
-    <div className="w-full overflow-hidden bg-background">
+    <div className="public-page w-full overflow-hidden bg-background">
       <MarketplaceHeroSection />
       <MarketplaceServicesSection />
       <CategoryShowcaseSection
@@ -25,7 +25,7 @@ function MarketplaceHomePage() {
       <CTASection
         title="Found the kind of AI service you need?"
         description="Create a project brief and let experts respond with a concrete delivery plan."
-        actionLabel="Create Project Brief"
+        actionLabel="Create account to post"
         actionHref={`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`}
       />
     </div>

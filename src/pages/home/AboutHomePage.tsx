@@ -10,7 +10,7 @@ import { ROUTES } from "@/models/routePath";
 
 function AboutHomePage() {
   return (
-    <div className="w-full overflow-hidden bg-background">
+    <div className="public-page w-full overflow-hidden bg-background">
       <AboutHeroSection />
       <AboutMissionSection />
       <AboutStatsSection />
@@ -20,7 +20,7 @@ function AboutHomePage() {
       <CTASection
         title="Join the AI project workflow AITasker is building"
         description="Clients and experts both get a cleaner way to explain, compare, manage, and deliver AI work."
-        actionLabel="Create Account"
+        actionLabel="Create account to join"
         actionHref={`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`}
       />
     </div>

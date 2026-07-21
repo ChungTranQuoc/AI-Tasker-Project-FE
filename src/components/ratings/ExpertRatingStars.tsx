@@ -26,7 +26,7 @@ function ExpertRatingStars({
           <Star
             key={index}
             className={cn(
-              "size-4 text-slate-300",
+              "size-4 text-muted-foreground/40",
               index < filledStars && "fill-amber-400 text-amber-400",
             )}
           />

@@ -91,7 +91,7 @@ const statusClassNames: Record<DisputeStatus, string> = {
   OPEN: "border-red-200 bg-red-50 text-red-700",
   UNDER_REVIEW: "border-amber-200 bg-amber-50 text-amber-700",
   RESOLVED: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  REJECTED: "border-slate-200 bg-slate-50 text-slate-700",
+  REJECTED: "border-border bg-muted text-muted-foreground",
 };
 
 const formatDateTime = (value?: string | null) => {
@@ -497,11 +497,17 @@ const ResolveDisputeDialog = ({
             type="button"
             variant="outline"
             disabled={isPending}
+            className="h-11 min-w-28 rounded-md border-border bg-background px-5 text-sm font-semibold text-foreground hover:border-primary/40 hover:bg-orange-50"
             onClick={() => onOpenChange(false)}
           >
             Cancel
           </Button>
-          <Button type="button" disabled={isPending} onClick={handleSubmit}>
+          <Button
+            type="button"
+            disabled={isPending}
+            className="h-11 min-w-32 rounded-md px-5 text-sm font-bold shadow-md shadow-primary/25"
+            onClick={handleSubmit}
+          >
             {isPending ? <Spinner /> : <CheckCircle2 className="size-4" />}
             Resolve
           </Button>
@@ -711,7 +717,7 @@ function AdminDisputesDashboard() {
                           dispute.project?.currentStepTitle ? (
                             <Badge
                               variant="outline"
-                              className="max-w-full border-blue-200 bg-blue-50 text-blue-700 whitespace-normal"
+                              className="max-w-full border-orange-200 bg-orange-50 text-orange-700 whitespace-normal"
                             >
                               <span className="break-words">
                                 Disputed:{" "}

@@ -3,13 +3,16 @@ import { publicHeroImages } from "@/data/public-pages/heroImages";
 import { ROUTES } from "@/models/routePath";
 
 function PricingHeroSection() {
+  const registerPath = `${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`;
+  const loginPath = `${ROUTES.AUTH_PAGE}/${ROUTES.LOGIN_PAGE}`;
+
   return (
     <PageHero
       eyebrow="Pricing"
       title="Transparent project terms before work starts"
       description="AITasker helps clients and experts understand scope, milestones, payment status, invoice details, and delivery expectations."
-      primaryAction={{ label: "Get Started", href: `${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}` }}
-      secondaryAction={{ label: "About", href: ROUTES.ABOUT_PAGE }}
+      primaryAction={{ label: "Create account to get started", href: registerPath }}
+      secondaryAction={{ label: "Sign in to continue", href: loginPath }}
       imageUrl={publicHeroImages.pricing}
       imageAlt="Transparent AI project workflow"
       stats={[

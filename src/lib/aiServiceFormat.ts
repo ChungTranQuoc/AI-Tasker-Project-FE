@@ -29,9 +29,9 @@ export function getAIServiceStatusBadgeClassName(status?: string) {
     case "REJECTED":
       return "border-red-200 bg-red-50 text-red-700";
     case "DRAFT":
-      return "border-slate-200 bg-slate-50 text-slate-700";
+      return "border-border bg-muted text-muted-foreground";
     case "DELETED":
-      return "border-slate-300 bg-slate-100 text-slate-600";
+      return "border-border bg-muted text-muted-foreground";
     default:
       return "";
   }

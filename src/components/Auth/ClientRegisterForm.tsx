@@ -52,7 +52,7 @@ const businessFieldOptions = [
 ];
 
 const inputClassName =
-  "h-10 rounded-md border-input bg-background/70 px-3 text-sm placeholder:text-slate-300";
+  "h-10 rounded-md border-input bg-background/70 px-3 text-sm placeholder:text-muted-foreground";
 const labelClassName = "text-xs font-bold text-foreground";
 
 function ClientRegisterForm({
@@ -361,7 +361,7 @@ function ClientRegisterForm({
                   {...field}
                   aria-invalid={fieldState.invalid}
                   placeholder="Briefly describe your company's mission and AI needs..."
-                  className="min-h-24 resize-none rounded-md border-input bg-background/70 px-3 py-3 text-sm placeholder:text-slate-300"
+                  className="min-h-24 resize-none rounded-md border-input bg-background/70 px-3 py-3 text-sm placeholder:text-muted-foreground"
                 />
                 {fieldState.error && <FieldError errors={[fieldState.error]} />}
               </Field>

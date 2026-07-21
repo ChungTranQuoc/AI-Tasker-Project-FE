@@ -10,7 +10,7 @@ import { ROUTES } from "@/models/routePath";
 
 function PricingHomePage() {
   return (
-    <div className="w-full overflow-hidden bg-background">
+    <div className="public-page w-full overflow-hidden bg-background">
       <PricingHeroSection />
       <StatsBandSection stats={proofStats} />
       <PricingPlansSection />
@@ -20,7 +20,7 @@ function PricingHomePage() {
       <CTASection
         title="Make payment and delivery easier to understand"
         description="Create an account and use the project workflow where invoices, milestones, and handoff stay connected."
-        actionLabel="Get Started"
+        actionLabel="Create account to get started"
         actionHref={`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`}
       />
     </div>

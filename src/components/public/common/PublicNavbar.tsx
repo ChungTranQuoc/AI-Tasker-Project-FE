@@ -19,7 +19,7 @@ function PublicNavbar() {
   const registerPath = `${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-card/95 shadow-sm backdrop-blur-md">
+    <header className="w-full border-b border-border bg-card/95 shadow-sm backdrop-blur-md">
       <div className="flex h-16 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
         <div className="flex min-w-0 flex-1 justify-start">
           <AppLogo iconClassName="size-10 rounded-md" textClassName="rounded-md" />
@@ -49,7 +49,7 @@ function PublicNavbar() {
           </Button>
           <Button
             asChild
-            className="h-10 rounded-full bg-[#111827] px-5 font-extrabold text-white shadow-[0_12px_28px_rgb(15_23_42/0.18)] hover:bg-[#020617]"
+            className="h-10 rounded-full bg-primary px-5 font-extrabold text-primary-foreground shadow-[0_12px_28px_rgb(255_138_0/0.24)] hover:bg-primary-dark"
           >
             <Link to={registerPath}>
               Post a Project

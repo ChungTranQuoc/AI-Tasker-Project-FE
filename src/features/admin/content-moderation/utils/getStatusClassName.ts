@@ -7,12 +7,12 @@ export const getStatusClassName = (value?: string | null) => {
       return "border-amber-200 bg-amber-50 text-amber-700";
     case "REJECTED":
     case "HIDDEN":
-      return "border-slate-200 bg-slate-50 text-slate-700";
+      return "border-border bg-muted text-muted-foreground";
     case "CANCELED":
     case "DELETED":
       return "border-red-200 bg-red-50 text-red-700";
     case "CLOSED":
-      return "border-blue-200 bg-blue-50 text-blue-700";
+      return "border-orange-200 bg-orange-50 text-orange-700";
     default:
       return "border-border bg-muted text-muted-foreground";
   }

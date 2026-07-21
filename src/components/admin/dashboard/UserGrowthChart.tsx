@@ -93,7 +93,7 @@ function UserGrowthChart({
           strokeLinecap="round"
           strokeLinejoin="round"
           points={toPoints(clients)}
-          className="stroke-blue-600"
+          className="stroke-orange-500"
         />
 
         <polyline
@@ -108,7 +108,7 @@ function UserGrowthChart({
 
       <div className="mt-2 flex items-center justify-center gap-5 text-xs text-muted-foreground">
         <span className="inline-flex items-center gap-2">
-          <span className="size-2 rounded-full bg-blue-600" />
+          <span className="size-2 rounded-full bg-orange-500" />
           Clients
         </span>
         <span className="inline-flex items-center gap-2">

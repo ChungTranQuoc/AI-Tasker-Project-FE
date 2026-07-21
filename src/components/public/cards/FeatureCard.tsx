@@ -1,5 +1,4 @@
-import { ArrowRight, type LucideIcon } from "lucide-react";
-import { Link } from "react-router-dom";
+import { type LucideIcon } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -11,7 +10,7 @@ type FeatureCardProps = {
   action?: string;
 };
 
-function FeatureCard({ title, description, icon: Icon, href, action }: FeatureCardProps) {
+function FeatureCard({ title, description, icon: Icon }: FeatureCardProps) {
   return (
     <Card className="group flex h-full flex-col justify-between overflow-hidden rounded-md border-border bg-card shadow-sm transition-all hover:-translate-y-1 hover:border-primary/25 hover:shadow-[0_18px_44px_rgb(15_23_42/0.1)]">
       <CardContent className="flex h-full flex-col gap-5 p-6">
@@ -30,15 +29,6 @@ function FeatureCard({ title, description, icon: Icon, href, action }: FeatureCa
           </p>
         </div>
 
-        {href && action && (
-          <Link
-            to={href}
-            className="inline-flex items-center gap-2 text-sm font-extrabold text-primary"
-          >
-            {action}
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-        )}
       </CardContent>
     </Card>
   );

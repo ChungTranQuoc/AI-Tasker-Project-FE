@@ -43,7 +43,7 @@ const statusClassNames: Record<DisputeStatus, string> = {
   OPEN: "border-red-200 bg-red-50 text-red-700",
   UNDER_REVIEW: "border-amber-200 bg-amber-50 text-amber-700",
   RESOLVED: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  REJECTED: "border-slate-200 bg-slate-50 text-slate-700",
+  REJECTED: "border-border bg-muted text-muted-foreground",
 };
 
 const outcomeLabels: Record<DisputeProjectOutcome, string> = {
@@ -54,8 +54,8 @@ const outcomeLabels: Record<DisputeProjectOutcome, string> = {
 
 const outcomeClassNames: Record<DisputeProjectOutcome, string> = {
   PENDING_ADMIN_REVIEW: "border-amber-200 bg-amber-50 text-amber-700",
-  CONTINUE_PROJECT: "border-blue-200 bg-blue-50 text-blue-700",
-  CLOSE_PROJECT: "border-slate-200 bg-slate-50 text-slate-700",
+  CONTINUE_PROJECT: "border-orange-200 bg-orange-50 text-orange-700",
+  CLOSE_PROJECT: "border-border bg-muted text-muted-foreground",
 };
 
 const formatDateTime = (value?: string | null) => {
@@ -170,9 +170,9 @@ function DisputeReportCard({
             {outcome === "PENDING_ADMIN_REVIEW" ? (
               <PauseCircle className="mt-0.5 size-5 shrink-0 text-amber-700" />
             ) : outcome === "CONTINUE_PROJECT" ? (
-              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-blue-700" />
+              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-orange-700" />
             ) : (
-              <XCircle className="mt-0.5 size-5 shrink-0 text-slate-600" />
+              <XCircle className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
             )}
             <div className="min-w-0 text-sm">
               <p className="font-semibold">
@@ -247,7 +247,7 @@ function DisputeReportCard({
               </div>
             </div>
             {dispute.disputedDeliverableVersion ? (
-              <p className="mt-3 break-words text-sm font-medium text-blue-700">
+              <p className="mt-3 break-words text-sm font-medium text-orange-700">
                 Deliverable v{dispute.disputedDeliverableVersion}
                 {dispute.disputedDeliverableSubmittedAt
                   ? ` submitted ${formatDateTime(dispute.disputedDeliverableSubmittedAt)}`

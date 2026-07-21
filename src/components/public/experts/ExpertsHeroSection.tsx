@@ -3,13 +3,16 @@ import { publicHeroImages } from "@/data/public-pages/heroImages";
 import { ROUTES } from "@/models/routePath";
 
 function ExpertsHeroSection() {
+  const registerPath = `${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`;
+  const loginPath = `${ROUTES.AUTH_PAGE}/${ROUTES.LOGIN_PAGE}`;
+
   return (
     <PageHero
       eyebrow="For Experts"
       title="Turn AI skills into project-ready services"
       description="Build a stronger expert profile, package your AI services, receive invitations, and manage client work with milestones."
-      primaryAction={{ label: "Start as Expert", href: `${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}` }}
-      secondaryAction={{ label: "View Projects", href: ROUTES.PROJECTS_PAGE }}
+      primaryAction={{ label: "Create expert account", href: registerPath }}
+      secondaryAction={{ label: "Sign in to continue", href: loginPath }}
       imageUrl={publicHeroImages.experts}
       imageAlt="AI experts building projects"
       stats={[

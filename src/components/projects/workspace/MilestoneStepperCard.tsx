@@ -40,14 +40,14 @@ const StepIcon = ({ code, status }: { code: string; status: string }) => {
 
   if (status === "CURRENT") {
     return (
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-blue-300 bg-blue-600 text-white shadow-sm shadow-blue-200">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-orange-300 bg-orange-500 text-white shadow-sm shadow-orange-200">
         <MilestoneIcon className="size-5" />
       </span>
     );
   }
 
   return (
-    <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500">
+    <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-card text-muted-foreground">
       {code in milestoneIcons ? (
         <MilestoneIcon className="size-4" />
       ) : (
@@ -88,8 +88,8 @@ const MilestoneStepperCard = ({
             className={cn(
               "rounded-lg border p-3 transition-colors",
               step.status === "DONE" && "border-emerald-200 bg-emerald-50",
-              step.status === "CURRENT" && "border-blue-200 bg-blue-50",
-              step.status === "LOCKED" && "border-slate-200 bg-slate-50",
+              step.status === "CURRENT" && "border-orange-200 bg-orange-50",
+              step.status === "LOCKED" && "border-border bg-muted",
             )}
           >
             <div className="flex gap-3">

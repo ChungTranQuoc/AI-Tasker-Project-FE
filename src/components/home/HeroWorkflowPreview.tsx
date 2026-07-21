@@ -37,16 +37,16 @@ const workflowSteps = [
 
 const HeroWorkflowPreview = () => (
   <div className="mx-auto w-full max-w-6xl overflow-hidden rounded-md border border-white/15 bg-white text-left shadow-[0_30px_90px_rgb(0_0_0/0.32)]">
-    <div className="flex flex-col gap-4 border-b border-slate-200 bg-slate-50 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-4 border-b border-border bg-muted px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-3">
         <div className="flex size-10 items-center justify-center rounded-md bg-[#070A12] text-white">
           <Bot className="size-5" />
         </div>
         <div>
-          <p className="text-sm font-black text-slate-950">
+          <p className="text-sm font-black text-foreground">
             AI project command center
           </p>
-          <p className="text-xs font-semibold text-slate-500">
+          <p className="text-xs font-semibold text-muted-foreground">
             Proposal, chat, milestones, invoice, and delivery in one flow
           </p>
         </div>
@@ -65,7 +65,7 @@ const HeroWorkflowPreview = () => (
           return (
             <div
               key={step.label}
-              className="rounded-md border border-slate-200 bg-white p-4 shadow-sm"
+              className="rounded-md border border-border bg-card p-4 shadow-sm"
             >
               <div className="flex items-start gap-3">
                 <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-primary/15 bg-primary/10 text-primary">
@@ -75,10 +75,10 @@ const HeroWorkflowPreview = () => (
                   <p className="text-xs font-black uppercase tracking-[0.16em] text-[#EA580C]">
                     {step.label}
                   </p>
-                  <h3 className="mt-1 text-sm font-black text-slate-950">
+                  <h3 className="mt-1 text-sm font-black text-foreground">
                     {step.description}
                   </h3>
-                  <p className="mt-1 text-xs font-semibold leading-5 text-slate-500">
+                  <p className="mt-1 text-xs font-semibold leading-5 text-muted-foreground">
                     {step.meta}
                   </p>
                 </div>
@@ -88,7 +88,7 @@ const HeroWorkflowPreview = () => (
         })}
       </div>
 
-      <div className="rounded-md border border-slate-200 bg-[#070A12] p-5 text-white">
+      <div className="rounded-md border border-white/10 bg-[#070A12] p-5 text-white">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.16em] text-[#FFB454]">
@@ -108,7 +108,7 @@ const HeroWorkflowPreview = () => (
         <div className="mt-5 space-y-3">
           <div className="rounded-md border border-white/10 bg-white/[0.08] p-3">
             <div className="flex items-center gap-2 text-sm font-black">
-              <MessageSquareText className="size-4 text-cyan-300" />
+              <MessageSquareText className="size-4 text-orange-300" />
               Client feedback received
             </div>
             <p className="mt-1 text-xs font-medium leading-5 text-white/60">

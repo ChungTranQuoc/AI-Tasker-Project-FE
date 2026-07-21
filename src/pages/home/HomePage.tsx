@@ -12,7 +12,7 @@ import { ROUTES } from "@/models/routePath";
 
 function HomePage() {
   return (
-    <div className="w-full overflow-hidden bg-background">
+    <div className="public-page w-full overflow-hidden bg-background">
       <HeroSection />
       <StatsBandSection stats={proofStats} />
       <CategoryShowcaseSection />
@@ -24,7 +24,7 @@ function HomePage() {
       <CTASection
         title="Ready to turn an AI idea into a managed project?"
         description="Create a client or expert account and use the same workflow shown on the public pages."
-        actionLabel="Create Account"
+        actionLabel="Create account to start"
         actionHref={`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`}
       />
     </div>

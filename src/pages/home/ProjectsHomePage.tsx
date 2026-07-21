@@ -10,7 +10,7 @@ import { ROUTES } from "@/models/routePath";
 
 function ProjectsHomePage() {
   return (
-    <div className="w-full overflow-hidden bg-background">
+    <div className="public-page w-full overflow-hidden bg-background">
       <ProjectsHeroSection />
       <StatsBandSection stats={proofStats} />
       <ProjectsListSection />
@@ -23,7 +23,7 @@ function ProjectsHomePage() {
       <CTASection
         title="Have an AI workflow you want built?"
         description="Start a project and use the platform flow to keep scope, milestones, and delivery organized."
-        actionLabel="Start a Project"
+        actionLabel="Create account to start"
         actionHref={`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`}
       />
     </div>

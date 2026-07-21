@@ -11,8 +11,8 @@ function HeroSection() {
   const registerPath = `${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`;
 
   return (
-    <section className="relative isolate w-full overflow-hidden bg-[#070A12] px-4 pb-16 pt-14 text-white sm:px-6 lg:px-8 lg:pb-24 lg:pt-20 xl:px-10 2xl:px-12">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgb(255_138_0/0.18),transparent_30%),radial-gradient(circle_at_bottom_right,rgb(11_92_255/0.18),transparent_35%),linear-gradient(135deg,#070A12_0%,#0B1220_48%,#081F45_100%)]" />
+    <section data-public-surface="fixed" className="relative isolate w-full overflow-hidden bg-[#070A12] px-4 pb-16 pt-14 text-white sm:px-6 lg:px-8 lg:pb-24 lg:pt-20 xl:px-10 2xl:px-12">
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgb(255_138_0/0.18),transparent_30%),radial-gradient(circle_at_bottom_right,rgb(255_180_84/0.08),transparent_35%),linear-gradient(135deg,#070A12_0%,#0B1220_48%,#081F45_100%)]" />
 
       <div className="mx-auto flex max-w-7xl flex-col items-center text-center">
         <Badge
@@ -33,21 +33,22 @@ function HeroSection() {
         </p>
 
         <div className="mt-8 flex w-full max-w-3xl flex-col gap-3 rounded-md border border-white/15 bg-white p-2 shadow-[0_22px_70px_rgb(0_0_0/0.28)] sm:flex-row">
-          <Link
-            to={registerPath}
-            className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-md px-4 text-left text-sm font-semibold text-slate-500 transition-colors hover:bg-slate-50"
+          <button
+            type="button"
+            aria-label="Search AI products after creating an account"
+            className="flex min-h-12 min-w-0 flex-1 cursor-default items-center gap-3 rounded-md px-4 text-left text-sm font-semibold text-muted-foreground transition-[background-color,box-shadow] hover:bg-muted hover:shadow-[0_10px_24px_rgb(15_23_42/0.12)] focus:outline-none focus:ring-2 focus:ring-[#FF8A00]/35 focus:shadow-[0_10px_24px_rgb(15_23_42/0.12)]"
           >
-            <Search className="size-5 shrink-0 text-slate-400" />
+            <Search className="size-5 shrink-0 text-muted-foreground" />
             <span className="truncate">
-              What AI product do you need? Try "customer chatbot" or "invoice OCR"...
+              Create an account to search AI products, such as "customer chatbot" or "invoice OCR"...
             </span>
-          </Link>
+          </button>
           <Button
             asChild
             className="h-12 rounded-md bg-[#FF8A00] px-6 font-extrabold text-white hover:bg-[#F97316]"
           >
             <Link to={registerPath}>
-              Start
+              Create account to start
               <ArrowUpRight className="size-4" />
             </Link>
           </Button>
@@ -58,13 +59,12 @@ function HeroSection() {
             Popular
           </span>
           {homePopularTasks.map((task) => (
-            <Link
+            <span
               key={task.label}
-              to={task.href}
-              className="rounded-full border border-white/20 bg-white/[0.06] px-3 py-1.5 text-xs font-bold text-white/75 transition-colors hover:border-[#FF8A00]/60 hover:text-white"
+              className="cursor-default rounded-full border border-white/20 bg-white/[0.06] px-3 py-1.5 text-xs font-bold text-white/75"
             >
               {task.label}
-            </Link>
+            </span>
           ))}
         </div>
 

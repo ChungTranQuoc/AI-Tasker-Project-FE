@@ -36,7 +36,7 @@ function getTransactionIcon(transaction: WalletTransaction) {
     case "deposit":
       return { icon: ArrowDownLeft, className: "bg-emerald-50 text-emerald-600" };
     case "payment":
-      return { icon: CreditCard, className: "bg-blue-50 text-blue-600" };
+      return { icon: CreditCard, className: "bg-orange-50 text-orange-600" };
     case "withdraw":
       return { icon: ArrowUpRight, className: "bg-orange-50 text-orange-600" };
     case "refund":

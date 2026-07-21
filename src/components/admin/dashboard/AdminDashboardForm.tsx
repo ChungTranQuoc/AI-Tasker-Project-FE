@@ -117,7 +117,7 @@ function AdminDashboardForm() {
             summary?.users.experts,
           )} experts`}
           icon={Users}
-          tone="blue"
+          tone="orange"
           loading={isLoadingSummary}
         />
 
@@ -135,7 +135,7 @@ function AdminDashboardForm() {
           value={formatWalletMoney(adminWallet?.balance ?? 0, adminWallet?.currency)}
           caption="Total platform wallet balance"
           icon={Wallet}
-          tone="emerald"
+          tone="amber"
           loading={isLoadingAdminWallet}
         />
 
@@ -144,7 +144,7 @@ function AdminDashboardForm() {
           value={summary?.projects.total ?? 0}
           caption="All project records"
           icon={BriefcaseBusiness}
-          tone="violet"
+          tone="rose"
           loading={isLoadingSummary}
         />
 
