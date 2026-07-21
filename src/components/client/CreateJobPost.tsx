@@ -3,7 +3,7 @@ import { Bot } from "lucide-react";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 
 import SkillSelect from "@/components/SkillSelect";
@@ -15,8 +15,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { buildCreateJobPostAiDraftPayload } from "@/features/job-post/utils/buildCreateJobPostAiDraftPayload";
 import { ROUTES } from "@/models/routePath";
 import { jobPostApi } from "@/services/jobPostApi";
-import { skillApi } from "@/services/skillApi";
-import type { Skill } from "@/types/skill";
 import { getApiErrorMessage } from "@/utils/apiErrorMessage";
 import { buildCreateJobPostPayload } from "@/utils/jobPostForm.utils";
 import { parseTimeline } from "@/utils/timeline";
@@ -63,12 +61,6 @@ function CreateJobPost() {
   const isAiMode = mode === "ai"; // Đúng khi đang ở chế độ AI.
   const isAiDraftStep = isAiMode && !hasUsedAiAssistant;
 
-  const { data: skills = [] } = useQuery<Skill[]>({
-    queryKey: ["skills"],
-    queryFn: skillApi.getSkills,
-    enabled: isAiDraftStep,
-  });
-
   const form = useForm<CreateJobPostFormValues>({
     resolver: zodResolver(createJobPostSchema), // Form sẽ kiểm tra dữ liệu theo schema này.
     mode: isAiDraftStep ? "onSubmit" : "onBlur",
@@ -84,6 +76,8 @@ function CreateJobPost() {
       selectedSkillIds: [],
     },
   });
+  const titleValue = form.watch("title");
+  const canUseAiFromTitle = isAiDraftStep && titleValue.trim().length > 0;
 
   const createJobPostMutation = useMutation({
     mutationFn: jobPostApi.createJobPost,
@@ -137,16 +131,12 @@ function CreateJobPost() {
     if (aiDraftMutation.isPending) return;
 
     const values = form.getValues();
-    const selectedSkillIds = new Set(values.selectedSkillIds);
-    const selectedSkills = skills.filter((skill) =>
-      selectedSkillIds.has(skill.skillId),
-    );
     const aiDraftPayload = buildCreateJobPostAiDraftPayload(
       values,
       values.title,
     );
     const aiDraftValues =
-      createJobPostAiDraftSchema(selectedSkills).safeParse(aiDraftPayload);
+      createJobPostAiDraftSchema().safeParse(aiDraftPayload);
 
     if (!aiDraftValues.success) {
       const issue = aiDraftValues.error.issues[0];
@@ -230,6 +220,20 @@ function CreateJobPost() {
             </Field>
           )}
         />
+
+        {canUseAiFromTitle ? (
+          <div className="mt-4 flex justify-end">
+            <Button
+              type="button"
+              disabled={aiDraftMutation.isPending}
+              className="gap-2 rounded-md bg-[#FF8A00] font-bold text-white hover:bg-[#F97316]"
+              onClick={handleUseAI}
+            >
+              <Bot className="size-4" />
+              {aiDraftMutation.isPending ? "Generating..." : "Use AI"}
+            </Button>
+          </div>
+        ) : null}
 
         <>
             <Controller
@@ -351,16 +355,7 @@ function CreateJobPost() {
             Cancel
           </Button>
 
-          {isAiDraftStep ? (
-            <Button
-              type="submit"
-              disabled={aiDraftMutation.isPending}
-              className="gap-2 bg-accent text-accent-foreground hover:bg-accent/80"
-            >
-              <Bot className="size-4" />
-              {aiDraftMutation.isPending ? "Generating..." : "Generate Draft"}
-            </Button>
-          ) : (
+          {!isAiDraftStep ? (
             <Button
               type="submit"
               disabled={createJobPostMutation.isPending}
@@ -368,7 +363,7 @@ function CreateJobPost() {
             >
               {createJobPostMutation.isPending ? "Posting..." : "Post Job"}
             </Button>
-          )}
+          ) : null}
         </div>
       </form>
     </div>

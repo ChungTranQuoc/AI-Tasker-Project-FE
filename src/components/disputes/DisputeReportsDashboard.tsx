@@ -4,12 +4,15 @@ import {
   FolderOpen,
   PauseCircle,
   RefreshCcw,
+  ReceiptText,
   Scale,
   ShieldAlert,
   XCircle,
 } from "lucide-react";
+import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
+import InvoiceDialog from "@/components/payments/InvoiceDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -25,6 +28,7 @@ import type {
   DisputeStatus,
 } from "@/types/dispute.type";
 import type { ReferenceType } from "@/types/notification.type";
+import type { InvoiceResponse } from "@/types/payment.type";
 
 const DISPUTE_REFERENCE_TYPES: ReferenceType[] = ["DISPUTE"];
 
@@ -72,17 +76,34 @@ const formatDateTime = (value?: string | null) => {
 const getOutcome = (dispute: DisputeResponse): DisputeProjectOutcome =>
   dispute.projectOutcome ?? "PENDING_ADMIN_REVIEW";
 
+const getDisplayEscrowAmount = (dispute: DisputeResponse) => {
+  const heldAmount = dispute.escrowHeldAmount ?? 0;
+
+  if (heldAmount > 0 || dispute.disputeStatus !== "RESOLVED") {
+    return heldAmount;
+  }
+
+  return (
+    (dispute.refundAmount ?? 0) +
+    (dispute.releaseAmount ?? 0) +
+    (dispute.escrowPlatformFee ?? 0)
+  );
+};
+
 function DisputeReportCard({
   dispute,
+  onOpenInvoice,
   onOpenWorkspace,
 }: {
   dispute: DisputeResponse;
+  onOpenInvoice: (invoice: InvoiceResponse) => void;
   onOpenWorkspace: (projectId: number) => void;
 }) {
   const outcome = getOutcome(dispute);
   const project = dispute.project;
   const deliverables = dispute.deliverables ?? [];
   const latestDeliverable = deliverables[0];
+  const displayEscrowAmount = getDisplayEscrowAmount(dispute);
 
   return (
     <Card className="overflow-hidden">
@@ -111,17 +132,30 @@ function DisputeReportCard({
             </p>
           </div>
 
-          {dispute.projectId ? (
-            <Button
-              type="button"
-              variant="outline"
-              className="shrink-0 rounded-md"
-              onClick={() => onOpenWorkspace(dispute.projectId)}
-            >
-              <FolderOpen className="size-4" />
-              Workspace
-            </Button>
-          ) : null}
+          <div className="flex shrink-0 flex-wrap gap-2 lg:justify-end">
+            {dispute.invoice && dispute.disputeStatus === "RESOLVED" ? (
+              <Button
+                type="button"
+                variant="outline"
+                className="rounded-md"
+                onClick={() => onOpenInvoice(dispute.invoice as InvoiceResponse)}
+              >
+                <ReceiptText className="size-4" />
+                View invoice
+              </Button>
+            ) : null}
+            {dispute.projectId ? (
+              <Button
+                type="button"
+                variant="outline"
+                className="rounded-md"
+                onClick={() => onOpenWorkspace(dispute.projectId)}
+              >
+                <FolderOpen className="size-4" />
+                Workspace
+              </Button>
+            ) : null}
+          </div>
         </div>
 
         <div
@@ -154,13 +188,13 @@ function DisputeReportCard({
           </div>
         </div>
 
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="grid gap-3 md:grid-cols-4">
           <div className="rounded-md border bg-background p-3">
             <p className="text-xs font-semibold uppercase text-muted-foreground">
               Held escrow
             </p>
             <p className="mt-1 font-bold text-primary">
-              {formatWalletMoney(dispute.escrowHeldAmount ?? 0)}
+              {formatWalletMoney(displayEscrowAmount)}
             </p>
           </div>
           <div className="rounded-md border bg-background p-3">
@@ -173,10 +207,18 @@ function DisputeReportCard({
           </div>
           <div className="rounded-md border bg-background p-3">
             <p className="text-xs font-semibold uppercase text-muted-foreground">
-              Release to expert
+              Expert received
             </p>
             <p className="mt-1 font-bold">
               {formatWalletMoney(dispute.releaseAmount ?? 0)}
+            </p>
+          </div>
+          <div className="rounded-md border bg-background p-3">
+            <p className="text-xs font-semibold uppercase text-muted-foreground">
+              Platform fee
+            </p>
+            <p className="mt-1 font-bold">
+              {formatWalletMoney(dispute.escrowPlatformFee ?? 0)}
             </p>
           </div>
         </div>
@@ -252,6 +294,8 @@ function DisputeReportsDashboard() {
   const location = useLocation();
   const navigate = useNavigate();
   const disputesQuery = useMyDisputes();
+  const [selectedInvoice, setSelectedInvoice] =
+    useState<InvoiceResponse | null>(null);
   useMarkNotificationsReadByReference(DISPUTE_REFERENCE_TYPES);
   const disputes = disputesQuery.data ?? [];
   const basePath = location.pathname.startsWith(ROUTES.EXPERT_PAGE)
@@ -324,10 +368,22 @@ function DisputeReportsDashboard() {
           <DisputeReportCard
             key={dispute.disputeId}
             dispute={dispute}
+            onOpenInvoice={setSelectedInvoice}
             onOpenWorkspace={openWorkspace}
           />
         ))}
       </div>
+
+      <InvoiceDialog
+        invoice={selectedInvoice}
+        open={Boolean(selectedInvoice)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedInvoice(null);
+        }}
+        title="Dispute resolution invoice"
+        panelTitle="Dispute invoice"
+        description="Review the invoice created after admin resolved this dispute."
+      />
     </section>
   );
 }

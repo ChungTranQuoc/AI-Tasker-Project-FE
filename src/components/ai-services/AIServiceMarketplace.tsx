@@ -114,7 +114,7 @@ function AIServiceMarketplace() {
 
   return (
     <div className="app-page-shell">
-      <div className="app-page-header flex flex-wrap items-start justify-between gap-4">
+      <div className="app-page-header">
         <div>
           <h1 className="text-3xl font-extrabold tracking-tight">
             AI Service Marketplace
@@ -123,13 +123,23 @@ function AIServiceMarketplace() {
             Discover ready-to-use AI services from experts
           </p>
         </div>
+      </div>
+
+      <div className="app-card sticky top-20 z-30 grid gap-3 bg-card/95 p-4 backdrop-blur md:grid-cols-[minmax(0,1fr)_180px]">
+        <SearchInput
+          containerClassName="min-w-0"
+          className="h-11 rounded-md bg-white"
+          placeholder="Search AI services, skills, or categories..."
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
         <Select
           value={sortDirection}
           onValueChange={(value) =>
             setSortDirection(value as SortDirection)
           }
         >
-          <SelectTrigger className="w-[180px] rounded-md bg-white">
+          <SelectTrigger className="h-11 w-full rounded-md bg-white">
             <SelectValue placeholder="Sort services" />
           </SelectTrigger>
           <SelectContent>
@@ -137,16 +147,6 @@ function AIServiceMarketplace() {
             <SelectItem value="ASCENDING">Sort by: Oldest</SelectItem>
           </SelectContent>
         </Select>
-      </div>
-
-      <div className="app-card p-4">
-        <SearchInput
-          containerClassName="max-w-3xl"
-          className="h-11 rounded-md bg-white"
-          placeholder="Search AI services, skills, or categories..."
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-        />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[260px_1fr]">

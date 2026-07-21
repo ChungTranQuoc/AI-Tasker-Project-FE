@@ -11,7 +11,7 @@ export type ExpertRating = {
   expertServiceName?: string | null;
   projectId?: number | null;
   projectTitle?: string | null;
-  targetType: "EXPERT" | "EXPERT_SERVICE" | "PROJECT";
+  targetType: "EXPERT_SERVICE" | "PROJECT_EXPERT";
   rating: number;
   review?: string | null;
   createAt?: string | null;
@@ -19,14 +19,14 @@ export type ExpertRating = {
 };
 
 export type ExpertRatingFilterRequest = {
-  targetType: "EXPERT_SERVICE";
-  expertServiceId: number;
+  targetType?: "EXPERT_SERVICE" | "PROJECT_EXPERT";
+  expertServiceId?: number;
   expertProfileId: number;
-  projectId: number;
+  projectId?: number;
   minRating: number;
   maxRating: number;
-  hasReview: boolean;
-  sortType: "NEWEST" | "OLDEST";
+  hasReview?: boolean;
+  sortType: "NEWEST" | "OLDEST" | "HIGHEST" | "LOWEST";
   page: number;
   size: number;
 };

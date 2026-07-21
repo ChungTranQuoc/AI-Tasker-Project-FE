@@ -125,6 +125,47 @@ const parseMoneyInput = (value: string) => {
   return digits ? Number(digits) : 0;
 };
 
+const getEscrowExpertAmount = (dispute: DisputeResponse | null) => {
+  const heldAmount = dispute?.escrowHeldAmount ?? 0;
+
+  if (dispute?.escrowExpertAmount != null) {
+    return Math.max(0, dispute.escrowExpertAmount);
+  }
+
+  if (dispute?.escrowPlatformFee != null) {
+    return Math.max(0, heldAmount - dispute.escrowPlatformFee);
+  }
+
+  return Math.max(0, Math.round(heldAmount * 0.9));
+};
+
+const getNetReleaseAmount = (
+  grossReleaseAmount: number,
+  heldAmount: number,
+  fullExpertAmount: number,
+) => {
+  const gross = Math.max(0, Math.round(grossReleaseAmount || 0));
+
+  if (gross === 0) return 0;
+  if (heldAmount <= 0) return gross;
+
+  return Math.max(0, Math.round(gross * (fullExpertAmount / heldAmount)));
+};
+
+const getDisplayEscrowAmount = (dispute: DisputeResponse) => {
+  const heldAmount = dispute.escrowHeldAmount ?? 0;
+
+  if (heldAmount > 0 || dispute.disputeStatus !== "RESOLVED") {
+    return heldAmount;
+  }
+
+  return (
+    (dispute.refundAmount ?? 0) +
+    (dispute.releaseAmount ?? 0) +
+    (dispute.escrowPlatformFee ?? 0)
+  );
+};
+
 type ResolveDisputeDialogProps = {
   dispute: DisputeResponse | null;
   open: boolean;
@@ -141,11 +182,17 @@ const ResolveDisputeDialog = ({
   onResolve,
 }: ResolveDisputeDialogProps) => {
   const heldAmount = dispute?.escrowHeldAmount ?? 0;
+  const fullExpertAmount = getEscrowExpertAmount(dispute);
+  const fullPlatformFee = Math.max(0, heldAmount - fullExpertAmount);
+  const formatNetReleaseInput = (grossReleaseAmount: number) =>
+    formatMoneyInput(
+      getNetReleaseAmount(grossReleaseAmount, heldAmount, fullExpertAmount),
+    );
   const [decision, setDecision] =
     useState<DisputeDecision>("RELEASE_EXPERT");
   const [refundAmount, setRefundAmount] = useState(formatMoneyInput(0));
   const [releaseAmount, setReleaseAmount] = useState(
-    formatMoneyInput(heldAmount),
+    formatNetReleaseInput(heldAmount),
   );
   const [response, setResponse] = useState("");
   const recentMessages = (dispute?.messages ?? []).slice(-5);
@@ -155,7 +202,7 @@ const ResolveDisputeDialog = ({
 
     if (nextDecision === "RELEASE_EXPERT") {
       setRefundAmount(formatMoneyInput(0));
-      setReleaseAmount(formatMoneyInput(heldAmount));
+      setReleaseAmount(formatNetReleaseInput(heldAmount));
     }
 
     if (nextDecision === "REFUND_CLIENT") {
@@ -165,15 +212,24 @@ const ResolveDisputeDialog = ({
 
     if (nextDecision === "SPLIT") {
       const refund = Math.floor(heldAmount / 2);
-      const release = heldAmount - refund;
+      const releaseGross = heldAmount - refund;
 
       setRefundAmount(formatMoneyInput(refund));
-      setReleaseAmount(formatMoneyInput(release));
+      setReleaseAmount(formatNetReleaseInput(releaseGross));
     }
 
     if (nextDecision === "REJECT") {
       setRefundAmount(formatMoneyInput(0));
       setReleaseAmount(formatMoneyInput(0));
+    }
+  };
+
+  const handleRefundAmountChange = (value: string) => {
+    const refund = parseMoneyInput(value);
+    setRefundAmount(formatMoneyInput(refund));
+
+    if (decision === "SPLIT") {
+      setReleaseAmount(formatNetReleaseInput(heldAmount - refund));
     }
   };
 
@@ -208,36 +264,43 @@ const ResolveDisputeDialog = ({
     }
 
     const refund = parseMoneyInput(refundAmount);
-    const release = parseMoneyInput(releaseAmount);
 
-    if (
-      !Number.isFinite(refund) ||
-      !Number.isFinite(release) ||
-      refund < 0 ||
-      release < 0
-    ) {
-      toast.error("Refund and release amounts must be valid non-negative numbers");
+    if (!Number.isFinite(refund) || refund < 0 || refund > heldAmount) {
+      toast.error("Refund amount must be between 0 and held escrow amount");
       return;
     }
 
-    if (Math.abs(refund + release - heldAmount) > 0.01) {
-      toast.error("Refund + release must equal held escrow amount");
-      return;
-    }
+    const releaseGross = Math.max(0, heldAmount - refund);
 
     onResolve({
       decision,
       refundAmount: refund,
-      releaseAmount: release,
+      releaseAmount: releaseGross,
       response: responseText,
     });
   };
 
-  const amountsEditable = decision === "SPLIT";
+  const refundEditable = decision === "SPLIT";
+  const activeRefundAmount = parseMoneyInput(refundAmount);
+  const activeReleaseGrossAmount =
+    decision === "RELEASE_EXPERT"
+      ? heldAmount
+      : decision === "SPLIT"
+        ? Math.max(0, heldAmount - activeRefundAmount)
+        : 0;
+  const activeExpertAmount = getNetReleaseAmount(
+    activeReleaseGrossAmount,
+    heldAmount,
+    fullExpertAmount,
+  );
+  const activePlatformFee = Math.max(
+    0,
+    activeReleaseGrossAmount - activeExpertAmount,
+  );
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="grid max-h-[min(94vh,900px)] w-[min(1160px,calc(100vw-2rem))] max-w-none grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden p-0">
+      <DialogContent className="grid max-h-[min(94vh,900px)] w-[calc(100vw-2rem)] max-w-none grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden p-0 sm:max-w-[calc(100vw-2rem)] lg:max-w-[1160px]">
         <DialogHeader>
           <div className="border-b px-6 py-5">
             <DialogTitle>Resolve dispute</DialogTitle>
@@ -255,6 +318,13 @@ const ResolveDisputeDialog = ({
             </div>
             <div className="mt-1 text-muted-foreground">
               Held escrow: {formatWalletMoney(heldAmount)}
+            </div>
+            <div className="mt-1 text-muted-foreground">
+              Platform fee retained: {formatWalletMoney(fullPlatformFee)}
+            </div>
+            <div className="mt-1 text-muted-foreground">
+              Expert receives if fully released:{" "}
+              {formatWalletMoney(fullExpertAmount)}
             </div>
             <div className="mt-1 text-xs text-muted-foreground">
               Project #{dispute?.projectId ?? "N/A"}
@@ -380,33 +450,33 @@ const ResolveDisputeDialog = ({
               <Input
                 inputMode="numeric"
                 value={refundAmount}
-                disabled={isPending || !amountsEditable}
-                onChange={(event) =>
-                  setRefundAmount(
-                    formatMoneyInput(parseMoneyInput(event.target.value)),
-                  )
-                }
+                disabled={isPending || !refundEditable}
+                onChange={(event) => handleRefundAmountChange(event.target.value)}
               />
             </label>
             <label className="space-y-2">
-              <span className="text-sm font-semibold">Release to expert</span>
+              <span className="text-sm font-semibold">Expert receives</span>
               <Input
                 inputMode="numeric"
                 value={releaseAmount}
-                disabled={isPending || !amountsEditable}
-                onChange={(event) =>
-                  setReleaseAmount(
-                    formatMoneyInput(parseMoneyInput(event.target.value)),
-                  )
-                }
+                disabled
               />
             </label>
           </div>
 
+          {activeReleaseGrossAmount > 0 ? (
+            <p className="text-xs text-muted-foreground">
+              Gross release {formatWalletMoney(activeReleaseGrossAmount)} minus
+              platform fee {formatWalletMoney(activePlatformFee)} leaves expert
+              with {formatWalletMoney(activeExpertAmount)}.
+            </p>
+          ) : null}
+
           {decision === "SPLIT" ? (
             <p className="text-xs text-muted-foreground">
-              Split mode requires refund + release to equal{" "}
-              {formatWalletMoney(heldAmount)}.
+              Split mode calculates the expert amount from the escrow remaining
+              after the client refund, then deducts the platform fee from that
+              expert side.
             </p>
           ) : null}
 
@@ -619,6 +689,7 @@ function AdminDisputesDashboard() {
                   const isClosed = ["RESOLVED", "REJECTED"].includes(
                     dispute.disputeStatus,
                   );
+                  const displayEscrowAmount = getDisplayEscrowAmount(dispute);
 
                   return (
                     <tr
@@ -688,12 +759,19 @@ function AdminDisputesDashboard() {
                       </td>
                       <td className="px-4 py-5">
                         <div className="font-semibold text-primary">
-                          Held: {formatWalletMoney(dispute.escrowHeldAmount ?? 0)}
+                          Held: {formatWalletMoney(displayEscrowAmount)}
                         </div>
                         <div className="mt-1 text-xs text-muted-foreground">
                           Refund {formatWalletMoney(dispute.refundAmount ?? 0)}
                           {" | "}
-                          Release {formatWalletMoney(dispute.releaseAmount ?? 0)}
+                          Expert {formatWalletMoney(dispute.releaseAmount ?? 0)}
+                          {dispute.escrowPlatformFee ? (
+                            <>
+                              {" | "}
+                              Fee{" "}
+                              {formatWalletMoney(dispute.escrowPlatformFee)}
+                            </>
+                          ) : null}
                         </div>
                       </td>
                       <td className="px-4 py-5">

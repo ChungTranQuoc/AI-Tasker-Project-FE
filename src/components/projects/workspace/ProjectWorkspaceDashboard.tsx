@@ -7,6 +7,7 @@ import { toast } from "react-toastify";
 
 import ClientActionCard from "@/components/projects/workspace/ClientActionCard";
 import CurrentMilestoneCard from "@/components/projects/workspace/CurrentMilestoneCard";
+import DeliverableHistoryCard from "@/components/projects/workspace/DeliverableHistoryCard";
 import EscrowCard from "@/components/projects/workspace/EscrowCard";
 import ExpertActionCard from "@/components/projects/workspace/ExpertActionCard";
 import MilestoneStepperCard from "@/components/projects/workspace/MilestoneStepperCard";
@@ -306,6 +307,12 @@ const ProjectWorkspaceDashboard = () => {
             isLoading={milestoneQuery.isLoading}
             milestone={milestone}
             latestDeliverable={latestDeliverable}
+          />
+
+          <DeliverableHistoryCard
+            projectId={projectId}
+            deliverables={deliverables}
+            isLoading={deliverablesQuery.isLoading}
           />
 
           <ProjectMessagesCard

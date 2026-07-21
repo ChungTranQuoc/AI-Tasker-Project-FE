@@ -55,7 +55,7 @@ function JobPostMarketplace() {
 
   return (
     <div className="app-page-shell">
-      <div className="app-page-header flex flex-wrap items-start justify-between gap-4">
+      <div className="app-page-header">
         <div>
           <h1 className="text-3xl font-extrabold tracking-tight text-foreground">
             Browse Job Posts
@@ -65,12 +65,21 @@ function JobPostMarketplace() {
             Find the perfect AI project for your skills
           </p>
         </div>
+      </div>
 
+      <div className="app-card sticky top-20 z-30 grid gap-3 bg-card/95 p-4 backdrop-blur md:grid-cols-[minmax(0,1fr)_180px]">
+        <SearchInput
+          containerClassName="min-w-0"
+          className="h-11 rounded-md bg-white"
+          placeholder="Search for jobs, skills, or projects..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
         <Select
           value={sortDirection}
           onValueChange={(value) => setSortDirection(value as SortDirection)}
         >
-          <SelectTrigger className="w-[180px] rounded-md bg-white">
+          <SelectTrigger className="h-11 w-full rounded-md bg-white">
             <SelectValue className="Sort by" />
           </SelectTrigger>
 
@@ -79,16 +88,6 @@ function JobPostMarketplace() {
             <SelectItem value="ASCENDING">Sort by: Oldest</SelectItem>
           </SelectContent>
         </Select>
-      </div>
-
-      <div className="app-card p-4">
-        <SearchInput
-          containerClassName="max-w-3xl"
-          className="h-11 rounded-md bg-white"
-          placeholder="Search for jobs, skills, or projects..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[260px_1fr]">

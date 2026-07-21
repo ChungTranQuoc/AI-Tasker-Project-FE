@@ -45,7 +45,7 @@ export const disputeApi = {
     disputeId: number;
     payload: ResolveDisputeRequest;
   }): Promise<DisputeResponse> => {
-    const res = await api.patch<APIResponse<DisputeResponse>>(
+    const res = await api.post<APIResponse<DisputeResponse>>(
       `/disputes/admin/${disputeId}/resolve`,
       payload,
     );

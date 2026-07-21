@@ -89,6 +89,23 @@ function getWorkflowStatus(project: ProjectCard) {
   );
 }
 
+function canOpenProjectWorkspace(project: ProjectCard) {
+  if (!project.projectId) {
+    return false;
+  }
+
+  const workflowStatus = String(getWorkflowStatus(project)).toUpperCase();
+  const escrowStatus = String(
+    project.escrowStatus ?? project.paymentStatus ?? "",
+  ).toUpperCase();
+
+  return (
+    project.canOpenWorkspace ||
+    ["ACTIVE", "DISPUTED"].includes(workflowStatus) ||
+    ["HELD", "DISPUTED"].includes(escrowStatus)
+  );
+}
+
 function canDeleteProjectItem(project: ProjectCard) {
   if (project.sourceType === "INVITATION") {
     return project.invitationStatus !== "PENDING";
@@ -509,7 +526,7 @@ function ProjectActions({
     );
   }
 
-  if (project.canOpenWorkspace) {
+  if (canOpenProjectWorkspace(project)) {
     return (
       <div className="flex flex-col justify-center gap-2 lg:items-stretch">
         <Button

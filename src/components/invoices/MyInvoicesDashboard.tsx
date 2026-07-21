@@ -18,6 +18,7 @@ const filters: Array<{ label: string; value: InvoiceFilter }> = [
   { label: "All", value: "ALL" },
   { label: "Projects", value: "PROJECT_COMPLETION" },
   { label: "AI Services", value: "SERVICE_ORDER" },
+  { label: "Disputes", value: "DISPUTE_RESOLUTION" },
 ];
 
 const formatDate = (value?: string | null) => {

@@ -2,7 +2,10 @@ import api from "@/configs/api";
 import type { APIResponse } from "@/types/auth";
 import type { InvoiceResponse } from "@/types/payment.type";
 
-export type InvoiceTypeFilter = "PROJECT_COMPLETION" | "SERVICE_ORDER";
+export type InvoiceTypeFilter =
+  | "PROJECT_COMPLETION"
+  | "SERVICE_ORDER"
+  | "DISPUTE_RESOLUTION";
 
 export const invoiceApi = {
   getMyInvoices: async (

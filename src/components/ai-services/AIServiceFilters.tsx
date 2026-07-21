@@ -1,17 +1,23 @@
+import { SlidersHorizontal } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
 import { SpinnerButton } from "@/components/SpinnerButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { categoryApi } from "@/services/categoryApi";
 import { skillApi } from "@/services/skillApi";
 import type { AIServiceFilter } from "@/types/aiService.type";
 import type { Category } from "@/types/category";
 import type { Skill } from "@/types/skill";
+import { formatVndInput, parseVndInput } from "@/utils/vndFormat";
 
 type AIServiceFiltersProps = {
   value: AIServiceFilter;
@@ -31,121 +37,127 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
     queryFn: categoryApi.getCategories,
   });
 
-  const toggleCategory = (categoryId: number) => {
-    onChange({
-      ...value,
-      categoryId: value.categoryId === categoryId ? 0 : categoryId,
-    });
-  };
-
-  const toggleSkill = (skillId: number) => {
-    const selected = value.skillIds.includes(skillId);
-
-    onChange({
-      ...value,
-      skillIds: selected
-        ? value.skillIds.filter((id) => id !== skillId)
-        : [...value.skillIds, skillId],
-    });
-  };
-
-  const setFee = (key: "feeFrom" | "feeTo", rawValue: string) => {
-    onChange({
-      ...value,
-      [key]: rawValue === "" ? 0 : Number(rawValue),
-    });
-  };
+  const selectedCategoryValue =
+    value.categoryId > 0 ? value.categoryId.toString() : "all";
+  const selectedSkillValue = value.skillIds[0]?.toString() ?? "all";
 
   return (
-    <aside className="w-full space-y-4 lg:sticky lg:top-24 lg:self-start">
+    <aside className="w-full space-y-4 lg:sticky lg:top-40 lg:self-start">
       <Card className="border-border bg-card shadow-sm">
         <CardHeader className="border-b p-4">
-          <CardTitle className="text-sm font-extrabold uppercase tracking-wide">
+          <CardTitle className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wide">
+            <SlidersHorizontal className="size-4" />
             Filters
           </CardTitle>
         </CardHeader>
 
         <CardContent className="space-y-6 p-4">
-          <section className="space-y-3">
-            <h2 className="text-sm font-bold">Categories</h2>
+          <label className="block space-y-2.5">
+            <span className="text-sm font-bold">Category</span>
+            {isLoadingCategories ? (
+              <SpinnerButton />
+            ) : (
+              <Select
+                value={selectedCategoryValue}
+                onValueChange={(nextValue) =>
+                  onChange({
+                    ...value,
+                    categoryId:
+                      nextValue === "all" ? 0 : Number(nextValue),
+                  })
+                }
+              >
+                <SelectTrigger className="h-10 w-full bg-background">
+                  <SelectValue placeholder="Select category" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All categories</SelectItem>
+                  {categories.map((category) => (
+                    <SelectItem
+                      key={category.categoryId}
+                      value={category.categoryId.toString()}
+                    >
+                      {category.categoryName}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
+          </label>
 
-            {isLoadingCategories && <SpinnerButton />}
+          <label className="block space-y-2.5">
+            <span className="text-sm font-bold">Skill</span>
+            {isLoadingSkills ? (
+              <SpinnerButton />
+            ) : (
+              <Select
+                value={selectedSkillValue}
+                onValueChange={(nextValue) =>
+                  onChange({
+                    ...value,
+                    skillIds:
+                      nextValue === "all" ? [] : [Number(nextValue)],
+                  })
+                }
+              >
+                <SelectTrigger className="h-10 w-full bg-background">
+                  <SelectValue placeholder="Select skill" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All skills</SelectItem>
+                  {skills.map((skill) => (
+                    <SelectItem
+                      key={skill.skillId}
+                      value={skill.skillId.toString()}
+                    >
+                      {skill.skillName}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
+          </label>
 
-            <div className="space-y-3">
-              {categories.map((category) => (
-                <div
-                  key={category.categoryId}
-                  className="flex items-center gap-3"
-                >
-                  <Checkbox
-                    id={`ai-category-${category.categoryId}`}
-                    checked={value.categoryId === category.categoryId}
-                    onCheckedChange={() => toggleCategory(category.categoryId)}
-                  />
+          <div className="space-y-3">
+            <span className="text-sm font-bold">Fee (VND)</span>
+            <div className="grid gap-3">
+              <label className="block space-y-1.5">
+                <span className="text-xs font-semibold text-muted-foreground">
+                  From
+                </span>
+                <Input
+                  inputMode="numeric"
+                  value={value.feeFrom > 0 ? formatVndInput(value.feeFrom) : ""}
+                  placeholder="From"
+                  className="h-10 bg-background"
+                  onChange={(event) =>
+                    onChange({
+                      ...value,
+                      feeFrom: parseVndInput(event.target.value, 0) ?? 0,
+                    })
+                  }
+                />
+              </label>
 
-                  <Label
-                    htmlFor={`ai-category-${category.categoryId}`}
-                    className="cursor-pointer text-sm font-normal"
-                  >
-                    {category.categoryName}
-                  </Label>
-                </div>
-              ))}
+              <label className="block space-y-1.5">
+                <span className="text-xs font-semibold text-muted-foreground">
+                  To
+                </span>
+                <Input
+                  inputMode="numeric"
+                  value={value.feeTo > 0 ? formatVndInput(value.feeTo) : ""}
+                  placeholder="To"
+                  className="h-10 bg-background"
+                  onChange={(event) =>
+                    onChange({
+                      ...value,
+                      feeTo: parseVndInput(event.target.value, 0) ?? 0,
+                    })
+                  }
+                />
+              </label>
             </div>
-          </section>
-
-          <Separator />
-
-          <section className="space-y-3">
-            <h2 className="text-sm font-bold">Skills</h2>
-
-            {isLoadingSkills && <SpinnerButton />}
-
-            <div className="space-y-3">
-              {skills.map((skill) => (
-                <div key={skill.skillId} className="flex items-center gap-3">
-                  <Checkbox
-                    id={`ai-skill-${skill.skillId}`}
-                    checked={value.skillIds.includes(skill.skillId)}
-                    onCheckedChange={() => toggleSkill(skill.skillId)}
-                  />
-
-                  <Label
-                    htmlFor={`ai-skill-${skill.skillId}`}
-                    className="cursor-pointer text-sm font-normal"
-                  >
-                    {skill.skillName}
-                  </Label>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <Separator />
-
-          <section className="space-y-3">
-            <h2 className="text-sm font-bold">Fee Range (VND)</h2>
-
-            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-              <Input
-                type="number"
-                min={0}
-                placeholder="Min"
-                value={value.feeFrom || ""}
-                onChange={(event) => setFee("feeFrom", event.target.value)}
-              />
-
-              <span className="text-sm text-muted-foreground">-</span>
-
-              <Input
-                type="number"
-                min={0}
-                placeholder="Max"
-                value={value.feeTo || ""}
-                onChange={(event) => setFee("feeTo", event.target.value)}
-              />
-            </div>
-          </section>
+          </div>
 
           <Button
             type="button"

@@ -1,5 +1,6 @@
 import type { ProjectCard, ProjectDeliverable } from "@/types/project.type";
 import type { MessageResponse } from "@/types/message.type";
+import type { InvoiceResponse } from "@/types/payment.type";
 
 export type DisputeStatus = "OPEN" | "UNDER_REVIEW" | "RESOLVED" | "REJECTED";
 export type DisputeDecision =
@@ -59,9 +60,12 @@ export type DisputeResponse = {
   refundAmount: number;
   releaseAmount: number;
   escrowHeldAmount?: number | null;
+  escrowPlatformFee?: number | null;
+  escrowExpertAmount?: number | null;
   escrowStatus?: string | null;
   project?: ProjectCard | null;
   deliverables?: ProjectDeliverable[] | null;
+  invoice?: InvoiceResponse | null;
   conversationId?: number | null;
   messages?: MessageResponse[] | null;
   createdAt: string;

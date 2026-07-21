@@ -118,13 +118,14 @@ const InvoicePanel = ({ className, invoice, title = "Invoice" }: InvoicePanelPro
   const currency = invoice.currency || "VND";
   const totalAmount = formatWalletMoney(invoice.totalAmount, currency);
   const invoiceType = formatInvoiceToken(invoice.invoiceType) ?? invoice.invoiceType;
+  const isDisputeInvoice = invoice.invoiceType === "DISPUTE_RESOLUTION";
   const paymentMethod =
     formatInvoiceToken(invoice.paymentMethod) ?? invoice.paymentMethod;
   const invoiceStatus =
     formatInvoiceToken(invoice.invoiceStatus) ?? invoice.invoiceStatus;
   const amountRows = [
     {
-      label: "Subtotal",
+      label: isDisputeInvoice ? "Expert received" : "Subtotal",
       value: invoice.subtotalAmount,
       hideWhenZero: true,
     },
@@ -139,7 +140,7 @@ const InvoicePanel = ({ className, invoice, title = "Invoice" }: InvoicePanelPro
       hideWhenZero: true,
     },
     {
-      label: "Discount",
+      label: isDisputeInvoice ? "Refund to client" : "Discount",
       value: invoice.discountAmount,
       hideWhenZero: true,
     },
@@ -183,7 +184,7 @@ const InvoicePanel = ({ className, invoice, title = "Invoice" }: InvoicePanelPro
             )}
             <div className="rounded-md border border-border bg-background px-4 py-2 text-left lg:text-right">
               <p className="text-xs font-bold uppercase text-muted-foreground">
-                Total paid
+                {isDisputeInvoice ? "Released amount" : "Total paid"}
               </p>
               <p className="mt-1 whitespace-nowrap text-xl font-extrabold text-primary">
                 {totalAmount}
@@ -215,7 +216,7 @@ const InvoicePanel = ({ className, invoice, title = "Invoice" }: InvoicePanelPro
             />
           ))}
           <InvoiceAmountRow
-            label="Total paid"
+            label={isDisputeInvoice ? "Released amount" : "Total paid"}
             value={invoice.totalAmount}
             currency={currency}
             strong

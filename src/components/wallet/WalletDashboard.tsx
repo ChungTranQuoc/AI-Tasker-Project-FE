@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import SepayPaymentResponseCard from "@/components/payments/SepayPaymentResponseCard";
+import SepayPaymentDialog from "@/components/payments/SepayPaymentDialog";
 import WalletBalanceCard from "@/components/wallet/WalletBalanceCard";
 import WalletProfileCard from "@/components/wallet/WalletProfileCard";
 import WalletTransactionHistory from "@/components/wallet/WalletTransactionHistory";
@@ -53,12 +53,14 @@ function WalletDashboard() {
         />
       </div>
 
-      {latestDepositPayment ? (
-        <SepayPaymentResponseCard
-          payment={latestDepositPayment}
-          title="Wallet deposit SePay payment"
-        />
-      ) : null}
+      <SepayPaymentDialog
+        open={Boolean(latestDepositPayment)}
+        onOpenChange={(open) => {
+          if (!open) setLatestDepositPayment(null);
+        }}
+        payment={latestDepositPayment}
+        title="Wallet deposit SePay payment"
+      />
 
       <WalletTransactionHistory
         isLoading={transactionsQuery.isLoading}

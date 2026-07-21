@@ -6,7 +6,7 @@ import { toast } from "react-toastify";
 
 import InvoiceDialog from "@/components/payments/InvoiceDialog";
 import PaymentMethodDialog from "@/components/payments/PaymentMethodDialog";
-import SepayPaymentResponseCard from "@/components/payments/SepayPaymentResponseCard";
+import SepayPaymentDialog from "@/components/payments/SepayPaymentDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -309,17 +309,6 @@ function JobPostApplicationsDialog({
               </div>
             ) : null}
 
-            {latestSepayPayment ? (
-              <div className="px-6 py-4">
-                <SepayPaymentResponseCard
-                  payment={latestSepayPayment}
-                  title="Proposal SePay payment"
-                  itemTitle="Proposal unlock payment"
-                  itemDescription={jobPost.title}
-                />
-              </div>
-            ) : null}
-
             <div className="px-6 pb-6">
               <JobPostApplicationsList
                 jobPost={jobPost}
@@ -361,6 +350,17 @@ function JobPostApplicationsDialog({
         title="Proposal unlock invoice"
         panelTitle="Proposal invoice"
         description="Review the invoice created for this proposal unlock payment."
+      />
+
+      <SepayPaymentDialog
+        open={Boolean(latestSepayPayment)}
+        onOpenChange={(nextOpen) => {
+          if (!nextOpen) setLatestSepayPayment(null);
+        }}
+        payment={latestSepayPayment}
+        title="Proposal SePay payment"
+        itemTitle="Proposal unlock payment"
+        itemDescription={jobPost.title}
       />
     </>
   );

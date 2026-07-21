@@ -28,7 +28,7 @@ import {
 } from "@/components/ui/dialog";
 import { Spinner } from "@/components/ui/spinner";
 import PaymentMethodDialog from "@/components/payments/PaymentMethodDialog";
-import SepayPaymentResponseCard from "@/components/payments/SepayPaymentResponseCard";
+import SepayPaymentDialog from "@/components/payments/SepayPaymentDialog";
 import {
   formatDate,
   formatMoney,
@@ -605,29 +605,16 @@ function ClientProjectInvitationsDashboard() {
         onConfirm={handlePaymentMethod}
       />
 
-      <Dialog
+      <SepayPaymentDialog
         open={Boolean(latestSepayPayment)}
         onOpenChange={(open) => {
           if (!open) setLatestSepayPayment(null);
         }}
-      >
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
-          <DialogHeader>
-            <DialogTitle>Project escrow payment</DialogTitle>
-            <DialogDescription>
-              Review the generated SePay transfer information for this
-              invitation.
-            </DialogDescription>
-          </DialogHeader>
-          {latestSepayPayment ? (
-            <SepayPaymentResponseCard
-              payment={latestSepayPayment}
-              title="Project escrow SePay payment"
-              itemTitle="Project escrow payment"
-            />
-          ) : null}
-        </DialogContent>
-      </Dialog>
+        payment={latestSepayPayment}
+        title="Project escrow SePay payment"
+        description="Review the generated SePay transfer information for this invitation."
+        itemTitle="Project escrow payment"
+      />
 
       <ConfirmActionDialog
         open={Boolean(deleteInvitationTarget)}

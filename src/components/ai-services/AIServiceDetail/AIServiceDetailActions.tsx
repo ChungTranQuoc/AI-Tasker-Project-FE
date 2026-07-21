@@ -6,7 +6,7 @@ import { toast } from "react-toastify";
 
 import InvoiceDialog from "@/components/payments/InvoiceDialog";
 import PaymentMethodDialog from "@/components/payments/PaymentMethodDialog";
-import SepayPaymentResponseCard from "@/components/payments/SepayPaymentResponseCard";
+import SepayPaymentDialog from "@/components/payments/SepayPaymentDialog";
 import ExpertNotice from "@/components/ai-services/AIServiceDetail/ExpertNotice";
 import { aiServicesQueryKeys } from "@/hooks/useInfiniteAIServices";
 import { myPurchasedAIServicesQueryKey } from "@/hooks/useMyPurchasedAIServices";
@@ -245,14 +245,16 @@ function AIServiceDetailActions({
         </CardContent>
       </Card>
 
-      {sepayPayment ? (
-        <SepayPaymentResponseCard
-          payment={sepayPayment}
-          title="AI service SePay payment"
-          itemTitle={service.serviceName}
-          itemDescription={summary}
-        />
-      ) : null}
+      <SepayPaymentDialog
+        open={Boolean(sepayPayment)}
+        onOpenChange={(open) => {
+          if (!open) setSepayPayment(null);
+        }}
+        payment={sepayPayment}
+        title="AI service SePay payment"
+        itemTitle={service.serviceName}
+        itemDescription={summary}
+      />
 
       <PaymentMethodDialog
         open={isPaymentOpen}

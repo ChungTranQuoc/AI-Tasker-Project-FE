@@ -26,13 +26,9 @@ export function useExpertRatings({
     initialPageParam: 0,
     queryFn: ({ pageParam }) =>
       expertRatingApi.filter({
-        targetType: "EXPERT_SERVICE",
-        expertServiceId: 0,
         expertProfileId,
-        projectId: 0,
         minRating: rating ?? 1,
         maxRating: rating ?? 5,
-        hasReview: true,
         sortType: "NEWEST",
         page: pageParam,
         size,

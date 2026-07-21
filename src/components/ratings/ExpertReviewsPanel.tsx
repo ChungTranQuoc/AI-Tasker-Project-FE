@@ -60,7 +60,7 @@ function ExpertReviewsPanel({ expertProfileId }: { expertProfileId: number }) {
             Client reviews
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Feedback submitted for this expert's AI services.
+            Public feedback submitted for this expert.
           </p>
         </div>
 
@@ -106,7 +106,7 @@ function ExpertReviewsPanel({ expertProfileId }: { expertProfileId: number }) {
           <MessageSquareText className="mx-auto size-9 text-muted-foreground" />
           <p className="mt-3 font-extrabold">No reviews found</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Written Client reviews will appear here.
+            Client reviews will appear here.
           </p>
         </div>
       ) : (
