@@ -2,40 +2,79 @@ const ACCESS_TOKEN_KEY = "accessToken";
 const REFRESH_TOKEN_KEY = "refreshToken";
 const LEGACY_PERSIST_KEY = "persist:root";
 
-const getSessionStorage = () =>
-  typeof window === "undefined" ? null : window.sessionStorage;
-
 const getLocalStorage = () =>
   typeof window === "undefined" ? null : window.localStorage;
 
-export function clearLegacyAuthPersistence() {
-  const storage = getLocalStorage();
+const getSessionStorage = () =>
+  typeof window === "undefined" ? null : window.sessionStorage;
 
-  storage?.removeItem(ACCESS_TOKEN_KEY);
-  storage?.removeItem(REFRESH_TOKEN_KEY);
-  storage?.removeItem(LEGACY_PERSIST_KEY);
-}
+export const migrateLegacyAuthStorage = () => {
+  const localStorageRef = getLocalStorage();
+  const sessionStorageRef = getSessionStorage();
+
+  if (!localStorageRef || !sessionStorageRef) {
+    return;
+  }
+
+  [ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY].forEach((key) => {
+    const localValue = localStorageRef.getItem(key);
+    const legacyValue = sessionStorageRef.getItem(key);
+
+    if (!localValue && legacyValue) {
+      localStorageRef.setItem(key, legacyValue);
+    }
+
+    if (legacyValue) {
+      sessionStorageRef.removeItem(key);
+    }
+  });
+
+  const localPersist = localStorageRef.getItem(LEGACY_PERSIST_KEY);
+  const legacyPersist = sessionStorageRef.getItem(LEGACY_PERSIST_KEY);
+
+  if (!localPersist && legacyPersist) {
+    localStorageRef.setItem(LEGACY_PERSIST_KEY, legacyPersist);
+  }
+
+  if (legacyPersist) {
+    sessionStorageRef.removeItem(LEGACY_PERSIST_KEY);
+  }
+};
 
 export function getAccessToken() {
-  return getSessionStorage()?.getItem(ACCESS_TOKEN_KEY) ?? null;
+  return (
+    getLocalStorage()?.getItem(ACCESS_TOKEN_KEY) ??
+    getSessionStorage()?.getItem(ACCESS_TOKEN_KEY) ??
+    null
+  );
 }
 
 export function getRefreshToken() {
-  return getSessionStorage()?.getItem(REFRESH_TOKEN_KEY) ?? null;
+  return (
+    getLocalStorage()?.getItem(REFRESH_TOKEN_KEY) ??
+    getSessionStorage()?.getItem(REFRESH_TOKEN_KEY) ??
+    null
+  );
 }
 
 export function setAuthTokens(accessToken: string, refreshToken: string) {
-  const storage = getSessionStorage();
+  const localStorageRef = getLocalStorage();
+  const sessionStorageRef = getSessionStorage();
 
-  storage?.setItem(ACCESS_TOKEN_KEY, accessToken);
-  storage?.setItem(REFRESH_TOKEN_KEY, refreshToken);
-  clearLegacyAuthPersistence();
+  localStorageRef?.setItem(ACCESS_TOKEN_KEY, accessToken);
+  localStorageRef?.setItem(REFRESH_TOKEN_KEY, refreshToken);
+  sessionStorageRef?.removeItem(ACCESS_TOKEN_KEY);
+  sessionStorageRef?.removeItem(REFRESH_TOKEN_KEY);
+  sessionStorageRef?.removeItem(LEGACY_PERSIST_KEY);
 }
 
 export function clearAuthTokens() {
-  const storage = getSessionStorage();
+  const localStorageRef = getLocalStorage();
+  const sessionStorageRef = getSessionStorage();
 
-  storage?.removeItem(ACCESS_TOKEN_KEY);
-  storage?.removeItem(REFRESH_TOKEN_KEY);
-  clearLegacyAuthPersistence();
+  localStorageRef?.removeItem(ACCESS_TOKEN_KEY);
+  localStorageRef?.removeItem(REFRESH_TOKEN_KEY);
+  sessionStorageRef?.removeItem(ACCESS_TOKEN_KEY);
+  sessionStorageRef?.removeItem(REFRESH_TOKEN_KEY);
+  sessionStorageRef?.removeItem(LEGACY_PERSIST_KEY);
 }

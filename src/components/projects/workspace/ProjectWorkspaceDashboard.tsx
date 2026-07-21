@@ -42,6 +42,9 @@ import { messageApi } from "@/services/messagesApi";
 import type { CreateDisputeRequest } from "@/types/dispute.type";
 import type { MessageResponse } from "@/types/message.type";
 
+const normalizeProjectStatus = (status?: string | null) =>
+  String(status ?? "").trim().toUpperCase();
+
 const ProjectWorkspaceDashboard = () => {
   const params = useParams();
   const location = useLocation();
@@ -85,18 +88,26 @@ const ProjectWorkspaceDashboard = () => {
   const projectConversation = projectConversationQuery.data;
   const conversationId = projectConversation?.conversationId;
   const messagesQuery = useConversationMessages(conversationId);
-  const projectWorkflowStatus = String(
-    project?.workflowStatus ?? project?.projectStatus ?? "",
-  );
-  const isProjectDisputed = projectWorkflowStatus === "DISPUTED";
-  const isProjectClosed = ["CANCELED", "COMPLETED"].includes(
-    projectWorkflowStatus,
+  const projectStatusValue = normalizeProjectStatus(project?.projectStatus);
+  const workflowStatusValue = normalizeProjectStatus(project?.workflowStatus);
+  const currentStepCode = normalizeProjectStatus(project?.currentStepCode);
+  const projectWorkspaceStatus = projectStatusValue || workflowStatusValue;
+  const statusSignals = [
+    projectStatusValue,
+    workflowStatusValue,
+    currentStepCode,
+  ];
+  const isProjectDisputed = statusSignals.includes("DISPUTED");
+  const isProjectClosed = statusSignals.some((status) =>
+    ["CANCELED", "COMPLETED"].includes(status),
   );
   const isFinalConfirmationStep =
     milestone?.currentStep === "FINAL_CONFIRMATION";
   const isProjectActionLocked =
     Boolean(project) &&
-    (isProjectDisputed || isProjectClosed || projectWorkflowStatus !== "ACTIVE");
+    (isProjectDisputed ||
+      isProjectClosed ||
+      projectWorkspaceStatus !== "ACTIVE");
   const lockTitle = isProjectDisputed
     ? "Project under dispute"
     : isProjectClosed
@@ -108,7 +119,7 @@ const ProjectWorkspaceDashboard = () => {
       ? "This project has been closed. Deliverable, approval, revision, dispute, and message actions are disabled."
       : "Escrow must be funded and the project must be active before workspace actions are available.";
   const canOpenDispute =
-    (project?.canOpenDispute ?? projectWorkflowStatus === "ACTIVE") &&
+    (project?.canOpenDispute ?? projectWorkspaceStatus === "ACTIVE") &&
     !isProjectActionLocked &&
     !isFinalConfirmationStep;
 

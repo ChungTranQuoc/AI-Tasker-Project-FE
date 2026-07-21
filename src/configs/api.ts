@@ -8,7 +8,12 @@ import {
   getRefreshToken,
   setAuthTokens,
 } from "@/utils/authSession";
-import axios, { type AxiosError, type AxiosRequestConfig } from "axios";
+import axios, {
+  AxiosHeaders,
+  type AxiosError,
+  type AxiosRequestConfig,
+  type RawAxiosHeaders,
+} from "axios";
 import { toast } from "react-toastify";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || "/api";
@@ -23,26 +28,37 @@ const isPublicAuthEndpoint = (url?: string) => {
   return url.startsWith("/auth/") || url.includes("/api/auth/");
 };
 
+const setAuthorizationHeader = (
+  config: AxiosRequestConfig,
+  token: string,
+) => {
+  const headers = AxiosHeaders.from(
+    config.headers as AxiosHeaders | RawAxiosHeaders | undefined,
+  );
+  headers.delete("Authorization");
+  headers.set("Authorization", `Bearer ${token}`);
+  config.headers = headers;
+};
+
+const removeAuthorizationHeader = (config: AxiosRequestConfig) => {
+  const headers = AxiosHeaders.from(
+    config.headers as AxiosHeaders | RawAxiosHeaders | undefined,
+  );
+  headers.delete("Authorization");
+  config.headers = headers;
+};
+
 api.interceptors.request.use(
   function (config) {
     const token = getAccessToken();
 
     if (isPublicAuthEndpoint(config.url)) {
-      const headers = config.headers as
-        | (typeof config.headers & { delete?: (name: string) => void })
-        | undefined;
-
-      if (typeof headers?.delete === "function") {
-        headers.delete("Authorization");
-      } else if (headers) {
-        delete headers.Authorization;
-      }
-
+      removeAuthorizationHeader(config);
       return config;
     }
 
     if (token) {
-      config.headers["Authorization"] = `Bearer ${token}`;
+      setAuthorizationHeader(config, token);
     }
     return config;
   },
@@ -82,11 +98,15 @@ api.interceptors.response.use(
       _retry?: boolean;
     };
 
-    // Kiểm tra token hết hạn (401 + thông báo "Expired token!").
+    const isUnauthorized =
+      error.response?.status === 401 || error.response?.data?.code === 401;
+
+    // Security handlers return different messages for missing, invalid, and
+    // expired access tokens. Refresh protected requests once for every 401.
     if (
-      error.response?.data?.code === 401 &&
-      error.response?.data?.messages === "Expired token!" &&
-      !originalRequest._retry // Chặn việc refresh token lặp vô hạn.
+      isUnauthorized &&
+      !isPublicAuthEndpoint(originalRequest.url) &&
+      !originalRequest._retry
     ) {
       if (isRefreshing) {
         // Nếu refresh đang diễn ra, xếp yêu cầu này vào hàng chờ.
@@ -94,8 +114,7 @@ api.interceptors.response.use(
           failedQueue.push({ resolve, reject });
         })
           .then((token) => {
-            if (originalRequest.headers)
-              originalRequest.headers["Authorization"] = `Bearer ${token}`;
+            setAuthorizationHeader(originalRequest, String(token));
             return api(originalRequest);
           })
           .catch((err) => Promise.reject(err));
@@ -117,6 +136,10 @@ api.interceptors.response.use(
         const { accessToken: newToken, refreshToken: newRefreshToken } =
           res.data.result;
 
+        if (!newToken || !newRefreshToken) {
+          throw new Error("Refresh response does not contain auth tokens");
+        }
+
         // Lưu lại token mới.
         setAuthTokens(newToken, newRefreshToken);
 
@@ -125,8 +148,7 @@ api.interceptors.response.use(
         processQueue(null, newToken);
 
         // Gửi lại yêu cầu cũ.
-        if (originalRequest.headers)
-          originalRequest.headers["Authorization"] = `Bearer ${newToken}`;
+        setAuthorizationHeader(originalRequest, newToken);
         return api(originalRequest);
 
         // Nếu có lỗi thì cho đăng nhập lại.
