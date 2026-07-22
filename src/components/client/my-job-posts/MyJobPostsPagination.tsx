@@ -23,7 +23,7 @@ function MyJobPostsPagination({
   return (
     <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
       <p className="text-sm text-muted-foreground">
-        Showing {pageItemCount} of {itemCount} job posts
+        Đang hiển thị {pageItemCount} trong tổng số {itemCount} bài đăng dự án
       </p>
 
       <div className="flex items-center gap-2">
@@ -34,10 +34,10 @@ function MyJobPostsPagination({
           onClick={onPreviousPage}
         >
           <ChevronLeft className="size-4" />
-          Previous
+          Trước
         </Button>
         <span className="text-sm text-muted-foreground">
-          Page {currentPage} / {totalPages}
+          Trang {currentPage} / {totalPages}
         </span>
         <Button
           type="button"
@@ -45,7 +45,7 @@ function MyJobPostsPagination({
           disabled={currentPage === totalPages}
           onClick={onNextPage}
         >
-          Next
+          Tiếp
           <ChevronRight className="size-4" />
         </Button>
       </div>

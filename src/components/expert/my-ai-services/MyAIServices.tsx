@@ -39,29 +39,29 @@ function MyAIServices() {
 
     return [
       {
-        label: "Total services",
+        label: "Tổng số dịch vụ",
         value: services.length,
-        hint: "Your AI service inventory",
+        hint: "Danh mục dịch vụ AI của bạn",
       },
       {
-        label: "Open",
+        label: "Đang mở",
         value: open,
-        hint: "Visible in marketplace",
+        hint: "Đang hiển thị trên chợ dịch vụ",
       },
       {
-        label: "Pending review",
+        label: "Đang chờ xét duyệt",
         value: pending,
-        hint: "Waiting for admin",
+        hint: "Đang chờ quản trị viên",
       },
       {
-        label: "Rejected",
+        label: "Đã từ chối",
         value: rejected,
-        hint: "Needs resubmission",
+        hint: "Cần gửi lại",
       },
       {
-        label: "Product files",
+        label: "Tệp sản phẩm",
         value: filesReady,
-        hint: "Ready for delivery",
+        hint: "Sẵn sàng bàn giao",
       },
     ];
   }, [services]);
@@ -74,15 +74,15 @@ function MyAIServices() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">My AI Services</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Dịch vụ AI của tôi</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Manage services, visibility, demo files, and marketplace readiness.
+            Quản lý dịch vụ, khả năng hiển thị, tệp demo và trạng thái sẵn sàng trên chợ dịch vụ.
           </p>
         </div>
 
         <Button type="button" onClick={handleCreateService}>
           <PlusCircle className="size-4" />
-          Create Service
+          Tạo dịch vụ
         </Button>
       </div>
 

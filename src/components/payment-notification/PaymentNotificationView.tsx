@@ -26,7 +26,7 @@ const iconMap = {
 
 function PaymentNotificationView({
   variant,
-  eyebrow = "Payment Service",
+  eyebrow = "Dịch vụ thanh toán",
   title,
   description,
   primaryAction,
@@ -46,7 +46,7 @@ function PaymentNotificationView({
           <span>{eyebrow}</span>
           {variant !== "success" ? (
             <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-              Support
+              Hỗ trợ
             </span>
           ) : null}
         </header>
@@ -100,11 +100,11 @@ function PaymentNotificationView({
 
         <footer className="pb-6 text-center text-[10px] uppercase tracking-wide text-muted-foreground/70">
           <div className="mb-4 flex justify-center gap-6 normal-case tracking-normal text-muted-foreground">
-            <span>Support</span>
-            <span>Privacy</span>
-            <span>Terms</span>
+            <span>Hỗ trợ</span>
+            <span>Quyền riêng tư</span>
+            <span>Điều khoản</span>
           </div>
-          © 2024 Payment Systems Inc. All rights reserved.
+          © 2024 Payment Systems Inc. Bảo lưu mọi quyền.
         </footer>
       </div>
     </main>

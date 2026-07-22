@@ -25,12 +25,12 @@ function AIServiceModerationTable({
     <table className="w-full min-w-[1080px] text-sm">
       <thead className="bg-muted/50">
         <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          <th className="px-6 py-4">AI Service</th>
-          <th className="px-6 py-4">Owner</th>
-          <th className="px-6 py-4">Fee</th>
-          <th className="px-6 py-4">Status</th>
-          <th className="px-6 py-4">Reviewed</th>
-          <th className="px-6 py-4 text-right">Action</th>
+          <th className="px-6 py-4">Dịch vụ AI</th>
+          <th className="px-6 py-4">Chủ sở hữu</th>
+          <th className="px-6 py-4">Phí</th>
+          <th className="px-6 py-4">Trạng thái</th>
+          <th className="px-6 py-4">Đã duyệt</th>
+          <th className="px-6 py-4 text-right">Thao tác</th>
         </tr>
       </thead>
       <tbody>
@@ -39,7 +39,7 @@ function AIServiceModerationTable({
             <td colSpan={6} className="px-6 py-10">
               <div className="flex items-center gap-2 text-muted-foreground">
                 <Spinner />
-                Loading AI services...
+                Đang tải dịch vụ AI...
               </div>
             </td>
           </tr>
@@ -50,7 +50,7 @@ function AIServiceModerationTable({
               colSpan={6}
               className="px-6 py-16 text-center text-muted-foreground"
             >
-              No AI services found.
+              Không tìm thấy dịch vụ AI.
             </td>
           </tr>
         ) : null}
@@ -66,12 +66,12 @@ function AIServiceModerationTable({
             </td>
             <td className="max-w-[260px] px-6 py-5">
               <div className="break-words font-medium">
-                {service.expertName ?? "Unknown expert"}
+                {service.expertName ?? "Chuyên gia không xác định"}
               </div>
               <div className="mt-1 break-all text-xs text-muted-foreground">
                 {service.expertEmail ??
-                  `Expert #${
-                    service.expertProfileId ?? service.expertUserId ?? "N/A"
+                  `Chuyên gia #${
+                    service.expertProfileId ?? service.expertUserId ?? "Không có"
                   }`}
               </div>
             </td>
@@ -100,7 +100,7 @@ function AIServiceModerationTable({
                   }
                 >
                   <Trash2 className="size-4" />
-                  Remove
+                  Gỡ bỏ
                 </Button>
               </div>
             </td>

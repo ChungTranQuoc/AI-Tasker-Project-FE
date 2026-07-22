@@ -7,12 +7,12 @@ type CategoryShowcaseSectionProps = {
 };
 
 function CategoryShowcaseSection({
-  title = "Explore AI work by outcome",
-  description = "Start from the type of AI product you want to build, then turn it into a client-ready project brief.",
+  title = "Khám phá dự án AI theo kết quả",
+  description = "Bắt đầu từ loại sản phẩm AI bạn muốn xây dựng, sau đó tạo thành yêu cầu dự án hoàn chỉnh.",
 }: CategoryShowcaseSectionProps) {
   return (
     <section className="w-full px-4 py-16 sm:px-6 lg:px-8 lg:py-20 xl:px-10 2xl:px-12">
-      <SectionHeader eyebrow="Categories" title={title} description={description} />
+      <SectionHeader eyebrow="Danh mục" title={title} description={description} />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {publicCategoryLinks.map((item) => {
           const Icon = item.icon;

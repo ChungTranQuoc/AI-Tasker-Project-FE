@@ -52,7 +52,7 @@ function GoogleMark({ className }: { className?: string }) {
 
 function GoogleAuthButton({
   intent,
-  label = "Continue with Google",
+  label = "Tiếp tục bằng Google",
   disabled = false,
   className,
 }: GoogleAuthButtonProps) {
@@ -72,7 +72,7 @@ function GoogleAuthButton({
 
       if (error) {
         window.sessionStorage.removeItem(GOOGLE_AUTH_INTENT_KEY);
-        toast.error(error.message || "Unable to start Google sign in");
+        toast.error(error.message || "Không thể bắt đầu đăng nhập bằng Google");
         setIsRedirecting(false);
       }
     } catch (error) {
@@ -80,7 +80,7 @@ function GoogleAuthButton({
       toast.error(
         error instanceof Error
           ? error.message
-          : "Unable to start Google sign in",
+          : "Không thể bắt đầu đăng nhập bằng Google",
       );
       setIsRedirecting(false);
     }
@@ -99,7 +99,7 @@ function GoogleAuthButton({
       )}
     >
       <GoogleMark className="size-5 shrink-0" />
-      <span>{isRedirecting ? "Opening Google..." : label}</span>
+      <span>{isRedirecting ? "Đang mở Google..." : label}</span>
     </Button>
   );
 }

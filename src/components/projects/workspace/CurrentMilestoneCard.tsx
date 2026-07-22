@@ -30,19 +30,19 @@ const CurrentMilestoneCard = ({
 }: CurrentMilestoneCardProps) => {
   const headerLabel =
     milestone?.status === "COMPLETED"
-      ? "Project completed"
+      ? "Dự án đã hoàn thành"
       : milestone?.currentStep === "FINAL_CONFIRMATION"
-        ? "Final acceptance"
+        ? "Nghiệm thu cuối"
         : latestDeliverable
-          ? "Latest deliverable"
-          : "No deliverable yet";
+          ? "Bản bàn giao mới nhất"
+          : "Chưa có sản phẩm bàn giao";
 
   if (isLoading) {
     return (
       <Card className="border-border bg-card shadow-sm">
         <CardContent className="flex items-center gap-2 p-6 text-sm text-muted-foreground">
           <Spinner />
-          Loading milestone...
+          Đang tải cột mốc...
         </CardContent>
       </Card>
     );
@@ -54,7 +54,7 @@ const CurrentMilestoneCard = ({
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <CardTitle className="flex items-center gap-2 text-base">
             <Clock className="size-4" />
-            Current Milestone
+            Cột mốc hiện tại
           </CardTitle>
           <span className="text-xs font-bold uppercase text-muted-foreground">
             {headerLabel}
@@ -65,19 +65,19 @@ const CurrentMilestoneCard = ({
         <div className="rounded-lg border border-border bg-muted/30 p-4">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
             <InfoBlock
-              label="Step"
+              label="Bước"
               value={
                 milestone?.currentStepTitle ??
                 stepLabels[milestone?.currentStep ?? "DOCUMENT"]
               }
             />
-            <InfoBlock label="Status" value={formatStatus(milestone?.status)} />
+            <InfoBlock label="Trạng thái" value={formatStatus(milestone?.status)} />
             <InfoBlock
-              label="Step 1 approved"
+              label="Bước 1 đã được phê duyệt"
               value={formatDate(milestone?.step1ApprovedAt)}
             />
             <InfoBlock
-              label="Step 2 approved"
+              label="Bước 2 đã được phê duyệt"
               value={formatDate(milestone?.step2ApprovedAt)}
             />
           </div>
@@ -86,7 +86,7 @@ const CurrentMilestoneCard = ({
         <div className="min-w-0 rounded-lg border border-border bg-background p-4">
           <h3 className="flex items-center gap-2 text-sm font-bold">
             <FileCheck2 className="size-4" />
-            Deliverable
+            Sản phẩm bàn giao
           </h3>
           {latestDeliverable ? (
             <DeliverableItem
@@ -97,8 +97,8 @@ const CurrentMilestoneCard = ({
           ) : (
             <EmptyInline
               icon={Inbox}
-              title="No deliverable yet"
-              description="The current submitted file will appear here."
+              title="Chưa có sản phẩm bàn giao"
+              description="Tệp hiện được gửi sẽ xuất hiện tại đây."
             />
           )}
         </div>

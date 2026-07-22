@@ -48,7 +48,7 @@ const formatDate = (value?: string | null) => {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "N/A";
 
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat("vi-VN", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -93,13 +93,13 @@ function AdminAIServiceReviews() {
         <div>
           <div className="flex items-center gap-2 text-sm font-bold uppercase text-primary">
             <ShieldCheck className="size-4" />
-            Admin Review
+            Quản trị viên xét duyệt
           </div>
           <h1 className="mt-2 text-3xl font-bold tracking-tight">
-            AI Service Reviews
+            Xét duyệt dịch vụ AI
           </h1>
           <p className="mt-1 text-muted-foreground">
-            Review submitted AI services before they appear in the marketplace.
+            Xem xét các dịch vụ AI đã gửi trước khi chúng xuất hiện trên chợ dịch vụ.
           </p>
         </div>
 
@@ -115,7 +115,7 @@ function AdminAIServiceReviews() {
               reviewQueueQuery.isFetching && "animate-spin",
             )}
           />
-          Refresh
+          Làm mới
         </Button>
       </div>
 
@@ -125,11 +125,11 @@ function AdminAIServiceReviews() {
             <table className="w-full text-[13px]">
               <thead className="bg-muted/50">
                 <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  <th className="px-4 py-4">Service</th>
-                  <th className="px-4 py-4">Review Status</th>
-                  <th className="px-4 py-4">Files</th>
-                  <th className="px-4 py-4">Submitted</th>
-                  <th className="px-4 py-4 text-right">Action</th>
+                  <th className="px-4 py-4">Dịch vụ</th>
+                  <th className="px-4 py-4">Trạng thái xét duyệt</th>
+                  <th className="px-4 py-4">Tệp</th>
+                  <th className="px-4 py-4">Đã gửi</th>
+                  <th className="px-4 py-4 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody>
@@ -138,7 +138,7 @@ function AdminAIServiceReviews() {
                     <td colSpan={5} className="px-4 py-10">
                       <div className="flex items-center gap-2 text-muted-foreground">
                         <Spinner />
-                        Loading AI service reviews...
+                        Đang tải danh sách xét duyệt dịch vụ AI...
                       </div>
                     </td>
                   </tr>
@@ -152,7 +152,7 @@ function AdminAIServiceReviews() {
                           <Bot className="size-6 text-muted-foreground" />
                         </div>
                         <h3 className="mt-4 font-semibold">
-                          No AI services waiting for review
+                          Không có dịch vụ AI nào đang chờ xét duyệt
                         </h3>
                       </div>
                     </td>
@@ -214,7 +214,7 @@ function AdminAIServiceReviews() {
                           {formatAIServiceStatus(service.serviceStatus)}
                         </Badge>
                         <div className="mt-2 text-xs text-muted-foreground">
-                          Review #{service.reviewCount ?? 1}
+                          Lượt duyệt #{service.reviewCount ?? 1}
                         </div>
                       </td>
                       <td className="px-4 py-5">
@@ -224,7 +224,7 @@ function AdminAIServiceReviews() {
                               fallbackHref={serviceFile.fileContent}
                               icon={FileText}
                               kind="instruction"
-                              label="Instruction file"
+                              label="Tệp hướng dẫn"
                               serviceFileId={serviceFile.serviceFileId}
                               serviceId={service.serviceId}
                               className="w-full bg-background"
@@ -235,7 +235,7 @@ function AdminAIServiceReviews() {
                               fallbackHref={serviceFile.productFile}
                               icon={FileArchive}
                               kind="product"
-                              label="Product file"
+                              label="Tệp sản phẩm"
                               serviceFileId={serviceFile.serviceFileId}
                               serviceId={service.serviceId}
                               className="w-full bg-background"
@@ -263,7 +263,7 @@ function AdminAIServiceReviews() {
                             onClick={() => setRejectionTarget(service)}
                           >
                             <XCircle className="size-4" />
-                            Reject
+                            Từ chối
                           </Button>
                           <Button
                             type="button"
@@ -274,7 +274,7 @@ function AdminAIServiceReviews() {
                             onClick={() => setApprovalTarget(service)}
                           >
                             <BadgeCheck className="size-4" />
-                            Approve
+                            Phê duyệt
                           </Button>
                         </div>
                       </td>
@@ -292,9 +292,9 @@ function AdminAIServiceReviews() {
         onOpenChange={(open) => {
           if (!open) setApprovalTarget(null);
         }}
-        title="Approve AI service?"
-        description="The service will become visible in the client marketplace."
-        confirmLabel="Approve"
+        title="Phê duyệt dịch vụ AI?"
+        description="Dịch vụ sẽ được hiển thị trên chợ dịch vụ dành cho khách hàng."
+        confirmLabel="Phê duyệt"
         isPending={approveMutation.isPending}
         onConfirm={() => {
           if (!approvalTarget) return;
@@ -312,16 +312,16 @@ function AdminAIServiceReviews() {
       >
         <DialogContent className="!w-[min(720px,calc(100vw-2rem))] !max-w-none">
           <DialogHeader>
-            <DialogTitle>Reject AI service</DialogTitle>
+            <DialogTitle>Từ chối dịch vụ AI</DialogTitle>
             <DialogDescription>
-              Add a clear reason so the expert can edit and resubmit.
+              Nêu rõ lý do để chuyên gia có thể chỉnh sửa và gửi lại.
             </DialogDescription>
           </DialogHeader>
 
           <Textarea
             value={rejectReason}
             onChange={(event) => setRejectReason(event.target.value)}
-            placeholder="Missing product file, unclear instruction, invalid demo, or pricing issue..."
+            placeholder="Thiếu tệp sản phẩm, hướng dẫn chưa rõ, bản demo không hợp lệ hoặc có vấn đề về giá..."
             className="min-h-32"
           />
 
@@ -332,7 +332,7 @@ function AdminAIServiceReviews() {
               disabled={rejectMutation.isPending}
               onClick={closeRejectDialog}
             >
-              Cancel
+              Hủy
             </Button>
             <Button
               type="button"
@@ -340,7 +340,7 @@ function AdminAIServiceReviews() {
               disabled={rejectMutation.isPending || !rejectReason.trim()}
               onClick={handleReject}
             >
-              {rejectMutation.isPending ? "Rejecting..." : "Reject"}
+              {rejectMutation.isPending ? "Đang từ chối..." : "Từ chối"}
             </Button>
           </DialogFooter>
         </DialogContent>

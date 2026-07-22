@@ -71,7 +71,7 @@ function TechnologyTagInput({
 
   return (
     <div className="space-y-2">
-      <label className="text-sm font-medium">Technologies</label>
+      <label className="text-sm font-medium">Công nghệ</label>
 
       <div className="rounded-lg border bg-background p-2">
         {value.length > 0 && (
@@ -86,7 +86,7 @@ function TechnologyTagInput({
                   className="rounded-full hover:text-destructive"
                 >
                   <X className="size-3" />
-                  <span className="sr-only">Remove {technology}</span>
+                  <span className="sr-only">Gỡ bỏ {technology}</span>
                 </button>
               </Badge>
             ))}
@@ -98,13 +98,13 @@ function TechnologyTagInput({
           onChange={(event) => setInputValue(event.target.value)}
           onKeyDown={handleKeyDown}
           onBlur={() => addTechnologies(inputValue)}
-          placeholder="Type technology and press Enter..."
+          placeholder="Nhập công nghệ và nhấn Enter..."
           className="border-0 px-1 shadow-none focus-visible:ring-0"
         />
       </div>
 
       <p className="text-xs text-muted-foreground">
-        Press Enter or comma to create a tag.
+        Nhấn Enter hoặc dấu phẩy để tạo thẻ.
       </p>
 
       {error && <p className="text-sm text-destructive">{error}</p>}

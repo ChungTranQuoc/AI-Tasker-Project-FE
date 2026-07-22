@@ -65,7 +65,7 @@ function UpdateAIService() {
       typeof error.message === "string"
     )
       return error.message;
-    return "Update AI service failed";
+    return "Cập nhật dịch vụ AI thất bại";
   };
 
   const onSubmit = (values: UpdateAIServiceFormValues) => {
@@ -75,12 +75,12 @@ function UpdateAIService() {
       currentVideoDemo: service?.videoDemo,
     }, {
       onSuccess: () => {
-        toast.success("Update AI service successfully");
+        toast.success("Cập nhật dịch vụ AI thành công");
         navigate(`${ROUTES.EXPERT_PAGE}/${ROUTES.MYAISERVICES}`);
       },
       onError: (error) => {
         const message = getErrorMessage(error);
-        console.error("Update AI service failed:", error);
+        console.error("Cập nhật dịch vụ AI thất bại:", error);
         toast.error(message);
       },
     });
@@ -90,7 +90,7 @@ function UpdateAIService() {
     return (
       <div className="mx-auto w-full max-w-6xl px-8 py-8">
         <div className="flex min-h-[400px] items-center justify-center">
-          <p className="text-muted-foreground">Loading service...</p>
+          <p className="text-muted-foreground">Đang tải dịch vụ...</p>
         </div>
       </div>
     );
@@ -100,7 +100,7 @@ function UpdateAIService() {
     return (
       <div className="mx-auto w-full max-w-6xl px-8 py-8">
         <div className="flex min-h-[400px] items-center justify-center">
-          <p className="text-muted-foreground">Service not found</p>
+          <p className="text-muted-foreground">Không tìm thấy dịch vụ</p>
         </div>
       </div>
     );
@@ -131,7 +131,7 @@ function UpdateAIService() {
             variant="outline"
             onClick={() => navigate(`${ROUTES.EXPERT_PAGE}/${ROUTES.MYAISERVICES}`)}
           >
-            Cancel
+            Hủy
           </Button>
 
           <Button
@@ -139,7 +139,7 @@ function UpdateAIService() {
             disabled={updateServiceMutation.isPending}
             className="bg-primary text-primary-foreground hover:bg-primary-dark"
           >
-            {updateServiceMutation.isPending ? "Updating..." : "Update Service"}
+            {updateServiceMutation.isPending ? "Đang cập nhật..." : "Cập nhật dịch vụ"}
           </Button>
         </div>
       </form>

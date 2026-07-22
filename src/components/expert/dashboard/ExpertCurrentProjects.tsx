@@ -15,7 +15,7 @@ function formatDate(value?: string | null) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "N/A";
 
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat("vi-VN", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -23,7 +23,16 @@ function formatDate(value?: string | null) {
 }
 
 function formatStatus(value?: string | null) {
-  return value?.replaceAll("_", " ") ?? "Unknown";
+  const statusLabels: Record<string, string> = {
+    ACTIVE: "Đang hoạt động",
+    CANCELED: "Đã hủy",
+    COMPLETED: "Đã hoàn thành",
+    DISPUTED: "Đang tranh chấp",
+    WAITING_ESCROW: "Chờ ký quỹ",
+    WAITING_EXPERT_ACCEPT: "Chờ chuyên gia chấp nhận",
+  };
+
+  return value ? statusLabels[value] ?? value.replaceAll("_", " ") : "Không xác định";
 }
 
 function getProgress(project: ProjectCard) {
@@ -50,22 +59,22 @@ function ExpertCurrentProjects({
     .slice(0, 5);
 
   return (
-    <SectionCard title="Current Projects" actionText="View all projects">
+    <SectionCard title="Dự án hiện tại" actionText="Xem tất cả dự án">
       {isLoading ? (
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Spinner />
-          Loading projects...
+          Đang tải dự án...
         </div>
       ) : currentProjects.length ? (
       <div className="app-contained-table">
         <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b text-sm uppercase text-muted-foreground">
-              <th className="pb-4 font-bold">Project Name</th>
-              <th className="pb-4 font-bold">Client</th>
-              <th className="pb-4 font-bold">Milestone Progress</th>
-              <th className="pb-4 font-bold">Due Date</th>
-              <th className="pb-4 font-bold">Status</th>
+              <th className="pb-4 font-bold">Tên dự án</th>
+              <th className="pb-4 font-bold">Khách hàng</th>
+              <th className="pb-4 font-bold">Tiến độ cột mốc</th>
+              <th className="pb-4 font-bold">Hạn hoàn thành</th>
+              <th className="pb-4 font-bold">Trạng thái</th>
             </tr>
           </thead>
 
@@ -78,17 +87,17 @@ function ExpertCurrentProjects({
                 <td className="py-4">
                   <h3 className="font-bold text-foreground">{project.title}</h3>
                   <p className="text-sm text-muted-foreground">
-                    Project #{project.projectId}
+                    Dự án #{project.projectId}
                   </p>
                 </td>
 
                 <td className="py-4 text-sm text-muted-foreground">
-                  {project.clientName ?? project.companyName ?? "N/A"}
+                  {project.clientName ?? project.companyName ?? "Không có"}
                 </td>
 
                 <td className="py-4">
                   <div className="mb-2 flex justify-between text-xs">
-                    <span>{project.currentStepTitle ?? "Milestone"}</span>
+                    <span>{project.currentStepTitle ?? "Cột mốc"}</span>
                     <span>{getProgress(project)}%</span>
                   </div>
 
@@ -111,7 +120,7 @@ function ExpertCurrentProjects({
       </div>
       ) : (
         <p className="text-sm text-muted-foreground">
-          No active projects yet.
+          Chưa có dự án đang hoạt động.
         </p>
       )}
     </SectionCard>

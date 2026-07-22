@@ -65,11 +65,11 @@ function FileUploadControl({
 
         <span className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
           <Upload className="size-4" />
-          Choose file
+          Chọn tệp
         </span>
 
         <span className="mt-3 max-w-full truncate text-sm font-medium text-foreground">
-          {file?.name ?? "No file chosen"}
+          {file?.name ?? "Chưa chọn tệp"}
         </span>
 
         <span className="mt-1 text-xs text-muted-foreground">
@@ -91,12 +91,12 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
     <div className="space-y-9">
       <section>
         <h2 className="mb-5 text-xl font-bold text-foreground">
-          Basic Information
+          Thông tin cơ bản
         </h2>
 
         <div className="space-y-2">
           <label className="text-base font-semibold text-foreground">
-            Service Name
+            Tên dịch vụ
           </label>
 
           <Controller
@@ -107,7 +107,7 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
                 <Input
                   {...field}
                   aria-invalid={fieldState.invalid}
-                  placeholder="Ex: Fine-tuned LLM for Financial Analysis"
+                  placeholder="Ví dụ: LLM tinh chỉnh cho phân tích tài chính"
                   className="h-14 border-border bg-card text-base text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
                 />
 
@@ -134,12 +134,12 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
 
       <section>
         <h2 className="mb-5 text-xl font-bold text-foreground">
-          Service Description
+          Mô tả dịch vụ
         </h2>
 
         <div className="space-y-2">
           <label className="text-base font-semibold text-foreground">
-            Service Description
+            Mô tả dịch vụ
           </label>
 
           <Controller
@@ -151,7 +151,7 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
                   {...field}
                   rows={6}
                   aria-invalid={fieldState.invalid}
-                  placeholder="Describe your service, technical approach, expected outcomes, and what clients will receive..."
+                  placeholder="Mô tả dịch vụ, phương pháp kỹ thuật, kết quả mong đợi và những gì khách hàng sẽ nhận được..."
                   className="resize-none border-border bg-card text-base text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
                 />
 
@@ -169,12 +169,12 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
       <div className="border-t" />
 
       <section>
-        <h2 className="mb-5 text-xl font-bold text-foreground">Media</h2>
+        <h2 className="mb-5 text-xl font-bold text-foreground">Nội dung đa phương tiện</h2>
 
         <div className="grid gap-5 md:grid-cols-2">
           <div className="space-y-2">
             <label className="text-base font-semibold text-foreground">
-              Service Image
+              Ảnh dịch vụ
             </label>
 
             <Controller
@@ -187,7 +187,7 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
                   inputRef={field.ref}
                   file={field.value}
                   icon={ImagePlus}
-                  description="PNG, JPG, JPEG, or WEBP. Maximum 10MB."
+                  description="PNG, JPG, JPEG hoặc WEBP. Tối đa 10 MB."
                   error={fieldState.error?.message}
                   onBlur={field.onBlur}
                   onChange={field.onChange}
@@ -199,7 +199,7 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
 
           <div className="space-y-2">
             <label className="text-base font-semibold text-foreground">
-              Video Demo
+              Video giới thiệu
             </label>
 
             <Controller
@@ -212,7 +212,7 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
                   inputRef={field.ref}
                   file={field.value}
                   icon={PlayCircle}
-                  description="MP4, WEBM, MOV, MP3, WAV, or M4A. Maximum 50MB."
+                  description="MP4, WEBM, MOV, MP3, WAV hoặc M4A. Tối đa 50 MB."
                   error={fieldState.error?.message}
                   onBlur={field.onBlur}
                   onChange={field.onChange}
@@ -227,7 +227,7 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
       <div className="border-t" />
 
       <section>
-        <h2 className="mb-5 text-xl font-bold text-foreground">Skills</h2>
+        <h2 className="mb-5 text-xl font-bold text-foreground">Kỹ năng</h2>
 
         <SkillSelect<CreateAIServiceFormValues>
           control={control}
@@ -238,11 +238,11 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
       <div className="border-t" />
 
       <section>
-        <h2 className="mb-5 text-xl font-bold text-foreground">Pricing</h2>
+        <h2 className="mb-5 text-xl font-bold text-foreground">Định giá</h2>
 
         <div className="space-y-2">
           <label className="text-base font-semibold text-foreground">
-            Service Fee (VND)
+            Phí dịch vụ (VND)
           </label>
 
           <Controller
@@ -260,7 +260,7 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
                     field.onChange(parseVndInput(event.target.value, 0))
                   }
                   aria-invalid={fieldState.invalid}
-                  placeholder="e.g. 499.000"
+                  placeholder="Ví dụ: 499.000"
                   className="h-14 border-border bg-card text-base text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
                 />
 
@@ -279,13 +279,13 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
 
       <section>
         <h2 className="mb-5 text-xl font-bold text-foreground">
-          Service Files
+          Tệp dịch vụ
         </h2>
 
         <div className="grid gap-5 md:grid-cols-2">
           <div className="space-y-2">
             <label className="text-base font-semibold text-foreground">
-              Document File
+              Tệp tài liệu
             </label>
 
             <Controller
@@ -298,7 +298,7 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
                   inputRef={field.ref}
                   file={field.value}
                   icon={FileText}
-                  description="DOC, DOCX, or PDF. Maximum 20MB."
+                  description="DOC, DOCX hoặc PDF. Tối đa 20 MB."
                   error={fieldState.error?.message}
                   onBlur={field.onBlur}
                   onChange={field.onChange}
@@ -310,7 +310,7 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
 
           <div className="space-y-2">
             <label className="text-base font-semibold text-foreground">
-              Source File
+              Tệp nguồn
             </label>
 
             <Controller
@@ -323,7 +323,7 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
                   inputRef={field.ref}
                   file={field.value}
                   icon={FileArchive}
-                  description="ZIP or RAR. Maximum 100MB."
+                  description="ZIP hoặc RAR. Tối đa 100 MB."
                   error={fieldState.error?.message}
                   onBlur={field.onBlur}
                   onChange={field.onChange}

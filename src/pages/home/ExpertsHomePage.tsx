@@ -14,16 +14,16 @@ function ExpertsHomePage() {
       <ExpertsHeroSection />
       <ExpertsFeaturesSection />
       <CategoryShowcaseSection
-        title="Expertise clients already know how to search for"
-        description="Show your skills in the AI categories clients understand: chatbot, automation, data, OCR, prompt systems, and consulting."
+        title="Chuyên môn AI khách hàng đang tìm kiếm"
+        description="Thể hiện kỹ năng theo các lĩnh vực AI quen thuộc với khách hàng: chatbot, tự động hóa, dữ liệu, OCR, hệ thống prompt và tư vấn."
       />
       <ExpertsProcessSection />
       <TestimonialsSection />
       <FAQSection items={publicFaqs} />
       <CTASection
-        title="Package your AI skills into a professional profile"
-        description="Create an expert account and prepare services clients can understand and compare."
-        actionLabel="Create expert account"
+        title="Xây dựng hồ sơ chuyên nghiệp từ kỹ năng AI của bạn"
+        description="Tạo tài khoản chuyên gia và chuẩn bị các dịch vụ để khách hàng dễ hiểu, dễ so sánh."
+        actionLabel="Tạo tài khoản chuyên gia"
         actionHref={`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`}
       />
     </div>

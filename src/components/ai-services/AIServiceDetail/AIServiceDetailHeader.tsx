@@ -10,7 +10,7 @@ function AIServiceDetailHeader({ onBack }: AIServiceDetailHeaderProps) {
     <div className="flex items-center gap-3">
       <Button type="button" variant="ghost" onClick={onBack} className="gap-2">
         <ChevronLeft className="size-4" />
-        Back
+        Quay lại
       </Button>
     </div>
   );

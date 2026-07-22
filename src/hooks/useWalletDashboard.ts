@@ -43,7 +43,7 @@ export const useWalletDashboard = () => {
   >({
     mutationFn: paymentApi.integrateBankAccount,
     onSuccess: async () => {
-      toast.success("Bank account OTP sent");
+      toast.success("Đã gửi mã OTP liên kết tài khoản ngân hàng");
       await queryClient.invalidateQueries({
         queryKey: walletQueryKeys.bankAccount,
       });
@@ -60,7 +60,7 @@ export const useWalletDashboard = () => {
   >({
     mutationFn: paymentApi.verifyBankAccountOtp,
     onSuccess: async () => {
-      toast.success("Bank account integrated");
+      toast.success("Đã liên kết tài khoản ngân hàng");
       await queryClient.invalidateQueries({
         queryKey: walletQueryKeys.bankAccount,
       });
@@ -79,7 +79,7 @@ export const useWalletDashboard = () => {
       const walletId = walletQuery.data?.userWalletId;
 
       if (!walletId) {
-        throw new Error("Wallet is not ready");
+        throw new Error("Ví chưa sẵn sàng");
       }
 
       return paymentApi.createSepayWalletDeposit({ walletId, amount });
@@ -98,13 +98,13 @@ export const useWalletDashboard = () => {
       const walletId = walletQuery.data?.userWalletId;
 
       if (!walletId) {
-        throw new Error("Wallet is not ready");
+        throw new Error("Ví chưa sẵn sàng");
       }
 
       return paymentApi.requestWalletWithdrawal({ walletId, amount });
     },
     onSuccess: async () => {
-      toast.success("Withdrawal request sent");
+      toast.success("Đã gửi yêu cầu rút tiền");
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: walletQueryKeys.myWallet }),
         queryClient.invalidateQueries({

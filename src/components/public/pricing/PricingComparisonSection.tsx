@@ -3,10 +3,10 @@ import ComparisonShowcaseSection from "@/components/public/sections/ComparisonSh
 function PricingComparisonSection() {
   return (
     <ComparisonShowcaseSection
-      title="Payment feels better when the project is structured"
-      description="The public pricing story should explain how clarity reduces confusion before money moves."
-      oldTitle="Unclear project terms"
-      newTitle="Transparent workflow"
+      title="Thanh toán an tâm hơn khi dự án có cấu trúc rõ ràng"
+      description="Thông tin giá công khai cho thấy sự minh bạch giúp giảm nhầm lẫn trước khi thanh toán."
+      oldTitle="Điều khoản dự án chưa rõ ràng"
+      newTitle="Quy trình minh bạch"
     />
   );
 }

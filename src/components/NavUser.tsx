@@ -50,7 +50,7 @@ export function AvatarDropdown({ avatarUrl }: AvatarDropdownProps) {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="size-14 rounded-full">
           <Avatar className="size-12 border border-orange-100 bg-orange-50">
-            <AvatarImage src={avatarUrl || user?.avatarUrl || ""} alt="avatar" />
+            <AvatarImage src={avatarUrl || user?.avatarUrl || ""} alt="ảnh đại diện" />
             <AvatarFallback className="text-base font-semibold text-orange-700">
               {fallback}
             </AvatarFallback>
@@ -61,9 +61,9 @@ export function AvatarDropdown({ avatarUrl }: AvatarDropdownProps) {
       <DropdownMenuContent className="w-40" align="end">
         <DropdownMenuGroup>
           <DropdownMenuItem onClick={handleNavigateProfile}>
-            Profile
+            Hồ sơ
           </DropdownMenuItem>
-          <DropdownMenuItem>Settings</DropdownMenuItem>
+          <DropdownMenuItem>Cài đặt</DropdownMenuItem>
         </DropdownMenuGroup>
 
         <DropdownMenuSeparator />
@@ -71,7 +71,7 @@ export function AvatarDropdown({ avatarUrl }: AvatarDropdownProps) {
         <DropdownMenuGroup>
           <DropdownMenuItem variant="destructive" onClick={handleLogout}>
             <LogOut className="size-4" />
-            Log out
+            Đăng xuất
           </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>

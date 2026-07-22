@@ -91,11 +91,11 @@ function CreateJobPost() {
         }),
       ]);
 
-      toast.success("Create job post successfully");
+      toast.success("Tạo bài đăng dự án thành công");
       navigate(`${ROUTES.CLIENT_PAGE}/${ROUTES.CLIENTBROWSEJOB}`);
     },
     onError: (error) => {
-      toast.error(getApiErrorMessage(error, "Create job post failed"));
+      toast.error(getApiErrorMessage(error, "Tạo bài đăng dự án thất bại"));
     },
   });
 
@@ -120,10 +120,10 @@ function CreateJobPost() {
       });
 
       setHasUsedAiAssistant(true);
-      toast.success("AI created a draft. Please review before posting.");
+      toast.success("AI đã tạo bản nháp. Vui lòng xem lại trước khi đăng.");
     },
     onError: (error) => {
-      toast.error(getApiErrorMessage(error, "AI draft failed"));
+      toast.error(getApiErrorMessage(error, "Tạo bản nháp bằng AI thất bại"));
     },
   });
 
@@ -152,7 +152,7 @@ function CreateJobPost() {
                 ? "selectedSkillIds"
                 : "requirementDescription";
       const fieldError =
-        issue?.message ?? "Please check your job post details before using AI";
+        issue?.message ?? "Vui lòng kiểm tra thông tin bài đăng dự án trước khi sử dụng AI";
 
       form.setError(formFieldName, {
         type: "manual",
@@ -177,13 +177,13 @@ function CreateJobPost() {
       <div className="mb-8 flex items-start justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Create Job Post
+            Tạo bài đăng dự án
           </h1>
 
           <p className="mt-2 text-sm text-muted-foreground">
             {isAiDraftStep
-              ? "Start with a clear title and any useful details, then let AI complete the draft."
-              : "Define the scope and requirements to find the perfect AI expert."}
+              ? "Bắt đầu với tiêu đề rõ ràng và các thông tin hữu ích, sau đó để AI hoàn thiện bản nháp."
+              : "Xác định phạm vi và yêu cầu để tìm chuyên gia AI phù hợp."}
           </p>
         </div>
       </div>
@@ -204,16 +204,16 @@ function CreateJobPost() {
           control={form.control} // Cho controller biết control này thuộc form nào.
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>Job title</FieldLabel>
+              <FieldLabel>Tiêu đề dự án</FieldLabel>
 
               <Input
                 {...field} // Tương ứng với name, value, onChange, onBlur và ref.
                 aria-invalid={fieldState.invalid} // Báo cho UI biết field này có lỗi hay không.
-                placeholder="e.g. Build an AI support chatbot for ecommerce order tracking automation"
+                placeholder="Ví dụ: Xây dựng chatbot AI hỗ trợ theo dõi đơn hàng thương mại điện tử"
                 className="h-11 border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
               />
               <p className="text-xs text-muted-foreground">
-                Use at least {JOB_POST_TITLE_MIN_WORDS} words.
+                Sử dụng ít nhất {JOB_POST_TITLE_MIN_WORDS} từ.
               </p>
 
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -230,7 +230,7 @@ function CreateJobPost() {
               onClick={handleUseAI}
             >
               <Bot className="size-4" />
-              {aiDraftMutation.isPending ? "Generating..." : "Use AI"}
+              {aiDraftMutation.isPending ? "Đang tạo..." : "Sử dụng AI"}
             </Button>
           </div>
         ) : null}
@@ -241,12 +241,12 @@ function CreateJobPost() {
               control={form.control}
               render={({ field, fieldState }) => (
                 <Field className="mt-5" data-invalid={fieldState.invalid}>
-                  <FieldLabel>Requirement description</FieldLabel>
+                  <FieldLabel>Mô tả yêu cầu</FieldLabel>
 
                   <Textarea
                     {...field}
                     aria-invalid={fieldState.invalid}
-                    placeholder="Describe the problem, data available, and expected deliverables..."
+                    placeholder="Mô tả vấn đề, dữ liệu hiện có và sản phẩm bàn giao mong đợi..."
                     className="resize-none border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
                   />
 
@@ -260,12 +260,12 @@ function CreateJobPost() {
               control={form.control}
               render={({ field, fieldState }) => (
                 <Field className="mt-5" data-invalid={fieldState.invalid}>
-                  <FieldLabel>Business goal</FieldLabel>
+                  <FieldLabel>Mục tiêu kinh doanh</FieldLabel>
 
                   <Textarea
                     {...field}
                     aria-invalid={fieldState.invalid}
-                    placeholder="e.g. Improve customer experience and increase sales..."
+                    placeholder="Ví dụ: Cải thiện trải nghiệm khách hàng và tăng doanh số..."
                     className="resize-none border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
                   />
 
@@ -279,13 +279,13 @@ function CreateJobPost() {
               control={form.control}
               render={({ field, fieldState }) => (
                 <Field className="mt-5" data-invalid={fieldState.invalid}>
-                  <FieldLabel>Main features</FieldLabel>
+                  <FieldLabel>Tính năng chính</FieldLabel>
 
                   <Textarea
                     {...field}
                     aria-invalid={fieldState.invalid}
                     rows={3}
-                    placeholder="e.g. AI chatbot, product recommendation, order tracking..."
+                    placeholder="Ví dụ: Chatbot AI, đề xuất sản phẩm, theo dõi đơn hàng..."
                     className="resize-none border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
                   />
 
@@ -305,7 +305,7 @@ function CreateJobPost() {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel>Budget (VND)</FieldLabel>
+                    <FieldLabel>Ngân sách (VND)</FieldLabel>
 
                     <Input
                       name={field.name}
@@ -317,7 +317,7 @@ function CreateJobPost() {
                         field.onChange(parseVndInput(event.target.value, 0))
                       }
                       aria-invalid={fieldState.invalid}
-                      placeholder="e.g. 5.000.000"
+                      placeholder="Ví dụ: 5.000.000"
                       className="h-11 border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
                     />
 
@@ -352,7 +352,7 @@ function CreateJobPost() {
 
         <div className="flex justify-end gap-3">
           <Button type="button" variant="ghost" onClick={() => navigate(-1)}>
-            Cancel
+            Hủy
           </Button>
 
           {!isAiDraftStep ? (
@@ -361,7 +361,7 @@ function CreateJobPost() {
               disabled={createJobPostMutation.isPending}
               className="bg-primary text-primary-foreground hover:bg-primary-dark"
             >
-              {createJobPostMutation.isPending ? "Posting..." : "Post Job"}
+              {createJobPostMutation.isPending ? "Đang đăng..." : "Đăng dự án"}
             </Button>
           ) : null}
         </div>

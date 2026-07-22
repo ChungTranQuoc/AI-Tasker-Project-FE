@@ -1,7 +1,17 @@
 // Các hàm định dạng dùng chung cho AI service card.
 
 export function formatAIServiceStatus(status?: string) {
-  if (!status) return "Not available";
+  if (!status) return "Không có thông tin";
+
+  const statusLabels: Record<string, string> = {
+    DRAFT: "Bản nháp",
+    PENDING_REVIEW: "Đang chờ xét duyệt",
+    OPEN: "Đang mở",
+    REJECTED: "Đã từ chối",
+    DELETED: "Đã xóa",
+  };
+
+  if (statusLabels[status]) return statusLabels[status];
 
   return status
     .toLowerCase()
@@ -11,13 +21,13 @@ export function formatAIServiceStatus(status?: string) {
 }
 
 export function formatServiceFee(value?: number, currency = "VND") {
-  if (typeof value !== "number") return "Not set";
+  if (typeof value !== "number") return "Chưa thiết lập";
 
   return `${value.toLocaleString("vi-VN")} ${currency || "VND"}`;
 }
 
 export function getAIServiceText(value?: string) {
-  return value?.trim() || "Not provided";
+  return value?.trim() || "Chưa cung cấp";
 }
 
 export function getAIServiceStatusBadgeClassName(status?: string) {

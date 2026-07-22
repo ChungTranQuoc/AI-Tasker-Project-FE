@@ -9,7 +9,7 @@ const DetailMeta = ({ label, value }: DetailMetaProps) => (
       {label}
     </p>
     <p className="mt-1 truncate text-sm font-semibold text-foreground">
-      {value || "N/A"}
+      {value || "Không có"}
     </p>
   </div>
 );

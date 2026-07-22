@@ -22,11 +22,11 @@ const DeliverableHistoryCard = ({
     <CardHeader className="flex-row items-center justify-between gap-3 border-b">
       <CardTitle className="flex items-center gap-2 text-base">
         <History className="size-4" />
-        Deliverable History
+        Lịch sử bàn giao
       </CardTitle>
       {!isLoading && (
         <Badge variant="muted">
-          {deliverables.length} {deliverables.length === 1 ? "version" : "versions"}
+          {deliverables.length} {deliverables.length === 1 ? "phiên bản" : "phiên bản"}
         </Badge>
       )}
     </CardHeader>
@@ -34,7 +34,7 @@ const DeliverableHistoryCard = ({
       {isLoading ? (
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Spinner />
-          Loading deliverables...
+          Đang tải sản phẩm bàn giao...
         </div>
       ) : deliverables.length > 0 ? (
         <div className="space-y-3">
@@ -49,8 +49,8 @@ const DeliverableHistoryCard = ({
       ) : (
         <EmptyInline
           icon={Inbox}
-          title="No deliverables submitted"
-          description="Submitted document and source code versions will show here."
+          title="Chưa có sản phẩm bàn giao nào được gửi"
+          description="Các phiên bản tài liệu và mã nguồn đã gửi sẽ hiển thị tại đây."
         />
       )}
     </CardContent>

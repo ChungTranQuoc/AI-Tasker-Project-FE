@@ -12,10 +12,10 @@ const ProjectWorkspaceInvalidState = ({
 }: ProjectWorkspaceInvalidStateProps) => (
   <Card>
     <CardContent className="p-8">
-      <p className="font-semibold">Project workspace is not available.</p>
+      <p className="font-semibold">Không gian làm việc dự án không khả dụng.</p>
       <Button className="mt-4" variant="outline" onClick={onBack}>
         <ArrowLeft className="size-4" />
-        Back
+        Quay lại
       </Button>
     </CardContent>
   </Card>

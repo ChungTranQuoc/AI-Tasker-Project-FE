@@ -52,7 +52,7 @@ function ClientProjectRatingDialog({
     event.preventDefault();
 
     if (rating < 1 || rating > 5) {
-      setRatingError("Please select a star rating");
+      setRatingError("Vui lòng chọn số sao đánh giá");
       return;
     }
 
@@ -79,7 +79,7 @@ function ClientProjectRatingDialog({
         <form onSubmit={handleSubmit}>
           <DialogHeader>
             <DialogTitle className="text-lg font-extrabold">
-              Review Expert
+              Đánh giá chuyên gia
             </DialogTitle>
             <DialogDescription className="line-clamp-2 pr-7">
               {projectTitle}
@@ -89,7 +89,7 @@ function ClientProjectRatingDialog({
           <div className="space-y-6 py-6">
             <fieldset>
               <legend className="text-sm font-bold text-foreground">
-                Your rating
+                Điểm đánh giá của bạn
               </legend>
               <div
                 className="mt-3 flex w-fit gap-1"
@@ -103,7 +103,7 @@ function ClientProjectRatingDialog({
                       key={value}
                       type="button"
                       className="rounded p-1 outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                      aria-label={`${value} star${value > 1 ? "s" : ""}`}
+                      aria-label={`${value} sao`}
                       aria-pressed={rating === value}
                       onMouseEnter={() => setHoveredRating(value)}
                       onFocus={() => setHoveredRating(value)}
@@ -133,13 +133,13 @@ function ClientProjectRatingDialog({
 
             <div className="space-y-2">
               <Label htmlFor={`client-project-review-${projectId}`}>
-                Your review
+                Nội dung đánh giá của bạn
               </Label>
               <Textarea
                 id={`client-project-review-${projectId}`}
                 value={review}
                 className="min-h-28 resize-y"
-                placeholder="Share your experience working with this expert..."
+                placeholder="Chia sẻ trải nghiệm làm việc với chuyên gia này..."
                 disabled={createRatingMutation.isPending}
                 onChange={(event) => setReview(event.target.value)}
               />
@@ -153,7 +153,7 @@ function ClientProjectRatingDialog({
               disabled={createRatingMutation.isPending}
               onClick={() => handleOpenChange(false)}
             >
-              Cancel
+              Hủy
             </Button>
             <Button type="submit" disabled={createRatingMutation.isPending}>
               {createRatingMutation.isPending ? (
@@ -162,8 +162,8 @@ function ClientProjectRatingDialog({
                 <Star className="size-4" />
               )}
               {createRatingMutation.isPending
-                ? "Submitting..."
-                : "Submit review"}
+                ? "Đang gửi..."
+                : "Gửi đánh giá"}
             </Button>
           </DialogFooter>
         </form>

@@ -82,10 +82,10 @@ function RichTextToolbar({
     <div
       className="flex flex-wrap items-center gap-1 border-b bg-muted/30 p-2"
       role="toolbar"
-      aria-label="Rich text formatting"
+      aria-label="Định dạng văn bản"
     >
       <ToolbarButton
-        label="Bold"
+        label="In đậm"
         active={state.isBold}
         disabled={disabled}
         onClick={() => editor.chain().focus().toggleBold().run()}
@@ -93,7 +93,7 @@ function RichTextToolbar({
         <Bold />
       </ToolbarButton>
       <ToolbarButton
-        label="Italic"
+        label="In nghiêng"
         active={state.isItalic}
         disabled={disabled}
         onClick={() => editor.chain().focus().toggleItalic().run()}
@@ -101,7 +101,7 @@ function RichTextToolbar({
         <Italic />
       </ToolbarButton>
       <ToolbarButton
-        label="Strikethrough"
+        label="Gạch ngang"
         active={state.isStrike}
         disabled={disabled}
         onClick={() => editor.chain().focus().toggleStrike().run()}
@@ -109,7 +109,7 @@ function RichTextToolbar({
         <Strikethrough />
       </ToolbarButton>
       <ToolbarButton
-        label="Bullet list"
+        label="Danh sách dấu đầu dòng"
         active={state.isBulletList}
         disabled={disabled}
         onClick={() => editor.chain().focus().toggleBulletList().run()}
@@ -117,7 +117,7 @@ function RichTextToolbar({
         <List />
       </ToolbarButton>
       <ToolbarButton
-        label="Numbered list"
+        label="Danh sách đánh số"
         active={state.isOrderedList}
         disabled={disabled}
         onClick={() => editor.chain().focus().toggleOrderedList().run()}
@@ -125,7 +125,7 @@ function RichTextToolbar({
         <ListOrdered />
       </ToolbarButton>
       <ToolbarButton
-        label="Blockquote"
+        label="Trích dẫn"
         active={state.isBlockquote}
         disabled={disabled}
         onClick={() => editor.chain().focus().toggleBlockquote().run()}
@@ -136,14 +136,14 @@ function RichTextToolbar({
       <div className="mx-1 h-5 w-px bg-border" aria-hidden="true" />
 
       <ToolbarButton
-        label="Undo"
+        label="Hoàn tác"
         disabled={disabled || !state.canUndo}
         onClick={() => editor.chain().focus().undo().run()}
       >
         <Undo2 />
       </ToolbarButton>
       <ToolbarButton
-        label="Redo"
+        label="Làm lại"
         disabled={disabled || !state.canRedo}
         onClick={() => editor.chain().focus().redo().run()}
       >
@@ -156,10 +156,10 @@ function RichTextToolbar({
 function RichTextEditor({
   value,
   onChange,
-  placeholder = "Write details...",
+  placeholder = "Nhập nội dung chi tiết...",
   disabled = false,
   minHeightClassName = "min-h-40",
-  ariaLabel = "Rich text editor",
+  ariaLabel = "Trình soạn thảo văn bản",
 }: RichTextEditorProps) {
   const editor = useEditor({
     editable: !disabled,
@@ -246,7 +246,7 @@ function RichTextEditor({
         <EditorContent editor={editor} />
       </div>
       <div className="flex justify-end text-xs text-muted-foreground">
-        {characterCount} characters
+        {characterCount} ký tự
       </div>
     </div>
   );

@@ -22,11 +22,11 @@ const optionalFileSchema = z
   )
   .refine(
     (file) => !file || file.type.startsWith("image/"),
-    "Service image must be an image file",
+    "Ảnh dịch vụ phải là tệp hình ảnh",
   )
   .refine(
     (file) => !file || file.size <= MAX_IMAGE_SIZE,
-    "Service image must be smaller than 10MB",
+    "Ảnh dịch vụ phải nhỏ hơn 10 MB",
   );
 
 const optionalVideoSchema = z
@@ -39,11 +39,11 @@ const optionalVideoSchema = z
       file.type.startsWith("video/") ||
       file.type.startsWith("audio/") ||
       /\.(mp4|webm|mov|mp3|wav|m4a)$/i.test(file.name),
-    "Video demo must be MP4, WEBM, MOV, MP3, WAV, or M4A",
+    "Video demo phải có định dạng MP4, WEBM, MOV, MP3, WAV hoặc M4A",
   )
   .refine(
     (file) => !file || file.size <= MAX_VIDEO_SIZE,
-    "Video demo must be smaller than 50MB",
+    "Video demo phải nhỏ hơn 50 MB",
   );
 
 const optionalDocFileSchema = z
@@ -53,11 +53,11 @@ const optionalDocFileSchema = z
   .refine(
     (file) =>
       !file || /\.(doc|docx|pdf)$/i.test(file.name),
-    "Document file must be .doc, .docx, or .pdf",
+    "Tệp tài liệu phải có định dạng .doc, .docx hoặc .pdf",
   )
   .refine(
     (file) => !file || file.size <= MAX_DOCUMENT_SIZE,
-    "Document file must be smaller than 20MB",
+    "Tệp tài liệu phải nhỏ hơn 20 MB",
   );
 
 const optionalSourceFileSchema = z
@@ -66,25 +66,25 @@ const optionalSourceFileSchema = z
   )
   .refine(
     (file) => !file || /\.(zip|rar)$/i.test(file.name),
-    "Source file must be .zip or .rar",
+    "Tệp nguồn phải có định dạng .zip hoặc .rar",
   )
   .refine(
     (file) => !file || file.size <= MAX_SOURCE_SIZE,
-    "Source file must be smaller than 100MB",
+    "Tệp nguồn phải nhỏ hơn 100 MB",
   );
 
 export const updateAIServiceSchema = z.object({
-  serviceName: z.string().min(5, errorForms.MIN("Service name", 5)),
+  serviceName: z.string().min(5, errorForms.MIN("Tên dịch vụ", 5)),
   serviceDescription: z
     .string()
-    .min(20, errorForms.MIN("Service description", 20)),
-  serviceFee: z.number().min(1, errorForms.GEATER("Service fee", 1)),
+    .min(20, errorForms.MIN("Mô tả dịch vụ", 20)),
+  serviceFee: z.number().min(1, errorForms.GEATER("Phí dịch vụ", 1)),
   serviceImage: optionalFileSchema,
   videoDemo: optionalVideoSchema,
-  selectedCategoryId: z.number().min(1, errorForms.FIELD_REQUIRED("Category")),
+  selectedCategoryId: z.number().min(1, errorForms.FIELD_REQUIRED("Danh mục")),
   selectedSkillIds: z
     .array(z.number())
-    .min(1, errorForms.FIELD_REQUIRED("Required skills")),
+    .min(1, errorForms.FIELD_REQUIRED("Kỹ năng cần thiết")),
   docFile: optionalDocFileSchema,
   sourceFile: optionalSourceFileSchema,
 });

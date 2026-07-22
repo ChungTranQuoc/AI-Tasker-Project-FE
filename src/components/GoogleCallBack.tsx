@@ -50,7 +50,7 @@ export const GoogleCallback = () => {
         const { data, error } = await supabase.auth.getSession();
 
         if (error || !data.session?.access_token) {
-          toast.error(error?.message || "Unable to verify Google account");
+          toast.error(error?.message || "Không thể xác minh tài khoản Google");
           clearStoredGoogleAuthIntent();
           navigate(`${ROUTES.AUTH_PAGE}/${ROUTES.LOGIN_PAGE}`, {
             replace: true,
@@ -107,7 +107,7 @@ export const GoogleCallback = () => {
           !loginResponse?.auth?.accessToken ||
           !loginResponse.currentUser?.role
         ) {
-          toast.error("Google login response is invalid");
+          toast.error("Phản hồi đăng nhập Google không hợp lệ");
           navigate(`${ROUTES.AUTH_PAGE}/${ROUTES.LOGIN_PAGE}`, {
             replace: true,
           });
@@ -121,13 +121,13 @@ export const GoogleCallback = () => {
         dispatch(setAuth(loginResponse.auth));
         dispatch(setCurrentUser(loginResponse.currentUser));
         clearStoredGoogleAuthIntent();
-        toast.success("Login Success");
+        toast.success("Đăng nhập thành công");
         navigate(getDashboardRouteForRole(loginResponse.currentUser.role), {
           replace: true,
         });
       } catch {
         clearStoredGoogleAuthIntent();
-        toast.error("Google account does not exist. Please register first.");
+        toast.error("Tài khoản Google chưa tồn tại. Vui lòng đăng ký trước.");
         navigate(`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`, {
           replace: true,
         });
@@ -142,7 +142,7 @@ export const GoogleCallback = () => {
   return (
     <div className="flex h-screen flex-col items-center justify-center text-center">
       <p className="text-lg font-medium text-[var(--primary-color)]">
-        Processing Google account...
+        Đang xử lý tài khoản Google...
       </p>
     </div>
   );

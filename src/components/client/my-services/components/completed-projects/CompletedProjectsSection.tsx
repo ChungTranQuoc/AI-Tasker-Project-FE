@@ -47,8 +47,8 @@ const CompletedProjectsSection = ({
     return (
       <EmptyState
         icon={FolderCheck}
-        title="No completed projects"
-        description="Completed projects will appear here so you can quickly download delivered data."
+        title="Không có dự án đã hoàn thành"
+        description="Dự án đã hoàn thành sẽ xuất hiện tại đây để bạn nhanh chóng tải dữ liệu bàn giao."
       />
     );
   }

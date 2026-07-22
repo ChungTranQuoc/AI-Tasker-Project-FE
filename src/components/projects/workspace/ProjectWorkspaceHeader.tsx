@@ -32,16 +32,16 @@ const ProjectWorkspaceHeader = ({
     <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
       <Button type="button" variant="outline" className="rounded-md" onClick={onBack}>
         <ArrowLeft className="size-4" />
-        Projects
+        Dự án
       </Button>
 
       <div className="min-w-0">
         <h1 className="truncate text-xl font-extrabold text-foreground md:text-2xl">
-          {project?.title ?? `Project #${projectId}`}
+          {project?.title ?? `Dự án #${projectId}`}
         </h1>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <Badge variant="outline">
-            {role === "CLIENT" ? "Client" : "Expert"} Workspace
+            {role === "CLIENT" ? "Khách hàng" : "Chuyên gia"} Không gian làm việc
           </Badge>
           {milestoneStatus && (
             <Badge
@@ -66,7 +66,7 @@ const ProjectWorkspaceHeader = ({
       disabled={isRefreshing}
     >
       <RotateCcw className={cn("size-4", isRefreshing && "animate-spin")} />
-      Refresh
+      Làm mới
     </Button>
   </div>
 );

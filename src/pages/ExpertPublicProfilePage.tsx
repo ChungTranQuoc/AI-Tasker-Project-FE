@@ -10,9 +10,9 @@ function ExpertPublicProfilePage() {
     return (
       <div className="mx-auto flex min-h-[55vh] max-w-xl items-center justify-center px-5 text-center">
         <div>
-          <h1 className="text-2xl font-extrabold">Invalid expert profile</h1>
+          <h1 className="text-2xl font-extrabold">Hồ sơ chuyên gia không hợp lệ</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            The Expert Profile identifier is not valid.
+            Mã định danh hồ sơ chuyên gia không hợp lệ.
           </p>
         </div>
       </div>

@@ -82,7 +82,7 @@ const ProjectFiles = ({
 
       saveBlob(download.blob, download.fileName || file.label);
     } catch {
-      toast.error("Could not download project file");
+      toast.error("Không thể tải tệp dự án xuống");
     } finally {
       setDownloadingKey(null);
     }
@@ -92,7 +92,7 @@ const ProjectFiles = ({
     return (
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
         <Spinner />
-        Loading project files...
+        Đang tải tệp dự án...
       </div>
     );
   }
@@ -100,9 +100,9 @@ const ProjectFiles = ({
   if (isError) {
     return (
       <div className="flex flex-col gap-3 rounded-lg border border-red-200 bg-red-50 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-red-700">Could not load project files.</p>
+        <p className="text-sm text-red-700">Không thể tải tệp dự án.</p>
         <Button type="button" variant="outline" onClick={onRetry}>
-          Try again
+          Thử lại
         </Button>
       </div>
     );
@@ -111,7 +111,7 @@ const ProjectFiles = ({
   if (!files.length) {
     return (
       <p className="rounded-lg border bg-muted/30 p-4 text-sm text-muted-foreground">
-        No product files are attached to this completed project yet.
+        Chưa có tệp sản phẩm nào được đính kèm vào dự án đã hoàn thành này.
       </p>
     );
   }

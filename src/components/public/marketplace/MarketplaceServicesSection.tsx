@@ -9,20 +9,20 @@ function MarketplaceServicesSection() {
   return (
     <section className="w-full px-4 py-16 sm:px-6 lg:px-8 lg:py-20 xl:px-10 2xl:px-12">
       <SectionHeader
-        eyebrow="Service catalog"
-        title="Pick a service lane, then shape the brief"
-        description="Each card gives clients a clearer starting point and helps experts understand what kind of AI work is being requested."
+        eyebrow="Danh mục dịch vụ"
+        title="Chọn nhóm dịch vụ, sau đó xây dựng yêu cầu"
+        description="Mỗi mục giúp khách hàng có điểm bắt đầu rõ ràng hơn và giúp chuyên gia hiểu loại công việc AI đang được yêu cầu."
       />
 
       <div className="mx-auto mb-8 max-w-3xl rounded-md border border-border bg-card p-2 shadow-sm transition-shadow focus-within:shadow-[0_14px_32px_rgb(15_23_42/0.12)]">
         <button
           type="button"
-          aria-label="Search AI services after creating an account"
+          aria-label="Tìm dịch vụ AI sau khi tạo tài khoản"
           className="flex min-h-12 w-full cursor-default items-center gap-3 rounded-md px-4 text-left text-sm font-semibold text-muted-foreground transition-[background-color,box-shadow] hover:bg-muted hover:shadow-[0_10px_24px_rgb(15_23_42/0.1)] focus:outline-none focus:ring-2 focus:ring-primary/25"
         >
           <Search className="size-5 shrink-0" />
           <span className="truncate">
-            Create an account to search AI services, automations, chatbot builds, dashboards...
+            Tạo tài khoản để tìm dịch vụ AI, giải pháp tự động hóa, chatbot, bảng dữ liệu...
           </span>
         </button>
       </div>

@@ -40,14 +40,14 @@ function ApplicationNotificationPanel({
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-sm font-extrabold text-foreground">
-              Expert applications
+              Hồ sơ ứng tuyển của chuyên gia
             </p>
             <p className="mt-1 text-xs leading-5 text-muted-foreground">
               {unseenCount > 0
-                ? `${unseenCount} new application${unseenCount === 1 ? "" : "s"}`
+                ? `${unseenCount} hồ sơ ứng tuyển mới`
                 : hasApplications
-                  ? "All applications have been viewed"
-                  : "No applications yet"}
+                  ? "Tất cả hồ sơ ứng tuyển đã được xem"
+                  : "Chưa có hồ sơ ứng tuyển"}
             </p>
           </div>
           <Badge variant={unseenCount > 0 ? "default" : "secondary"}>
@@ -60,20 +60,20 @@ function ApplicationNotificationPanel({
         {isLoading ? (
           <div className="flex items-center justify-center gap-2 px-4 py-8 text-sm text-muted-foreground">
             <Loader2 className="size-4 animate-spin" />
-            Loading applications...
+            Đang tải hồ sơ ứng tuyển...
           </div>
         ) : null}
 
         {isError ? (
           <div className="space-y-3 px-4 py-8 text-center">
             <p className="text-sm font-semibold text-foreground">
-              Could not load applications
+              Không thể tải hồ sơ ứng tuyển
             </p>
             <p className="text-xs text-muted-foreground">
-              Try again to refresh the expert application list.
+              Hãy thử lại để làm mới danh sách hồ sơ ứng tuyển của chuyên gia.
             </p>
             <Button type="button" variant="outline" size="sm" onClick={onRetry}>
-              Retry
+              Thử lại
             </Button>
           </div>
         ) : null}
@@ -85,10 +85,10 @@ function ApplicationNotificationPanel({
             </div>
             <div>
               <p className="text-sm font-semibold text-foreground">
-                No expert applications yet
+                Chưa có hồ sơ ứng tuyển của chuyên gia
               </p>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                New expert applications will appear here.
+                Hồ sơ ứng tuyển mới của chuyên gia sẽ xuất hiện tại đây.
               </p>
             </div>
           </div>
@@ -107,7 +107,7 @@ function ApplicationNotificationPanel({
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-extrabold text-foreground">
-                      {application.expertName || "Expert"}
+                      {application.expertName || "Chuyên gia"}
                     </p>
                     {application.shortMessage ? (
                       <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground">
@@ -116,7 +116,7 @@ function ApplicationNotificationPanel({
                       </p>
                     ) : (
                       <p className="mt-1 text-xs text-muted-foreground">
-                        Applied to this job post
+                        Đã ứng tuyển vào bài đăng này
                       </p>
                     )}
                     <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold text-muted-foreground">
@@ -148,7 +148,7 @@ function ApplicationNotificationPanel({
           disabled={!hasApplications}
           onClick={onReview}
         >
-          Review applications
+          Xem hồ sơ ứng tuyển
           <ArrowRight className="size-4" />
         </Button>
       </div>

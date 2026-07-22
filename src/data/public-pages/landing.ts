@@ -28,95 +28,95 @@ export type LandingStat = {
 };
 
 export const publicCategoryLinks: LandingLink[] = [
-  { label: "AI Chatbot", href: ROUTES.MARKETPLACE_PAGE, icon: Bot },
-  { label: "Automation", href: ROUTES.MARKETPLACE_PAGE, icon: Workflow },
-  { label: "Data Insight", href: ROUTES.PROJECTS_PAGE, icon: ChartColumn },
-  { label: "Prompt System", href: ROUTES.EXPERTS_PUBLIC_PAGE, icon: Sparkles },
-  { label: "OCR Workflow", href: ROUTES.PROJECTS_PAGE, icon: FileSearch },
-  { label: "AI Consulting", href: ROUTES.CLIENTS_PUBLIC_PAGE, icon: BriefcaseBusiness },
+  { label: "Chatbot AI", href: ROUTES.MARKETPLACE_PAGE, icon: Bot },
+  { label: "Tự động hóa", href: ROUTES.MARKETPLACE_PAGE, icon: Workflow },
+  { label: "Phân tích dữ liệu", href: ROUTES.PROJECTS_PAGE, icon: ChartColumn },
+  { label: "Hệ thống prompt", href: ROUTES.EXPERTS_PUBLIC_PAGE, icon: Sparkles },
+  { label: "Quy trình OCR", href: ROUTES.PROJECTS_PAGE, icon: FileSearch },
+  { label: "Tư vấn AI", href: ROUTES.CLIENTS_PUBLIC_PAGE, icon: BriefcaseBusiness },
 ];
 
 export const homePopularTasks: LandingLink[] = [
-  { label: "Customer chatbot", href: ROUTES.MARKETPLACE_PAGE },
-  { label: "Invoice OCR", href: ROUTES.PROJECTS_PAGE },
-  { label: "Sales forecast", href: ROUTES.PROJECTS_PAGE },
-  { label: "Workflow bot", href: ROUTES.MARKETPLACE_PAGE },
-  { label: "Data dashboard", href: ROUTES.MARKETPLACE_PAGE },
+  { label: "Chatbot khách hàng", href: ROUTES.MARKETPLACE_PAGE },
+  { label: "OCR hóa đơn", href: ROUTES.PROJECTS_PAGE },
+  { label: "Dự báo doanh số", href: ROUTES.PROJECTS_PAGE },
+  { label: "Bot quy trình", href: ROUTES.MARKETPLACE_PAGE },
+  { label: "Bảng dữ liệu", href: ROUTES.MARKETPLACE_PAGE },
 ];
 
 export const homeStats: LandingStat[] = [
-  { value: "3+", label: "Expert proposals" },
-  { value: "24h", label: "First response target" },
-  { value: "Escrow", label: "Milestone protection" },
+  { value: "3+", label: "Đề xuất từ chuyên gia" },
+  { value: "24h", label: "Mục tiêu phản hồi đầu tiên" },
+  { value: "Ký quỹ", label: "Bảo vệ theo cột mốc" },
 ];
 
 export const proofStats: LandingStat[] = [
-  { value: "2 roles", label: "Client and expert flows" },
-  { value: "6 pages", label: "Public discovery routes" },
-  { value: "1 place", label: "Briefs, chat, files, payment" },
+  { value: "2 vai trò", label: "Quy trình khách hàng và chuyên gia" },
+  { value: "6 trang", label: "Kênh khám phá công khai" },
+  { value: "1 nơi", label: "Yêu cầu, trao đổi, tệp và thanh toán" },
 ];
 
 export const homeSteps = [
   {
-    title: "Describe the AI result",
+    title: "Mô tả kết quả AI",
     description:
-      "Turn a rough idea into a clear brief with scope, budget, timeline, and expected output.",
+      "Biến ý tưởng ban đầu thành yêu cầu rõ ràng về phạm vi, ngân sách, thời gian và kết quả mong đợi.",
     icon: FileText,
-    meta: "Brief",
+    meta: "Yêu cầu",
   },
   {
-    title: "Compare expert plans",
+    title: "So sánh phương án của chuyên gia",
     description:
-      "Review proposal quality, skills, delivery approach, and price before choosing a builder.",
+      "Đánh giá chất lượng đề xuất, kỹ năng, cách bàn giao và chi phí trước khi chọn chuyên gia.",
     icon: BadgeCheck,
-    meta: "Match",
+    meta: "Kết nối",
   },
   {
-    title: "Deliver with milestones",
+    title: "Bàn giao theo cột mốc",
     description:
-      "Keep work, messages, payments, invoices, and final files organized around the project.",
+      "Quản lý công việc, tin nhắn, thanh toán, hóa đơn và tệp bàn giao theo từng dự án.",
     icon: ShieldCheck,
-    meta: "Build",
+    meta: "Triển khai",
   },
 ];
 
 export const oldWayItems = [
-  "Post a vague job and wait for messages",
-  "Pick mostly from pitch text and profile claims",
-  "Lose context across chat, files, and payment",
-  "Handle revisions without a clear milestone view",
+  "Đăng yêu cầu mơ hồ rồi chờ tin nhắn",
+  "Chủ yếu lựa chọn dựa trên lời giới thiệu và thông tin hồ sơ",
+  "Mất bối cảnh giữa trao đổi, tệp và thanh toán",
+  "Xử lý chỉnh sửa mà không có góc nhìn cột mốc rõ ràng",
 ];
 
 export const newWayItems = [
-  "Start from an AI-ready brief and category",
-  "Compare experts by scope, price, and plan",
-  "Use project workspace, escrow, invoices, and files",
-  "Track delivery steps from proposal to handoff",
+  "Bắt đầu từ yêu cầu và danh mục sẵn sàng cho AI",
+  "So sánh chuyên gia theo phạm vi, chi phí và phương án",
+  "Sử dụng không gian dự án, ký quỹ, hóa đơn và tệp",
+  "Theo dõi các bước bàn giao từ đề xuất đến hoàn tất",
 ];
 
 export const trustHighlights = [
   {
-    title: "Proof before progress",
+    title: "Xác thực trước khi triển khai",
     description:
-      "Clients can compare clear plans before committing to a project workflow.",
+      "Khách hàng có thể so sánh các phương án rõ ràng trước khi bắt đầu quy trình dự án.",
     icon: Search,
   },
   {
-    title: "Payment confidence",
+    title: "An tâm thanh toán",
     description:
-      "Escrow and invoice surfaces make payment status easier to understand.",
+      "Ký quỹ và hóa đơn giúp trạng thái thanh toán dễ hiểu hơn.",
     icon: ShieldCheck,
   },
   {
-    title: "AI-specialized delivery",
+    title: "Bàn giao chuyên biệt cho AI",
     description:
-      "The platform is shaped around AI services, not generic freelancing.",
+      "Nền tảng được thiết kế cho dịch vụ AI, không phải công việc tự do nói chung.",
     icon: Zap,
   },
   {
-    title: "Conversation stays useful",
+    title: "Trao đổi luôn đúng trọng tâm",
     description:
-      "Project chat and deliverables keep context close to the work being built.",
+      "Trao đổi và sản phẩm bàn giao giúp duy trì đầy đủ bối cảnh công việc.",
     icon: MessageSquareText,
   },
 ];
@@ -124,42 +124,42 @@ export const trustHighlights = [
 export const testimonials = [
   {
     quote:
-      "I could explain the automation problem, compare proposals, and keep the whole handoff in one place.",
+      "Tôi có thể mô tả bài toán tự động hóa, so sánh các đề xuất và quản lý toàn bộ quá trình bàn giao tại một nơi.",
     name: "Mina Tran",
-    role: "Operations Lead",
-    task: "Workflow automation",
+    role: "Trưởng bộ phận vận hành",
+    task: "Tự động hóa quy trình",
   },
   {
     quote:
-      "The project flow made it easier to show scope, milestones, and what the client would receive.",
+      "Quy trình dự án giúp thể hiện phạm vi, các cột mốc và những gì khách hàng sẽ nhận được dễ dàng hơn.",
     name: "Duy Nguyen",
-    role: "AI Automation Expert",
-    task: "Expert delivery",
+    role: "Chuyên gia tự động hóa AI",
+    task: "Bàn giao của chuyên gia",
   },
   {
     quote:
-      "The marketplace feels focused. It is easier to find AI work than on a general freelance board.",
+      "Chợ dịch vụ có trọng tâm rõ ràng. Việc tìm công việc AI dễ dàng hơn so với một bảng việc làm tự do thông thường.",
     name: "Sarah Le",
-    role: "Startup Founder",
-    task: "AI chatbot",
+    role: "Nhà sáng lập startup",
+    task: "Chatbot AI",
   },
 ];
 
 export const publicFaqs = [
   {
-    question: "Is this the same as a normal freelance marketplace?",
+    question: "Nền tảng này có giống chợ việc làm tự do thông thường không?",
     answer:
-      "No. AITasker is designed around AI services, clear project briefs, expert proposals, milestones, invoices, and delivery files.",
+      "Không. AITasker được thiết kế xoay quanh dịch vụ AI, yêu cầu dự án rõ ràng, đề xuất chuyên gia, cột mốc, hóa đơn và tệp bàn giao.",
   },
   {
-    question: "Can clients browse ideas before posting?",
+    question: "Khách hàng có thể tham khảo ý tưởng trước khi đăng dự án không?",
     answer:
-      "Yes. The marketplace and project pages help clients understand common AI use cases before they create a request.",
+      "Có. Chợ dịch vụ và trang dự án giúp khách hàng hiểu các ứng dụng AI phổ biến trước khi tạo yêu cầu.",
   },
   {
-    question: "Can experts offer packaged AI services?",
+    question: "Chuyên gia có thể cung cấp các gói dịch vụ AI không?",
     answer:
-      "Yes. Experts can build a profile, list AI services, receive invitations, and manage project work from the dashboard.",
+      "Có. Chuyên gia có thể xây dựng hồ sơ, đăng dịch vụ AI, nhận lời mời và quản lý công việc dự án từ bảng điều khiển.",
   },
 ];
 

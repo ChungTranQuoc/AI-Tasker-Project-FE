@@ -10,10 +10,10 @@ import type {
 } from "@/types/admin-user.type";
 
 export const adminUsersQueryKeys = {
-  all: ["admin", "users"] as const,
+  all: ["admin", "người dùng"] as const,
   list: (request: AdminUsersRequest) =>
-    ["admin", "users", "list", request] as const,
-  detail: (userId: number) => ["admin", "users", "detail", userId] as const,
+    ["admin", "người dùng", "list", request] as const,
+  detail: (userId: number) => ["admin", "người dùng", "detail", userId] as const,
 };
 
 const getAdminUserErrorMessage = (error: ApiError, fallback: string) =>
@@ -44,7 +44,7 @@ export function useUpdateAdminUser() {
   >({
     mutationFn: adminUserApi.updateUser,
     onSuccess: async (user) => {
-      toast.success("Account updated");
+      toast.success("Đã cập nhật tài khoản");
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: adminUsersQueryKeys.all }),
         queryClient.invalidateQueries({
@@ -54,7 +54,7 @@ export function useUpdateAdminUser() {
       ]);
     },
     onError: (error) => {
-      toast.error(getAdminUserErrorMessage(error, "Update account failed"));
+      toast.error(getAdminUserErrorMessage(error, "Cập nhật tài khoản thất bại"));
     },
   });
 }
@@ -65,14 +65,14 @@ export function useBanAdminUser() {
   return useMutation<AdminUserAccount, ApiError, number>({
     mutationFn: adminUserApi.banUser,
     onSuccess: async () => {
-      toast.success("Account banned");
+      toast.success("Đã khóa tài khoản");
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: adminUsersQueryKeys.all }),
         queryClient.invalidateQueries({ queryKey: ["admin-dashboard"] }),
       ]);
     },
     onError: (error) => {
-      toast.error(getAdminUserErrorMessage(error, "Ban account failed"));
+      toast.error(getAdminUserErrorMessage(error, "Khóa tài khoản thất bại"));
     },
   });
 }
@@ -83,14 +83,14 @@ export function useActivateAdminUser() {
   return useMutation<AdminUserAccount, ApiError, number>({
     mutationFn: adminUserApi.activateUser,
     onSuccess: async () => {
-      toast.success("Account activated");
+      toast.success("Đã kích hoạt tài khoản");
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: adminUsersQueryKeys.all }),
         queryClient.invalidateQueries({ queryKey: ["admin-dashboard"] }),
       ]);
     },
     onError: (error) => {
-      toast.error(getAdminUserErrorMessage(error, "Activate account failed"));
+      toast.error(getAdminUserErrorMessage(error, "Kích hoạt tài khoản thất bại"));
     },
   });
 }
@@ -101,14 +101,14 @@ export function useDeactivateAdminUser() {
   return useMutation<string, ApiError, number>({
     mutationFn: adminUserApi.deactivateUser,
     onSuccess: async () => {
-      toast.success("Account deactivated");
+      toast.success("Đã vô hiệu hóa tài khoản");
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: adminUsersQueryKeys.all }),
         queryClient.invalidateQueries({ queryKey: ["admin-dashboard"] }),
       ]);
     },
     onError: (error) => {
-      toast.error(getAdminUserErrorMessage(error, "Deactivate account failed"));
+      toast.error(getAdminUserErrorMessage(error, "Vô hiệu hóa tài khoản thất bại"));
     },
   });
 }

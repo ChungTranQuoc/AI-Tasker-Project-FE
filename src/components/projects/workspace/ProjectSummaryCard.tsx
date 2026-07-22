@@ -18,16 +18,16 @@ const ProjectSummaryCard = ({ project, projectId }: ProjectSummaryCardProps) => 
     <CardHeader className="border-b">
       <CardTitle className="flex items-center gap-2 text-base">
         <FileText className="size-4" />
-        Project Info
+        Thông tin dự án
       </CardTitle>
     </CardHeader>
     <CardContent className="space-y-4">
-      <InfoRow label="Project ID" value={`#${projectId}`} />
-      <InfoRow label="Client" value={project?.clientName ?? project?.companyName} />
-      <InfoRow label="Expert" value={project?.expertName} />
-      <InfoRow label="Budget" value={formatMoney(project?.budget)} />
-      <InfoRow label="Deadline" value={formatDate(project?.deadlineAt)} />
-      <InfoRow label="Timeline" value={project?.timeline} />
+      <InfoRow label="Mã dự án" value={`#${projectId}`} />
+      <InfoRow label="Khách hàng" value={project?.clientName ?? project?.companyName} />
+      <InfoRow label="Chuyên gia" value={project?.expertName} />
+      <InfoRow label="Ngân sách" value={formatMoney(project?.budget)} />
+      <InfoRow label="Hạn hoàn thành" value={formatDate(project?.deadlineAt)} />
+      <InfoRow label="Thời gian" value={project?.timeline} />
     </CardContent>
   </Card>
 );

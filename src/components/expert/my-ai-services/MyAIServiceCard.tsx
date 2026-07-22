@@ -54,10 +54,10 @@ function MyAIServiceCard({ service }: { service: AIService }) {
     deleteAIServiceMutation.mutate(service.serviceId, {
       onSuccess: () => {
         setIsDeleteConfirmOpen(false);
-        toast.success("AI service deleted successfully");
+        toast.success("Đã xóa dịch vụ AI thành công");
       },
       onError: () => {
-        toast.error("Delete AI service failed");
+        toast.error("Xóa dịch vụ AI thất bại");
       },
     });
   };
@@ -93,7 +93,7 @@ function MyAIServiceCard({ service }: { service: AIService }) {
                   className="size-9 border border-border bg-card/95 shadow-sm backdrop-blur"
                 >
                   <MoreHorizontal className="size-4" />
-                  <span className="sr-only">More service actions</span>
+                  <span className="sr-only">Thêm thao tác dịch vụ</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start">
@@ -103,7 +103,7 @@ function MyAIServiceCard({ service }: { service: AIService }) {
                   onClick={() => setIsDeleteConfirmOpen(true)}
                 >
                   <Trash2 className="size-4" />
-                  Delete
+                  Xóa
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -119,7 +119,7 @@ function MyAIServiceCard({ service }: { service: AIService }) {
             ) : (
               <div className="flex size-full flex-col items-center justify-center gap-2 rounded-md border border-dashed border-border bg-background text-xs font-semibold text-muted-foreground">
                 <Bot className="size-10 text-primary" />
-                No image
+                Không có ảnh
               </div>
             )}
           </div>
@@ -168,17 +168,17 @@ function MyAIServiceCard({ service }: { service: AIService }) {
               <span className="truncate">
                 {productType
                   ? formatAIServiceStatus(productType)
-                  : "No product type"}
+                  : "Không có loại sản phẩm"}
               </span>
             </span>
             <span className={hasProductFile ? "text-emerald-700" : undefined}>
-              {hasProductFile ? "File ready" : "No file"}
+              {hasProductFile ? "Tệp đã sẵn sàng" : "Không có tệp"}
             </span>
           </div>
 
           {service.rejectionReason ? (
             <div className="mt-2 rounded-md border border-red-200 bg-red-50 p-2 text-xs text-red-700">
-              <p className="font-bold">Reject reason</p>
+              <p className="font-bold">Lý do từ chối</p>
               <p className="mt-0.5 truncate leading-5">
                 {service.rejectionReason}
               </p>
@@ -197,7 +197,7 @@ function MyAIServiceCard({ service }: { service: AIService }) {
               onClick={handleEditService}
             >
               <FilePenLine className="size-4" />
-              Edit
+              Chỉnh sửa
             </Button>
             {canResubmit ? (
               <Button
@@ -213,7 +213,7 @@ function MyAIServiceCard({ service }: { service: AIService }) {
                       : "size-4"
                   }
                 />
-                Resubmit
+                Gửi lại
               </Button>
             ) : null}
           </div>
@@ -223,9 +223,9 @@ function MyAIServiceCard({ service }: { service: AIService }) {
       <ConfirmActionDialog
         open={isDeleteConfirmOpen}
         onOpenChange={setIsDeleteConfirmOpen}
-        title="Delete AI service?"
-        description="This action will remove the AI service from your active service list. Please confirm before continuing."
-        confirmLabel="Delete"
+        title="Xóa dịch vụ AI?"
+        description="Thao tác này sẽ xóa dịch vụ AI khỏi danh sách dịch vụ đang hoạt động. Vui lòng xác nhận trước khi tiếp tục."
+        confirmLabel="Xóa"
         destructive
         isPending={deleteAIServiceMutation.isPending}
         onConfirm={handleConfirmDeleteService}

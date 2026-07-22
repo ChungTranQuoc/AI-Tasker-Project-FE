@@ -40,9 +40,9 @@ const profileTabs: Array<{
   label: string;
   icon: typeof UserRound;
 }> = [
-  { value: "overview", label: "Overview", icon: UserRound },
-  { value: "services", label: "AI Services", icon: LayoutGrid },
-  { value: "reviews", label: "Reviews", icon: MessageSquareText },
+  { value: "overview", label: "Tổng quan", icon: UserRound },
+  { value: "services", label: "Dịch vụ AI", icon: LayoutGrid },
+  { value: "reviews", label: "Đánh giá", icon: MessageSquareText },
 ];
 
 function getInitials(name: string) {
@@ -53,7 +53,7 @@ function getInitials(name: string) {
       .filter(Boolean)
       .slice(0, 2)
       .map((word) => word.charAt(0).toUpperCase())
-      .join("") || "EX"
+      .join("") || "CG"
   );
 }
 
@@ -80,7 +80,7 @@ function ExpertPublicProfile({
   const displayName =
     routeIdentity?.expertName?.trim() ||
     serviceIdentity?.expertName?.trim() ||
-    "Expert profile";
+    "Hồ sơ chuyên gia";
   const avatarUrl =
     routeIdentity?.expertAvatarUrl?.trim() ||
     serviceIdentity?.expertAvatarUrl?.trim() ||
@@ -124,12 +124,12 @@ function ExpertPublicProfile({
             onClick={() => navigate(-1)}
           >
             <ArrowLeft className="size-4" />
-            Back
+            Quay lại
           </Button>
 
           <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-start">
             <Avatar className="size-24 border-4 border-background shadow-sm sm:size-28">
-              <AvatarImage src={avatarUrl} alt={`${displayName} avatar`} />
+              <AvatarImage src={avatarUrl} alt={`Ảnh đại diện của ${displayName}`} />
               <AvatarFallback className="bg-primary/10 text-2xl font-black text-primary">
                 {getInitials(displayName)}
               </AvatarFallback>
@@ -143,7 +143,7 @@ function ExpertPublicProfile({
                 {isVerified ? (
                   <Badge className="border border-emerald-200 bg-emerald-50 text-emerald-700">
                     <BadgeCheck className="size-3.5" />
-                    Verified
+                    Đã xác minh
                   </Badge>
                 ) : null}
               </div>
@@ -157,15 +157,15 @@ function ExpertPublicProfile({
               <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
                 <ExpertRatingStars rating={rating} showValue />
                 <span className="text-sm text-muted-foreground">
-                  {ratingCount} ratings
+                  {ratingCount} lượt đánh giá
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
                   <FolderCheck className="size-4" />
-                  {profile?.completedProjects ?? 0} completed projects
+                  {profile?.completedProjects ?? 0} dự án đã hoàn thành
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
                   <BriefcaseBusiness className="size-4" />
-                  {services.length} public services
+                  {services.length} dịch vụ công khai
                 </span>
               </div>
             </div>
@@ -174,7 +174,7 @@ function ExpertPublicProfile({
           <div
             className="mt-7 grid w-full grid-cols-3 rounded-md bg-muted p-1 sm:w-fit"
             role="tablist"
-            aria-label="Expert profile views"
+            aria-label="Lượt xem hồ sơ chuyên gia"
           >
             {profileTabs.map((tab) => {
               const Icon = tab.icon;
@@ -206,7 +206,7 @@ function ExpertPublicProfile({
         {activeTab === "overview" ? (
           <div className="grid gap-9 lg:grid-cols-[minmax(0,1fr)_300px]">
             <section>
-              <h2 className="text-xl font-extrabold">About this expert</h2>
+              <h2 className="text-xl font-extrabold">Giới thiệu chuyên gia</h2>
               {profileQuery.isLoading ? (
                 <div className="mt-4 space-y-3">
                   <Skeleton className="h-4 w-full" />
@@ -215,9 +215,9 @@ function ExpertPublicProfile({
                 </div>
               ) : profileQuery.isError ? (
                 <div className="mt-4 border-l-2 border-amber-400 pl-4">
-                  <p className="font-bold">Profile details unavailable</p>
+                  <p className="font-bold">Thông tin hồ sơ không khả dụng</p>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    Additional profile details are not available right now.
+                    Thông tin hồ sơ bổ sung hiện không khả dụng.
                   </p>
                   <Button
                     type="button"
@@ -225,13 +225,13 @@ function ExpertPublicProfile({
                     className="mt-4"
                     onClick={() => void profileQuery.refetch()}
                   >
-                    Try again
+                    Thử lại
                   </Button>
                 </div>
               ) : (
                 <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-7 text-muted-foreground">
                   {profile?.bio?.trim() ||
-                    "This expert has not added a public bio yet."}
+                    "Chuyên gia này chưa thêm phần giới thiệu công khai."}
                 </p>
               )}
             </section>
@@ -239,15 +239,15 @@ function ExpertPublicProfile({
             <aside className="space-y-6 border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
               <section>
                 <h2 className="text-sm font-extrabold uppercase">
-                  Experience
+                  Kinh nghiệm
                 </h2>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  {yearsOfExperience} years
+                  {yearsOfExperience} năm
                 </p>
               </section>
 
               <section>
-                <h2 className="text-sm font-extrabold uppercase">Skills</h2>
+                <h2 className="text-sm font-extrabold uppercase">Kỹ năng</h2>
                 {skills.length > 0 ? (
                   <div className="mt-3 flex flex-wrap gap-2">
                     {skills.map((skill) => (
@@ -258,7 +258,7 @@ function ExpertPublicProfile({
                   </div>
                 ) : (
                   <p className="mt-2 text-sm text-muted-foreground">
-                    No public skills listed.
+                    Chưa có kỹ năng công khai.
                   </p>
                 )}
               </section>
@@ -270,10 +270,10 @@ function ExpertPublicProfile({
           <section aria-labelledby="expert-services-title">
             <div className="border-b border-border pb-4">
               <h2 id="expert-services-title" className="text-xl font-extrabold">
-                Public AI Services
+                Dịch vụ AI công khai
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Services currently published by this expert.
+                Các dịch vụ hiện được chuyên gia này công khai.
               </p>
             </div>
 
@@ -286,7 +286,7 @@ function ExpertPublicProfile({
             ) : services.length === 0 ? (
               <div className="py-12 text-center">
                 <LayoutGrid className="mx-auto size-9 text-muted-foreground" />
-                <p className="mt-3 font-extrabold">No public services</p>
+                <p className="mt-3 font-extrabold">Không có dịch vụ công khai</p>
               </div>
             ) : (
               <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -304,7 +304,7 @@ function ExpertPublicProfile({
                         />
                       ) : (
                         <div className="flex size-full items-center justify-center text-xs font-semibold text-muted-foreground">
-                          No image
+                          Không có ảnh
                         </div>
                       )}
                     </div>
@@ -318,7 +318,7 @@ function ExpertPublicProfile({
                       <div className="mt-3 flex items-center justify-between gap-3">
                         <ExpertRatingStars rating={service.rating ?? 0} />
                         <span className="shrink-0 text-xs text-muted-foreground">
-                          {service.ratingCount ?? 0} ratings
+                          {service.ratingCount ?? 0} lượt đánh giá
                         </span>
                       </div>
                     </div>

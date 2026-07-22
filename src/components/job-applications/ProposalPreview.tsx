@@ -21,10 +21,10 @@ function ProposalPreview({ proposal }: ProposalPreviewProps) {
         <div className="mb-4 flex items-center gap-2">
           <Eye className="size-4" />
 
-          <h3 className="font-semibold">Draft Preview</h3>
+          <h3 className="font-semibold">Xem trước bản nháp</h3>
         </div>
 
-        <h4 className="font-semibold">{proposal.title || "Proposal title"}</h4>
+        <h4 className="font-semibold">{proposal.title || "Tiêu đề đề xuất"}</h4>
 
         <div className="mt-3 flex flex-wrap gap-2">
           {proposal.technologies.length > 0 ? (
@@ -35,7 +35,7 @@ function ProposalPreview({ proposal }: ProposalPreviewProps) {
             ))
           ) : (
             <span className="text-xs text-muted-foreground">
-              No technology selected
+              Chưa chọn công nghệ
             </span>
           )}
         </div>
@@ -59,24 +59,24 @@ function ProposalPreview({ proposal }: ProposalPreviewProps) {
           />
         ) : (
           <p className="mt-4 text-sm text-muted-foreground">
-            Your detailed solution will appear here.
+            Giải pháp chi tiết của bạn sẽ xuất hiện tại đây.
           </p>
         )}
 
         <div className="mt-4 border-t pt-4">
-          <p className="text-xs text-muted-foreground">Unlock price</p>
+          <p className="text-xs text-muted-foreground">Giá mở khóa</p>
 
           <p className="font-semibold">{formatVnd(proposal.priceToUnlock)}</p>
         </div>
       </div>
 
       <div className="rounded-xl border bg-muted/30 p-4">
-        <h3 className="font-semibold">Pro Tips</h3>
+        <h3 className="font-semibold">Mẹo hữu ích</h3>
 
         <ul className="mt-3 space-y-2 text-xs leading-5 text-muted-foreground">
-          <li>• Focus on the value delivered to the client.</li>
-          <li>• Use bullet points to explain the workflow.</li>
-          <li>• Explain why the technologies were chosen.</li>
+          <li>• Tập trung vào giá trị mang lại cho khách hàng.</li>
+          <li>• Dùng danh sách gạch đầu dòng để giải thích quy trình.</li>
+          <li>• Giải thích lý do lựa chọn các công nghệ.</li>
         </ul>
       </div>
     </aside>

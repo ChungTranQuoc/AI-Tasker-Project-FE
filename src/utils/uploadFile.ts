@@ -32,7 +32,7 @@ export const uploadFile = async (
   { bucket, folder, contentType, upsert = false }: UploadFileOptions,
 ) => {
   if (!file) {
-    throw new Error("No file to upload");
+    throw new Error("Không có tệp để tải lên");
   }
 
   const path = buildStoragePath(file, folder);
@@ -69,10 +69,10 @@ export const assertPdfFile = (file: File, maxSizeMb = 10) => {
   const maxBytes = maxSizeMb * 1024 * 1024;
 
   if (!isPdf) {
-    throw new Error("Certificate must be a PDF file");
+    throw new Error("Chứng chỉ phải là tệp PDF");
   }
 
   if (file.size > maxBytes) {
-    throw new Error(`Certificate PDF must be ${maxSizeMb}MB or smaller`);
+    throw new Error(`Chứng chỉ PDF phải có dung lượng tối đa ${maxSizeMb} MB`);
   }
 };

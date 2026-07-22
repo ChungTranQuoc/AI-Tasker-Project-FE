@@ -7,7 +7,7 @@ export const formatDate = (value?: string | null) => {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "N/A";
 
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat("vi-VN", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -29,8 +29,20 @@ export const formatCurrency = (
   return value.toLocaleString("vi-VN") + " " + (currency || "VND");
 };
 
+const statusLabels: Record<string, string> = {
+  ACTIVE: "Đang hoạt động",
+  CANCELED: "Đã hủy",
+  COMPLETED: "Đã hoàn thành",
+  DISPUTED: "Đang tranh chấp",
+  HELD: "Đang được giữ",
+  OPEN: "Đang mở",
+  PENDING: "Đang chờ",
+  REJECTED: "Đã từ chối",
+  RELEASED: "Đã giải ngân",
+};
+
 export const formatStatus = (value?: string | null) =>
-  value ? value.replaceAll("_", " ") : "N/A";
+  value ? statusLabels[value] ?? value.replaceAll("_", " ") : "N/A";
 
 export const getPurchasedDescription = (item: ClientServiceResponse) =>
   item.description ??

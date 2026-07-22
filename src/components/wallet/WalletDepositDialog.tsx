@@ -44,16 +44,15 @@ const WalletDepositDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Deposit to wallet</DialogTitle>
+          <DialogTitle>Nạp tiền vào ví</DialogTitle>
           <DialogDescription>
-            Create a SePay checkout. After bank transfer, SePay can return to
-            success, cancel, or error pages.
+            Tạo phiên thanh toán SePay. Sau khi chuyển khoản, SePay có thể chuyển về trang thành công, hủy hoặc lỗi.
           </DialogDescription>
         </DialogHeader>
 
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div className="space-y-2">
-            <Label htmlFor="wallet-deposit-amount">Amount</Label>
+            <Label htmlFor="wallet-deposit-amount">Số tiền</Label>
             <Input
               id="wallet-deposit-amount"
               value={formatVndInput(amount)}
@@ -63,13 +62,13 @@ const WalletDepositDialog = ({
               }
             />
             <p className="text-xs text-muted-foreground">
-              Minimum deposit is {formatWalletMoney(10000)}.
+              Số tiền nạp tối thiểu là {formatWalletMoney(10000)}.
             </p>
           </div>
 
           {canSubmit ? (
             <div className="rounded-lg border bg-muted/40 p-3 text-sm">
-              Checkout amount:{" "}
+              Số tiền thanh toán:{" "}
               <span className="font-semibold">
                 {formatWalletMoney(numericAmount)}
               </span>
@@ -82,11 +81,11 @@ const WalletDepositDialog = ({
               variant="outline"
               onClick={() => onOpenChange(false)}
             >
-              Cancel
+              Hủy
             </Button>
             <Button type="submit" disabled={!canSubmit || isSubmitting}>
               {isSubmitting ? <Spinner /> : null}
-              Continue to SePay
+              Tiếp tục đến SePay
             </Button>
           </DialogFooter>
         </form>

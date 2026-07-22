@@ -152,7 +152,7 @@ export const useDashboardRealtime = ({
     const invalidateAdminReviews = () => {
       queryClient.invalidateQueries({ queryKey: ["admin-dashboard"] });
       queryClient.invalidateQueries({
-        queryKey: ["admin", "expert-verifications", "submitted"],
+        queryKey: ["admin", "expert-verifications", "đã gửi"],
       });
       queryClient.invalidateQueries({
         queryKey: ["admin", "ai-service-reviews"],

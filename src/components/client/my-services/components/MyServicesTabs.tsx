@@ -30,22 +30,22 @@ const MyServicesTabs = ({
     {
       count: purchasedServiceCount,
       icon: Sparkles,
-      label: "AI services",
-      shortLabel: "Services",
+      label: "Dịch vụ AI",
+      shortLabel: "Dịch vụ",
       value: "ai-services",
     },
     {
       count: completedProjectCount,
       icon: FolderCheck,
-      label: "Completed projects",
-      shortLabel: "Projects",
+      label: "Dự án đã hoàn thành",
+      shortLabel: "Dự án",
       value: "completed-projects",
     },
     {
       count: reviewCount,
       icon: Star,
-      label: "My Reviews",
-      shortLabel: "Reviews",
+      label: "Đánh giá của tôi",
+      shortLabel: "Đánh giá",
       value: "my-reviews",
     },
   ];

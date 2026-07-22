@@ -22,10 +22,9 @@ function TaxonomyHeader({
   return (
     <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Taxonomy</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Danh mục phân loại</h1>
         <p className="mt-1 text-muted-foreground">
-          Manage categories and skills used by job posts, AI services, and
-          expert profiles.
+          Quản lý danh mục và kỹ năng được dùng trong bài đăng dự án, dịch vụ AI và hồ sơ chuyên gia.
         </p>
       </div>
       <div className="flex flex-wrap gap-2">
@@ -33,11 +32,11 @@ function TaxonomyHeader({
           <RefreshCcw
             className={isFetching ? "size-4 animate-spin" : "size-4"}
           />
-          Refresh
+          Làm mới
         </Button>
         <Button type="button" onClick={() => onCreate({ type: tab })}>
           <Plus className="size-4" />
-          New {tab === "CATEGORY" ? "Category" : "Skill"}
+          Tạo mới {tab === "CATEGORY" ? "Danh mục" : "Kỹ năng"}
         </Button>
       </div>
     </div>

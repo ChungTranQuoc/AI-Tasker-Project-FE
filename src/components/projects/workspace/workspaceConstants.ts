@@ -13,9 +13,9 @@ export const emptyFinalChecks: FinalChecks = {
 };
 
 export const stepLabels: Record<MilestoneStep, string> = {
-  DOCUMENT: "Milestone 1: Document Review",
-  SOURCE_CODE: "Milestone 2: Development",
-  FINAL_CONFIRMATION: "Milestone 3: Final Acceptance",
+  DOCUMENT: "Cột mốc 1: Xem xét tài liệu",
+  SOURCE_CODE: "Cột mốc 2: Phát triển",
+  FINAL_CONFIRMATION: "Cột mốc 3: Nghiệm thu cuối",
 };
 
 export const milestoneStatusStyles: Record<string, string> = {

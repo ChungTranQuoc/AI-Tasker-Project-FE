@@ -30,9 +30,9 @@ function RoleDistribution({
         )`;
 
   const rows = [
-    { label: "Clients", value: clients, className: "bg-orange-500", barClassName: "bg-orange-500" },
-    { label: "Experts", value: experts, className: "bg-emerald-600", barClassName: "bg-emerald-600" },
-    { label: "Admins", value: admins, className: "bg-red-600", barClassName: "bg-red-600" },
+    { label: "Khách hàng", value: clients, className: "bg-orange-500", barClassName: "bg-orange-500" },
+    { label: "Chuyên gia", value: experts, className: "bg-emerald-600", barClassName: "bg-emerald-600" },
+    { label: "Quản trị viên", value: admins, className: "bg-red-600", barClassName: "bg-red-600" },
   ];
 
   return (
@@ -45,7 +45,7 @@ function RoleDistribution({
           <div className="flex size-full items-center justify-center rounded-full bg-background text-center shadow-inner">
             <div>
             <div className="text-xl font-bold">{formatNumber(total)}</div>
-            <div className="text-xs text-muted-foreground">users</div>
+            <div className="text-xs text-muted-foreground">người dùng</div>
             </div>
           </div>
         </div>

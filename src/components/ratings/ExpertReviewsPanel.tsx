@@ -30,11 +30,11 @@ function getInitials(name?: string | null) {
 }
 
 function formatDate(value?: string | null) {
-  if (!value) return "Recently";
+  if (!value) return "Gần đây";
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Recently";
+  if (Number.isNaN(date.getTime())) return "Gần đây";
 
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat("vi-VN", {
     day: "2-digit",
     month: "short",
     year: "numeric",
@@ -57,10 +57,10 @@ function ExpertReviewsPanel({ expertProfileId }: { expertProfileId: number }) {
       <div className="flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 id="expert-reviews-title" className="text-xl font-extrabold">
-            Client reviews
+            Đánh giá từ khách hàng
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Public feedback submitted for this expert.
+            Phản hồi công khai dành cho chuyên gia này.
           </p>
         </div>
 
@@ -71,13 +71,13 @@ function ExpertReviewsPanel({ expertProfileId }: { expertProfileId: number }) {
           }
         >
           <SelectTrigger className="w-full bg-background sm:w-40">
-            <SelectValue placeholder="All ratings" />
+            <SelectValue placeholder="Tất cả mức đánh giá" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All ratings</SelectItem>
+            <SelectItem value="all">Tất cả mức đánh giá</SelectItem>
             {[5, 4, 3, 2, 1].map((rating) => (
               <SelectItem key={rating} value={String(rating)}>
-                {rating} stars
+                {rating} sao
               </SelectItem>
             ))}
           </SelectContent>
@@ -91,28 +91,28 @@ function ExpertReviewsPanel({ expertProfileId }: { expertProfileId: number }) {
       ) : ratingsQuery.isError ? (
         <div className="py-12 text-center">
           <MessageSquareText className="mx-auto size-9 text-muted-foreground" />
-          <p className="mt-3 font-extrabold">Reviews could not be loaded</p>
+          <p className="mt-3 font-extrabold">Không thể tải đánh giá</p>
           <Button
             type="button"
             variant="outline"
             className="mt-4"
             onClick={() => void ratingsQuery.refetch()}
           >
-            Try again
+            Thử lại
           </Button>
         </div>
       ) : ratings.length === 0 ? (
         <div className="py-12 text-center">
           <MessageSquareText className="mx-auto size-9 text-muted-foreground" />
-          <p className="mt-3 font-extrabold">No reviews found</p>
+          <p className="mt-3 font-extrabold">Không tìm thấy đánh giá</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Client reviews will appear here.
+            Đánh giá từ khách hàng sẽ xuất hiện tại đây.
           </p>
         </div>
       ) : (
         <div className="mt-5 space-y-3">
           {ratings.map((rating) => {
-            const clientName = rating.clientName?.trim() || "Verified Client";
+            const clientName = rating.clientName?.trim() || "Khách hàng đã xác minh";
 
             return (
               <Card
@@ -123,7 +123,7 @@ function ExpertReviewsPanel({ expertProfileId }: { expertProfileId: number }) {
                   <Avatar className="size-10">
                     <AvatarImage
                       src={rating.clientAvatarUrl ?? ""}
-                      alt={`${clientName} avatar`}
+                      alt={`Ảnh đại diện của ${clientName}`}
                     />
                     <AvatarFallback className="font-bold">
                       {getInitials(clientName)}
@@ -174,7 +174,7 @@ function ExpertReviewsPanel({ expertProfileId }: { expertProfileId: number }) {
                 {ratingsQuery.isFetchingNextPage ? (
                   <Loader2 className="size-4 animate-spin" />
                 ) : null}
-                Load more reviews
+                Tải thêm đánh giá
               </Button>
             </div>
           ) : null}

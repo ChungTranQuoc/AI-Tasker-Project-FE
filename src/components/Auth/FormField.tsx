@@ -40,7 +40,7 @@ function ClientAvatarUpload({
           {avatarPreviewUrl ? (
             <img
               src={avatarPreviewUrl}
-              alt="Profile preview"
+              alt="Xem trước ảnh đại diện"
               className="size-full object-cover"
             />
           ) : (
@@ -50,7 +50,7 @@ function ClientAvatarUpload({
       </Label>
 
       <span className="text-center text-xs font-medium text-foreground">
-        Profile Picture
+        Ảnh đại diện
       </span>
 
       {avatarPreviewUrl ? (
@@ -62,7 +62,7 @@ function ClientAvatarUpload({
           onClick={clearAvatar}
         >
           <X className="size-3.5" />
-          Remove
+          Gỡ bỏ
         </Button>
       ) : null}
     </div>
@@ -88,7 +88,7 @@ function ExpertAvatarUpload({
             {avatarPreviewUrl ? (
               <img
                 src={avatarPreviewUrl}
-                alt="Profile preview"
+                alt="Xem trước ảnh đại diện"
                 className="size-full object-cover"
               />
             ) : (
@@ -99,10 +99,10 @@ function ExpertAvatarUpload({
 
         <div className="min-w-0 flex-1">
           <p className="text-sm font-bold text-foreground">
-            Profile Picture Upload
+            Tải ảnh đại diện lên
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            JPG, PNG or SVG. Max 5MB.
+            JPG, PNG hoặc SVG. Tối đa 5 MB.
           </p>
           <Label className="mt-3 inline-flex cursor-pointer text-xs font-semibold text-primary">
             <Input
@@ -111,7 +111,7 @@ function ExpertAvatarUpload({
               className="hidden"
               onChange={onAvatarChange}
             />
-            Choose file
+            Chọn tệp
           </Label>
           {avatarPreviewUrl ? (
             <Button
@@ -122,7 +122,7 @@ function ExpertAvatarUpload({
               onClick={clearAvatar}
             >
               <X className="size-3.5" />
-              Remove
+              Gỡ bỏ
             </Button>
           ) : null}
         </div>
@@ -144,10 +144,10 @@ function RegisterHeader({ role }: { role: RegisterRole }) {
     return (
       <header className="space-y-2">
         <h1 className="text-2xl font-extrabold tracking-tight text-foreground">
-          Create Client Account
+          Tạo tài khoản khách hàng
         </h1>
         <p className="text-sm text-muted-foreground">
-          Start sourcing elite AI talent today.
+          Bắt đầu tìm kiếm chuyên gia AI hàng đầu ngay hôm nay.
         </p>
       </header>
     );
@@ -156,14 +156,13 @@ function RegisterHeader({ role }: { role: RegisterRole }) {
   return (
     <header className="space-y-2">
       <Badge className="w-fit border-orange-100 bg-orange-50 text-orange-700">
-        Expert Application
+        Đăng ký chuyên gia
       </Badge>
       <h1 className="text-2xl font-extrabold tracking-tight text-foreground">
-        Create your expert profile
+        Tạo hồ sơ chuyên gia của bạn
       </h1>
       <p className="text-sm text-muted-foreground">
-        Join the elite network of AI professionals delivering high-impact
-        solutions.
+        Tham gia mạng lưới chuyên gia AI hàng đầu cung cấp các giải pháp có giá trị cao.
       </p>
     </header>
   );
@@ -222,7 +221,7 @@ function FormField() {
           onClick={() => navigate(`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`)}
         >
           <ArrowLeft className="size-4" />
-          Back to roles
+          Quay lại chọn vai trò
         </Button>
 
         <RegisterHeader role={role} />

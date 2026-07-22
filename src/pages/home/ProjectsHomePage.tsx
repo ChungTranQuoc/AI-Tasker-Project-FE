@@ -16,14 +16,14 @@ function ProjectsHomePage() {
       <ProjectsListSection />
       <ProjectsWorkflowSection />
       <ComparisonShowcaseSection
-        title="A project should not lose its context after matching"
-        description="The best public page promise is simple: requirements, expert plan, payment status, chat, and files stay together."
+        title="Dự án luôn giữ đầy đủ bối cảnh sau khi kết nối"
+        description="Cam kết rất đơn giản: yêu cầu, phương án chuyên gia, trạng thái thanh toán, trao đổi và tệp luôn được quản lý cùng nhau."
       />
       <TestimonialsSection />
       <CTASection
-        title="Have an AI workflow you want built?"
-        description="Start a project and use the platform flow to keep scope, milestones, and delivery organized."
-        actionLabel="Create account to start"
+        title="Bạn có quy trình AI cần triển khai?"
+        description="Bắt đầu dự án và dùng quy trình nền tảng để quản lý phạm vi, cột mốc và bàn giao."
+        actionLabel="Tạo tài khoản để bắt đầu"
         actionHref={`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`}
       />
     </div>

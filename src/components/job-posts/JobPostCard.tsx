@@ -32,7 +32,7 @@ function JobPostCard({
             </h2>
             {jobPost.jobPostStatus === "OPEN" && (
               <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100">
-                OPEN
+                ĐANG MỞ
               </Badge>
             )}
           </div>
@@ -45,7 +45,7 @@ function JobPostCard({
             <div className="rounded-lg border bg-muted/40 p-4">
               <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
                 <Target className="size-4 text-primary" />
-                Business Goal
+                Mục tiêu kinh doanh
               </p>
               <p className="mt-2 break-words text-sm leading-6 text-foreground">
                 {jobPost.businessGoal}
@@ -55,7 +55,7 @@ function JobPostCard({
             <div className="rounded-lg border bg-muted/40 p-4">
               <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
                 <WandSparkles className="size-4 text-primary" />
-                Main Features
+                Tính năng chính
               </p>
               <p className="mt-2 break-words text-sm leading-6 text-foreground">
                 {jobPost.mainFeatures}
@@ -76,7 +76,7 @@ function JobPostCard({
           <div className="space-y-5">
             <div>
               <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                Budget
+                Ngân sách
               </p>
               <p className="mt-2 text-2xl font-black text-primary">
                 {formatBudget(jobPost.budgets)}
@@ -86,7 +86,7 @@ function JobPostCard({
             <div>
               <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
                 <CalendarDays className="size-4" />
-                Timeline
+                Thời gian
               </p>
               <p className="mt-2 text-lg font-bold text-foreground">
                 {normalizeTimelineLabel(jobPost.timeLine)}
@@ -102,12 +102,12 @@ function JobPostCard({
               onClick={() => onSendProposal?.(jobPost.jobPostId)}
               title={
                 canSendProposal
-                  ? "Send proposal"
-                  : "Expert verification is required"
+                  ? "Gửi đề xuất"
+                  : "Cần xác minh chuyên gia"
               }
             >
               <Send className="size-4" />
-              Send Proposal
+              Gửi đề xuất
             </Button>
           ) : null}
         </div>

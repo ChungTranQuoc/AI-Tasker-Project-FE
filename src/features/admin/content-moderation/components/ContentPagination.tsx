@@ -19,8 +19,8 @@ function ContentPagination({
   return (
     <div className="flex flex-col gap-3 border-t px-6 py-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
       <span>
-        Page {(currentMeta?.page ?? currentPage) + 1}
-        {currentMeta ? ` | ${currentMeta.currentElements} items` : ""}
+        Trang {(currentMeta?.page ?? currentPage) + 1}
+        {currentMeta ? ` | ${currentMeta.currentElements} mục` : ""}
       </span>
       <div className="flex gap-2">
         <Button
@@ -29,7 +29,7 @@ function ContentPagination({
           disabled={!currentMeta?.hasPrevious || isFetching}
           onClick={onPrevious}
         >
-          Previous
+          Trước
         </Button>
         <Button
           type="button"
@@ -37,7 +37,7 @@ function ContentPagination({
           disabled={!currentMeta?.hasNext || isFetching}
           onClick={onNext}
         >
-          Next
+          Tiếp
         </Button>
       </div>
     </div>

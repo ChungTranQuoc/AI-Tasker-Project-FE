@@ -40,7 +40,7 @@ const formatDate = (value?: string | null) => {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "N/A";
 
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat("vi-VN", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -53,6 +53,12 @@ const statusClasses: Record<string, string> = {
   SUBMITTED: "border-amber-200 bg-amber-50 text-amber-700",
   VERIFIED: "border-emerald-200 bg-emerald-50 text-emerald-700",
   REJECTED: "border-red-200 bg-red-50 text-red-700",
+};
+
+const statusLabels: Record<string, string> = {
+  REJECTED: "Đã từ chối",
+  SUBMITTED: "Đã gửi",
+  VERIFIED: "Đã xác minh",
 };
 
 function AdminExpertVerifications() {
@@ -94,13 +100,13 @@ function AdminExpertVerifications() {
         <div>
           <div className="flex items-center gap-2 text-sm font-bold uppercase text-primary">
             <ShieldCheck className="size-4" />
-            Admin Review
+            Quản trị viên xét duyệt
           </div>
           <h1 className="mt-2 text-3xl font-bold tracking-tight">
-            Expert Verifications
+            Xác minh chuyên gia
           </h1>
           <p className="mt-1 text-muted-foreground">
-            Review submitted certificates before experts can accept projects or publish services.
+            Xem xét chứng chỉ đã gửi trước khi chuyên gia có thể nhận dự án hoặc đăng dịch vụ.
           </p>
         </div>
 
@@ -116,7 +122,7 @@ function AdminExpertVerifications() {
               verificationsQuery.isFetching && "animate-spin",
             )}
           />
-          Refresh
+          Làm mới
         </Button>
       </div>
 
@@ -126,11 +132,11 @@ function AdminExpertVerifications() {
             <table className="w-full text-[13px]">
               <thead className="bg-muted/50">
                 <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  <th className="px-4 py-4">Expert</th>
-                  <th className="px-4 py-4">Certificate</th>
-                  <th className="px-4 py-4">Status</th>
-                  <th className="px-4 py-4">Submitted</th>
-                  <th className="px-4 py-4 text-right">Action</th>
+                  <th className="px-4 py-4">Chuyên gia</th>
+                  <th className="px-4 py-4">Chứng chỉ</th>
+                  <th className="px-4 py-4">Trạng thái</th>
+                  <th className="px-4 py-4">Đã gửi</th>
+                  <th className="px-4 py-4 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody>
@@ -139,7 +145,7 @@ function AdminExpertVerifications() {
                     <td colSpan={5} className="px-4 py-10">
                       <div className="flex items-center gap-2 text-muted-foreground">
                         <Spinner />
-                        Loading submitted verifications...
+                        Đang tải hồ sơ xác minh đã gửi...
                       </div>
                     </td>
                   </tr>
@@ -153,10 +159,10 @@ function AdminExpertVerifications() {
                           <FileCheck2 className="size-6 text-muted-foreground" />
                         </div>
                         <h3 className="mt-4 font-semibold">
-                          No submitted certificates
+                          Không có chứng chỉ nào đã gửi
                         </h3>
                         <p className="mt-1 text-sm text-muted-foreground">
-                          New expert certificate submissions will appear here.
+                          Chứng chỉ mới do chuyên gia gửi sẽ xuất hiện tại đây.
                         </p>
                       </div>
                     </td>
@@ -170,13 +176,13 @@ function AdminExpertVerifications() {
                   >
                     <td className="px-4 py-5">
                       <div className="font-semibold text-foreground">
-                        {verification.expertName || "Unknown expert"}
+                        {verification.expertName || "Chuyên gia không xác định"}
                       </div>
                       <div className="mt-1 text-xs text-muted-foreground">
-                        {verification.expertEmail || "No email"}
+                        {verification.expertEmail || "Không có email"}
                       </div>
                       <div className="mt-1 text-xs text-muted-foreground">
-                        Profile #{verification.expertProfileId ?? "N/A"}
+                        Hồ sơ #{verification.expertProfileId ?? "Không có"}
                       </div>
                     </td>
                     <td className="px-4 py-5">
@@ -191,7 +197,7 @@ function AdminExpertVerifications() {
                           rel="noreferrer"
                         >
                           <ExternalLink className="size-4" />
-                          Open certificate
+                          Mở chứng chỉ
                         </a>
                       </Button>
                     </td>
@@ -202,7 +208,7 @@ function AdminExpertVerifications() {
                           statusClasses[verification.verificationStatus],
                         )}
                       >
-                        {verification.verificationStatus}
+                        {statusLabels[verification.verificationStatus]}
                       </Badge>
                     </td>
                     <td className="px-4 py-5 text-muted-foreground">
@@ -220,7 +226,7 @@ function AdminExpertVerifications() {
                           onClick={() => setRejectionTarget(verification)}
                         >
                           <XCircle className="size-4" />
-                          Reject
+                          Từ chối
                         </Button>
                         <Button
                           type="button"
@@ -231,7 +237,7 @@ function AdminExpertVerifications() {
                           onClick={() => setApprovalTarget(verification)}
                         >
                           <BadgeCheck className="size-4" />
-                          Approve
+                          Phê duyệt
                         </Button>
                       </div>
                     </td>
@@ -248,9 +254,9 @@ function AdminExpertVerifications() {
         onOpenChange={(open) => {
           if (!open) setApprovalTarget(null);
         }}
-        title="Approve expert certificate?"
-        description="The expert will be allowed to send proposals, accept invitations, and publish AI services."
-        confirmLabel="Approve"
+        title="Phê duyệt chứng chỉ chuyên gia?"
+        description="Chuyên gia sẽ được phép gửi đề xuất, chấp nhận lời mời và đăng dịch vụ AI."
+        confirmLabel="Phê duyệt"
         isPending={approveMutation.isPending}
         onConfirm={() => {
           if (!approvalTarget) return;
@@ -268,16 +274,16 @@ function AdminExpertVerifications() {
       >
         <DialogContent className="!w-[min(720px,calc(100vw-2rem))] !max-w-none">
           <DialogHeader>
-            <DialogTitle>Reject certificate</DialogTitle>
+            <DialogTitle>Từ chối chứng chỉ</DialogTitle>
             <DialogDescription>
-              Add a clear reason so the expert knows what to resubmit.
+              Nêu rõ lý do để chuyên gia biết cần gửi lại nội dung gì.
             </DialogDescription>
           </DialogHeader>
 
           <Textarea
             value={rejectReason}
             onChange={(event) => setRejectReason(event.target.value)}
-            placeholder="Certificate is expired, blurry, or does not match the expert profile..."
+            placeholder="Chứng chỉ đã hết hạn, bị mờ hoặc không khớp với hồ sơ chuyên gia..."
             className="min-h-32"
           />
 
@@ -288,7 +294,7 @@ function AdminExpertVerifications() {
               disabled={rejectMutation.isPending}
               onClick={closeRejectDialog}
             >
-              Cancel
+              Hủy
             </Button>
             <Button
               type="button"
@@ -296,7 +302,7 @@ function AdminExpertVerifications() {
               disabled={rejectMutation.isPending || !rejectReason.trim()}
               onClick={handleReject}
             >
-              {rejectMutation.isPending ? "Rejecting..." : "Reject"}
+              {rejectMutation.isPending ? "Đang từ chối..." : "Từ chối"}
             </Button>
           </DialogFooter>
         </DialogContent>

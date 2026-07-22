@@ -52,17 +52,17 @@ function TaxonomyFormDialog({
     const cleanSlug = slugify(slug || cleanName);
 
     if (!cleanName) {
-      toast.error(`${isCategory ? "Category" : "Skill"} name is required`);
+      toast.error(`${isCategory ? "Danh mục" : "Kỹ năng"} name is required`);
       return;
     }
 
     if (!cleanSlug) {
-      toast.error("Slug is required");
+      toast.error("Vui lòng nhập slug");
       return;
     }
 
     if (isCategory && !cleanDescription) {
-      toast.error("Category description is required");
+      toast.error("Vui lòng nhập mô tả danh mục");
       return;
     }
 
@@ -86,13 +86,13 @@ function TaxonomyFormDialog({
       <DialogContent className="!w-[min(720px,calc(100vw-2rem))] !max-w-none">
         <DialogHeader>
           <DialogTitle>
-            {item ? "Edit" : "Create"} {isCategory ? "Category" : "Skill"}
+            {item ? "Chỉnh sửa" : "Tạo"} {isCategory ? "Danh mục" : "Kỹ năng"}
           </DialogTitle>
         </DialogHeader>
 
         <form className="space-y-4" onSubmit={handleSubmit}>
           <label className="space-y-2">
-            <span className="text-sm font-semibold">Name</span>
+            <span className="text-sm font-semibold">Tên</span>
             <Input
               value={name}
               disabled={isPending}
@@ -109,7 +109,7 @@ function TaxonomyFormDialog({
             />
           </label>
           <label className="space-y-2">
-            <span className="text-sm font-semibold">Description</span>
+            <span className="text-sm font-semibold">Mô tả</span>
             <Textarea
               rows={4}
               value={description}
@@ -125,11 +125,11 @@ function TaxonomyFormDialog({
               disabled={isPending}
               onClick={() => onOpenChange(false)}
             >
-              Cancel
+              Hủy
             </Button>
             <Button type="submit" disabled={isPending}>
               {isPending ? <Spinner /> : <Tag className="size-4" />}
-              Save
+              Lưu
             </Button>
           </DialogFooter>
         </form>

@@ -29,16 +29,16 @@ export function getExpertVerificationMessage(
   const status = getExpertVerificationStatus(expertProfile);
 
   if (status === "VERIFIED") {
-    return "Your expert certificate has been verified.";
+    return "Chứng chỉ chuyên gia của bạn đã được xác minh.";
   }
 
   if (status === "REJECTED") {
-    return "Your expert certificate was rejected. Please resubmit an updated certificate before using expert features.";
+    return "Chứng chỉ chuyên gia của bạn đã bị từ chối. Vui lòng gửi lại chứng chỉ cập nhật trước khi sử dụng các tính năng chuyên gia.";
   }
 
   if (status === "SUBMITTED") {
-    return "Your expert certificate is waiting for admin review.";
+    return "Chứng chỉ chuyên gia của bạn đang chờ quản trị viên xét duyệt.";
   }
 
-  return "Submit a certificate and wait for admin verification before using expert features.";
+  return "Hãy gửi chứng chỉ và chờ quản trị viên xác minh trước khi sử dụng các tính năng chuyên gia.";
 }

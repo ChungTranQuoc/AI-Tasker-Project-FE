@@ -8,17 +8,16 @@ function ClientAIAssistant() {
     <Card className="bg-primary text-primary-foreground">
       <CardHeader className="flex-row items-center gap-3">
         <Bot className="size-5" />
-        <CardTitle className="text-xl">AI Assistant</CardTitle>
+        <CardTitle className="text-xl">Trợ lý AI</CardTitle>
       </CardHeader>
 
       <CardContent>
         <p className="text-sm text-primary-foreground/80">
-          Clarify requirements, find suitable experts, and improve your project
-          brief.
+          Làm rõ yêu cầu, tìm chuyên gia phù hợp và hoàn thiện bản mô tả dự án.
         </p>
 
         <Button type="button" variant="secondary" className="mt-5">
-          Start Assistant
+          Bắt đầu với trợ lý
         </Button>
       </CardContent>
     </Card>

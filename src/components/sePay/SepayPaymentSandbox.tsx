@@ -29,10 +29,10 @@ type SepayPaymentFlow =
   | "proposal";
 
 const flowLabels: Record<SepayPaymentFlow, string> = {
-  "wallet-deposit": "Wallet deposit",
-  "project-escrow": "Project escrow",
-  "ai-service": "AI service purchase",
-  proposal: "Proposal unlock",
+  "wallet-deposit": "Nạp tiền vào ví",
+  "project-escrow": "Ký quỹ dự án",
+  "ai-service": "Mua dịch vụ AI",
+  proposal: "Mở khóa đề xuất",
 };
 
 const SepayPaymentSandbox = () => {
@@ -54,7 +54,7 @@ const SepayPaymentSandbox = () => {
         const parsedWalletId = Number(walletId);
 
         if (!parsedWalletId || amount < 10000) {
-          throw new Error("Wallet ID and amount are required");
+          throw new Error("Bắt buộc có mã ví và số tiền");
         }
 
         return paymentApi.createSepayWalletDeposit({
@@ -67,7 +67,7 @@ const SepayPaymentSandbox = () => {
         const parsedInvitationId = Number(invitationId);
 
         if (!parsedInvitationId) {
-          throw new Error("Invitation ID is required");
+          throw new Error("Bắt buộc có mã lời mời");
         }
 
         return paymentApi.createSepayInvitationPayment(parsedInvitationId);
@@ -77,7 +77,7 @@ const SepayPaymentSandbox = () => {
         const parsedServiceId = Number(serviceId);
 
         if (!parsedServiceId) {
-          throw new Error("AI service ID is required");
+          throw new Error("Bắt buộc có mã dịch vụ AI");
         }
 
         return paymentApi.createSepayAIServicePayment(parsedServiceId);
@@ -86,14 +86,14 @@ const SepayPaymentSandbox = () => {
       const parsedProposalId = Number(proposalId);
 
       if (!parsedProposalId) {
-        throw new Error("Proposal ID is required");
+        throw new Error("Bắt buộc có mã đề xuất");
       }
 
       return paymentApi.createSepayProposalPayment(parsedProposalId);
     },
     onSuccess: (data) => {
       setPayment(data);
-      toast.success("SePay payment created");
+      toast.success("Đã tạo thanh toán SePay");
     },
     onError: (error) => {
       toast.error(getPaymentErrorMessage(error));
@@ -102,18 +102,18 @@ const SepayPaymentSandbox = () => {
 
   const helperText = useMemo(() => {
     if (flow === "wallet-deposit") {
-      return "Create a pending SePay transaction to top up a wallet.";
+      return "Tạo giao dịch SePay đang chờ để nạp tiền vào ví.";
     }
 
     if (flow === "project-escrow") {
-      return "Create a pending SePay transaction for accepted project invitation escrow.";
+      return "Tạo giao dịch SePay đang chờ để thanh toán ký quỹ cho lời mời dự án đã chấp nhận.";
     }
 
     if (flow === "ai-service") {
-      return "Create a pending SePay transaction for buying an AI service.";
+      return "Tạo giao dịch SePay đang chờ để mua dịch vụ AI.";
     }
 
-    return "Create a pending SePay transaction for unlocking a proposal.";
+    return "Tạo giao dịch SePay đang chờ để mở khóa đề xuất.";
   }, [flow]);
 
   const handleCreatePayment = () => {
@@ -125,21 +125,20 @@ const SepayPaymentSandbox = () => {
     <main className="min-h-screen bg-background px-6 py-10">
       <div className="mx-auto max-w-4xl space-y-6">
         <div>
-          <h1 className="text-2xl font-bold">SePay Payment Sandbox</h1>
+          <h1 className="text-2xl font-bold">Môi trường thử nghiệm thanh toán SePay</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Create SePay transactions for wallet deposit, project escrow, AI
-            service purchase, and proposal unlock.
+            Tạo giao dịch SePay để nạp ví, ký quỹ dự án, mua dịch vụ AI và mở khóa đề xuất.
           </p>
         </div>
 
         <Card>
           <CardHeader>
-            <CardTitle>Create SePay transaction</CardTitle>
+            <CardTitle>Tạo giao dịch SePay</CardTitle>
           </CardHeader>
 
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label>Payment flow</Label>
+              <Label>Luồng thanh toán</Label>
               <Select
                 value={flow}
                 onValueChange={(value) => {
@@ -164,7 +163,7 @@ const SepayPaymentSandbox = () => {
             {flow === "wallet-deposit" ? (
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="sepay-wallet-id">Wallet ID</Label>
+                  <Label htmlFor="sepay-wallet-id">Mã ví</Label>
                   <Input
                     id="sepay-wallet-id"
                     value={walletId}
@@ -174,7 +173,7 @@ const SepayPaymentSandbox = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="sepay-wallet-amount">Amount</Label>
+                  <Label htmlFor="sepay-wallet-amount">Số tiền</Label>
                   <Input
                     id="sepay-wallet-amount"
                     value={formatVndInput(amount)}
@@ -190,7 +189,7 @@ const SepayPaymentSandbox = () => {
             {flow === "project-escrow" ? (
               <SepaySandboxInputGroup
                 id="sepay-invitation-id"
-                label="Invitation ID"
+                label="Mã lời mời"
                 value={invitationId}
                 onChange={setInvitationId}
               />
@@ -199,7 +198,7 @@ const SepayPaymentSandbox = () => {
             {flow === "ai-service" ? (
               <SepaySandboxInputGroup
                 id="sepay-service-id"
-                label="AI service ID"
+                label="Mã dịch vụ AI"
                 value={serviceId}
                 onChange={setServiceId}
               />
@@ -208,7 +207,7 @@ const SepayPaymentSandbox = () => {
             {flow === "proposal" ? (
               <SepaySandboxInputGroup
                 id="sepay-proposal-id"
-                label="Proposal ID"
+                label="Mã đề xuất"
                 value={proposalId}
                 onChange={setProposalId}
               />
@@ -220,8 +219,8 @@ const SepayPaymentSandbox = () => {
               disabled={createPaymentMutation.isPending}
             >
               {createPaymentMutation.isPending
-                ? "Creating..."
-                : "Create SePay Transaction"}
+                ? "Đang tạo..."
+                : "Tạo giao dịch SePay"}
             </Button>
           </CardContent>
         </Card>

@@ -34,7 +34,7 @@ function ClientRatingEditDialog({
     event.preventDefault();
 
     if (rating < 1 || rating > 5) {
-      setRatingError("Please select a star rating");
+      setRatingError("Vui lòng chọn số sao đánh giá");
       return;
     }
 
@@ -65,7 +65,7 @@ function ClientRatingEditDialog({
         <form onSubmit={handleSubmit}>
           <DialogHeader>
             <DialogTitle className="text-lg font-extrabold">
-              Edit Review
+              Chỉnh sửa đánh giá
             </DialogTitle>
             <DialogDescription className="line-clamp-2 pr-7">
               {item.sourceTitle}
@@ -75,7 +75,7 @@ function ClientRatingEditDialog({
           <div className="space-y-6 py-6">
             <fieldset>
               <legend className="text-sm font-bold text-foreground">
-                Your rating
+                Điểm đánh giá của bạn
               </legend>
               <div
                 className="mt-3 flex w-fit gap-1"
@@ -89,7 +89,7 @@ function ClientRatingEditDialog({
                       key={value}
                       type="button"
                       className="rounded p-1 outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                      aria-label={`${value} star${value > 1 ? "s" : ""}`}
+                      aria-label={`${value} sao`}
                       aria-pressed={rating === value}
                       onMouseEnter={() => setHoveredRating(value)}
                       onFocus={() => setHoveredRating(value)}
@@ -119,7 +119,7 @@ function ClientRatingEditDialog({
 
             <div className="space-y-2">
               <Label htmlFor={`edit-client-rating-${item.rating.ratingId}`}>
-                Your review
+                Nội dung đánh giá của bạn
               </Label>
               <Textarea
                 id={`edit-client-rating-${item.rating.ratingId}`}
@@ -138,7 +138,7 @@ function ClientRatingEditDialog({
               disabled={updateRatingMutation.isPending}
               onClick={() => onOpenChange(false)}
             >
-              Cancel
+              Hủy
             </Button>
             <Button type="submit" disabled={updateRatingMutation.isPending}>
               {updateRatingMutation.isPending ? (
@@ -146,7 +146,7 @@ function ClientRatingEditDialog({
               ) : (
                 <Star className="size-4" />
               )}
-              {updateRatingMutation.isPending ? "Saving..." : "Save changes"}
+              {updateRatingMutation.isPending ? "Đang lưu..." : "Lưu thay đổi"}
             </Button>
           </DialogFooter>
         </form>

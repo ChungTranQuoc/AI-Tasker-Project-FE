@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 import type { ApplicationsTab } from "./jobPostApplications.types";
 
 const APPLICATION_TABS: { value: ApplicationsTab; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "unlocked", label: "Unlocked" },
+  { value: "all", label: "Tất cả" },
+  { value: "unlocked", label: "Đã mở khóa" },
 ];
 
 type JobPostApplicationsTabsProps = {

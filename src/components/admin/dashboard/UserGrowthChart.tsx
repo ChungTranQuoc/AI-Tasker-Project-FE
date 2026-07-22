@@ -41,7 +41,7 @@ function UserGrowthChart({
         viewBox={`0 0 ${width} ${height}`}
         className="h-[280px] w-full max-w-full"
         role="img"
-        aria-label="User growth chart"
+        aria-label="Biểu đồ tăng trưởng người dùng"
       >
         {[0, 1, 2, 3].map((line) => {
           const y = padding + (line / 3) * chartHeight;
@@ -109,11 +109,11 @@ function UserGrowthChart({
       <div className="mt-2 flex items-center justify-center gap-5 text-xs text-muted-foreground">
         <span className="inline-flex items-center gap-2">
           <span className="size-2 rounded-full bg-orange-500" />
-          Clients
+          Khách hàng
         </span>
         <span className="inline-flex items-center gap-2">
           <span className="size-2 rounded-full bg-emerald-600" />
-          Experts
+          Chuyên gia
         </span>
       </div>
     </div>

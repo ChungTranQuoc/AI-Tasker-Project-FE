@@ -2,6 +2,16 @@
 // Card không tự format trực tiếp mà dùng helper từ myJobPostFormat.ts.
 
 export function formatStatus(status: string) {
+  const statusLabels: Record<string, string> = {
+    DRAFT: "Bản nháp",
+    OPEN: "Đang mở",
+    HIDDEN: "Đã ẩn",
+    CLOSED: "Đã đóng",
+    CANCELED: "Đã hủy",
+  };
+
+  if (statusLabels[status]) return statusLabels[status];
+
   return status
     .toLowerCase()
     .split("_") // Tách chuỗi thành mảng dựa vào dấu _.
@@ -20,12 +30,12 @@ export function formatBudget(value?: number) {
 }
 
 export function formatDate(value?: string) {
-  if (!value) return "Not available";
+  if (!value) return "Không có thông tin";
 
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Not available";
+  if (Number.isNaN(date.getTime())) return "Không có thông tin";
 
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat("vi-VN", {
     month: "long",
     day: "numeric",
     year: "numeric",
@@ -35,7 +45,7 @@ export function formatDate(value?: string) {
 }
 
 export function getText(value?: string) {
-  return value?.trim() || "Not provided";
+  return value?.trim() || "Chưa cung cấp";
 } // Hàm này xử lý text trước khi hiển thị.
 // Nếu text rỗng hoặc chỉ có khoảng trắng,
 // hàm sẽ trả về "Not provided".

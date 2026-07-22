@@ -23,7 +23,7 @@ function TechStackMarquee() {
       <div className="mx-auto max-w-7xl space-y-6">
         <div className="space-y-2 text-center">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Built with a modern full-stack architecture
+            Được xây dựng trên kiến trúc full-stack hiện đại
           </h2>
         </div>
 

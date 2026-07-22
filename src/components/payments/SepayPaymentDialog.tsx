@@ -20,13 +20,13 @@ type SepayPaymentDialogProps = {
 };
 
 function SepayPaymentDialog({
-  description = "Review the generated SePay transfer information before continuing.",
+  description = "Kiểm tra thông tin chuyển khoản SePay đã tạo trước khi tiếp tục.",
   itemDescription,
   itemTitle,
   onOpenChange,
   open,
   payment,
-  title = "SePay payment",
+  title = "Thanh toán SePay",
 }: SepayPaymentDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

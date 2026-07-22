@@ -68,7 +68,7 @@ function RegisterGoogleButton({
     );
 
     if (!popup) {
-      toast.error("Please allow popups to connect your Google account.");
+      toast.error("Vui lòng cho phép cửa sổ bật lên để kết nối tài khoản Google.");
       return;
     }
 
@@ -115,7 +115,7 @@ function RegisterGoogleButton({
       });
 
       if (error || !data.url) {
-        throw error ?? new Error("Google OAuth URL is missing");
+        throw error ?? new Error("Thiếu URL xác thực Google");
       }
       popup.location.replace(data.url);
     } catch (error) {
@@ -124,14 +124,14 @@ function RegisterGoogleButton({
       toast.error(
         error instanceof Error
           ? error.message
-          : "Unable to start Google sign in",
+          : "Không thể bắt đầu đăng nhập bằng Google",
       );
     }
   };
 
   const label = connected
-    ? "Use a different Google account"
-    : "Connect Google account";
+    ? "Sử dụng tài khoản Google khác"
+    : "Kết nối tài khoản Google";
 
   return (
     <Button
@@ -147,7 +147,7 @@ function RegisterGoogleButton({
       )}
     >
       <GoogleMark />
-      <span>{isOpening ? "Opening Google..." : label}</span>
+      <span>{isOpening ? "Đang mở Google..." : label}</span>
     </Button>
   );
 }

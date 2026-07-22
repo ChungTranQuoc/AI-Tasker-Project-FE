@@ -30,7 +30,7 @@ type WalletWithdrawDialogProps = {
 };
 
 const maskAccountNumber = (value?: string | null) => {
-  if (!value) return "No account";
+  if (!value) return "Chưa có tài khoản";
 
   return "*".repeat(Math.max(value.length - 4, 4)) + value.slice(-4);
 };
@@ -62,10 +62,9 @@ const WalletWithdrawDialog = ({
           <div className="mb-2 flex size-12 items-center justify-center rounded-2xl bg-orange-100 text-orange-600">
             <ArrowUpRight className="size-6" />
           </div>
-          <DialogTitle>Request withdrawal</DialogTitle>
+          <DialogTitle>Yêu cầu rút tiền</DialogTitle>
           <DialogDescription>
-            Enter the amount you want to withdraw. Admin approval is required
-            before money is transferred to your bank account.
+            Nhập số tiền bạn muốn rút. Cần quản trị viên phê duyệt trước khi tiền được chuyển vào tài khoản ngân hàng của bạn.
           </DialogDescription>
         </DialogHeader>
 
@@ -77,10 +76,10 @@ const WalletWithdrawDialog = ({
               </div>
               <div className="min-w-0">
                 <p className="truncate font-semibold">
-                  {bankAccount?.accountHolderName ?? "No bank account"}
+                  {bankAccount?.accountHolderName ?? "Không có tài khoản ngân hàng"}
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  {bankAccount?.bankCode ?? "N/A"} ·{" "}
+                  {bankAccount?.bankCode ?? "Không có"} ·{" "}
                   {maskAccountNumber(bankAccount?.accountNumber)}
                 </p>
               </div>
@@ -88,7 +87,7 @@ const WalletWithdrawDialog = ({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="wallet-withdraw-amount">Amount</Label>
+            <Label htmlFor="wallet-withdraw-amount">Số tiền</Label>
             <Input
               id="wallet-withdraw-amount"
               value={formatVndInput(amount)}
@@ -99,13 +98,13 @@ const WalletWithdrawDialog = ({
               }
             />
             <p className="text-xs text-muted-foreground">
-              Available: {formatWalletMoney(balance, wallet?.currency)}
+              Khả dụng: {formatWalletMoney(balance, wallet?.currency)}
             </p>
           </div>
 
           {parsedAmount > balance ? (
             <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-              Withdrawal amount cannot exceed your wallet balance.
+              Số tiền rút không được vượt quá số dư ví.
             </p>
           ) : null}
 
@@ -116,7 +115,7 @@ const WalletWithdrawDialog = ({
               disabled={isSubmitting}
               onClick={() => onOpenChange(false)}
             >
-              Cancel
+              Hủy
             </Button>
             <Button
               type="submit"
@@ -128,7 +127,7 @@ const WalletWithdrawDialog = ({
               }
             >
               {isSubmitting ? <Spinner /> : null}
-              Send request
+              Gửi yêu cầu
             </Button>
           </DialogFooter>
         </form>

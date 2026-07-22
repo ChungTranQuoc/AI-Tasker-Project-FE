@@ -73,7 +73,7 @@ function MyJobPostProposalRequests({
               {unseenCount > 9 ? "9+" : unseenCount}
             </span>
           ) : null}
-          <span className="sr-only">View expert applications</span>
+          <span className="sr-only">Xem hồ sơ ứng tuyển của chuyên gia</span>
         </Button>
       </DropdownMenuTrigger>
 

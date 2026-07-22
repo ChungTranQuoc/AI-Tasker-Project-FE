@@ -23,7 +23,7 @@ export function useOpenApplicationConversation() {
       jobPostTitle,
     }: OpenApplicationConversationParams) => {
       if (!applicationId) {
-        throw new Error("Missing application id");
+        throw new Error("Thiếu mã hồ sơ ứng tuyển");
       }
 
       try {
@@ -76,7 +76,7 @@ export function useOpenApplicationConversation() {
     },
 
     onError: () => {
-      toast.error("Cannot open conversation");
+      toast.error("Không thể mở cuộc trò chuyện");
     },
   });
 

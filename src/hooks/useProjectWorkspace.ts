@@ -76,11 +76,11 @@ export function useSubmitProjectMilestone(projectId: number) {
   return useMutation<ProjectMilestone, ApiError, File>({
     mutationFn: (file) => projectApi.submitProjectMilestone({ projectId, file }),
     onSuccess: async () => {
-      toast.success("Deliverable submitted");
+      toast.success("Đã gửi sản phẩm bàn giao");
       await invalidateWorkspaceQueries(queryClient, projectId);
     },
     onError: (error) => {
-      toast.error(getWorkspaceErrorMessage(error, "Submit deliverable failed"));
+      toast.error(getWorkspaceErrorMessage(error, "Gửi sản phẩm bàn giao thất bại"));
     },
   });
 }
@@ -91,11 +91,11 @@ export function useApproveProjectMilestone(projectId: number) {
   return useMutation<ProjectMilestone, ApiError, void>({
     mutationFn: () => projectApi.approveProjectMilestone(projectId),
     onSuccess: async () => {
-      toast.success("Milestone approved");
+      toast.success("Đã phê duyệt cột mốc");
       await invalidateWorkspaceQueries(queryClient, projectId);
     },
     onError: (error) => {
-      toast.error(getWorkspaceErrorMessage(error, "Approve milestone failed"));
+      toast.error(getWorkspaceErrorMessage(error, "Phê duyệt cột mốc thất bại"));
     },
   });
 }
@@ -106,11 +106,11 @@ export function useRequestProjectRevision(projectId: number) {
   return useMutation<ProjectMilestone, ApiError, void>({
     mutationFn: () => projectApi.requestProjectRevision(projectId),
     onSuccess: async () => {
-      toast.success("Revision requested");
+      toast.success("Đã yêu cầu chỉnh sửa");
       await invalidateWorkspaceQueries(queryClient, projectId);
     },
     onError: (error) => {
-      toast.error(getWorkspaceErrorMessage(error, "Request revision failed"));
+      toast.error(getWorkspaceErrorMessage(error, "Yêu cầu chỉnh sửa thất bại"));
     },
   });
 }
@@ -121,7 +121,7 @@ export function useCreateProjectDispute(projectId: number) {
   return useMutation<DisputeResponse, ApiError, CreateDisputeRequest>({
     mutationFn: (payload) => disputeApi.createProjectDispute(projectId, payload),
     onSuccess: async () => {
-      toast.success("Dispute submitted for admin review");
+      toast.success("Đã gửi tranh chấp để quản trị viên xem xét");
       await invalidateWorkspaceQueries(queryClient, projectId);
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: adminDisputesQueryKey }),
@@ -129,7 +129,7 @@ export function useCreateProjectDispute(projectId: number) {
       ]);
     },
     onError: (error) => {
-      toast.error(getWorkspaceErrorMessage(error, "Create dispute failed"));
+      toast.error(getWorkspaceErrorMessage(error, "Tạo tranh chấp thất bại"));
     },
   });
 }

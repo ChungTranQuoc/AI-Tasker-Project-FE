@@ -43,11 +43,11 @@ function MyJobPosts() {
     );
 
     return [
-      { label: "All", value: data.length },
-      { label: "Public", value: publicCount },
-      { label: "Hidden", value: hiddenCount },
-      { label: "Closed", value: closedCount },
-      { label: "Applications", value: applicationCount },
+      { label: "Tất cả", value: data.length },
+      { label: "Công khai", value: publicCount },
+      { label: "Đã ẩn", value: hiddenCount },
+      { label: "Đã đóng", value: closedCount },
+      { label: "Hồ sơ ứng tuyển", value: applicationCount },
     ];
   }, [data]);
 
@@ -55,10 +55,10 @@ function MyJobPosts() {
     <div className="app-page-shell">
       <div className="app-page-header">
         <h1 className="text-3xl font-extrabold tracking-tight text-foreground">
-          My Job Posts
+          Bài đăng dự án của tôi
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Manage published briefs, proposal activity, and project intake.
+          Quản lý yêu cầu đã đăng, hoạt động đề xuất và việc tiếp nhận dự án.
         </p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
           {statusSummary.map((item) => (

@@ -28,7 +28,7 @@ function ProposalContent({
       <div className="mt-3 flex flex-col items-center gap-2 rounded-md border border-dashed border-border bg-muted/30 p-4">
         <FileText className="size-5 text-muted-foreground" />
         <p className="text-xs text-muted-foreground">
-          This expert has not submitted a proposal yet.
+          Chuyên gia này chưa gửi đề xuất.
         </p>
       </div>
     );

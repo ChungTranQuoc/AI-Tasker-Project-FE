@@ -16,13 +16,13 @@ const JOB_POST_STATUS_OPTIONS: Array<{
 }> = [
   {
     status: "OPEN",
-    label: "Set public",
+    label: "Đặt thành công khai",
     Icon: Eye,
     className: "text-emerald-700 focus:text-emerald-700",
   },
   {
     status: "HIDDEN",
-    label: "Hide job post",
+    label: "Ẩn bài đăng",
     Icon: EyeOff,
     className: "text-amber-700 focus:text-amber-700",
   },
@@ -44,7 +44,7 @@ function MyJobPostStatusMenu({
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger className="min-w-36 whitespace-nowrap">
-        <Pencil className="size-4" /> Edit status
+        <Pencil className="size-4" /> Chỉnh sửa trạng thái
       </DropdownMenuSubTrigger>
 
       <DropdownMenuSubContent className="min-w-40">

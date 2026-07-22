@@ -35,10 +35,10 @@ type CategoryComboboxProps = {
 function CategoryCombobox({
   value = 0,
   onValueChange,
-  label = "Category (choose one)",
-  placeholder = "Select category...",
-  searchPlaceholder = "Search categories...",
-  emptyMessage = "No category found.",
+  label = "Danh mục (chọn một)",
+  placeholder = "Chọn danh mục...",
+  searchPlaceholder = "Tìm kiếm danh mục...",
+  emptyMessage = "Không tìm thấy danh mục.",
   disabled = false,
   error,
   triggerClassName,
@@ -78,9 +78,9 @@ function CategoryCombobox({
               {selectedCategory
                 ? selectedCategory.categoryName
                 : isLoading
-                  ? "Loading categories..."
+                  ? "Đang tải danh mục..."
                   : isError
-                    ? "Could not load categories"
+                    ? "Không thể tải danh mục"
                     : placeholder}
             </span>
 
@@ -130,13 +130,13 @@ function CategoryCombobox({
 
       {isError ? (
         <p className="text-sm text-destructive">
-          Could not load categories from database.{" "}
+          Không thể tải danh mục từ cơ sở dữ liệu.{" "}
           <button
             type="button"
             className="font-semibold underline underline-offset-4"
             onClick={() => void refetch()}
           >
-            Retry
+            Thử lại
           </button>
         </p>
       ) : null}

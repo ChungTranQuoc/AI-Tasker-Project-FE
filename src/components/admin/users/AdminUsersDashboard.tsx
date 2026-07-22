@@ -77,6 +77,19 @@ const statusOptions: AdminUserStatus[] = [
   "LOCKED",
 ];
 
+const roleLabels: Record<AdminRole, string> = {
+  ADMIN: "Quản trị viên",
+  CLIENT: "Khách hàng",
+  EXPERT: "Chuyên gia",
+};
+
+const statusLabels: Record<AdminUserStatus, string> = {
+  ACTIVE: "Đang hoạt động",
+  BANNED: "Đã cấm",
+  INACTIVE: "Không hoạt động",
+  LOCKED: "Đã khóa",
+};
+
 const getEditFormState = (user?: AdminUserAccount | null): EditFormState => ({
   username: user?.username ?? "",
   email: user?.email ?? "",
@@ -187,11 +200,11 @@ function AdminUsersDashboard() {
         <div>
           <div className="flex items-center gap-2 text-sm font-bold uppercase text-primary">
             <Users className="size-4" />
-            Admin
+            Quản trị viên
           </div>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight">Users</h1>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight">Người dùng</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-            Search, review, and update platform accounts.
+            Tìm kiếm, xem xét và cập nhật tài khoản trên nền tảng.
           </p>
         </div>
 
@@ -206,14 +219,14 @@ function AdminUsersDashboard() {
               usersQuery.isFetching ? "size-4 animate-spin" : "size-4"
             }
           />
-          Refresh
+          Làm mới
         </Button>
       </div>
 
       <Card className="rounded-md border bg-card">
         <CardHeader className="space-y-4">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <CardTitle>Account List</CardTitle>
+            <CardTitle>Danh sách tài khoản</CardTitle>
 
             <div className="flex flex-col gap-2 sm:flex-row">
               <div className="relative w-full sm:w-72">
@@ -224,7 +237,7 @@ function AdminUsersDashboard() {
                     resetToFirstPage();
                     setSearch(event.target.value);
                   }}
-                  placeholder="Search name, email, username, phone"
+                  placeholder="Tìm theo tên, email, tên người dùng, số điện thoại"
                   className="pl-9"
                 />
               </div>
@@ -237,13 +250,13 @@ function AdminUsersDashboard() {
                 }}
               >
                 <SelectTrigger className="w-full sm:w-36">
-                  <SelectValue placeholder="Role" />
+                  <SelectValue placeholder="Vai trò" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="ALL">All roles</SelectItem>
+                  <SelectItem value="ALL">Tất cả vai trò</SelectItem>
                   {roleOptions.map((item) => (
                     <SelectItem key={item} value={item}>
-                      {item}
+                      {roleLabels[item]}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -257,13 +270,13 @@ function AdminUsersDashboard() {
                 }}
               >
                 <SelectTrigger className="w-full sm:w-40">
-                  <SelectValue placeholder="Status" />
+                  <SelectValue placeholder="Trạng thái" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="ALL">All status</SelectItem>
+                  <SelectItem value="ALL">Tất cả trạng thái</SelectItem>
                   {statusOptions.map((item) => (
                     <SelectItem key={item} value={item}>
-                      {item}
+                      {statusLabels[item]}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -277,12 +290,12 @@ function AdminUsersDashboard() {
             <table className="w-full text-[13px]">
               <thead className="bg-muted/50">
                 <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  <th className="px-4 py-4">User</th>
-                  <th className="px-4 py-4">Contact</th>
-                  <th className="px-4 py-4">Role</th>
-                  <th className="px-4 py-4">Status</th>
-                  <th className="px-4 py-4">Created</th>
-                  <th className="px-4 py-4 text-right">Action</th>
+                  <th className="px-4 py-4">Người dùng</th>
+                  <th className="px-4 py-4">Liên hệ</th>
+                  <th className="px-4 py-4">Vai trò</th>
+                  <th className="px-4 py-4">Trạng thái</th>
+                  <th className="px-4 py-4">Ngày tạo</th>
+                  <th className="px-4 py-4 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody>
@@ -291,7 +304,7 @@ function AdminUsersDashboard() {
                     <td colSpan={6} className="px-4 py-10">
                       <div className="flex items-center gap-2 text-muted-foreground">
                         <Spinner />
-                        Loading users...
+                        Đang tải người dùng...
                       </div>
                     </td>
                   </tr>
@@ -303,14 +316,14 @@ function AdminUsersDashboard() {
                       colSpan={6}
                       className="px-4 py-14 text-center text-muted-foreground"
                     >
-                      No users found.
+                      Không tìm thấy người dùng.
                     </td>
                   </tr>
                 ) : null}
 
                 {users.map((user) => {
                   const displayName =
-                    user.fullName || user.username || user.email || "User";
+                    user.fullName || user.username || user.email || "Người dùng";
                   const isCurrentAdmin = user.userId === currentAdminId;
 
                   return (
@@ -331,7 +344,7 @@ function AdminUsersDashboard() {
                               {displayName}
                             </div>
                             <div className="break-words text-xs text-muted-foreground">
-                              @{user.username || "no-username"} · #{user.userId}
+                              @{user.username || "chưa có tên người dùng"} · #{user.userId}
                             </div>
                           </div>
                         </div>
@@ -339,19 +352,19 @@ function AdminUsersDashboard() {
                       <td className="px-4 py-5 text-muted-foreground">
                         <div>{user.email}</div>
                         <div className="mt-1 text-xs">
-                          {user.phone || "No phone"}
+                          {user.phone || "Không có số điện thoại"}
                         </div>
                       </td>
                       <td className="px-4 py-5">
                         <Badge className={getRoleBadgeClass(user.role)}>
-                          {user.role}
+                          {roleLabels[user.role]}
                         </Badge>
                       </td>
                       <td className="px-4 py-5">
                         <Badge
                           className={getStatusBadgeClass(user.userStatus)}
                         >
-                          {user.userStatus}
+                          {statusLabels[user.userStatus]}
                         </Badge>
                       </td>
                       <td className="px-4 py-5 text-muted-foreground">
@@ -365,7 +378,7 @@ function AdminUsersDashboard() {
                             onClick={() => openEditDialog(user)}
                           >
                             <Edit3 className="size-4" />
-                            Edit
+                            Chỉnh sửa
                           </Button>
                           {user.userStatus === "ACTIVE" ? (
                             <Button
@@ -375,7 +388,7 @@ function AdminUsersDashboard() {
                               onClick={() => banMutation.mutate(user.userId)}
                             >
                               <Ban className="size-4" />
-                              Ban
+                              Khóa
                             </Button>
                           ) : (
                             <Button
@@ -387,7 +400,7 @@ function AdminUsersDashboard() {
                               }
                             >
                               <CheckCircle2 className="size-4" />
-                              Activate
+                              Kích hoạt
                             </Button>
                           )}
                           <Button
@@ -399,7 +412,7 @@ function AdminUsersDashboard() {
                             }
                           >
                             <UserX className="size-4" />
-                            Deactivate
+                            Vô hiệu hóa
                           </Button>
                         </div>
                       </td>
@@ -412,15 +425,15 @@ function AdminUsersDashboard() {
 
           <div className="flex items-center justify-between border-t px-4 py-3">
             <div className="text-sm text-muted-foreground">
-              Page <span className="font-medium text-foreground">{page + 1}</span>
+              Trang <span className="font-medium text-foreground">{page + 1}</span>
               {meta ? (
                 <>
                   {" "}
-                  · Showing{" "}
+                  · Đang hiển thị{" "}
                   <span className="font-medium text-foreground">
                     {meta.currentElements}
                   </span>{" "}
-                  users
+                  người dùng
                 </>
               ) : null}
             </div>
@@ -433,7 +446,7 @@ function AdminUsersDashboard() {
                 onClick={() => setPage((value) => Math.max(value - 1, 0))}
               >
                 <ChevronLeft className="size-4" />
-                Previous
+                Trước
               </Button>
               <Button
                 type="button"
@@ -441,7 +454,7 @@ function AdminUsersDashboard() {
                 disabled={!meta?.hasNext || usersQuery.isFetching}
                 onClick={() => setPage((value) => value + 1)}
               >
-                Next
+                Tiếp
                 <ChevronRight className="size-4" />
               </Button>
             </div>
@@ -457,21 +470,21 @@ function AdminUsersDashboard() {
       >
         <DialogContent className="max-h-[92vh] !w-[min(900px,calc(100vw-2rem))] !max-w-none overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Edit Account</DialogTitle>
+            <DialogTitle>Chỉnh sửa tài khoản</DialogTitle>
             <DialogDescription>
-              Update account identity, role, status, and optional password.
+              Cập nhật thông tin định danh, vai trò, trạng thái và mật khẩu tùy chọn.
             </DialogDescription>
           </DialogHeader>
 
           {editDetailQuery.isLoading ? (
             <div className="flex items-center gap-2 py-8 text-muted-foreground">
               <Spinner />
-              Loading account...
+              Đang tải tài khoản...
             </div>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2">
               <Field>
-                <FieldLabel>Username</FieldLabel>
+                <FieldLabel>Tên người dùng</FieldLabel>
                 <Input
                   value={formState.username}
                   onChange={(event) =>
@@ -490,7 +503,7 @@ function AdminUsersDashboard() {
                 />
               </Field>
               <Field>
-                <FieldLabel>Full Name</FieldLabel>
+                <FieldLabel>Họ và tên</FieldLabel>
                 <Input
                   value={formState.fullName}
                   onChange={(event) =>
@@ -499,7 +512,7 @@ function AdminUsersDashboard() {
                 />
               </Field>
               <Field>
-                <FieldLabel>Phone</FieldLabel>
+                <FieldLabel>Số điện thoại</FieldLabel>
                 <Input
                   value={formState.phone}
                   onChange={(event) =>
@@ -508,7 +521,7 @@ function AdminUsersDashboard() {
                 />
               </Field>
               <Field>
-                <FieldLabel>Role</FieldLabel>
+                <FieldLabel>Vai trò</FieldLabel>
                 <Select
                   value={formState.role}
                   onValueChange={(value) =>
@@ -516,19 +529,19 @@ function AdminUsersDashboard() {
                   }
                 >
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Role" />
+                    <SelectValue placeholder="Vai trò" />
                   </SelectTrigger>
                   <SelectContent>
                     {roleOptions.map((item) => (
                       <SelectItem key={item} value={item}>
-                        {item}
+                        {roleLabels[item]}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </Field>
               <Field>
-                <FieldLabel>Status</FieldLabel>
+                <FieldLabel>Trạng thái</FieldLabel>
                 <Select
                   value={formState.userStatus}
                   onValueChange={(value) =>
@@ -536,19 +549,19 @@ function AdminUsersDashboard() {
                   }
                 >
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Status" />
+                    <SelectValue placeholder="Trạng thái" />
                   </SelectTrigger>
                   <SelectContent>
                     {statusOptions.map((item) => (
                       <SelectItem key={item} value={item}>
-                        {item}
+                        {statusLabels[item]}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </Field>
               <Field className="sm:col-span-2">
-                <FieldLabel>Avatar URL</FieldLabel>
+                <FieldLabel>URL ảnh đại diện</FieldLabel>
                 <Input
                   value={formState.avatarUrl}
                   onChange={(event) =>
@@ -557,11 +570,11 @@ function AdminUsersDashboard() {
                 />
               </Field>
               <Field className="sm:col-span-2">
-                <FieldLabel>New Password</FieldLabel>
+                <FieldLabel>Mật khẩu mới</FieldLabel>
                 <Input
                   type="password"
                   value={formState.password}
-                  placeholder="Leave blank to keep current password"
+                  placeholder="Để trống nếu muốn giữ mật khẩu hiện tại"
                   onChange={(event) =>
                     updateFormField("password", event.target.value)
                   }
@@ -577,7 +590,7 @@ function AdminUsersDashboard() {
               disabled={updateMutation.isPending}
               onClick={closeEditDialog}
             >
-              Cancel
+              Hủy
             </Button>
             <Button
               type="button"
@@ -588,7 +601,7 @@ function AdminUsersDashboard() {
               }
               onClick={handleSave}
             >
-              {updateMutation.isPending ? "Saving..." : "Save changes"}
+              {updateMutation.isPending ? "Đang lưu..." : "Lưu thay đổi"}
             </Button>
           </DialogFooter>
         </DialogContent>

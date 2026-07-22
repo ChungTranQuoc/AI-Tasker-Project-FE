@@ -102,7 +102,7 @@ function AIServiceDetailActions({
         queryKey: myPurchasedAIServicesQueryKey,
       });
       void queryClient.invalidateQueries({ queryKey: aiServicesQueryKeys.all });
-      toast.success(response.message || "AI service purchased");
+      toast.success(response.message || "Đã mua dịch vụ AI");
       onBuy?.();
     },
     onError: (error) => {
@@ -124,7 +124,7 @@ function AIServiceDetailActions({
     onSuccess: (response) => {
       setSepayPayment(response);
       setIsPaymentOpen(false);
-      toast.success("SePay AI service payment created");
+      toast.success("Đã tạo thanh toán dịch vụ AI qua SePay");
     },
     onError: (error) => {
       toast.error(getPaymentErrorMessage(error));
@@ -151,10 +151,10 @@ function AIServiceDetailActions({
         <CardContent className="space-y-4 p-5">
           <div>
             <p className="font-semibold text-emerald-800">
-              You already own this service
+              Bạn đã sở hữu dịch vụ này
             </p>
             <p className="mt-1 text-sm text-emerald-700">
-              Open My Services to view details and download the product files.
+              Mở Dịch vụ của tôi để xem chi tiết và tải các tệp sản phẩm.
             </p>
           </div>
           <Button
@@ -164,7 +164,7 @@ function AIServiceDetailActions({
               navigate(ROUTES.CLIENT_PAGE + "/" + ROUTES.MYAISERVICES)
             }
           >
-            Go to My Services
+            Đi tới Dịch vụ của tôi
           </Button>
         </CardContent>
       </Card>
@@ -176,17 +176,17 @@ function AIServiceDetailActions({
       <Card className="border-primary/30 bg-card shadow-sm">
         <CardHeader className="pb-3">
           <CardTitle className="text-base font-semibold text-foreground">
-            Ready to buy this service?
+            Bạn sẵn sàng mua dịch vụ này?
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm text-muted-foreground">{summary}</p>
           <div className="rounded-lg border bg-card p-3 text-sm">
             <p className="font-semibold text-foreground">
-              Price: {formatServiceFee(service.serviceFee, service.currency)}
+              Giá: {formatServiceFee(service.serviceFee, service.currency)}
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
-              Platform fee is 10% and is recorded on the invoice.
+              Phí nền tảng là 10% và được ghi trên hóa đơn.
             </p>
           </div>
           <Button
@@ -195,7 +195,7 @@ function AIServiceDetailActions({
             className="w-full rounded-md bg-primary font-bold text-primary-foreground hover:bg-primary-dark"
             disabled={isPurchaseStatusLoading}
           >
-            {isPurchaseStatusLoading ? "Checking service..." : "Buy Service"}
+            {isPurchaseStatusLoading ? "Đang kiểm tra dịch vụ..." : "Mua dịch vụ"}
           </Button>
           {purchaseResult ? (
             <>
@@ -203,9 +203,9 @@ function AIServiceDetailActions({
                 <div className="rounded-md border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <p className="font-semibold">Invoice issued</p>
+                      <p className="font-semibold">Đã phát hành hóa đơn</p>
                       <p className="mt-1 text-emerald-700">
-                        Your service purchase payment has been recorded.
+                        Khoản thanh toán mua dịch vụ của bạn đã được ghi nhận.
                       </p>
                     </div>
                     <Button
@@ -215,14 +215,13 @@ function AIServiceDetailActions({
                       onClick={() => setIsInvoiceOpen(true)}
                     >
                       <ReceiptText className="size-4" />
-                      View invoice
+                      Xem hóa đơn
                     </Button>
                   </div>
                 </div>
               ) : (
                 <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
-                  Payment completed. The invoice will appear in Billing after
-                  the backend finishes issuing it.
+                  Thanh toán đã hoàn tất. Hóa đơn sẽ xuất hiện trong mục Hóa đơn sau khi hệ thống phát hành xong.
                 </div>
               )}
               <Button
@@ -238,7 +237,7 @@ function AIServiceDetailActions({
                   })
                 }
               >
-                Go to My Services
+                Đi tới Dịch vụ của tôi
               </Button>
             </>
           ) : null}
@@ -251,7 +250,7 @@ function AIServiceDetailActions({
           if (!open) setSepayPayment(null);
         }}
         payment={sepayPayment}
-        title="AI service SePay payment"
+        title="Thanh toán dịch vụ AI qua SePay"
         itemTitle={service.serviceName}
         itemDescription={summary}
       />
@@ -259,13 +258,13 @@ function AIServiceDetailActions({
       <PaymentMethodDialog
         open={isPaymentOpen}
         onOpenChange={setIsPaymentOpen}
-        title="Buy AI service"
-        description="Choose how you want to pay for this service."
+        title="Mua dịch vụ AI"
+        description="Chọn phương thức thanh toán cho dịch vụ này."
         amount={service.serviceFee}
         currency={service.currency}
         paymentSubject={service.serviceName}
         paymentDescription={summary}
-        referenceLabel="Service"
+        referenceLabel="Dịch vụ"
         referenceValue={service.serviceId}
         isSubmitting={purchaseMutation.isPending || sepayPurchaseMutation.isPending}
         onConfirm={handlePaymentMethod}
@@ -275,9 +274,9 @@ function AIServiceDetailActions({
         invoice={purchaseResult?.invoice ?? null}
         open={isInvoiceOpen}
         onOpenChange={setIsInvoiceOpen}
-        title="AI service invoice"
-        panelTitle="Service invoice"
-        description="Review the invoice created for this AI service purchase."
+        title="Hóa đơn dịch vụ AI"
+        panelTitle="Hóa đơn dịch vụ"
+        description="Xem hóa đơn được tạo cho giao dịch mua dịch vụ AI này."
       />
     </>
   );

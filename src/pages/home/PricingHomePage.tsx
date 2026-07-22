@@ -18,9 +18,9 @@ function PricingHomePage() {
       <TestimonialsSection />
       <PricingFAQSection />
       <CTASection
-        title="Make payment and delivery easier to understand"
-        description="Create an account and use the project workflow where invoices, milestones, and handoff stay connected."
-        actionLabel="Create account to get started"
+        title="Giúp thanh toán và bàn giao trở nên dễ hiểu hơn"
+        description="Tạo tài khoản và sử dụng quy trình dự án liên kết hóa đơn, cột mốc và bàn giao."
+        actionLabel="Tạo tài khoản để bắt đầu"
         actionHref={`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`}
       />
     </div>

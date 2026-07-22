@@ -71,7 +71,7 @@ function getVideoDemoContent(videoDemo: string, allowExternalOpen: boolean) {
     return (
       <iframe
         src={youtubeEmbedUrl}
-        title="AI service video demo"
+        title="Video demo dịch vụ AI"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowFullScreen
         className="aspect-video w-full rounded-lg border bg-black"
@@ -95,7 +95,7 @@ function getVideoDemoContent(videoDemo: string, allowExternalOpen: boolean) {
     return (
       <div className="rounded-lg border bg-muted p-6">
         <p className="mb-4 text-sm font-medium text-foreground">
-          Audio demo
+          Bản demo âm thanh
         </p>
         <audio src={videoDemo} controls className="w-full">
           <track kind="captions" />
@@ -108,7 +108,7 @@ function getVideoDemoContent(videoDemo: string, allowExternalOpen: boolean) {
     return (
       <div className="rounded-lg border bg-muted p-6 text-center">
         <p className="text-sm text-muted-foreground">
-          This demo file cannot be previewed in the app.
+          Không thể xem trước tệp demo này trong ứng dụng.
         </p>
       </div>
     );
@@ -117,11 +117,11 @@ function getVideoDemoContent(videoDemo: string, allowExternalOpen: boolean) {
   return (
     <div className="rounded-lg border bg-muted p-6 text-center">
       <p className="text-sm text-muted-foreground">
-        This demo link cannot be previewed directly. Open it in a new tab.
+        Không thể xem trước trực tiếp liên kết demo này. Hãy mở trong tab mới.
       </p>
       <Button asChild type="button" variant="outline" className="mt-4">
         <a href={videoDemo} target="_blank" rel="noreferrer">
-          Open demo
+          Mở bản demo
           <ExternalLink className="size-4" />
         </a>
       </Button>
@@ -148,11 +148,11 @@ function AIServiceVideoDemoButton({
         variant="secondary"
         disabled
         className={cn("cursor-not-allowed opacity-70", buttonClassName)}
-        aria-label={compact ? "No video demo" : undefined}
-        title={compact ? "No video demo" : undefined}
+        aria-label={compact ? "Không có video demo" : undefined}
+        title={compact ? "Không có video demo" : undefined}
       >
         <PlayCircle className="size-4" />
-        {compact ? null : "No Demo"}
+        {compact ? null : "Không có bản demo"}
       </Button>
     );
   }
@@ -164,19 +164,19 @@ function AIServiceVideoDemoButton({
           type="button"
           variant="secondary"
           className={buttonClassName}
-          aria-label={compact ? "Watch video demo" : undefined}
-          title={compact ? "Watch video demo" : undefined}
+          aria-label={compact ? "Xem video demo" : undefined}
+          title={compact ? "Xem video demo" : undefined}
         >
           <PlayCircle className="size-4" />
-          {compact ? null : "Watch Demo"}
+          {compact ? null : "Xem bản demo"}
         </Button>
       </DialogTrigger>
 
       <DialogContent className="sm:max-w-3xl">
         <DialogHeader>
-          <DialogTitle>Video Demo</DialogTitle>
+          <DialogTitle>Video giới thiệu</DialogTitle>
           <DialogDescription>
-            Preview the AI service demo before taking action.
+            Xem trước bản demo dịch vụ AI trước khi thực hiện thao tác.
           </DialogDescription>
         </DialogHeader>
 

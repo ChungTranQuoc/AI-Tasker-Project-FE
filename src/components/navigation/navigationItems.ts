@@ -33,85 +33,85 @@ const expertPath = (page: string) => `${ROUTES.EXPERT_PAGE}/${page}`
 const adminPath = (page: string) => `${ROUTES.ADMIN_PAGE}/${page}`
 
 export const clientNavigationItems: NavigationItem[] = [
-  { title: "Dashboard", url: clientPath(ROUTES.DASHBOARD_PAGE), icon: LayoutDashboard },
-  { title: "Browse Jobs", url: clientPath("client-Browse-Jobs"),icon: Search },
-  { title: "AI Services", url: clientPath(ROUTES.AISERVICES), icon: Store },
-  { title: "My Services", url: clientPath(ROUTES.MYAISERVICES), icon: Sparkles },
+  { title: "Bảng điều khiển", url: clientPath(ROUTES.DASHBOARD_PAGE), icon: LayoutDashboard },
+  { title: "Khám phá dự án", url: clientPath("client-Browse-Jobs"),icon: Search },
+  { title: "Dịch vụ AI", url: clientPath(ROUTES.AISERVICES), icon: Store },
+  { title: "Dịch vụ của tôi", url: clientPath(ROUTES.MYAISERVICES), icon: Sparkles },
   {
-    title: "My Job Posts",
+    title: "Bài đăng dự án của tôi",
     url: clientPath(ROUTES.CLIENTMYJOBPOST),
     icon: Newspaper,
   },
   {
-    title: "Invitations",
+    title: "Lời mời",
     url: clientPath(ROUTES.CLIENTINVITATIONS),
     icon: FileText,
   },
-  { title: "Projects", url: clientPath(ROUTES.PROJECTS_DASHBOARD), icon: FolderOpen },
-  { title: "Status Reports", url: clientPath(ROUTES.DISPUTE_REPORTS), icon: Scale },
-  { title: "Invoices", url: clientPath(ROUTES.INVOICES), icon: ReceiptText },
-  { title: "Messages", url: clientPath("messages"), icon: MessageSquare },
-  { title: "Wallet", url: clientPath("wallet"), icon: Wallet },
+  { title: "Dự án", url: clientPath(ROUTES.PROJECTS_DASHBOARD), icon: FolderOpen },
+  { title: "Báo cáo trạng thái", url: clientPath(ROUTES.DISPUTE_REPORTS), icon: Scale },
+  { title: "Hóa đơn", url: clientPath(ROUTES.INVOICES), icon: ReceiptText },
+  { title: "Tin nhắn", url: clientPath("messages"), icon: MessageSquare },
+  { title: "Ví", url: clientPath("wallet"), icon: Wallet },
 ];
 
 export const expertNavigationItems: NavigationItem[] = [
-  { title: "Dashboard", url: expertPath(ROUTES.DASHBOARD_PAGE), icon: LayoutDashboard },
+  { title: "Bảng điều khiển", url: expertPath(ROUTES.DASHBOARD_PAGE), icon: LayoutDashboard },
   {
-    title: "Verification",
+    title: "Xác minh",
     url: expertPath(ROUTES.EXPERT_VERIFICATION),
     icon: ShieldCheck,
   },
-  { title: "Browse Jobs", url: expertPath("expert-Browse-Jobs"), icon: Search },
-  { title: "AI Services", url: expertPath(ROUTES.AISERVICES), icon: Store },
+  { title: "Khám phá dự án", url: expertPath("expert-Browse-Jobs"), icon: Search },
+  { title: "Dịch vụ AI", url: expertPath(ROUTES.AISERVICES), icon: Store },
   {
-    title: "My AI Services",
+    title: "Dịch vụ AI của tôi",
     url: expertPath(ROUTES.MYAISERVICES),
     icon: Sparkles,
   },
-  { title: "Review Center", url: expertPath(ROUTES.REVIEW_CENTER), icon: ListChecks },
-  { title: "Projects", url: expertPath(ROUTES.PROJECTS_DASHBOARD), icon: FolderOpen },
-  { title: "Status Reports", url: expertPath(ROUTES.DISPUTE_REPORTS), icon: Scale },
+  { title: "Trung tâm đánh giá", url: expertPath(ROUTES.REVIEW_CENTER), icon: ListChecks },
+  { title: "Dự án", url: expertPath(ROUTES.PROJECTS_DASHBOARD), icon: FolderOpen },
+  { title: "Báo cáo trạng thái", url: expertPath(ROUTES.DISPUTE_REPORTS), icon: Scale },
   {
-    title: "Invitations",
+    title: "Lời mời",
     url: expertPath(ROUTES.EXPERTINVITATIONS),
     icon: FileText,
   },
-  { title: "Messages", url: expertPath("messages"), icon: MessageSquare },
-  { title: "Wallet", url: expertPath("wallet"), icon: Wallet },
+  { title: "Tin nhắn", url: expertPath("messages"), icon: MessageSquare },
+  { title: "Ví", url: expertPath("wallet"), icon: Wallet },
 ];
 
 export const adminNavigationItems: NavigationItem[] = [
   {
-    title: "Dashboard",
+    title: "Bảng điều khiển",
     url: adminPath(ROUTES.ADMIN_DASHBOARD),
     icon: LayoutDashboard,
 
   },{
-    title: "Users",
+    title: "Người dùng",
     url: adminPath(ROUTES.ADMIN_USERS),
     icon: Users,
   },{
-    title: "Expert Verifications",
+    title: "Xác minh chuyên gia",
     url: adminPath(ROUTES.ADMIN_EXPERT_VERIFICATIONS),
     icon: ShieldCheck,
   },{
-    title: "AI Service Reviews",
+    title: "Xét duyệt dịch vụ AI",
     url: adminPath(ROUTES.ADMIN_AI_SERVICE_REVIEWS),
     icon: ListChecks,
   },{
-    title: "Withdrawal Requests",
+    title: "Yêu cầu rút tiền",
     url: adminPath(ROUTES.ADMIN_WITHDRAWAL_REQUESTS),
     icon: ReceiptText,
   },{
-    title: "Disputes",
+    title: "Tranh chấp",
     url: adminPath(ROUTES.ADMIN_DISPUTES),
     icon: Scale,
   },{
-    title: "Taxonomy",
+    title: "Danh mục phân loại",
     url: adminPath(ROUTES.ADMIN_TAXONOMY),
     icon: Tags,
   },{
-    title: "Content Moderation",
+    title: "Kiểm duyệt nội dung",
     url: adminPath(ROUTES.ADMIN_CONTENT_MODERATION),
     icon: FileSearch,
   },

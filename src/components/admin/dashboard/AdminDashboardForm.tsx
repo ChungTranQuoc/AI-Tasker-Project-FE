@@ -90,9 +90,9 @@ function AdminDashboardForm() {
     <section className="space-y-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Admin Dashboard</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Bảng điều khiển quản trị</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-            Manage platform accounts, projects, applications, and user growth.
+            Quản lý tài khoản, dự án, hồ sơ ứng tuyển và mức tăng trưởng người dùng trên nền tảng.
           </p>
         </div>
 
@@ -105,53 +105,53 @@ function AdminDashboardForm() {
           <RefreshCcw
             className={isRefreshing ? "size-4 animate-spin" : "size-4"}
           />
-          Refresh
+          Làm mới
         </Button>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
         <DashboardStatCard
-          title="Total Accounts"
+          title="Tổng số tài khoản"
           value={summary?.users.total ?? 0}
-          caption={`${formatNumber(summary?.users.clients)} clients, ${formatNumber(
+          caption={`${formatNumber(summary?.users.clients)} khách hàng, ${formatNumber(
             summary?.users.experts,
-          )} experts`}
+          )} chuyên gia`}
           icon={Users}
           tone="orange"
           loading={isLoadingSummary}
         />
 
         <DashboardStatCard
-          title="Active Users"
+          title="Người dùng đang hoạt động"
           value={summary?.users.active ?? 0}
-          caption="Accounts currently active"
+          caption="Các tài khoản hiện đang hoạt động"
           icon={Activity}
           tone="emerald"
           loading={isLoadingSummary}
         />
 
         <DashboardStatCard
-          title="Admin Balance"
+          title="Số dư quản trị"
           value={formatWalletMoney(adminWallet?.balance ?? 0, adminWallet?.currency)}
-          caption="Total platform wallet balance"
+          caption="Tổng số dư ví trên nền tảng"
           icon={Wallet}
           tone="amber"
           loading={isLoadingAdminWallet}
         />
 
         <DashboardStatCard
-          title="Total Projects"
+          title="Tổng số dự án"
           value={summary?.projects.total ?? 0}
-          caption="All project records"
+          caption="Tất cả bản ghi dự án"
           icon={BriefcaseBusiness}
           tone="rose"
           loading={isLoadingSummary}
         />
 
         <DashboardStatCard
-          title="Applications"
+          title="Hồ sơ ứng tuyển"
           value={summary?.applications.total ?? 0}
-          caption="Total expert applications"
+          caption="Tổng số hồ sơ ứng tuyển của chuyên gia"
           icon={FileText}
           tone="orange"
           loading={isLoadingSummary}
@@ -161,7 +161,7 @@ function AdminDashboardForm() {
       <div className="grid gap-4 xl:grid-cols-[1fr_360px]">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-4">
-            <CardTitle>User Growth Trend</CardTitle>
+            <CardTitle>Xu hướng tăng trưởng người dùng</CardTitle>
 
             <div className="rounded-md border px-3 py-1 text-sm text-muted-foreground">
               {currentYear}
@@ -179,7 +179,7 @@ function AdminDashboardForm() {
         <div className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Account Roles</CardTitle>
+              <CardTitle>Vai trò tài khoản</CardTitle>
             </CardHeader>
 
             <CardContent>
@@ -194,7 +194,7 @@ function AdminDashboardForm() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Project Status</CardTitle>
+              <CardTitle>Trạng thái dự án</CardTitle>
             </CardHeader>
 
             <CardContent>
@@ -211,9 +211,9 @@ function AdminDashboardForm() {
         <CardHeader className="space-y-4">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <CardTitle>Recent Accounts</CardTitle>
+              <CardTitle>Tài khoản gần đây</CardTitle>
               <p className="mt-1 text-sm text-muted-foreground">
-                Filter and review newly created platform users.
+                Lọc và xem xét người dùng mới tạo trên nền tảng.
               </p>
             </div>
 
@@ -226,7 +226,7 @@ function AdminDashboardForm() {
                     setPage(0);
                     setSearch(event.target.value);
                   }}
-                  placeholder="Search name, email, phone"
+                  placeholder="Tìm theo tên, email, số điện thoại"
                   className="pl-9"
                 />
               </div>
@@ -239,13 +239,13 @@ function AdminDashboardForm() {
                 }}
               >
                 <SelectTrigger className="w-full sm:w-36">
-                  <SelectValue placeholder="Role" />
+                  <SelectValue placeholder="Vai trò" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="ALL">All roles</SelectItem>
-                  <SelectItem value="CLIENT">Client</SelectItem>
-                  <SelectItem value="EXPERT">Expert</SelectItem>
-                  <SelectItem value="ADMIN">Admin</SelectItem>
+                  <SelectItem value="ALL">Tất cả vai trò</SelectItem>
+                  <SelectItem value="CLIENT">Khách hàng</SelectItem>
+                  <SelectItem value="EXPERT">Chuyên gia</SelectItem>
+                  <SelectItem value="ADMIN">Quản trị viên</SelectItem>
                 </SelectContent>
               </Select>
 
@@ -257,14 +257,14 @@ function AdminDashboardForm() {
                 }}
               >
                 <SelectTrigger className="w-full sm:w-40">
-                  <SelectValue placeholder="Status" />
+                  <SelectValue placeholder="Trạng thái" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="ALL">All status</SelectItem>
-                  <SelectItem value="ACTIVE">Active</SelectItem>
-                  <SelectItem value="INACTIVE">Inactive</SelectItem>
-                  <SelectItem value="BANNED">Banned</SelectItem>
-                  <SelectItem value="LOCKED">Locked</SelectItem>
+                  <SelectItem value="ALL">Tất cả trạng thái</SelectItem>
+                  <SelectItem value="ACTIVE">Đang hoạt động</SelectItem>
+                  <SelectItem value="INACTIVE">Không hoạt động</SelectItem>
+                  <SelectItem value="BANNED">Đã khóa</SelectItem>
+                  <SelectItem value="LOCKED">Bị khóa</SelectItem>
                 </SelectContent>
               </Select>
 
@@ -276,13 +276,13 @@ function AdminDashboardForm() {
                 }}
               >
                 <SelectTrigger className="w-full sm:w-36">
-                  <SelectValue placeholder="Range" />
+                  <SelectValue placeholder="Khoảng thời gian" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="0">All time</SelectItem>
-                  <SelectItem value="30">30 minutes</SelectItem>
-                  <SelectItem value="1440">24 hours</SelectItem>
-                  <SelectItem value="10080">7 days</SelectItem>
+                  <SelectItem value="0">Tất cả thời gian</SelectItem>
+                  <SelectItem value="30">30 phút</SelectItem>
+                  <SelectItem value="1440">24 giờ</SelectItem>
+                  <SelectItem value="10080">7 ngày</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -297,16 +297,16 @@ function AdminDashboardForm() {
 
           <div className="flex items-center justify-between border-t px-4 py-3">
             <div className="text-sm text-muted-foreground">
-              Page{" "}
+              Trang{" "}
               <span className="font-medium text-foreground">{page + 1}</span>
               {meta ? (
                 <>
                   {" "}
-                  · Showing{" "}
+                  · Đang hiển thị{" "}
                   <span className="font-medium text-foreground">
                     {meta.currentElements}
                   </span>{" "}
-                  accounts
+                  tài khoản
                 </>
               ) : null}
             </div>
@@ -319,7 +319,7 @@ function AdminDashboardForm() {
                 onClick={() => setPage((value) => Math.max(value - 1, 0))}
               >
                 <ChevronLeft className="size-4" />
-                Previous
+                Trước
               </Button>
 
               <Button
@@ -328,7 +328,7 @@ function AdminDashboardForm() {
                 disabled={!meta?.hasNext || recentAccountsQuery.isFetching}
                 onClick={() => setPage((value) => value + 1)}
               >
-                Next
+                Tiếp
                 <ChevronRight className="size-4" />
               </Button>
             </div>

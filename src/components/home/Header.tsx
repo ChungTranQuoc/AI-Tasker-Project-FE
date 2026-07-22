@@ -39,10 +39,10 @@ function Header() {
 
         <div className="hidden flex-1 items-center justify-end gap-3 md:flex">
           <Button asChild variant="outline">
-            <Link to={loginPath}>Sign In</Link>
+            <Link to={loginPath}>Đăng nhập</Link>
           </Button>
           <Button asChild>
-            <Link to={registerPath}>Get Started</Link>
+            <Link to={registerPath}>Bắt đầu</Link>
           </Button>
         </div>
 
@@ -51,12 +51,12 @@ function Header() {
             <SheetTrigger asChild>
               <Button type="button" variant="ghost" size="icon">
                 <Menu className="size-5" />
-                <span className="sr-only">Open main menu</span>
+                <span className="sr-only">Mở menu chính</span>
               </Button>
             </SheetTrigger>
             <SheetContent>
               <SheetHeader>
-                <SheetTitle>Navigation</SheetTitle>
+                <SheetTitle>Điều hướng</SheetTitle>
               </SheetHeader>
 
               <div className="flex flex-col gap-2 px-4">
@@ -71,12 +71,12 @@ function Header() {
                 <div className="mt-3 grid gap-2 border-t pt-4">
                   <SheetClose asChild>
                     <Button asChild variant="outline" className="w-full">
-                      <Link to={loginPath}>Sign In</Link>
+                      <Link to={loginPath}>Đăng nhập</Link>
                     </Button>
                   </SheetClose>
                   <SheetClose asChild>
                     <Button asChild className="w-full">
-                      <Link to={registerPath}>Get Started</Link>
+                      <Link to={registerPath}>Bắt đầu</Link>
                     </Button>
                   </SheetClose>
                 </div>

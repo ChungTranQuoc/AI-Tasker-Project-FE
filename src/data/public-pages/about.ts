@@ -4,30 +4,30 @@ import { ROUTES } from "@/models/routePath";
 
 export const aboutValues = [
   {
-    title: "Security",
-    description: "Support safer workflows for project communication.",
+    title: "Bảo mật",
+    description: "Hỗ trợ quy trình trao đổi dự án an toàn hơn.",
     href: ROUTES.PRICING_PAGE,
-    action: "View Pricing",
+    action: "Xem bảng giá",
     icon: LockKeyhole,
   },
   {
-    title: "Innovation",
-    description: "Help teams explore practical AI use cases.",
+    title: "Đổi mới",
+    description: "Giúp các đội ngũ khám phá những ứng dụng AI thiết thực.",
     href: ROUTES.MARKETPLACE_PAGE,
-    action: "Explore Services",
+    action: "Khám phá dịch vụ",
     icon: Sparkles,
   },
   {
-    title: "Clarity",
-    description: "Make AI service expectations easier to compare.",
+    title: "Minh bạch",
+    description: "Giúp việc so sánh kỳ vọng đối với dịch vụ AI trở nên dễ dàng hơn.",
     href: ROUTES.PROJECTS_PAGE,
-    action: "View Projects",
+    action: "Xem dự án",
     icon: Target,
   },
 ];
 
 export const aboutStats = [
-  { value: "AI", label: "Specialized service focus" },
-  { value: "2 roles", label: "Client and expert workflows" },
-  { value: "1 place", label: "Briefs, chat, invoices, files" },
+  { value: "AI", label: "Tập trung vào dịch vụ chuyên biệt" },
+  { value: "2 vai trò", label: "Quy trình dành cho khách hàng và chuyên gia" },
+  { value: "1 nơi", label: "Yêu cầu, trao đổi, hóa đơn và tệp" },
 ];

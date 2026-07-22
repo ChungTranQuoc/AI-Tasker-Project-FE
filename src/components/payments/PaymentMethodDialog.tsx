@@ -48,13 +48,13 @@ function formatPaymentAmount(amount?: number | null, currency = "VND") {
 function PaymentMethodDialog({
   open,
   onOpenChange,
-  title = "Payment invoice",
-  description = "Review this payment before submitting it.",
+  title = "Hóa đơn thanh toán",
+  description = "Kiểm tra khoản thanh toán này trước khi gửi.",
   amount,
   currency,
   paymentSubject,
   paymentDescription,
-  referenceLabel = "Reference",
+  referenceLabel = "Tham chiếu",
   referenceValue,
   walletDisabledReason,
   sepayDisabledReason,
@@ -69,8 +69,8 @@ function PaymentMethodDialog({
   const summaryRows = useMemo(
     () =>
       [
-        { label: "Amount", value: displayAmount },
-        { label: "Total due", value: displayAmount, strong: true },
+        { label: "Số tiền", value: displayAmount },
+        { label: "Tổng cần thanh toán", value: displayAmount, strong: true },
       ].filter((row) => Boolean(row.value)),
     [displayAmount],
   );
@@ -128,7 +128,7 @@ function PaymentMethodDialog({
               {displayAmount ? (
                 <div className="shrink-0 text-left sm:text-right">
                   <p className="text-xs font-bold uppercase text-muted-foreground">
-                    Due
+                    Cần thanh toán
                   </p>
                   <p className="mt-1 whitespace-nowrap text-xl font-extrabold text-primary">
                     {displayAmount}
@@ -173,14 +173,13 @@ function PaymentMethodDialog({
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
               <ShieldCheck className="size-4 text-primary" />
-              Select a method, then submit. The backend creates the real invoice
-              only after payment succeeds.
+              Chọn phương thức rồi gửi. Hệ thống chỉ tạo hóa đơn chính thức sau khi thanh toán thành công.
             </div>
 
             <PaymentMethodOption
               icon={<WalletCards className="size-5" />}
-              title="System wallet"
-              description="Use your platform wallet balance."
+              title="Ví hệ thống"
+              description="Sử dụng số dư ví trên nền tảng."
               selected={selectedMethod === "WALLET"}
               disabled={Boolean(walletDisabledReason) || isSubmitting}
               disabledReason={walletDisabledReason}
@@ -189,8 +188,8 @@ function PaymentMethodDialog({
 
             <PaymentMethodOption
               icon={<Landmark className="size-5" />}
-              title="SePay bank transfer"
-              description="Pay from your bank through SePay."
+              title="Chuyển khoản ngân hàng qua SePay"
+              description="Thanh toán từ ngân hàng của bạn qua SePay."
               selected={selectedMethod === "SEPAY"}
               disabled={Boolean(sepayDisabledReason) || isSubmitting}
               disabledReason={sepayDisabledReason}
@@ -207,7 +206,7 @@ function PaymentMethodDialog({
             className="rounded-md font-bold"
             onClick={() => handleOpenChange(false)}
           >
-            Cancel
+            Hủy
           </Button>
           <Button
             type="button"
@@ -216,10 +215,10 @@ function PaymentMethodDialog({
             onClick={handleSubmit}
           >
             {isSubmitting
-              ? "Submitting..."
+              ? "Đang gửi..."
               : selectedMethod === "SEPAY"
-                ? "Create SePay payment"
-                : "Pay with wallet"}
+                ? "Tạo thanh toán SePay"
+                : "Thanh toán bằng ví"}
           </Button>
           </div>
         </div>

@@ -59,7 +59,7 @@ function WalletDashboard() {
           if (!open) setLatestDepositPayment(null);
         }}
         payment={latestDepositPayment}
-        title="Wallet deposit SePay payment"
+        title="Thanh toán nạp ví qua SePay"
       />
 
       <WalletTransactionHistory

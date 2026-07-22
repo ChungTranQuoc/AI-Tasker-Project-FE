@@ -14,10 +14,10 @@ import { useClientRatingDetails } from "@/hooks/useClientRatingManagement";
 import type { ClientOwnReview } from "@/types/clientRating.type";
 
 const formatReviewDate = (value?: string | null) => {
-  if (!value) return "Date unavailable";
+  if (!value) return "Không có thông tin ngày";
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Date unavailable";
-  return new Intl.DateTimeFormat("en", {
+  if (Number.isNaN(date.getTime())) return "Không có thông tin ngày";
+  return new Intl.DateTimeFormat("vi-VN", {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(date);
@@ -38,7 +38,7 @@ function ClientRatingDetailDialog({
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-lg font-extrabold">
-            Review Details
+            Chi tiết đánh giá
           </DialogTitle>
           <DialogDescription className="line-clamp-2 pr-7">
             {item?.sourceTitle}
@@ -51,14 +51,14 @@ function ClientRatingDetailDialog({
           </div>
         ) : detailsQuery.isError ? (
           <div className="py-8 text-center">
-            <p className="font-bold text-foreground">Could not load this review</p>
+            <p className="font-bold text-foreground">Không thể tải đánh giá này</p>
             <Button
               type="button"
               variant="outline"
               className="mt-4"
               onClick={() => void detailsQuery.refetch()}
             >
-              Try again
+              Thử lại
             </Button>
           </div>
         ) : rating ? (
@@ -72,19 +72,19 @@ function ClientRatingDetailDialog({
 
             <div className="rounded-md border border-border bg-muted/30 p-4">
               <p className="text-xs font-bold uppercase text-muted-foreground">
-                Expert
+                Chuyên gia
               </p>
               <p className="mt-1 font-bold text-foreground">
-                {rating.expertName || "Expert"}
+                {rating.expertName || "Chuyên gia"}
               </p>
             </div>
 
             <div>
               <p className="text-xs font-bold uppercase text-muted-foreground">
-                Your review
+                Nội dung đánh giá của bạn
               </p>
               <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-foreground">
-                {rating.review?.trim() || "No written review."}
+                {rating.review?.trim() || "Không có nhận xét bằng văn bản."}
               </p>
             </div>
           </div>
@@ -92,7 +92,7 @@ function ClientRatingDetailDialog({
 
         <DialogFooter>
           <Button type="button" onClick={() => onOpenChange(false)}>
-            Close
+            Đóng
           </Button>
         </DialogFooter>
       </DialogContent>

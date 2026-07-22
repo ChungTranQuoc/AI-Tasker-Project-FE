@@ -34,8 +34,8 @@ const PurchasedServicesSection = ({
     return (
       <EmptyState
         icon={Sparkles}
-        title="No purchased AI services"
-        description="AI services you buy from the marketplace will appear here."
+        title="Không có dịch vụ AI đã mua"
+        description="Dịch vụ AI bạn mua trên chợ dịch vụ sẽ xuất hiện tại đây."
       />
     );
   }

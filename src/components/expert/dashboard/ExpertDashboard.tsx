@@ -23,23 +23,23 @@ function ExpertDashboard() {
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div>
           <h1 className="text-3xl font-bold text-foreground">
-            Expert Dashboard
+            Bảng điều khiển chuyên gia
           </h1>
           <p className="mt-2 text-muted-foreground">
-            Track your monthly performance and project pipeline.
+            Theo dõi hiệu suất hằng tháng và tiến trình các dự án.
           </p>
         </div>
 
         <div className="flex gap-3">
           <Button type="button" variant="outline">
-            Generate Report
+            Xuất báo cáo
           </Button>
 
           <Button
             type="button"
             onClick={() => navigate(`${ROUTES.EXPERT_PAGE}/${ROUTES.WALLET}`)}
           >
-            Withdraw Funds
+            Rút tiền
           </Button>
         </div>
       </div>

@@ -127,7 +127,7 @@ function formatNotificationTime(createdAt: string) {
 
   if (Number.isNaN(date.getTime())) return "";
 
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat("vi-VN", {
     month: "short",
     day: "numeric",
     hour: "2-digit",
@@ -304,7 +304,7 @@ function NotificationBell() {
               {unreadCount > 99 ? "99+" : unreadCount}
             </span>
           ) : null}
-          <span className="sr-only">Notifications</span>
+          <span className="sr-only">Thông báo</span>
         </Button>
       </PopoverTrigger>
 
@@ -312,12 +312,12 @@ function NotificationBell() {
         <div className="flex items-center justify-between border-b bg-muted/40 px-4 py-3">
           <div>
             <h2 className="text-sm font-extrabold text-foreground">
-              Notifications
+              Thông báo
             </h2>
             <p className="mt-1 text-xs text-muted-foreground">
               {unreadCount > 0
                 ? `${unreadCount} unread`
-                : "No unread notifications"}
+                : "Không có thông báo chưa đọc"}
             </p>
           </div>
 
@@ -334,7 +334,7 @@ function NotificationBell() {
               ) : (
                 <CheckCheck className="size-4" />
               )}
-              Mark all read
+              Đánh dấu tất cả là đã đọc
             </Button>
           ) : null}
         </div>
@@ -348,14 +348,14 @@ function NotificationBell() {
 
           {notificationsQuery.isError ? (
             <div className="space-y-3 px-4 py-8 text-center">
-              <p className="text-sm font-medium">Could not load notifications</p>
+              <p className="text-sm font-medium">Không thể tải thông báo</p>
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 onClick={() => void notificationsQuery.refetch()}
               >
-                Retry
+                Thử lại
               </Button>
             </div>
           ) : null}
@@ -366,7 +366,7 @@ function NotificationBell() {
             <div className="flex flex-col items-center gap-2 px-4 py-10 text-center text-muted-foreground">
               <Inbox className="size-7" />
               <p className="text-sm font-medium text-foreground">
-                No notifications yet
+                Chưa có thông báo
               </p>
             </div>
           ) : null}
@@ -399,7 +399,7 @@ function NotificationBell() {
                     </span>
                     {!notification.isRead ? (
                       <span className="mt-0.5 shrink-0 rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold text-primary-foreground">
-                        New
+                        Tạo mới
                       </span>
                     ) : null}
                   </span>

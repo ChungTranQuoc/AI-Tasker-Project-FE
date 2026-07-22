@@ -80,7 +80,7 @@ export const useAdminContentModeration = () => {
   const removeJobPostMutation = useMutation({
     mutationFn: removeJobPost,
     onSuccess: async () => {
-      toast.success("Job post removed");
+      toast.success("Đã gỡ bài đăng dự án");
       setModerationTarget(null);
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: adminJobPostsQueryKey }),
@@ -90,13 +90,13 @@ export const useAdminContentModeration = () => {
       ]);
     },
     onError: (error) =>
-      toast.error(getApiErrorMessage(error, "Remove job post failed")),
+      toast.error(getApiErrorMessage(error, "Xóa bài đăng dự án thất bại")),
   });
 
   const removeAIServiceMutation = useMutation({
     mutationFn: removeAIService,
     onSuccess: async () => {
-      toast.success("AI service removed");
+      toast.success("Đã gỡ dịch vụ AI");
       setModerationTarget(null);
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: adminAIServicesQueryKey }),
@@ -106,7 +106,7 @@ export const useAdminContentModeration = () => {
       ]);
     },
     onError: (error) =>
-      toast.error(getApiErrorMessage(error, "Remove AI service failed")),
+      toast.error(getApiErrorMessage(error, "Xóa dịch vụ AI thất bại")),
   });
 
   const submitSearch = () => {

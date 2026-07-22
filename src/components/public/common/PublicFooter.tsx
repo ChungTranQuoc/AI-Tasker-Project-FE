@@ -7,30 +7,30 @@ import { ROUTES } from "@/models/routePath";
 
 const footerSections = [
   {
-    title: "Platform",
+    title: "Nền tảng",
     links: [
-      { label: "Marketplace", href: ROUTES.MARKETPLACE_PAGE },
-      { label: "For Clients", href: ROUTES.CLIENTS_PUBLIC_PAGE },
-      { label: "For Experts", href: ROUTES.EXPERTS_PUBLIC_PAGE },
-      { label: "Projects", href: ROUTES.PROJECTS_PAGE },
+      { label: "Chợ dịch vụ", href: ROUTES.MARKETPLACE_PAGE },
+      { label: "Dành cho khách hàng", href: ROUTES.CLIENTS_PUBLIC_PAGE },
+      { label: "Dành cho chuyên gia", href: ROUTES.EXPERTS_PUBLIC_PAGE },
+      { label: "Dự án", href: ROUTES.PROJECTS_PAGE },
     ],
   },
   {
-    title: "Trust",
+    title: "Tin cậy",
     links: [
-      { label: "Pricing", href: ROUTES.PRICING_PAGE },
-      { label: "About", href: ROUTES.ABOUT_PAGE },
-      { label: "Escrow Workflow", href: ROUTES.PRICING_PAGE },
-      { label: "Project Examples", href: ROUTES.PROJECTS_PAGE },
+      { label: "Định giá", href: ROUTES.PRICING_PAGE },
+      { label: "Giới thiệu", href: ROUTES.ABOUT_PAGE },
+      { label: "Quy trình ký quỹ", href: ROUTES.PRICING_PAGE },
+      { label: "Dự án mẫu", href: ROUTES.PROJECTS_PAGE },
     ],
   },
   {
-    title: "Account",
+    title: "Tài khoản",
     links: [
-      { label: "Sign In", href: `${ROUTES.AUTH_PAGE}/${ROUTES.LOGIN_PAGE}` },
-      { label: "Create Account", href: `${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}` },
-      { label: "Client Dashboard", href: `${ROUTES.CLIENT_PAGE}/${ROUTES.DASHBOARD_PAGE}` },
-      { label: "Expert Dashboard", href: `${ROUTES.EXPERT_PAGE}/${ROUTES.DASHBOARD_PAGE}` },
+      { label: "Đăng nhập", href: `${ROUTES.AUTH_PAGE}/${ROUTES.LOGIN_PAGE}` },
+      { label: "Tạo tài khoản", href: `${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}` },
+      { label: "Bảng điều khiển khách hàng", href: `${ROUTES.CLIENT_PAGE}/${ROUTES.DASHBOARD_PAGE}` },
+      { label: "Bảng điều khiển chuyên gia", href: `${ROUTES.EXPERT_PAGE}/${ROUTES.DASHBOARD_PAGE}` },
     ],
   },
 ];
@@ -45,10 +45,10 @@ function PublicFooter() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.08] px-3 py-1 text-xs font-bold text-white/75">
               <Sparkles className="size-3.5 text-[#FF9D12]" />
-              AI expert delivery, made easier to trust
+              Bàn giao sản phẩm AI đáng tin cậy hơn
             </div>
             <h2 className="mt-4 max-w-3xl text-2xl font-black tracking-tight sm:text-4xl">
-              Start with a clearer brief. End with a delivered AI product.
+              Bắt đầu bằng yêu cầu rõ ràng. Kết thúc với sản phẩm AI được bàn giao.
             </h2>
           </div>
 
@@ -58,7 +58,7 @@ function PublicFooter() {
             className="h-12 rounded-full bg-[#FF8A00] px-6 font-extrabold text-white hover:bg-[#F97316]"
           >
             <Link to={registerPath}>
-              Post a Project
+              Đăng dự án
               <ArrowUpRight className="size-4" />
             </Link>
           </Button>
@@ -68,12 +68,11 @@ function PublicFooter() {
           <div className="flex flex-col items-start gap-5">
             <AppLogo />
             <p className="max-w-md text-sm leading-7 text-white/60">
-              AITasker connects businesses with vetted AI developers, prompt
-              engineers, automation builders, and machine learning specialists.
+              AITasker kết nối doanh nghiệp với nhà phát triển AI, kỹ sư prompt, chuyên gia tự động hóa và chuyên gia học máy đã được tuyển chọn.
             </p>
             <div className="inline-flex items-center gap-2 rounded-md border border-emerald-400/25 bg-emerald-400/10 px-3 py-2 text-sm font-bold text-emerald-100">
               <ShieldCheck className="size-4" />
-              Milestone and invoice surfaces are built into the workflow.
+              Cột mốc và hóa đơn được tích hợp ngay trong quy trình.
             </div>
           </div>
 
@@ -101,8 +100,8 @@ function PublicFooter() {
         </div>
 
         <div className="flex flex-col gap-2 border-t border-white/10 pt-6 text-xs font-semibold text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <span>© 2026 AI-Tasker. Built for focused AI service delivery.</span>
-          <span>Escrow-ready projects, expert proposals, and clean handoff.</span>
+          <span>© 2026 AI-Tasker. Được xây dựng để bàn giao dịch vụ AI đúng trọng tâm.</span>
+          <span>Dự án sẵn sàng ký quỹ, đề xuất chuyên gia và bàn giao rõ ràng.</span>
         </div>
       </div>
     </footer>

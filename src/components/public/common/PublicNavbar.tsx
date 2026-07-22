@@ -45,14 +45,14 @@ function PublicNavbar() {
 
         <div className="hidden flex-1 items-center justify-end gap-3 md:flex">
           <Button asChild variant="outline" className="h-10 rounded-md font-bold">
-            <Link to={loginPath}>Sign In</Link>
+            <Link to={loginPath}>Đăng nhập</Link>
           </Button>
           <Button
             asChild
             className="h-10 rounded-full bg-primary px-5 font-extrabold text-primary-foreground shadow-[0_12px_28px_rgb(255_138_0/0.24)] hover:bg-primary-dark"
           >
             <Link to={registerPath}>
-              Post a Project
+              Đăng dự án
               <ArrowUpRight className="size-4" />
             </Link>
           </Button>
@@ -63,12 +63,12 @@ function PublicNavbar() {
             <SheetTrigger asChild>
               <Button type="button" variant="ghost" size="icon">
                 <Menu className="size-5" />
-                <span className="sr-only">Open main menu</span>
+                <span className="sr-only">Mở menu chính</span>
               </Button>
             </SheetTrigger>
             <SheetContent>
               <SheetHeader>
-                <SheetTitle>Navigation</SheetTitle>
+                <SheetTitle>Điều hướng</SheetTitle>
               </SheetHeader>
 
               <div className="flex flex-col gap-2 px-4">
@@ -90,12 +90,12 @@ function PublicNavbar() {
                 <div className="mt-3 grid gap-2 border-t pt-4">
                   <SheetClose asChild>
                     <Button asChild variant="outline" className="w-full">
-                      <Link to={loginPath}>Sign In</Link>
+                      <Link to={loginPath}>Đăng nhập</Link>
                     </Button>
                   </SheetClose>
                   <SheetClose asChild>
                     <Button asChild className="w-full">
-                      <Link to={registerPath}>Post a Project</Link>
+                      <Link to={registerPath}>Đăng dự án</Link>
                     </Button>
                   </SheetClose>
                 </div>

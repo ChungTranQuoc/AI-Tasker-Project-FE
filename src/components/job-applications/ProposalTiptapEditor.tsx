@@ -78,10 +78,10 @@ function ProposalEditorToolbar({ editor }: { editor: Editor }) {
     <div
       className="flex flex-wrap items-center gap-1 border-b bg-muted/30 p-2"
       role="toolbar"
-      aria-label="Proposal formatting"
+      aria-label="Định dạng đề xuất"
     >
       <ToolbarButton
-        label="Bold"
+        label="In đậm"
         active={state.isBold}
         onClick={() => editor.chain().focus().toggleBold().run()}
       >
@@ -89,7 +89,7 @@ function ProposalEditorToolbar({ editor }: { editor: Editor }) {
       </ToolbarButton>
 
       <ToolbarButton
-        label="Italic"
+        label="In nghiêng"
         active={state.isItalic}
         onClick={() => editor.chain().focus().toggleItalic().run()}
       >
@@ -97,7 +97,7 @@ function ProposalEditorToolbar({ editor }: { editor: Editor }) {
       </ToolbarButton>
 
       <ToolbarButton
-        label="Strikethrough"
+        label="Gạch ngang"
         active={state.isStrike}
         onClick={() => editor.chain().focus().toggleStrike().run()}
       >
@@ -105,7 +105,7 @@ function ProposalEditorToolbar({ editor }: { editor: Editor }) {
       </ToolbarButton>
 
       <ToolbarButton
-        label="Heading level 2"
+        label="Tiêu đề cấp 2"
         active={state.isHeading}
         onClick={() =>
           editor.chain().focus().toggleHeading({ level: 2 }).run()
@@ -115,7 +115,7 @@ function ProposalEditorToolbar({ editor }: { editor: Editor }) {
       </ToolbarButton>
 
       <ToolbarButton
-        label="Bullet list"
+        label="Danh sách dấu đầu dòng"
         active={state.isBulletList}
         onClick={() => editor.chain().focus().toggleBulletList().run()}
       >
@@ -123,7 +123,7 @@ function ProposalEditorToolbar({ editor }: { editor: Editor }) {
       </ToolbarButton>
 
       <ToolbarButton
-        label="Numbered list"
+        label="Danh sách đánh số"
         active={state.isOrderedList}
         onClick={() => editor.chain().focus().toggleOrderedList().run()}
       >
@@ -131,7 +131,7 @@ function ProposalEditorToolbar({ editor }: { editor: Editor }) {
       </ToolbarButton>
 
       <ToolbarButton
-        label="Blockquote"
+        label="Trích dẫn"
         active={state.isBlockquote}
         onClick={() => editor.chain().focus().toggleBlockquote().run()}
       >
@@ -139,7 +139,7 @@ function ProposalEditorToolbar({ editor }: { editor: Editor }) {
       </ToolbarButton>
 
       <ToolbarButton
-        label="Code block"
+        label="Khối mã"
         active={state.isCodeBlock}
         onClick={() => editor.chain().focus().toggleCodeBlock().run()}
       >
@@ -149,7 +149,7 @@ function ProposalEditorToolbar({ editor }: { editor: Editor }) {
       <div className="mx-1 h-5 w-px bg-border" aria-hidden="true" />
 
       <ToolbarButton
-        label="Undo"
+        label="Hoàn tác"
         disabled={!state.canUndo}
         onClick={() => editor.chain().focus().undo().run()}
       >
@@ -157,7 +157,7 @@ function ProposalEditorToolbar({ editor }: { editor: Editor }) {
       </ToolbarButton>
 
       <ToolbarButton
-        label="Redo"
+        label="Làm lại"
         disabled={!state.canRedo}
         onClick={() => editor.chain().focus().redo().run()}
       >
@@ -181,7 +181,7 @@ function ProposalTiptapEditor({
         },
       }),
       Placeholder.configure({
-        placeholder: "Describe your technical solution and workflow...",
+        placeholder: "Mô tả giải pháp kỹ thuật và quy trình thực hiện...",
       }),
     ],
     content: value,
@@ -256,7 +256,7 @@ function ProposalTiptapEditor({
       </div>
 
       <div className="flex justify-end text-xs text-muted-foreground">
-        {characterCount} characters
+        {characterCount} ký tự
       </div>
     </div>
   );

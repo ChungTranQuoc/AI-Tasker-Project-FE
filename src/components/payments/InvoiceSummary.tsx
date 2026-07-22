@@ -7,7 +7,7 @@ type InvoiceSummaryProps = {
 };
 
 const InvoiceSummary = ({ invoice }: InvoiceSummaryProps) => (
-  <InvoicePanel invoice={invoice} title="Invoice issued" />
+  <InvoicePanel invoice={invoice} title="Đã phát hành hóa đơn" />
 );
 
 export default InvoiceSummary;

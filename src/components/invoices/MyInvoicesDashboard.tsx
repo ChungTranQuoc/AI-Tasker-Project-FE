@@ -15,10 +15,10 @@ import type { InvoiceResponse } from "@/types/payment.type";
 type InvoiceFilter = InvoiceTypeFilter | "ALL";
 
 const filters: Array<{ label: string; value: InvoiceFilter }> = [
-  { label: "All", value: "ALL" },
-  { label: "Projects", value: "PROJECT_COMPLETION" },
-  { label: "AI Services", value: "SERVICE_ORDER" },
-  { label: "Disputes", value: "DISPUTE_RESOLUTION" },
+  { label: "Tất cả", value: "ALL" },
+  { label: "Dự án", value: "PROJECT_COMPLETION" },
+  { label: "Dịch vụ AI", value: "SERVICE_ORDER" },
+  { label: "Tranh chấp", value: "DISPUTE_RESOLUTION" },
 ];
 
 const formatDate = (value?: string | null) => {
@@ -27,7 +27,7 @@ const formatDate = (value?: string | null) => {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "N/A";
 
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat("vi-VN", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -55,11 +55,11 @@ function MyInvoicesDashboard() {
         <div>
           <div className="flex items-center gap-2 text-sm font-bold uppercase text-primary">
             <ReceiptText className="size-4" />
-            Billing
+            Hóa đơn và thanh toán
           </div>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight">Invoices</h1>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight">Hóa đơn</h1>
           <p className="mt-1 text-muted-foreground">
-            View issued invoices for completed projects and purchased AI services.
+            Xem hóa đơn đã phát hành cho dự án hoàn thành và dịch vụ AI đã mua.
           </p>
         </div>
 
@@ -72,7 +72,7 @@ function MyInvoicesDashboard() {
           <RefreshCcw
             className={cn("size-4", invoicesQuery.isFetching && "animate-spin")}
           />
-          Refresh
+          Làm mới
         </Button>
       </div>
 
@@ -95,12 +95,12 @@ function MyInvoicesDashboard() {
             <table className="w-full text-[13px]">
               <thead className="bg-muted/50">
                 <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  <th className="px-4 py-4">Invoice</th>
-                  <th className="px-4 py-4">Type</th>
-                  <th className="px-4 py-4">Amount</th>
-                  <th className="px-4 py-4">Paid</th>
-                  <th className="px-4 py-4">Issued</th>
-                  <th className="px-4 py-4 text-right">Action</th>
+                  <th className="px-4 py-4">Hóa đơn</th>
+                  <th className="px-4 py-4">Loại</th>
+                  <th className="px-4 py-4">Số tiền</th>
+                  <th className="px-4 py-4">Đã thanh toán</th>
+                  <th className="px-4 py-4">Đã phát hành</th>
+                  <th className="px-4 py-4 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody>
@@ -109,7 +109,7 @@ function MyInvoicesDashboard() {
                     <td colSpan={6} className="px-4 py-10">
                       <div className="flex items-center gap-2 text-muted-foreground">
                         <Spinner />
-                        Loading invoices...
+                        Đang tải hóa đơn...
                       </div>
                     </td>
                   </tr>
@@ -122,9 +122,9 @@ function MyInvoicesDashboard() {
                         <div className="flex size-12 items-center justify-center rounded-full bg-muted">
                           <FileText className="size-6 text-muted-foreground" />
                         </div>
-                        <h3 className="mt-4 font-semibold">No invoices yet</h3>
+                        <h3 className="mt-4 font-semibold">Chưa có hóa đơn</h3>
                         <p className="mt-1 text-sm text-muted-foreground">
-                          Paid services and completed projects will create invoices here.
+                          Dịch vụ đã thanh toán và dự án đã hoàn thành sẽ tạo hóa đơn tại đây.
                         </p>
                       </div>
                     </td>
@@ -141,7 +141,7 @@ function MyInvoicesDashboard() {
                         {invoice.invoiceCode || `#${invoice.invoiceId}`}
                       </div>
                       <div className="mt-1 text-xs text-muted-foreground">
-                        Payment #{invoice.paymentTransactionId ?? "N/A"}
+                        Thanh toán #{invoice.paymentTransactionId ?? "Không có"}
                       </div>
                     </td>
                     <td className="px-4 py-5">
@@ -165,7 +165,7 @@ function MyInvoicesDashboard() {
                         variant="outline"
                         onClick={() => setSelectedInvoiceId(invoice.invoiceId)}
                       >
-                        View detail
+                        Xem chi tiết
                       </Button>
                     </td>
                   </tr>
@@ -183,7 +183,7 @@ function MyInvoicesDashboard() {
         onOpenChange={(open) => {
           if (!open) setSelectedInvoiceId(null);
         }}
-        title="Invoice details"
+        title="Chi tiết hóa đơn"
       />
     </section>
   );

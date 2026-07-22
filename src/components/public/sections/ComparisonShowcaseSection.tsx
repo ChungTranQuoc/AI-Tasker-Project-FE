@@ -11,14 +11,14 @@ type ComparisonShowcaseSectionProps = {
 };
 
 function ComparisonShowcaseSection({
-  title = "Why wait on vague promises?",
-  description = "AITasker makes AI service delivery easier to understand before the work starts and easier to track after it begins.",
-  oldTitle = "Generic freelance flow",
-  newTitle = "AI-Tasker flow",
+  title = "Tại sao phải chờ đợi những cam kết mơ hồ?",
+  description = "AITasker giúp quy trình bàn giao dịch vụ AI rõ ràng hơn trước khi bắt đầu và dễ theo dõi hơn trong quá trình thực hiện.",
+  oldTitle = "Quy trình thuê ngoài thông thường",
+  newTitle = "Quy trình AI-Tasker",
 }: ComparisonShowcaseSectionProps) {
   return (
     <section className="w-full bg-muted-section/70 px-4 py-16 sm:px-6 lg:px-8 lg:py-20 xl:px-10 2xl:px-12">
-      <SectionHeader eyebrow="Old way vs new way" title={title} description={description} />
+      <SectionHeader eyebrow="Cách cũ và cách mới" title={title} description={description} />
 
       <div className="grid gap-5 lg:grid-cols-[1fr_auto_1fr] lg:items-stretch">
         <div className="rounded-md border border-border bg-card p-6 shadow-sm">
@@ -37,7 +37,7 @@ function ComparisonShowcaseSection({
 
         <div className="hidden items-center justify-center lg:flex">
           <div className="flex size-14 items-center justify-center rounded-full bg-[#070A12] text-sm font-black text-white shadow-[0_18px_40px_rgb(15_23_42/0.18)]">
-            VS
+            SO VỚI
           </div>
         </div>
 

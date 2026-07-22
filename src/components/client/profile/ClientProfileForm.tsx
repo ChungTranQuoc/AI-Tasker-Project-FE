@@ -48,7 +48,7 @@ function ClientProfileForm() {
     }) => updateClientProfileApi(id, data),
     onSuccess: (data) => {
       dispatch(setCurrentUser(data));
-      toast.success("Update profile successfully");
+      toast.success("Cập nhật hồ sơ thành công");
     },
     onError: (error: any) => {
       toast.error(error.response?.data?.messages);
@@ -102,7 +102,7 @@ function ClientProfileForm() {
         data: updateClientProfileRequest,
       });
     } catch {
-      toast.error("Failed to upload avatar. Please try again.");
+      toast.error("Tải ảnh đại diện lên thất bại. Vui lòng thử lại.");
     } finally {
       setIsSaving(false);
     }
@@ -118,20 +118,20 @@ function ClientProfileForm() {
             render={({ field }) => (
               <Card>
                 <CardHeader>
-                  <CardTitle>Profile Avatar</CardTitle>
-                  <CardDescription>Change your profile picture</CardDescription>
+                  <CardTitle>Ảnh đại diện hồ sơ</CardTitle>
+                  <CardDescription>Thay đổi ảnh đại diện của bạn</CardDescription>
                 </CardHeader>
 
                 <CardContent className="flex flex-col items-center gap-4">
                   <Avatar className="size-36 border-4 border-primary/10">
-                    <AvatarImage src={field.value ?? ""} alt="Avatar preview" />
+                    <AvatarImage src={field.value ?? ""} alt="Xem trước ảnh đại diện" />
                     <AvatarFallback className="text-xl font-semibold">
-                      CN
+                      KH
                     </AvatarFallback>
                   </Avatar>
 
                   <Label className="cursor-pointer rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
-                    Upload avatar
+                    Tải ảnh đại diện lên
                     <Input
                       type="file"
                       accept="image/*"
@@ -153,9 +153,9 @@ function ClientProfileForm() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Account Information</CardTitle>
+              <CardTitle>Thông tin tài khoản</CardTitle>
               <CardDescription>
-                Basic information from your registered account
+                Thông tin cơ bản từ tài khoản đã đăng ký
               </CardDescription>
             </CardHeader>
 
@@ -165,7 +165,7 @@ function ClientProfileForm() {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Full Name</FieldLabel>
+                    <FieldLabel>Họ và tên</FieldLabel>
                     <Input
                       {...field}
                       readOnly
@@ -182,7 +182,7 @@ function ClientProfileForm() {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Username</FieldLabel>
+                    <FieldLabel>Tên người dùng</FieldLabel>
                     <Input
                       {...field}
                       readOnly
@@ -199,7 +199,7 @@ function ClientProfileForm() {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Phone</FieldLabel>
+                    <FieldLabel>Số điện thoại</FieldLabel>
                     <Input
                       {...field}
                       readOnly
@@ -234,9 +234,9 @@ function ClientProfileForm() {
 
         <Card className="flex min-h-[720px] flex-col">
           <CardHeader>
-            <CardTitle>Company Information</CardTitle>
+            <CardTitle>Thông tin công ty</CardTitle>
             <CardDescription>
-              Information about your company and business profile
+              Thông tin về công ty và hồ sơ kinh doanh của bạn
             </CardDescription>
           </CardHeader>
 
@@ -247,7 +247,7 @@ function ClientProfileForm() {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Company Name</FieldLabel>
+                    <FieldLabel>Tên công ty</FieldLabel>
                     <Input
                       {...field}
                       value={field.value ?? ""}
@@ -263,7 +263,7 @@ function ClientProfileForm() {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Contact Name</FieldLabel>
+                    <FieldLabel>Tên người liên hệ</FieldLabel>
                     <Input
                       {...field}
                       value={field.value ?? ""}
@@ -279,7 +279,7 @@ function ClientProfileForm() {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Business Field</FieldLabel>
+                    <FieldLabel>Lĩnh vực kinh doanh</FieldLabel>
                     <Input
                       {...field}
                       value={field.value ?? ""}
@@ -295,7 +295,7 @@ function ClientProfileForm() {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Address</FieldLabel>
+                    <FieldLabel>Địa chỉ</FieldLabel>
                     <Input
                       {...field}
                       value={field.value ?? ""}
@@ -311,7 +311,7 @@ function ClientProfileForm() {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field className="sm:col-span-2">
-                    <FieldLabel>Description</FieldLabel>
+                    <FieldLabel>Mô tả</FieldLabel>
                     <Textarea
                       {...field}
                       value={field.value ?? ""}
@@ -332,8 +332,8 @@ function ClientProfileForm() {
               >
                 <Save className="mr-2 size-4" />
                 {isSaving || saveClientProfileMutation.isPending
-                  ? "Saving..."
-                  : "Save changes"}
+                  ? "Đang lưu..."
+                  : "Lưu thay đổi"}
               </Button>
             </div>
           </CardContent>

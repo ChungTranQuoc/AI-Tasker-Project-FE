@@ -65,7 +65,7 @@ function formatMoney(value?: number | null) {
 function formatDate(value?: string | null) {
   if (!value) return "N/A";
 
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat("vi-VN", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -73,7 +73,23 @@ function formatDate(value?: string | null) {
 }
 
 function formatStatus(status: string) {
-  return status.replaceAll("_", " ");
+  const statusLabels: Record<string, string> = {
+    ACTIVE: "Đang hoạt động",
+    CANCELED: "Đã hủy",
+    COMPLETED: "Đã hoàn thành",
+    DISPUTED: "Đang tranh chấp",
+    EXPIRED: "Đã hết hạn",
+    HELD: "Đang được giữ",
+    PAYMENT_EXPIRED: "Thanh toán đã hết hạn",
+    PENDING: "Đang chờ",
+    REJECTED: "Đã từ chối",
+    RELEASED: "Đã giải ngân",
+    UNPAID: "Chưa thanh toán",
+    WAITING_ESCROW: "Chờ ký quỹ",
+    WAITING_EXPERT_ACCEPT: "Chờ chuyên gia chấp nhận",
+  };
+
+  return statusLabels[status] ?? status.replaceAll("_", " ");
 }
 
 function getDisplayDeadline(project: ProjectCard) {
@@ -117,8 +133,8 @@ function canDeleteProjectItem(project: ProjectCard) {
 
 function getDeleteBlockedMessage(project: ProjectCard) {
   return project.sourceType === "INVITATION"
-    ? "Pending invitation cannot be deleted"
-    : "Project in progress cannot be deleted";
+    ? "Không thể xóa lời mời đang chờ"
+    : "Không thể xóa dự án đang thực hiện";
 }
 
 function ProjectsDashboard() {
@@ -133,13 +149,13 @@ function ProjectsDashboard() {
   const deleteInvitation = useDeleteInvitation();
 
   const projectCountLabel = useMemo(() => {
-    if (!projects.length) return "No projects";
-    return `${projects.length} project${projects.length > 1 ? "s" : ""}`;
+    if (!projects.length) return "Không có dự án";
+    return `${projects.length} dự án`;
   }, [projects.length]);
 
   const handleOpenWorkspace = (project: ProjectCard) => {
     if (!project.projectId) {
-      toast.error("Project workspace is not available yet");
+      toast.error("Không gian làm việc dự án chưa khả dụng");
       return;
     }
 
@@ -155,7 +171,7 @@ function ProjectsDashboard() {
 
   const handleOpenCompletedProject = (project: ProjectCard) => {
     if (!project.projectId) {
-      toast.error("Completed project is not available yet");
+      toast.error("Dự án đã hoàn thành chưa khả dụng");
       return;
     }
 
@@ -217,9 +233,9 @@ function ProjectsDashboard() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Projects</h1>
+          <h1 className="text-3xl font-bold text-foreground">Dự án</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            View and manage active, pending, and completed projects.
+            Xem và quản lý các dự án đang hoạt động, đang chờ và đã hoàn thành.
           </p>
         </div>
 
@@ -256,12 +272,12 @@ function ProjectsDashboard() {
         }}
         title={
           deleteProjectTarget?.sourceType === "INVITATION"
-            ? "Delete invitation?"
-            : "Delete project?"
+            ? "Xóa lời mời?"
+            : "Xóa dự án?"
         }
-        description="This item will be hidden from your list. Pending invitations and projects in progress cannot be deleted."
-        confirmLabel="Delete"
-        cancelLabel="Cancel"
+        description="Mục này sẽ bị ẩn khỏi danh sách. Không thể xóa lời mời đang chờ và dự án đang thực hiện."
+        confirmLabel="Xóa"
+        cancelLabel="Hủy"
         destructive
         isPending={deleteProject.isPending || deleteInvitation.isPending}
         onConfirm={handleConfirmDeleteProject}
@@ -319,7 +335,7 @@ function ProjectCardItem({
                       "border-border bg-muted text-muted-foreground",
                   )}
                 >
-                  Escrow: {formatStatus(project.escrowStatus)}
+                  Ký quỹ: {formatStatus(project.escrowStatus)}
                 </Badge>
               )}
             </div>
@@ -328,21 +344,21 @@ function ProjectCardItem({
               <div className="inline-flex max-w-full items-center gap-2 rounded-md border border-amber-200 bg-white px-3 py-2 text-xs font-semibold text-amber-800">
                 <AlertTriangle className="size-3.5 shrink-0" />
                 <span className="break-words">
-                  Project actions are paused while admin reviews the dispute.
+                  Các thao tác dự án bị tạm dừng trong khi quản trị viên xem xét tranh chấp.
                 </span>
               </div>
             ) : null}
 
             <p className="line-clamp-2 text-sm leading-6 text-muted-foreground">
-              {project.description || project.expectedOutput || "No project description"}
+              {project.description || project.expectedOutput || "Không có mô tả dự án"}
             </p>
           </div>
 
           <div className="grid gap-4 border-t pt-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
-            <ProjectMeta label="Client" value={project.clientName ?? project.companyName} />
-            <ProjectMeta label="Expert" value={project.expertName} />
-            <ProjectMeta label="Budget" value={formatMoney(project.budget)} />
-            <ProjectMeta label="Deadline" value={formatDate(getDisplayDeadline(project))} />
+            <ProjectMeta label="Khách hàng" value={project.clientName ?? project.companyName} />
+            <ProjectMeta label="Chuyên gia" value={project.expertName} />
+            <ProjectMeta label="Ngân sách" value={formatMoney(project.budget)} />
+            <ProjectMeta label="Hạn hoàn thành" value={formatDate(getDisplayDeadline(project))} />
           </div>
 
           <ProjectProgress project={project} />
@@ -365,7 +381,7 @@ function ProjectMeta({ label, value }: { label: string; value?: string | null })
     <div className="min-w-0">
       <p className="text-xs font-bold uppercase text-muted-foreground">{label}</p>
       <p className="mt-1 truncate font-semibold text-foreground">
-        {value || "N/A"}
+        {value || "Không có"}
       </p>
     </div>
   );
@@ -387,11 +403,10 @@ function ProjectProgress({ project }: { project: ProjectCard }) {
           <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-700" />
           <div className="min-w-0">
             <p className="font-semibold">
-              Current step: {project.currentStepTitle ?? "Project under dispute"}
+              Bước hiện tại: {project.currentStepTitle ?? "Dự án đang tranh chấp"}
             </p>
             <p className="mt-1 break-words text-xs leading-5 text-amber-800">
-              Admin is reviewing this project. Milestone, escrow, deliverable,
-              and message actions are locked until a decision is posted.
+              Quản trị viên đang xem xét dự án. Các thao tác với cột mốc, ký quỹ, sản phẩm bàn giao và tin nhắn bị khóa cho đến khi có quyết định.
             </p>
           </div>
         </div>
@@ -420,7 +435,7 @@ function ProjectProgress({ project }: { project: ProjectCard }) {
           />
           <div>
             <p className="font-semibold">
-              Current step: {project.currentStepTitle ?? formatStatus(workflowStatus)}
+              Bước hiện tại: {project.currentStepTitle ?? formatStatus(workflowStatus)}
             </p>
             {project.currentStepDescription && (
               <p className="mt-1 text-xs leading-5">
@@ -437,7 +452,7 @@ function ProjectProgress({ project }: { project: ProjectCard }) {
     <div className="rounded-lg bg-muted/50 p-4">
       {project.currentStepTitle && (
         <p className="mb-3 text-xs font-semibold text-primary">
-          Current step: {project.currentStepTitle}
+          Bước hiện tại: {project.currentStepTitle}
         </p>
       )}
 
@@ -504,18 +519,18 @@ function ProjectActions({
           type="button"
           variant="outline"
           onClick={() =>
-            toast.info("Pay escrow from the client Invitations page.")
+            toast.info("Thanh toán ký quỹ từ trang Lời mời của khách hàng.")
           }
         >
           <ReceiptText className="size-4" />
-          Open Invitations
+          Mở danh sách lời mời
         </Button>
         <Button
           type="button"
           variant="outline"
-          onClick={() => toast.info("Payment status view is not connected yet")}
+          onClick={() => toast.info("Màn hình trạng thái thanh toán chưa được kết nối")}
         >
-          View Details
+          Xem chi tiết
         </Button>
         <ProjectDeleteButton
           project={project}
@@ -534,7 +549,7 @@ function ProjectActions({
           onClick={onOpenWorkspace}
         >
           <ExternalLink className="size-4" />
-          Open Workspace
+          Mở không gian làm việc
         </Button>
         <ProjectDeleteButton
           project={project}
@@ -550,7 +565,7 @@ function ProjectActions({
       <div className="flex flex-col justify-center gap-2 lg:items-stretch">
         <Button type="button" onClick={onOpenProjectResult}>
           <ExternalLink className="size-4" />
-          Open Project
+          Mở dự án
         </Button>
         <ProjectDeleteButton
           project={project}
@@ -566,10 +581,10 @@ function ProjectActions({
       <Button
         type="button"
         variant="outline"
-        onClick={() => toast.info("Project details page is not connected yet")}
+        onClick={() => toast.info("Trang chi tiết dự án chưa được kết nối")}
       >
         <ReceiptText className="size-4" />
-        View Details
+        Xem chi tiết
       </Button>
       <ProjectDeleteButton
         project={project}
@@ -598,13 +613,13 @@ function ProjectDeleteButton({
       disabled={!canDelete || isDeleting}
       title={
         canDelete
-          ? "Delete"
+          ? "Xóa"
           : getDeleteBlockedMessage(project)
       }
       onClick={onDeleteProject}
     >
       {isDeleting ? <Spinner /> : <Trash2 className="size-4" />}
-      {isDeleting ? "Deleting..." : "Delete"}
+      {isDeleting ? "Đang xóa..." : "Xóa"}
     </Button>
   );
 }
@@ -613,7 +628,7 @@ function ProjectsLoading() {
   return (
     <div className="flex items-center gap-2 rounded-lg border bg-background p-6 text-sm text-muted-foreground">
       <Spinner />
-      Loading projects...
+      Đang tải dự án...
     </div>
   );
 }
@@ -621,9 +636,9 @@ function ProjectsLoading() {
 function ProjectsError({ onRetry }: { onRetry: () => void }) {
   return (
     <div className="rounded-lg border bg-background p-6">
-      <p className="text-sm text-muted-foreground">Failed to load projects.</p>
+      <p className="text-sm text-muted-foreground">Tải dự án thất bại.</p>
       <Button type="button" className="mt-4" onClick={onRetry}>
-        Retry
+        Thử lại
       </Button>
     </div>
   );
@@ -632,9 +647,9 @@ function ProjectsError({ onRetry }: { onRetry: () => void }) {
 function ProjectsEmpty() {
   return (
     <div className="rounded-lg border bg-background p-10 text-center">
-      <p className="font-semibold text-foreground">No projects found</p>
+      <p className="font-semibold text-foreground">Không tìm thấy dự án</p>
       <p className="mt-1 text-sm text-muted-foreground">
-        Invited and accepted projects will appear here after a client sends an invitation.
+        Dự án được mời và chấp nhận sẽ xuất hiện tại đây sau khi khách hàng gửi lời mời.
       </p>
     </div>
   );

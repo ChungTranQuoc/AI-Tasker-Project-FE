@@ -9,7 +9,16 @@ type ClientRecentProjectsProps = {
 };
 
 function formatStatus(value?: string | null) {
-  return value?.replaceAll("_", " ") ?? "Unknown";
+  const statusLabels: Record<string, string> = {
+    ACTIVE: "Đang hoạt động",
+    CANCELED: "Đã hủy",
+    COMPLETED: "Đã hoàn thành",
+    DISPUTED: "Đang tranh chấp",
+    WAITING_ESCROW: "Chờ ký quỹ",
+    WAITING_EXPERT_ACCEPT: "Chờ chuyên gia chấp nhận",
+  };
+
+  return value ? statusLabels[value] ?? value.replaceAll("_", " ") : "Không xác định";
 }
 
 function ClientRecentProjects({
@@ -19,11 +28,11 @@ function ClientRecentProjects({
   const recentProjects = projects.slice(0, 4);
 
   return (
-    <SectionCard title="Recent Projects" actionText="View all projects">
+    <SectionCard title="Dự án gần đây" actionText="Xem tất cả dự án">
       {isLoading ? (
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Spinner />
-          Loading projects...
+          Đang tải dự án...
         </div>
       ) : recentProjects.length ? (
         <div className="space-y-5">
@@ -37,7 +46,7 @@ function ClientRecentProjects({
                 {project.title}
               </h3>
               <p className="text-sm text-muted-foreground">
-                {project.description || project.expectedOutput || "No description"}
+                {project.description || project.expectedOutput || "Không có mô tả"}
               </p>
             </div>
 
@@ -49,7 +58,7 @@ function ClientRecentProjects({
         </div>
       ) : (
         <p className="text-sm text-muted-foreground">
-          No projects yet. Paid projects will appear here.
+          Chưa có dự án. Các dự án đã thanh toán sẽ xuất hiện tại đây.
         </p>
       )}
     </SectionCard>

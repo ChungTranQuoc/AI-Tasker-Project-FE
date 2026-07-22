@@ -55,11 +55,11 @@ export function useDeleteProject() {
   return useMutation<void, ApiError, number>({
     mutationFn: projectApi.deleteProject,
     onSuccess: async () => {
-      toast.success("Project deleted successfully");
+      toast.success("Đã xóa dự án thành công");
       await queryClient.invalidateQueries({ queryKey: myProjectsQueryKey });
     },
     onError: (error) => {
-      toast.error(getProjectErrorMessage(error, "Failed to delete project"));
+      toast.error(getProjectErrorMessage(error, "Xóa dự án thất bại"));
     },
   });
 }

@@ -1,50 +1,50 @@
 export const pricingPlans = [
   {
-    name: "Clear for Clients",
+    name: "Rõ ràng cho khách hàng",
     description:
-      "Clients can understand scope, proposal quality, and payment status before pushing work forward.",
+      "Khách hàng có thể nắm rõ phạm vi, chất lượng đề xuất và trạng thái thanh toán trước khi triển khai công việc.",
     highlights: [
-      "Project scope, budget, and timeline are visible",
-      "Proposals are easier to compare by deliverable",
-      "Invoice and milestone surfaces keep payment status readable",
+      "Phạm vi, ngân sách và thời gian dự án được hiển thị rõ ràng",
+      "Dễ dàng so sánh đề xuất theo sản phẩm bàn giao",
+      "Hóa đơn và cột mốc giúp trạng thái thanh toán dễ theo dõi",
     ],
   },
   {
-    name: "Fair for Experts",
+    name: "Công bằng cho chuyên gia",
     description:
-      "Experts can present skills and services with clearer expectations from clients.",
+      "Chuyên gia có thể giới thiệu kỹ năng và dịch vụ dựa trên kỳ vọng rõ ràng hơn từ khách hàng.",
     highlights: [
-      "Service details are easier to explain",
-      "Client requirements are visible before discussion",
-      "Milestones keep work expectations more professional",
+      "Thông tin dịch vụ dễ trình bày hơn",
+      "Yêu cầu của khách hàng được hiển thị trước khi trao đổi",
+      "Các cột mốc giúp kỳ vọng công việc chuyên nghiệp hơn",
     ],
   },
   {
-    name: "Transparent Workflow",
+    name: "Quy trình minh bạch",
     description:
-      "AITasker focuses on trust, clarity, and a cleaner process between both sides.",
+      "AITasker chú trọng sự tin cậy, minh bạch và quy trình rõ ràng giữa hai bên.",
     highlights: [
-      "Client and expert roles are separated clearly",
-      "Project information, files, chat, and invoices stay structured",
-      "Escrow-style milestones support safer project delivery",
+      "Vai trò khách hàng và chuyên gia được phân tách rõ ràng",
+      "Thông tin dự án, tệp, trao đổi và hóa đơn luôn có cấu trúc",
+      "Cột mốc ký quỹ hỗ trợ bàn giao dự án an toàn hơn",
     ],
   },
 ];
 
 export const pricingFaqs = [
   {
-    question: "Does AITasker force fixed service packages?",
+    question: "AITasker có bắt buộc sử dụng gói dịch vụ cố định không?",
     answer:
-      "No. Each AI project can be different, so the platform focuses on clear project information, comparable proposals, and visible payment status.",
+      "Không. Mỗi dự án AI có thể khác nhau, vì vậy nền tảng tập trung vào thông tin dự án rõ ràng, đề xuất dễ so sánh và trạng thái thanh toán minh bạch.",
   },
   {
-    question: "Why is transparency important?",
+    question: "Vì sao tính minh bạch lại quan trọng?",
     answer:
-      "Clients need to understand what they are buying, and experts need clear requirements before they can deliver good work.",
+      "Khách hàng cần hiểu sản phẩm mình mua, còn chuyên gia cần yêu cầu rõ ràng để có thể bàn giao công việc chất lượng.",
   },
   {
-    question: "Where do invoices fit in?",
+    question: "Hóa đơn đóng vai trò gì?",
     answer:
-      "Invoices should appear as a reusable dialog tied to the project or purchased service, so users can review payment details without losing context.",
+      "Hóa đơn được hiển thị trong hộp thoại gắn với dự án hoặc dịch vụ đã mua để người dùng xem chi tiết thanh toán mà không mất bối cảnh.",
   },
 ];

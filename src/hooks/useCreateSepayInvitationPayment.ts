@@ -13,7 +13,7 @@ export const useCreateSepayInvitationPayment = (
     mutationFn: paymentApi.createSepayInvitationPayment,
     onSuccess: (data) => {
       onSuccessPayment(data);
-      toast.success("SePay payment created");
+      toast.success("Đã tạo thanh toán SePay");
     },
     onError: (error) => {
       toast.error(getPaymentErrorMessage(error));

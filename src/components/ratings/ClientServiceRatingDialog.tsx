@@ -52,7 +52,7 @@ function ClientServiceRatingDialog({
 
     if (!item) return;
     if (rating < 1 || rating > 5) {
-      setRatingError("Please select a star rating");
+      setRatingError("Vui lòng chọn số sao đánh giá");
       return;
     }
 
@@ -79,17 +79,17 @@ function ClientServiceRatingDialog({
         <form onSubmit={handleSubmit}>
           <DialogHeader>
             <DialogTitle className="text-lg font-extrabold">
-              Review AI Service
+              Đánh giá dịch vụ AI
             </DialogTitle>
             <DialogDescription className="line-clamp-2 pr-7">
-              {item?.serviceName ?? "Purchased AI service"}
+              {item?.serviceName ?? "Dịch vụ AI đã mua"}
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-6 py-6">
             <fieldset>
               <legend className="text-sm font-bold text-foreground">
-                Your rating
+                Điểm đánh giá của bạn
               </legend>
               <div
                 className="mt-3 flex w-fit gap-1"
@@ -103,7 +103,7 @@ function ClientServiceRatingDialog({
                       key={value}
                       type="button"
                       className="rounded p-1 outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                      aria-label={`${value} star${value > 1 ? "s" : ""}`}
+                      aria-label={`${value} sao`}
                       aria-pressed={rating === value}
                       onMouseEnter={() => setHoveredRating(value)}
                       onFocus={() => setHoveredRating(value)}
@@ -132,12 +132,12 @@ function ClientServiceRatingDialog({
             </fieldset>
 
             <div className="space-y-2">
-              <Label htmlFor="client-service-review">Your review</Label>
+              <Label htmlFor="client-service-review">Nội dung đánh giá của bạn</Label>
               <Textarea
                 id="client-service-review"
                 value={review}
                 className="min-h-28 resize-y"
-                placeholder="Share your experience with this AI service..."
+                placeholder="Chia sẻ trải nghiệm của bạn với dịch vụ AI này..."
                 disabled={createRatingMutation.isPending}
                 onChange={(event) => setReview(event.target.value)}
               />
@@ -151,7 +151,7 @@ function ClientServiceRatingDialog({
               disabled={createRatingMutation.isPending}
               onClick={() => handleOpenChange(false)}
             >
-              Cancel
+              Hủy
             </Button>
             <Button
               type="submit"
@@ -163,8 +163,8 @@ function ClientServiceRatingDialog({
                 <Star className="size-4" />
               )}
               {createRatingMutation.isPending
-                ? "Submitting..."
-                : "Submit review"}
+                ? "Đang gửi..."
+                : "Gửi đánh giá"}
             </Button>
           </DialogFooter>
         </form>

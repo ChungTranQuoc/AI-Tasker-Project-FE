@@ -67,7 +67,7 @@ function JobPostApplicationItem({
           <Avatar size="sm" className="shrink-0">
             <AvatarImage
               src={application.expertAvatarUrl ?? ""}
-              alt={expertName ?? "Expert"}
+              alt={expertName ?? "Chuyên gia"}
             />
             <AvatarFallback>{getAvatarFallback(expertName)}</AvatarFallback>
           </Avatar>
@@ -75,18 +75,18 @@ function JobPostApplicationItem({
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <p className="text-sm font-semibold text-foreground">
-                {expertName ?? "Expert"}
+                {expertName ?? "Chuyên gia"}
               </p>
               {isProposalUnlocked ? (
                 <Badge className="border border-emerald-200 bg-emerald-50 text-emerald-700">
                   <CheckCircle2 className="size-3.5" />
-                  Proposal unlocked
+                  Đã mở khóa đề xuất
                 </Badge>
               ) : null}
               {isInvited ? (
                 <Badge className="border border-orange-200 bg-orange-50 text-orange-700">
                   <Send className="size-3.5" />
-                  Invited
+                  Đã mời
                 </Badge>
               ) : null}
             </div>
@@ -110,7 +110,7 @@ function JobPostApplicationItem({
               onClick={handleOpenMessage}
             >
               <MessageSquare className="size-4" />
-              <span>{isOpeningMessage ? "Opening..." : "Message"}</span>
+              <span>{isOpeningMessage ? "Đang mở..." : "Nhắn tin"}</span>
             </Button>
 
             {!isInvited && !isCheckingInvitation ? (
@@ -122,7 +122,7 @@ function JobPostApplicationItem({
                 onClick={() => setIsInvitationOpen(true)}
               >
                 <Send className="size-4" />
-                <span>Invite</span>
+                <span>Gửi lời mời</span>
               </Button>
             ) : null}
           </div>
@@ -133,14 +133,14 @@ function JobPostApplicationItem({
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
           {expectedPrice != null && (
             <span>
-              <span className="font-semibold text-foreground">Price: </span>
+              <span className="font-semibold text-foreground">Giá: </span>
               {formatVnd(expectedPrice)}
             </span>
           )}
 
           {estimatedTimeline && (
             <span>
-              <span className="font-semibold text-foreground">Timeline: </span>
+              <span className="font-semibold text-foreground">Thời gian: </span>
               {normalizeTimelineLabel(estimatedTimeline)}
             </span>
           )}
@@ -155,8 +155,7 @@ function JobPostApplicationItem({
 
       {isApplicationLockedForActions ? (
         <div className="mt-4 rounded-md border border-border bg-muted/30 px-3 py-2 text-xs font-medium text-muted-foreground">
-          View-only application. Actions are disabled because this job already
-          has an active or completed project.
+          Hồ sơ chỉ được xem. Các thao tác đã bị tắt vì bài đăng này đã có dự án đang hoạt động hoặc đã hoàn thành.
         </div>
       ) : null}
 

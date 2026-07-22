@@ -34,10 +34,10 @@ function TaxonomyTable({
           <table className="w-full min-w-[820px] text-sm">
             <thead className="bg-muted/50">
               <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                <th className="px-6 py-4">Name</th>
+                <th className="px-6 py-4">Tên</th>
                 <th className="px-6 py-4">Slug</th>
-                <th className="px-6 py-4">Description</th>
-                <th className="px-6 py-4 text-right">Action</th>
+                <th className="px-6 py-4">Mô tả</th>
+                <th className="px-6 py-4 text-right">Thao tác</th>
               </tr>
             </thead>
             <tbody>
@@ -46,7 +46,7 @@ function TaxonomyTable({
                   <td colSpan={4} className="px-6 py-10">
                     <div className="flex items-center gap-2 text-muted-foreground">
                       <Spinner />
-                      Loading taxonomy...
+                      Đang tải dữ liệu phân loại...
                     </div>
                   </td>
                 </tr>
@@ -58,7 +58,7 @@ function TaxonomyTable({
                     colSpan={4}
                     className="px-6 py-16 text-center text-muted-foreground"
                   >
-                    No {tab === "CATEGORY" ? "categories" : "skills"} found.
+                    Không tìm thấy {tab === "CATEGORY" ? "danh mục" : "kỹ năng"} nào.
                   </td>
                 </tr>
               ) : null}
@@ -73,12 +73,12 @@ function TaxonomyTable({
                   </td>
                   <td className="px-6 py-5">
                     <Badge variant="outline" className="max-w-[240px] truncate">
-                      {row.slug || "N/A"}
+                      {row.slug || "Không có"}
                     </Badge>
                   </td>
                   <td className="max-w-[420px] px-6 py-5">
                     <p className="line-clamp-2 break-words text-muted-foreground">
-                      {row.description || "No description"}
+                      {row.description || "Không có mô tả"}
                     </p>
                   </td>
                   <td className="px-6 py-5">
@@ -98,7 +98,7 @@ function TaxonomyTable({
                         }
                       >
                         <Edit3 className="size-4" />
-                        Edit
+                        Chỉnh sửa
                       </Button>
                       <Button
                         type="button"
@@ -115,7 +115,7 @@ function TaxonomyTable({
                         }
                       >
                         <Trash2 className="size-4" />
-                        Delete
+                        Xóa
                       </Button>
                     </div>
                   </td>

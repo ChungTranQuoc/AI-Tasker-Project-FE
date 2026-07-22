@@ -28,7 +28,7 @@ export function useCreateInvitation(
   >({
     mutationFn: invitationApi.createInvitation,
     onSuccess: async (invitation) => {
-      toast.success("Invitation sent successfully");
+      toast.success("Đã gửi lời mời thành công");
 
       await Promise.all([
         queryClient.invalidateQueries({
@@ -48,7 +48,7 @@ export function useCreateInvitation(
       const message =
         error.response?.data?.messages ??
         error.response?.data?.message ??
-        "Failed to send invitation";
+        "Gửi lời mời thất bại";
 
       toast.error(message);
     },

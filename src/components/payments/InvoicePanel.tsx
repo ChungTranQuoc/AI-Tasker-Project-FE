@@ -17,7 +17,7 @@ const formatInvoiceDate = (value?: string | null) => {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return null;
 
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat("vi-VN", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -28,6 +28,20 @@ const formatInvoiceDate = (value?: string | null) => {
 
 const formatInvoiceToken = (value?: string | null) => {
   if (!value) return null;
+
+  const displayLabels: Record<string, string> = {
+    DISPUTE_RESOLUTION: "Xử lý tranh chấp",
+    EXPIRED: "Đã hết hạn",
+    FAILED: "Thất bại",
+    PAID: "Đã thanh toán",
+    PENDING: "Đang chờ",
+    SEPAY: "SePay",
+    SERVICE_ORDER: "Đơn dịch vụ",
+    SUCCESS: "Thành công",
+    WALLET: "Ví",
+  };
+
+  if (displayLabels[value]) return displayLabels[value];
 
   return value
     .split("_")
@@ -111,7 +125,7 @@ const InvoiceAmountRow = ({
   );
 };
 
-const InvoicePanel = ({ className, invoice, title = "Invoice" }: InvoicePanelProps) => {
+const InvoicePanel = ({ className, invoice, title = "Hóa đơn" }: InvoicePanelProps) => {
   const code = invoice.invoiceCode || `#${invoice.invoiceId}`;
   const paidAt = formatInvoiceDate(invoice.paidAt);
   const issuedAt = formatInvoiceDate(invoice.createdAt ?? invoice.createAt);
@@ -125,22 +139,22 @@ const InvoicePanel = ({ className, invoice, title = "Invoice" }: InvoicePanelPro
     formatInvoiceToken(invoice.invoiceStatus) ?? invoice.invoiceStatus;
   const amountRows = [
     {
-      label: isDisputeInvoice ? "Expert received" : "Subtotal",
+      label: isDisputeInvoice ? "Chuyên gia đã nhận" : "Tạm tính",
       value: invoice.subtotalAmount,
       hideWhenZero: true,
     },
     {
-      label: "Platform fee",
+      label: "Phí nền tảng",
       value: invoice.platformFee,
       hideWhenZero: true,
     },
     {
-      label: "Tax",
+      label: "Thuế",
       value: invoice.taxAmount,
       hideWhenZero: true,
     },
     {
-      label: isDisputeInvoice ? "Refund to client" : "Discount",
+      label: isDisputeInvoice ? "Hoàn tiền cho khách hàng" : "Giảm giá",
       value: invoice.discountAmount,
       hideWhenZero: true,
     },
@@ -184,7 +198,7 @@ const InvoicePanel = ({ className, invoice, title = "Invoice" }: InvoicePanelPro
             )}
             <div className="rounded-md border border-border bg-background px-4 py-2 text-left lg:text-right">
               <p className="text-xs font-bold uppercase text-muted-foreground">
-                {isDisputeInvoice ? "Released amount" : "Total paid"}
+                {isDisputeInvoice ? "Số tiền đã giải ngân" : "Tổng đã thanh toán"}
               </p>
               <p className="mt-1 whitespace-nowrap text-xl font-extrabold text-primary">
                 {totalAmount}
@@ -196,15 +210,15 @@ const InvoicePanel = ({ className, invoice, title = "Invoice" }: InvoicePanelPro
 
       <div className="grid gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="grid gap-3 sm:grid-cols-2">
-          <InvoiceMeta icon={FileText} label="Type" value={invoiceType} />
-          <InvoiceMeta icon={CreditCard} label="Method" value={paymentMethod} />
-          <InvoiceMeta icon={CalendarCheck2} label="Paid at" value={paidAt} />
-          <InvoiceMeta icon={CalendarCheck2} label="Issued at" value={issuedAt} />
+          <InvoiceMeta icon={FileText} label="Loại" value={invoiceType} />
+          <InvoiceMeta icon={CreditCard} label="Phương thức" value={paymentMethod} />
+          <InvoiceMeta icon={CalendarCheck2} label="Thanh toán lúc" value={paidAt} />
+          <InvoiceMeta icon={CalendarCheck2} label="Phát hành lúc" value={issuedAt} />
         </div>
 
         <div className="rounded-md border border-border bg-background p-4">
           <p className="mb-2 text-sm font-bold text-foreground">
-            Amount breakdown
+            Chi tiết số tiền
           </p>
           {amountRows.map((row) => (
             <InvoiceAmountRow
@@ -216,7 +230,7 @@ const InvoicePanel = ({ className, invoice, title = "Invoice" }: InvoicePanelPro
             />
           ))}
           <InvoiceAmountRow
-            label={isDisputeInvoice ? "Released amount" : "Total paid"}
+            label={isDisputeInvoice ? "Số tiền đã giải ngân" : "Tổng đã thanh toán"}
             value={invoice.totalAmount}
             currency={currency}
             strong

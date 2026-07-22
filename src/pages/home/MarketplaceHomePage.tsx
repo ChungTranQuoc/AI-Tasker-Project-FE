@@ -15,17 +15,17 @@ function MarketplaceHomePage() {
       <MarketplaceHeroSection />
       <MarketplaceServicesSection />
       <CategoryShowcaseSection
-        title="Every service starts from a business outcome"
-        description="Use categories to guide clients toward the right kind of AI expert and project scope."
+        title="Mỗi dịch vụ bắt đầu từ một kết quả kinh doanh"
+        description="Dùng danh mục để giúp khách hàng tìm đúng chuyên gia AI và xác định phạm vi dự án."
       />
       <MarketplaceFeaturesSection />
       <ComparisonShowcaseSection />
       <TestimonialsSection />
       <FAQSection items={publicFaqs} />
       <CTASection
-        title="Found the kind of AI service you need?"
-        description="Create a project brief and let experts respond with a concrete delivery plan."
-        actionLabel="Create account to post"
+        title="Đã tìm thấy loại dịch vụ AI bạn cần?"
+        description="Tạo yêu cầu dự án và nhận phương án bàn giao cụ thể từ các chuyên gia."
+        actionLabel="Tạo tài khoản để đăng bài"
         actionHref={`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`}
       />
     </div>

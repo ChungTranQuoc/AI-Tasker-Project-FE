@@ -58,7 +58,16 @@ import { toast } from "react-toastify";
 const INVITATION_REFERENCE_TYPES: ReferenceType[] = ["INVITATION"];
 
 function formatStatus(status: string) {
-  return status.replaceAll("_", " ");
+  const statusLabels: Record<string, string> = {
+    ACCEPTED: "Đã chấp nhận",
+    CANCELED: "Đã hủy",
+    EXPIRED: "Đã hết hạn",
+    PAYMENT_EXPIRED: "Thanh toán đã hết hạn",
+    PENDING: "Đang chờ",
+    REJECTED: "Đã từ chối",
+  };
+
+  return statusLabels[status] ?? status.replaceAll("_", " ");
 }
 
 function getClientProjectPath(projectId?: number | null) {
@@ -70,7 +79,7 @@ function getClientProjectPath(projectId?: number | null) {
 }
 
 function getExpertLabel(invitation: InvitationResponse) {
-  return invitation.expertName?.trim() || "Unknown expert";
+  return invitation.expertName?.trim() || "Chuyên gia không xác định";
 }
 
 function canDeleteInvitation(invitation: InvitationResponse) {
@@ -159,23 +168,23 @@ function ClientInvitationDatesCell({
     <td className="px-4 py-5 text-xs text-muted-foreground">
       <div className="flex items-center gap-2">
         <CalendarDays className="size-4 shrink-0" />
-        <span>Created: {formatDate(invitation.createAt)}</span>
+        <span>Ngày tạo: {formatDate(invitation.createAt)}</span>
       </div>
       {invitation.invitationStatus === "PENDING" ? (
         <div className="mt-2">
-          Response deadline: {formatDateTime(invitation.expiresAt)}
+          Hạn phản hồi: {formatDateTime(invitation.expiresAt)}
         </div>
       ) : null}
       {fundedProject ? (
         <div className="mt-2 font-semibold text-emerald-700">
-          Escrow paid. Workspace is ready.
+          Đã thanh toán ký quỹ. Không gian làm việc đã sẵn sàng.
         </div>
       ) : paymentDeadline && canHavePaymentDeadline(invitation) ? (
         <div className="mt-2">
-          Payment deadline: {formatDateTime(paymentDeadline)}
+          Hạn thanh toán: {formatDateTime(paymentDeadline)}
           {shouldCountDownPayment ? (
             <span className="ml-2 rounded-full border border-orange-200 bg-orange-50 px-2 py-0.5 font-semibold text-orange-700">
-              {paymentCountdown.isExpired ? "Checking..." : paymentCountdown.label}
+              {paymentCountdown.isExpired ? "Đang kiểm tra..." : paymentCountdown.label}
             </span>
           ) : null}
         </div>
@@ -275,7 +284,7 @@ function ClientProjectInvitationsDashboard() {
     onSuccess: async (payment) => {
       setPaymentOpen(false);
       setPaymentInvitation(null);
-      toast.success("Project escrow paid by wallet");
+      toast.success("Đã thanh toán ký quỹ dự án bằng ví");
       await refetch();
       await queryClient.invalidateQueries({ queryKey: myProjectsQueryKey });
       navigate(getClientProjectPath(payment.referenceId));
@@ -286,8 +295,8 @@ function ClientProjectInvitationsDashboard() {
   });
 
   const invitationCountLabel = invitations.length
-    ? `${invitations.length} invitation${invitations.length > 1 ? "s" : ""}`
-    : "No invitations";
+    ? `${invitations.length} lời mời`
+    : "Không có lời mời";
 
   const openDetail = (invitation: InvitationResponse) => {
     setSelectedInvitation(invitation);
@@ -300,12 +309,12 @@ function ClientProjectInvitationsDashboard() {
     );
 
     if (fundedProject) {
-      toast.info("This invitation has already been paid");
+      toast.info("Lời mời này đã được thanh toán");
       return;
     }
 
     if (isPaymentDeadlineExpired(invitation)) {
-      toast.info("Payment deadline is expired");
+      toast.info("Đã hết hạn thanh toán");
       void handlePaymentDeadlineExpired();
       return;
     }
@@ -316,7 +325,7 @@ function ClientProjectInvitationsDashboard() {
 
   const handleDeleteClick = (invitation: InvitationResponse) => {
     if (!canDeleteInvitation(invitation)) {
-      toast.info("Pending invitation cannot be deleted");
+      toast.info("Không thể xóa lời mời đang chờ");
       return;
     }
 
@@ -345,7 +354,7 @@ function ClientProjectInvitationsDashboard() {
     if (!paymentInvitation) return;
 
     if (isPaymentDeadlineExpired(paymentInvitation)) {
-      toast.info("Payment deadline is expired");
+      toast.info("Đã hết hạn thanh toán");
       setPaymentOpen(false);
       setPaymentInvitation(null);
       void handlePaymentDeadlineExpired();
@@ -381,9 +390,9 @@ function ClientProjectInvitationsDashboard() {
     <section className="space-y-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Invitations</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Lời mời</h1>
           <p className="mt-1 text-muted-foreground">
-            View project invitations from newest to oldest and pay escrow after the expert accepts.
+            Xem lời mời dự án từ mới đến cũ và thanh toán ký quỹ sau khi chuyên gia chấp nhận.
           </p>
         </div>
 
@@ -398,7 +407,7 @@ function ClientProjectInvitationsDashboard() {
             disabled={isFetching}
           >
             <RefreshCcw className={cn("size-4", isFetching && "animate-spin")} />
-            Refresh
+            Làm mới
           </Button>
         </div>
       </div>
@@ -406,7 +415,7 @@ function ClientProjectInvitationsDashboard() {
       {isError && (
         <Card className="border-destructive/30 bg-destructive/5">
           <CardContent className="p-4 text-sm text-destructive">
-            Failed to load invitations. Please refresh and try again.
+            Tải lời mời thất bại. Vui lòng làm mới và thử lại.
           </CardContent>
         </Card>
       )}
@@ -417,11 +426,11 @@ function ClientProjectInvitationsDashboard() {
             <table className="w-full text-[13px]">
               <thead className="bg-muted/50">
                 <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  <th className="px-4 py-4">Project & Expert</th>
-                  <th className="px-4 py-4">Budget & Timeline</th>
-                  <th className="px-4 py-4">Status</th>
-                  <th className="px-4 py-4">Dates</th>
-                  <th className="px-4 py-4 text-right">Action</th>
+                  <th className="px-4 py-4">Dự án & Chuyên gia</th>
+                  <th className="px-4 py-4">Ngân sách & Thời gian</th>
+                  <th className="px-4 py-4">Trạng thái</th>
+                  <th className="px-4 py-4">Thời gian</th>
+                  <th className="px-4 py-4 text-right">Thao tác</th>
                 </tr>
               </thead>
 
@@ -496,7 +505,7 @@ function ClientProjectInvitationsDashboard() {
                               onClick={() => openDetail(invitation)}
                             >
                               <Eye className="size-4" />
-                              Detail
+                              Chi tiết
                             </Button>
 
                             {canPay && (
@@ -511,7 +520,7 @@ function ClientProjectInvitationsDashboard() {
                                 ) : (
                                   <CreditCard className="size-4" />
                                 )}
-                                Payment Escrow
+                                Thanh toán ký quỹ
                               </Button>
                             )}
 
@@ -522,8 +531,8 @@ function ClientProjectInvitationsDashboard() {
                               disabled={!canDelete || deleteInvitation.isPending}
                               title={
                                 canDelete
-                                  ? "Delete invitation"
-                                  : "Pending invitation cannot be deleted"
+                                  ? "Xóa lời mời"
+                                  : "Không thể xóa lời mời đang chờ"
                               }
                               onClick={() => handleDeleteClick(invitation)}
                             >
@@ -532,7 +541,7 @@ function ClientProjectInvitationsDashboard() {
                               ) : (
                                 <Trash2 className="size-4" />
                               )}
-                              Delete
+                              Xóa
                             </Button>
                           </div>
                         </td>
@@ -548,10 +557,10 @@ function ClientProjectInvitationsDashboard() {
                           <Inbox className="size-6 text-muted-foreground" />
                         </div>
                         <h3 className="mt-4 font-semibold">
-                          No project invitations found
+                          Không tìm thấy lời mời dự án
                         </h3>
                         <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-                          Sent invitations will appear here. Pay escrow becomes available after an expert accepts.
+                          Lời mời đã gửi sẽ xuất hiện tại đây. Bạn có thể thanh toán ký quỹ sau khi chuyên gia chấp nhận.
                         </p>
                       </div>
                     </td>
@@ -563,8 +572,8 @@ function ClientProjectInvitationsDashboard() {
 
           {!isLoading && invitations.length > 0 && (
             <div className="border-t px-4 py-4 text-xs text-muted-foreground">
-              Showing {invitations.length} invitation
-              {invitations.length === 1 ? "" : "s"}
+              Đang hiển thị {invitations.length} lời mời
+              {invitations.length === 1 ? "" : ""}
             </div>
           )}
         </CardContent>
@@ -594,12 +603,12 @@ function ClientProjectInvitationsDashboard() {
       <PaymentMethodDialog
         open={paymentOpen}
         onOpenChange={handlePaymentOpenChange}
-        title="Payment escrow"
-        description="Choose how you want to fund this accepted invitation."
+        title="Thanh toán ký quỹ"
+        description="Chọn phương thức nạp tiền cho lời mời đã được chấp nhận này."
         amount={paymentInvitation?.finalOfferedPrice}
         paymentSubject={paymentInvitation?.projectTitle}
         paymentDescription={paymentInvitation?.expertName ?? undefined}
-        referenceLabel="Invitation"
+        referenceLabel="Lời mời"
         referenceValue={paymentInvitation?.invitationId}
         isSubmitting={paymentMutation.isPending || walletPaymentMutation.isPending}
         onConfirm={handlePaymentMethod}
@@ -611,9 +620,9 @@ function ClientProjectInvitationsDashboard() {
           if (!open) setLatestSepayPayment(null);
         }}
         payment={latestSepayPayment}
-        title="Project escrow SePay payment"
-        description="Review the generated SePay transfer information for this invitation."
-        itemTitle="Project escrow payment"
+        title="Thanh toán ký quỹ dự án qua SePay"
+        description="Xem thông tin chuyển khoản SePay được tạo cho lời mời này."
+        itemTitle="Thanh toán ký quỹ dự án"
       />
 
       <ConfirmActionDialog
@@ -621,10 +630,10 @@ function ClientProjectInvitationsDashboard() {
         onOpenChange={(open) => {
           if (!open) setDeleteInvitationTarget(null);
         }}
-        title="Delete invitation?"
-        description="This invitation will be hidden from your list. Pending invitations cannot be deleted."
-        confirmLabel="Delete"
-        cancelLabel="Cancel"
+        title="Xóa lời mời?"
+        description="Lời mời này sẽ bị ẩn khỏi danh sách. Không thể xóa lời mời đang chờ."
+        confirmLabel="Xóa"
+        cancelLabel="Hủy"
         destructive
         isPending={deleteInvitation.isPending}
         onConfirm={handleConfirmDelete}
@@ -702,19 +711,19 @@ function ClientInvitationDetailDialog({
         <div className="space-y-6">
           <div className="grid gap-4 rounded-xl border bg-muted/30 p-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <p className="text-muted-foreground">Offered price</p>
+              <p className="text-muted-foreground">Giá đề nghị</p>
               <p className="font-semibold">
                 {formatMoney(invitation.finalOfferedPrice)}
               </p>
             </div>
 
             <div>
-              <p className="text-muted-foreground">Timeline</p>
+              <p className="text-muted-foreground">Thời gian</p>
               <p className="font-semibold">{formatTimeLine(invitation)}</p>
             </div>
 
             <div>
-              <p className="text-muted-foreground">Status</p>
+              <p className="text-muted-foreground">Trạng thái</p>
               <Badge
                 variant="secondary"
                 className={cn(
@@ -727,7 +736,7 @@ function ClientInvitationDetailDialog({
             </div>
 
             <div>
-              <p className="text-muted-foreground">Job post</p>
+              <p className="text-muted-foreground">Bài đăng dự án</p>
               <p className="font-semibold">{invitation.jobPostTitle}</p>
             </div>
           </div>
@@ -735,51 +744,51 @@ function ClientInvitationDetailDialog({
           <div className="rounded-xl border bg-background p-4">
             <div className="mb-3 flex items-center gap-2 font-semibold">
               <FileText className="size-4 text-primary" />
-              <h4>Final Requirement</h4>
+              <h4>Yêu cầu cuối cùng</h4>
             </div>
             <p className="whitespace-pre-wrap text-sm leading-6 text-muted-foreground">
-              {invitation.finalRequirement || "N/A"}
+              {invitation.finalRequirement || "Không có"}
             </p>
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
             <DetailList
-              title="Expected output"
+              title="Kết quả mong đợi"
               value={invitation.expectedOutput}
             />
             <DetailList
-              title="Acceptance criteria"
+              title="Tiêu chí nghiệm thu"
               value={invitation.acceptanceCriteria}
             />
           </div>
 
           <div className="grid gap-3 rounded-xl border p-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <p className="text-muted-foreground">Created</p>
+              <p className="text-muted-foreground">Ngày tạo</p>
               <p className="font-medium">{formatDate(invitation.createAt)}</p>
             </div>
 
             {invitation.invitationStatus === "PENDING" ? (
               <div>
-                <p className="text-muted-foreground">Response deadline</p>
+                <p className="text-muted-foreground">Hạn phản hồi</p>
                 <p className="font-medium">{formatDateTime(invitation.expiresAt)}</p>
               </div>
             ) : null}
 
             <div>
               <p className="text-muted-foreground">
-                {fundedProject ? "Payment" : "Payment deadline"}
+                {fundedProject ? "Thanh toán" : "Hạn thanh toán"}
               </p>
               <p className="font-medium">
-                {fundedProject ? "Escrow paid" : formatDateTime(paymentDeadline)}
+                {fundedProject ? "Đã thanh toán ký quỹ" : formatDateTime(paymentDeadline)}
               </p>
               {fundedProject ? (
                 <p className="mt-1 text-xs font-semibold text-emerald-700">
-                  Workspace is ready.
+                  Không gian làm việc đã sẵn sàng.
                 </p>
               ) : shouldCountDownPayment ? (
                 <p className="mt-1 text-xs font-semibold text-orange-700">
-                  Time left: {paymentCountdown.isExpired ? "Checking..." : paymentCountdown.label}
+                  Thời gian còn lại: {paymentCountdown.isExpired ? "Đang kiểm tra..." : paymentCountdown.label}
                 </p>
               ) : null}
             </div>
@@ -788,12 +797,12 @@ function ClientInvitationDetailDialog({
 
         <DialogFooter className="gap-2 sm:justify-end">
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-            Close
+            Đóng
           </Button>
           {canPay && (
             <Button type="button" disabled={isPaying} onClick={() => onPay(invitation)}>
               {isPaying ? <Spinner /> : <CreditCard className="size-4" />}
-              Payment Escrow
+              Thanh toán ký quỹ
             </Button>
           )}
         </DialogFooter>
@@ -827,7 +836,7 @@ function DetailList({ title, value }: DetailListProps) {
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-muted-foreground">N/A</p>
+        <p className="text-sm text-muted-foreground">Không có</p>
       )}
     </div>
   );

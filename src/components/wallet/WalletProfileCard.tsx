@@ -7,8 +7,8 @@ import type { RootState } from "@/redux/store";
 function WalletProfileCard() {
   const currentUser = useSelector((state: RootState) => state.currentUser);
 
-  const displayName = currentUser?.fullName || currentUser?.username || "User";
-  const username = currentUser?.username || currentUser?.email || "No username";
+  const displayName = currentUser?.fullName || currentUser?.username || "Người dùng";
+  const username = currentUser?.username || currentUser?.email || "Chưa có tên người dùng";
   const avatarUrl = currentUser?.avatarUrl;
 
   return (

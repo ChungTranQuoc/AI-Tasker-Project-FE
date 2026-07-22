@@ -73,13 +73,13 @@ const BankAccountDialog = ({
           </div>
           <DialogTitle>
             {step === "details"
-              ? "Integrate bank account"
-              : "Confirm verification OTP"}
+              ? "Liên kết tài khoản ngân hàng"
+              : "Xác nhận mã OTP"}
           </DialogTitle>
           <DialogDescription>
             {step === "details"
-              ? "AITasker will verify this payout account through SePay, then email an OTP before it becomes active."
-              : "Enter the OTP sent to your email to finish connecting this payout account."}
+              ? "AITasker sẽ xác minh tài khoản nhận tiền này qua SePay, sau đó gửi mã OTP qua email trước khi kích hoạt."
+              : "Nhập mã OTP được gửi tới email để hoàn tất liên kết tài khoản nhận tiền."}
           </DialogDescription>
         </DialogHeader>
 
@@ -87,7 +87,7 @@ const BankAccountDialog = ({
           <form className="space-y-4" onSubmit={handleSubmit}>
             <div className="grid gap-4 sm:grid-cols-[9rem_minmax(0,1fr)]">
               <div className="space-y-2">
-                <Label htmlFor="wallet-bank-code">Bank code</Label>
+                <Label htmlFor="wallet-bank-code">Mã ngân hàng</Label>
                 <Input
                   id="wallet-bank-code"
                   value={bankCode}
@@ -97,7 +97,7 @@ const BankAccountDialog = ({
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="wallet-account-number">Account number</Label>
+                <Label htmlFor="wallet-account-number">Số tài khoản</Label>
                 <Input
                   id="wallet-account-number"
                   value={accountNumber}
@@ -109,11 +109,11 @@ const BankAccountDialog = ({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="wallet-account-holder">Account holder</Label>
+              <Label htmlFor="wallet-account-holder">Chủ tài khoản</Label>
               <Input
                 id="wallet-account-holder"
                 value={accountHolderName}
-                placeholder="NGUYEN VAN A"
+                placeholder="NGUYỄN VĂN A"
                 onChange={(event) => setAccountHolderName(event.target.value)}
               />
             </div>
@@ -122,8 +122,7 @@ const BankAccountDialog = ({
               <div className="flex items-start gap-3">
                 <ShieldCheck className="mt-0.5 size-5 text-primary" />
                 <p>
-                  The account is used only for withdrawals after admin approval.
-                  You can update it later with a new OTP confirmation.
+                  Tài khoản chỉ được dùng để rút tiền sau khi quản trị viên phê duyệt. Bạn có thể cập nhật sau bằng một lần xác nhận OTP mới.
                 </p>
               </div>
             </div>
@@ -134,11 +133,11 @@ const BankAccountDialog = ({
                 variant="outline"
                 onClick={() => onOpenChange(false)}
               >
-                Cancel
+                Hủy
               </Button>
               <Button type="submit" disabled={isSubmitting}>
                 {isSubmitting ? <Spinner /> : null}
-                Send OTP
+                Gửi mã OTP
               </Button>
             </DialogFooter>
           </form>
@@ -149,12 +148,12 @@ const BankAccountDialog = ({
                 {bankCode.toUpperCase()} · {accountNumber.slice(-4).padStart(8, "*")}
               </p>
               <p className="mt-1 text-muted-foreground">
-                OTP expires in 5 minutes.
+                Mã OTP hết hạn sau 5 phút.
               </p>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="wallet-bank-otp">OTP code</Label>
+              <Label htmlFor="wallet-bank-otp">Mã OTP</Label>
               <Input
                 id="wallet-bank-otp"
                 value={otp}
@@ -173,11 +172,11 @@ const BankAccountDialog = ({
                 disabled={isSubmitting}
                 onClick={() => setStep("details")}
               >
-                Back
+                Quay lại
               </Button>
               <Button type="submit" disabled={isSubmitting || otp.length < 6}>
                 {isSubmitting ? <Spinner /> : null}
-                Confirm account
+                Xác nhận tài khoản
               </Button>
             </DialogFooter>
           </form>

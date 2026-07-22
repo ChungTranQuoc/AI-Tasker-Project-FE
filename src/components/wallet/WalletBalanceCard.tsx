@@ -38,7 +38,7 @@ type WalletBalanceCardProps = {
 };
 
 const maskAccountNumber = (value?: string | null) => {
-  if (!value) return "No account number";
+  if (!value) return "Chưa có số tài khoản";
 
   const visible = value.slice(-4);
   return `${"*".repeat(Math.max(value.length - 4, 4))}${visible}`;
@@ -71,13 +71,13 @@ function WalletBalanceCard({
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:items-end">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
-            Wallet Balance
+            Số dư ví
           </p>
 
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <p className="text-4xl font-black leading-none text-foreground">
               {isLoading
-                ? "Loading..."
+                ? "Đang tải..."
                 : isBalanceVisible
                   ? formatWalletMoney(balance, wallet?.currency)
                   : "********"}
@@ -94,16 +94,16 @@ function WalletBalanceCard({
               ) : (
                 <Eye className="size-5" />
               )}
-              <span className="sr-only">Toggle balance visibility</span>
+              <span className="sr-only">Ẩn hoặc hiện số dư</span>
             </Button>
           </div>
 
           <p className="mt-3 text-sm text-muted-foreground">
-            Available balance for project payments and marketplace purchases
+            Số dư khả dụng để thanh toán dự án và mua hàng trên chợ dịch vụ
           </p>
           {hasWithdrawalRequest ? (
             <p className="mt-2 text-sm font-medium text-orange-600">
-              Withdrawal pending:{" "}
+              Khoản rút đang chờ:{" "}
               {formatWalletMoney(
                 wallet?.amountRequestWithdrawal ?? 0,
                 wallet?.currency,
@@ -114,7 +114,7 @@ function WalletBalanceCard({
           <div className="my-7 border-t" />
 
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
-            Bank Account Info
+            Thông tin tài khoản ngân hàng
           </p>
 
           {bankAccount ? (
@@ -129,12 +129,12 @@ function WalletBalanceCard({
                       {bankAccount.accountHolderName ||
                         currentUser?.fullName ||
                         currentUser?.username ||
-                        "Account holder"}
+                        "Chủ tài khoản"}
                     </p>
                     {bankAccount.verified ? (
                       <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
                         <ShieldCheck className="size-3" />
-                        Verified
+                        Đã xác minh
                       </span>
                     ) : null}
                   </div>
@@ -157,7 +157,7 @@ function WalletBalanceCard({
                         <Eye className="size-5" />
                       )}
                       <span className="sr-only">
-                        Toggle bank account visibility
+                        Ẩn hoặc hiện tài khoản ngân hàng
                       </span>
                     </Button>
                   </div>
@@ -169,28 +169,28 @@ function WalletBalanceCard({
                 variant="ghost"
                 size="icon"
                 className="size-11 rounded-full"
-                title="Edit bank account"
+                title="Chỉnh sửa tài khoản ngân hàng"
                 onClick={() => setIsBankDialogOpen(true)}
               >
                 <Pencil className="size-5" />
-                <span className="sr-only">Edit bank account</span>
+                <span className="sr-only">Chỉnh sửa tài khoản ngân hàng</span>
               </Button>
             </div>
           ) : (
             <div className="mt-4 min-h-[4.5rem] rounded-2xl border border-dashed p-5 text-center">
               <WalletCards className="mx-auto size-9 text-muted-foreground" />
               <p className="mt-3 font-semibold text-foreground">
-                No bank account integrated
+                Chưa liên kết tài khoản ngân hàng
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
-                Integrate and verify a bank account before withdrawing money.
+                Liên kết và xác minh tài khoản ngân hàng trước khi rút tiền.
               </p>
               <Button
                 type="button"
                 className="mt-4"
                 onClick={() => setIsBankDialogOpen(true)}
               >
-                <PlusCircle className="size-5" /> Integrate bank account
+                <PlusCircle className="size-5" /> Liên kết tài khoản ngân hàng
               </Button>
             </div>
           )}
@@ -203,7 +203,7 @@ function WalletBalanceCard({
             disabled={!wallet || isLoading}
             onClick={() => setIsDepositDialogOpen(true)}
           >
-            <PlusCircle className="size-6" /> Deposit
+            <PlusCircle className="size-6" /> Nạp tiền
           </Button>
           <Button
             type="button"
@@ -217,14 +217,14 @@ function WalletBalanceCard({
             }
             title={
               !hasVerifiedBankAccount
-                ? "Integrate a verified bank account first"
+                ? "Hãy liên kết tài khoản ngân hàng đã xác minh trước"
                 : hasWithdrawalRequest
-                  ? "You already have a pending withdrawal request"
-                  : "Withdraw money"
+                  ? "Bạn đã có một yêu cầu rút tiền đang chờ"
+                  : "Rút tiền"
             }
             onClick={() => setIsWithdrawDialogOpen(true)}
           >
-            <CreditCard className="size-6" /> Withdraw
+            <CreditCard className="size-6" /> Rút tiền
           </Button>
           {!bankAccount && (
             <Button
@@ -233,7 +233,7 @@ function WalletBalanceCard({
               className="min-h-12 flex-1 rounded-2xl border-2 border-orange-100 bg-white text-lg font-extrabold shadow-sm hover:bg-orange-50"
               onClick={() => setIsBankDialogOpen(true)}
             >
-              <Landmark className="size-6" /> Integrate
+              <Landmark className="size-6" /> Liên kết
             </Button>
           )}
         </div>

@@ -63,7 +63,7 @@ const PurchasedServiceDetailDialog = ({
             <DialogTitle>{item.serviceName}</DialogTitle>
             {purchasedAt && (
               <DialogDescription>
-                Purchased {formatDate(purchasedAt)}
+                Đã mua {formatDate(purchasedAt)}
               </DialogDescription>
             )}
           </DialogHeader>
@@ -71,9 +71,9 @@ const PurchasedServiceDetailDialog = ({
           <div className="space-y-4">
             {hasMeta && (
               <div className="grid gap-3 sm:grid-cols-3">
-                {serviceType && <DetailMeta label="Type" value={serviceType} />}
+                {serviceType && <DetailMeta label="Loại" value={serviceType} />}
                 {hasVersion && (
-                  <DetailMeta label="Version" value={"v" + item.version} />
+                  <DetailMeta label="Phiên bản" value={"v" + item.version} />
                 )}
                 {invoice && (
                   <Button
@@ -84,7 +84,7 @@ const PurchasedServiceDetailDialog = ({
                   >
                     <span className="flex items-center gap-2 text-xs font-semibold uppercase text-muted-foreground">
                       <ReceiptText className="size-3.5" />
-                      Invoice
+                      Hóa đơn
                     </span>
                     <span className="mt-1 max-w-full truncate text-sm font-semibold text-foreground">
                       {invoice.invoiceCode || "#" + invoice.invoiceId}
@@ -96,16 +96,16 @@ const PurchasedServiceDetailDialog = ({
 
             <div className="rounded-lg border border-border bg-muted/30 p-4">
               <p className="text-sm font-semibold text-foreground">
-                Description
+                Mô tả
               </p>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                {description || "No description provided."}
+                {description || "Không có mô tả."}
               </p>
             </div>
 
             <div className="space-y-2">
               <p className="text-sm font-semibold text-foreground">
-                Product files
+                Tệp sản phẩm
               </p>
               {hasAnyFile ? (
                 <div className="grid gap-2 sm:grid-cols-3">
@@ -114,7 +114,7 @@ const PurchasedServiceDetailDialog = ({
                       fallbackHref={instructionFile}
                       icon={FileText}
                       kind="instruction"
-                      label="Instruction file"
+                      label="Tệp hướng dẫn"
                       serviceFileId={serviceFileId}
                       serviceId={item.serviceId}
                       className="w-full"
@@ -125,7 +125,7 @@ const PurchasedServiceDetailDialog = ({
                       fallbackHref={productFile}
                       icon={FileArchive}
                       kind="product"
-                      label="Product file"
+                      label="Tệp sản phẩm"
                       serviceFileId={serviceFileId}
                       serviceId={item.serviceId}
                       className="w-full"
@@ -141,7 +141,7 @@ const PurchasedServiceDetailDialog = ({
                 </div>
               ) : (
                 <p className="rounded-md border border-dashed border-border bg-muted/30 p-4 text-sm text-muted-foreground">
-                  No product files were returned by the API.
+                  API không trả về tệp sản phẩm nào.
                 </p>
               )}
             </div>

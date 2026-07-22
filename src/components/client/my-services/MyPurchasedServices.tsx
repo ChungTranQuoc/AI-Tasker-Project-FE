@@ -103,13 +103,13 @@ const MyPurchasedServices = () => {
       <div className="flex flex-col gap-4 border-b border-border pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
           <p className="text-xs font-bold uppercase text-muted-foreground">
-            Client Library
+            Thư viện khách hàng
           </p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-foreground">
-            My Services
+            Dịch vụ của tôi
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-            Download purchased AI products and completed project handoffs from one workspace.
+            Tải sản phẩm AI đã mua và tệp bàn giao của dự án đã hoàn thành tại cùng một nơi.
           </p>
         </div>
 
@@ -117,7 +117,7 @@ const MyPurchasedServices = () => {
           <div className="rounded-lg border border-border bg-card px-4 py-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase text-muted-foreground">
               <Archive className="size-3.5" />
-              AI services
+              Dịch vụ AI
             </div>
             <p className="mt-2 text-2xl font-extrabold text-foreground">
               {purchasedServices.length}
@@ -126,7 +126,7 @@ const MyPurchasedServices = () => {
           <div className="rounded-lg border border-border bg-card px-4 py-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase text-muted-foreground">
               <CheckCircle2 className="size-3.5" />
-              Projects
+              Dự án
             </div>
             <p className="mt-2 text-2xl font-extrabold text-foreground">
               {completedProjects.length}
@@ -135,14 +135,14 @@ const MyPurchasedServices = () => {
           <div className="rounded-lg border border-border bg-card px-4 py-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase text-muted-foreground">
               <Layers3 className="size-3.5" />
-              Showing
+              Đang hiển thị
             </div>
             <p className="mt-2 truncate text-sm font-extrabold text-foreground">
               {activeTab === "ai-services"
-                ? "AI services"
+                ? "Dịch vụ AI"
                 : activeTab === "completed-projects"
-                  ? "Projects"
-                  : "My reviews"}
+                  ? "Dự án"
+                  : "Đánh giá của tôi"}
             </p>
           </div>
         </div>

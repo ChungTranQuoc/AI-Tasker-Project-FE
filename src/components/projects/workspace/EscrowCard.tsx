@@ -9,14 +9,14 @@ const EscrowCard = ({ project }: { project: ProjectCard | null }) => (
     <CardHeader className="border-b">
       <CardTitle className="flex items-center gap-2 text-base">
         <WalletCards className="size-4" />
-        Escrow
+        Ký quỹ
       </CardTitle>
     </CardHeader>
     <CardContent>
       <p className="text-3xl font-black text-primary">
         {formatMoney(project?.budget)}
       </p>
-      <p className="mt-1 text-sm text-muted-foreground">Project escrow balance</p>
+      <p className="mt-1 text-sm text-muted-foreground">Số dư ký quỹ dự án</p>
     </CardContent>
   </Card>
 );

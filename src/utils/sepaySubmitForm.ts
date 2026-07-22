@@ -4,7 +4,7 @@ export function submitSepayCheckoutForm(
   checkoutForm: SepayCheckoutFormResponse,
 ) {
   if (!checkoutForm.actionUrl || !checkoutForm.fields) {
-    throw new Error("Invalid SePay checkout form");
+    throw new Error("Biểu mẫu thanh toán SePay không hợp lệ");
   }
 
   const form = document.createElement("form");

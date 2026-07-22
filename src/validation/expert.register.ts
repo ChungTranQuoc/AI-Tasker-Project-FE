@@ -9,21 +9,21 @@ const expertRegisterUserSchema = userSchema.omit({
 const certificatePdfSchema = z
   .custom<File | null>(
     (value) => value === null || value instanceof File,
-    "Certificate must be a PDF file",
+    "Chứng chỉ phải là tệp PDF",
   )
   .refine((file) => file instanceof File, {
-    message: errorForms.FIELD_REQUIRED("Certificate PDF"),
+    message: errorForms.FIELD_REQUIRED("Chứng chỉ PDF"),
   })
   .refine(
     (file) =>
       file instanceof File &&
       (file.type === "application/pdf" ||
         file.name.toLowerCase().endsWith(".pdf")),
-    "Certificate must be a PDF file",
+    "Chứng chỉ phải là tệp PDF",
   )
   .refine(
     (file) => file instanceof File && file.size <= 10 * 1024 * 1024,
-    "Certificate PDF must be 10MB or smaller",
+    "Chứng chỉ PDF phải có dung lượng tối đa 10 MB",
   );
 
 export const expertRegisterValidation = z.object({
@@ -31,20 +31,20 @@ export const expertRegisterValidation = z.object({
 
   bio: z
     .string()
-    .min(5, errorForms.MIN("bio", 5))
-    .max(500, errorForms.MAX("bio", 500)),
+    .min(5, errorForms.MIN("phần giới thiệu", 5))
+    .max(500, errorForms.MAX("phần giới thiệu", 500)),
 
   selectedCategoryId: z
     .number()
-    .min(1, errorForms.FIELD_REQUIRED("Category")),
+    .min(1, errorForms.FIELD_REQUIRED("Danh mục")),
 
   selectedSkillIds: z
     .array(z.number())
-    .min(1, errorForms.FIELD_REQUIRED("Skills")),
+    .min(1, errorForms.FIELD_REQUIRED("Kỹ năng")),
 
   yearsOfExperience: z
     .number()
-    .min(0, "years of experience must be at least 0"),
+    .min(0, "Số năm kinh nghiệm phải từ 0 trở lên"),
 
   certificateFile: certificatePdfSchema,
 });

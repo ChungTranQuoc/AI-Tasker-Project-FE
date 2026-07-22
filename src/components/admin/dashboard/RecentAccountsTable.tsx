@@ -7,6 +7,19 @@ import { Badge } from "@/components/ui/badge";
 import { formatDate } from "@/lib/myJobPostFormat";
 import { Skeleton } from "@/components/ui/skeleton";
 
+const roleLabels = {
+  ADMIN: "Quản trị viên",
+  CLIENT: "Khách hàng",
+  EXPERT: "Chuyên gia",
+} as const;
+
+const statusLabels = {
+  ACTIVE: "Đang hoạt động",
+  BANNED: "Đã cấm",
+  INACTIVE: "Không hoạt động",
+  LOCKED: "Đã khóa",
+} as const;
+
 function RecentAccountsTable({
   data,
   loading,
@@ -18,11 +31,11 @@ function RecentAccountsTable({
     () => [
       {
         accessorKey: "fullName",
-        header: "User",
+        header: "Người dùng",
         cell: ({ row }) => {
           const account = row.original;
           const displayName =
-            account.fullName || account.username || "Unknown user";
+            account.fullName || account.username || "Người dùng không xác định";
 
           return (
             <div className="flex items-center gap-3">
@@ -52,25 +65,25 @@ function RecentAccountsTable({
       },
       {
         accessorKey: "role",
-        header: "Role",
+        header: "Vai trò",
         cell: ({ row }) => (
           <Badge className={getRoleBadgeClass(row.original.role)}>
-            {row.original.role}
+            {roleLabels[row.original.role]}
           </Badge>
         ),
       },
       {
         accessorKey: "userStatus",
-        header: "Status",
+        header: "Trạng thái",
         cell: ({ row }) => (
           <Badge className={getStatusBadgeClass(row.original.userStatus)}>
-            {row.original.userStatus}
+            {statusLabels[row.original.userStatus]}
           </Badge>
         ),
       },
       {
         accessorKey: "createAt",
-        header: "Created",
+        header: "Ngày tạo",
         cell: ({ row }) => (
           <span className="text-muted-foreground">
             {formatDate(row.original.createAt)}
@@ -123,7 +136,7 @@ function RecentAccountsTable({
                 colSpan={columns.length}
                 className="px-4 py-12 text-center text-muted-foreground"
               >
-                No recent accounts found.
+                Không tìm thấy tài khoản gần đây.
               </td>
             </tr>
           ) : (

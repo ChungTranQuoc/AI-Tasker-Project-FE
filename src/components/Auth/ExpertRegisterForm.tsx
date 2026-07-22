@@ -43,7 +43,7 @@ const labelClassName = "text-xs font-bold text-foreground";
 
 const getErrorMessage = (error: Error) => {
   if (!isAxiosError<{ messages?: string; result?: string[] }>(error)) {
-    return "Register failed";
+    return "Đăng ký thất bại";
   }
 
   const { messages, result } = error.response?.data ?? {};
@@ -52,7 +52,7 @@ const getErrorMessage = (error: Error) => {
     return result.join(", ");
   }
 
-  return messages || "Register failed";
+  return messages || "Đăng ký thất bại";
 };
 
 function ExpertRegisterForm({
@@ -72,7 +72,7 @@ function ExpertRegisterForm({
     mutationFn: googleExpertRegisterApi,
     onSuccess: (data) => {
       if (!data?.auth?.accessToken || !data.currentUser?.role) {
-        toast.error("Register response is invalid");
+        toast.error("Phản hồi đăng ký không hợp lệ");
         return;
       }
 
@@ -80,7 +80,7 @@ function ExpertRegisterForm({
       dispatch(setAuth(data.auth));
       dispatch(setCurrentUser(data.currentUser));
       window.sessionStorage.removeItem(GOOGLE_REGISTER_PROFILE_KEY);
-      toast.success("Register Success");
+      toast.success("Đăng ký thành công");
       navigate(getDashboardRouteForRole(data.currentUser.role));
     },
     onError: (error) => {
@@ -121,12 +121,12 @@ function ExpertRegisterForm({
         !googleProfile?.accessToken ||
         googleProfile.intent !== "register-expert"
       ) {
-        toast.error("Please connect your Google account before registering.");
+        toast.error("Vui lòng kết nối tài khoản Google trước khi đăng ký.");
         return;
       }
 
       if (!data.certificateFile) {
-        toast.error("Please upload your certificate PDF.");
+        toast.error("Vui lòng tải lên chứng chỉ dạng PDF.");
         return;
       }
 
@@ -156,7 +156,7 @@ function ExpertRegisterForm({
         toast.error(
           error instanceof Error
             ? error.message
-            : "Failed to upload certificate. Please try again.",
+            : "Tải chứng chỉ lên thất bại. Vui lòng thử lại.",
         );
       }
     } finally {
@@ -178,12 +178,12 @@ function ExpertRegisterForm({
           control={formRegister.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel className={labelClassName}>Full Name</FieldLabel>
+              <FieldLabel className={labelClassName}>Họ và tên</FieldLabel>
               <Input
                 {...field}
                 autoComplete="off"
                 aria-invalid={fieldState.invalid}
-                placeholder="e.g. Julian Anderson"
+                placeholder="Ví dụ: Nguyễn Minh Anh"
                 className={inputClassName}
               />
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -196,12 +196,12 @@ function ExpertRegisterForm({
           control={formRegister.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel className={labelClassName}>Username</FieldLabel>
+              <FieldLabel className={labelClassName}>Tên người dùng</FieldLabel>
               <Input
                 {...field}
                 autoComplete="one-time-code"
                 aria-invalid={fieldState.invalid}
-                placeholder="@ julian_ai"
+                placeholder="@ minh_anh_ai"
                 className={inputClassName}
               />
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -214,14 +214,14 @@ function ExpertRegisterForm({
           control={formRegister.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel className={labelClassName}>Password</FieldLabel>
+              <FieldLabel className={labelClassName}>Mật khẩu</FieldLabel>
               <div className="relative">
                 <Input
                   {...field}
                   type={showPassword ? "text" : "password"}
                   autoComplete="new-password"
                   aria-invalid={fieldState.invalid}
-                  placeholder="Min. 8 characters"
+                  placeholder="Tối thiểu 8 ký tự"
                   className={`${inputClassName} pr-10`}
                 />
                 <Button
@@ -236,7 +236,7 @@ function ExpertRegisterForm({
                   ) : (
                     <Eye className="size-4" />
                   )}
-                  <span className="sr-only">Toggle password visibility</span>
+                  <span className="sr-only">Ẩn hoặc hiện mật khẩu</span>
                 </Button>
               </div>
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -249,7 +249,7 @@ function ExpertRegisterForm({
           control={formRegister.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel className={labelClassName}>Phone</FieldLabel>
+              <FieldLabel className={labelClassName}>Số điện thoại</FieldLabel>
               <Input
                 {...field}
                 autoComplete="off"
@@ -266,8 +266,8 @@ function ExpertRegisterForm({
       <CategorySelect<ExpertRegisterFormValues>
         control={formRegister.control}
         name="selectedCategoryId"
-        label="Category"
-        placeholder="Select your specialization"
+        label="Danh mục"
+        placeholder="Chọn chuyên môn của bạn"
         triggerClassName="h-10 rounded-md bg-background/70"
       />
 
@@ -276,11 +276,11 @@ function ExpertRegisterForm({
         control={formRegister.control}
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
-            <FieldLabel className={labelClassName}>Bio</FieldLabel>
+            <FieldLabel className={labelClassName}>Giới thiệu</FieldLabel>
             <Textarea
               {...field}
               aria-invalid={fieldState.invalid}
-              placeholder="Briefly describe your expertise and the value you bring to projects..."
+              placeholder="Mô tả ngắn gọn chuyên môn và giá trị bạn mang lại cho dự án..."
               className="min-h-28 resize-none rounded-md border-input bg-background/70 px-3 py-3 text-sm placeholder:text-muted-foreground"
             />
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -292,8 +292,8 @@ function ExpertRegisterForm({
         <SkillSelect<ExpertRegisterFormValues>
           control={formRegister.control}
           name="selectedSkillIds"
-          label="Required skills"
-          placeholder="Type and press Enter"
+          label="Kỹ năng cần thiết"
+          placeholder="Nhập và nhấn Enter"
           triggerClassName="min-h-10 rounded-md bg-background/70"
         />
 
@@ -303,7 +303,7 @@ function ExpertRegisterForm({
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <FieldLabel className={labelClassName}>
-                Years Of Experience
+                Số năm kinh nghiệm
               </FieldLabel>
               <Input
                 {...field}
@@ -315,7 +315,7 @@ function ExpertRegisterForm({
                 }}
                 value={field.value === 0 ? "" : field.value}
                 aria-invalid={fieldState.invalid}
-                placeholder="e.g. 5"
+                placeholder="Ví dụ: 5"
                 className={inputClassName}
               />
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -329,7 +329,7 @@ function ExpertRegisterForm({
         control={formRegister.control}
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid}>
-            <FieldLabel className={labelClassName}>Certificate PDF</FieldLabel>
+            <FieldLabel className={labelClassName}>Chứng chỉ PDF</FieldLabel>
             <label className="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed border-border bg-background/40 px-4 py-6 text-center transition-colors hover:border-primary hover:bg-primary/5">
               <Input
                 type="file"
@@ -343,10 +343,10 @@ function ExpertRegisterForm({
               />
               <UploadCloud className="size-7 text-muted-foreground" />
               <span className="text-sm font-bold text-foreground">
-                {field.value ? "Change certificate PDF" : "Drop your certificate here"}
+                {field.value ? "Thay đổi chứng chỉ PDF" : "Thả chứng chỉ của bạn vào đây"}
               </span>
               <span className="text-xs text-muted-foreground">
-                or <span className="font-semibold text-primary">browse files</span>
+                hoặc <span className="font-semibold text-primary">chọn tệp</span>
               </span>
             </label>
 
@@ -363,7 +363,7 @@ function ExpertRegisterForm({
                   onClick={() => field.onChange(null)}
                 >
                   <X className="size-4" />
-                  <span className="sr-only">Remove certificate</span>
+                  <span className="sr-only">Gỡ chứng chỉ</span>
                 </Button>
               </div>
             ) : null}
@@ -397,7 +397,7 @@ function ExpertRegisterForm({
             />
             {field.value ? (
               <p className="text-center text-xs text-muted-foreground">
-                Connected as {field.value}
+                Đã kết nối với tài khoản {field.value}
               </p>
             ) : null}
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -411,18 +411,18 @@ function ExpertRegisterForm({
         className="h-11 w-full rounded-md text-sm font-bold shadow-lg shadow-primary/20"
       >
         {isSubmittingFiles || expertRegister.isPending
-          ? "Registering..."
-          : "Register"}
+          ? "Đang đăng ký..."
+          : "Đăng ký"}
       </Button>
 
       <p className="text-center text-[11px] text-muted-foreground">
-        By registering, you agree to our{" "}
+        Khi đăng ký, bạn đồng ý với{" "}
         <a className="font-semibold text-primary" href="/about">
-          Terms of Service
+          Điều khoản dịch vụ
         </a>{" "}
-        and{" "}
+        và{" "}
         <a className="font-semibold text-primary" href="/about">
-          Privacy Policy
+          Chính sách quyền riêng tư
         </a>
         .
       </p>

@@ -62,7 +62,7 @@ function ContentModerationFilters({
               onClick={() => onTabChange("JOB_POST")}
             >
               <FileText className="size-4" />
-              Job Posts
+              Bài đăng dự án
             </Button>
             <Button
               type="button"
@@ -71,7 +71,7 @@ function ContentModerationFilters({
               onClick={() => onTabChange("AI_SERVICE")}
             >
               <Bot className="size-4" />
-              AI Services
+              Dịch vụ AI
             </Button>
           </div>
 
@@ -81,7 +81,7 @@ function ContentModerationFilters({
           >
             <Input
               value={searchDraft}
-              placeholder="Search title, owner, email..."
+              placeholder="Tìm theo tiêu đề, chủ sở hữu, email..."
               onChange={(event) => onSearchDraftChange(event.target.value)}
             />
             {tab === "JOB_POST" ? (
@@ -97,7 +97,7 @@ function ContentModerationFilters({
                 <SelectContent>
                   {jobPostStatusOptions.map((status) => (
                     <SelectItem key={status} value={status}>
-                      {status === "ALL" ? "All statuses" : statusLabel(status)}
+                      {status === "ALL" ? "Tất cả trạng thái" : statusLabel(status)}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -115,7 +115,7 @@ function ContentModerationFilters({
                 <SelectContent>
                   {aiServiceStatusOptions.map((status) => (
                     <SelectItem key={status} value={status}>
-                      {status === "ALL" ? "All statuses" : statusLabel(status)}
+                      {status === "ALL" ? "Tất cả trạng thái" : statusLabel(status)}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -123,7 +123,7 @@ function ContentModerationFilters({
             )}
             <Button type="submit">
               <Search className="size-4" />
-              Search
+              Tìm kiếm
             </Button>
           </form>
         </div>

@@ -33,7 +33,7 @@ function TimelineInput({
 }: TimelineInputProps) {
   return (
     <div className="space-y-2">
-      <label className="text-sm font-medium">Timeline</label>
+      <label className="text-sm font-medium">Thời gian</label>
 
       <div className="grid grid-cols-[minmax(0,1fr)_130px] gap-2">
         <Input
@@ -50,7 +50,7 @@ function TimelineInput({
                 : event.target.valueAsNumber,
             )
           }
-          placeholder="Quantity"
+          placeholder="Số lượng"
           className="h-11"
         />
 
@@ -68,9 +68,9 @@ function TimelineInput({
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="DAY">Day(s)</SelectItem>
-            <SelectItem value="WEEK">Week(s)</SelectItem>
-            <SelectItem value="MONTH">Month(s)</SelectItem>
+            <SelectItem value="DAY">Ngày</SelectItem>
+            <SelectItem value="WEEK">Tuần</SelectItem>
+            <SelectItem value="MONTH">Tháng</SelectItem>
           </SelectContent>
         </Select>
       </div>

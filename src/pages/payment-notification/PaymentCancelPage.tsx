@@ -4,10 +4,10 @@ function PaymentCancelPage() {
   return (
     <PaymentNotificationView
       variant="cancel"
-      title="Payment canceled"
-      description="You canceled the checkout. No wallet balance was changed."
-      primaryAction="Dashboard"
-      secondaryAction="Back to wallet"
+      title="Đã hủy thanh toán"
+      description="Bạn đã hủy thanh toán. Số dư ví không thay đổi."
+      primaryAction="Bảng điều khiển"
+      secondaryAction="Quay lại ví"
     />
   );
 }

@@ -5,30 +5,30 @@ export const invitationSchema = z.object({
   projectTitle: z
     .string()
     .trim()
-    .min(1, "Project title is required")
-    .max(255, "Project title is too long"),
+    .min(1, "Vui lòng nhập tiêu đề dự án")
+    .max(255, "Tiêu đề dự án quá dài"),
   finalRequirement: z
     .string()
     .trim()
-    .min(1, "Final requirement is required"),
+    .min(1, "Vui lòng nhập yêu cầu cuối cùng"),
   expectedOutput: z
     .string()
     .trim()
-    .min(1, "Expected output is required"),
+    .min(1, "Vui lòng nhập kết quả mong đợi"),
   acceptanceCriteria: z
     .string()
     .trim()
-    .min(1, "Acceptance criteria is required"),
+    .min(1, "Vui lòng nhập tiêu chí nghiệm thu"),
   finalOfferedPrice: z
     .number()
-    .positive("Final offered price must be greater than 0"),
+    .positive("Giá đề nghị cuối cùng phải lớn hơn 0"),
   finalTimelineValue: z
     .number()
-    .int("Timeline must be a whole number")
-    .min(1, "Timeline must be greater than 0"),
+    .int("Thời gian phải là số nguyên")
+    .min(1, "Thời gian phải lớn hơn 0"),
   finalTimelineUnit: z.enum(["DAY", "WEEK", "MONTH"]),
   clientAcceptedTerms: z.boolean().refine((accepted) => accepted, {
-    message: "You must accept the platform terms before sending",
+    message: "Bạn phải chấp nhận điều khoản nền tảng trước khi gửi",
   }),
 });
 

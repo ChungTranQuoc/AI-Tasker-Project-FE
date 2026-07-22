@@ -5,9 +5,9 @@ function HomeHowItWorksSection() {
   return (
     <section className="w-full px-4 py-16 sm:px-6 lg:px-8 lg:py-20 xl:px-10 2xl:px-12">
       <SectionHeader
-        eyebrow="How it works"
-        title="Three steps from idea to shipped AI product"
-        description="Clients get a clearer buying path. Experts get better context before they commit to delivery."
+        eyebrow="Cách hoạt động"
+        title="Ba bước từ ý tưởng đến sản phẩm AI được bàn giao"
+        description="Khách hàng có quy trình mua rõ ràng hơn. Chuyên gia có đầy đủ bối cảnh trước khi cam kết bàn giao."
       />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">

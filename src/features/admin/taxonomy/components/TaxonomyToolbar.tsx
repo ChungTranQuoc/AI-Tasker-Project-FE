@@ -26,7 +26,7 @@ function TaxonomyToolbar({
             variant={tab === "CATEGORY" ? "default" : "ghost"}
             onClick={() => onTabChange("CATEGORY")}
           >
-            Categories
+            Danh mục
           </Button>
           <Button
             type="button"
@@ -34,13 +34,13 @@ function TaxonomyToolbar({
             variant={tab === "SKILL" ? "default" : "ghost"}
             onClick={() => onTabChange("SKILL")}
           >
-            Skills
+            Kỹ năng
           </Button>
         </div>
         <Input
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}
-          placeholder="Search name, slug, description..."
+          placeholder="Tìm theo tên, slug, mô tả..."
           className="md:max-w-sm"
         />
       </CardContent>

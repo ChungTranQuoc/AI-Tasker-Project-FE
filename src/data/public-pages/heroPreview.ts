@@ -2,23 +2,23 @@
 
 export const heroPreviewFeatures = [
   {
-    title: "Client workspace preview",
-    description: "Plan your requirements, review proposals, and track project milestones.",
+    title: "Xem trước không gian làm việc của khách hàng",
+    description: "Lập yêu cầu, xem xét đề xuất và theo dõi các cột mốc dự án.",
     icon: Network,
   },
   {
-    title: "Safer project delivery",
-    description: "Keep communication, files, and approvals organized in one place.",
+    title: "Bàn giao dự án an toàn hơn",
+    description: "Quản lý trao đổi, tệp và phê duyệt tập trung tại một nơi.",
     icon: Handshake,
   },
   {
-    title: "Platform overview",
-    description: "AITasker connects AI project buyers and expert builders.",
+    title: "Tổng quan nền tảng",
+    description: "AITasker kết nối khách hàng có dự án AI với các chuyên gia triển khai.",
     icon: Gauge,
   },
   {
-    title: "Trust",
-    description: "Help clients and experts work with clearer expectations.",
+    title: "Tin cậy",
+    description: "Giúp khách hàng và chuyên gia phối hợp với kỳ vọng rõ ràng hơn.",
     icon: ShieldCheck,
   },
 ];

@@ -25,7 +25,7 @@ const formatDate = (value?: string | null) => {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "N/A";
 
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat("vi-VN", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -54,7 +54,7 @@ function AdminWithdrawalRequestsDashboard() {
   >({
     mutationFn: paymentApi.approveWithdrawal,
     onSuccess: async () => {
-      toast.success("Manual withdrawal confirmed");
+      toast.success("Đã xác nhận rút tiền thủ công");
       setApprovalTarget(null);
       await queryClient.invalidateQueries({
         queryKey: withdrawalRequestsQueryKey,
@@ -68,7 +68,7 @@ function AdminWithdrawalRequestsDashboard() {
   const rejectMutation = useMutation<UserWalletResponse, ApiError, number>({
     mutationFn: paymentApi.rejectWithdrawal,
     onSuccess: async () => {
-      toast.success("Withdrawal rejected");
+      toast.success("Đã từ chối yêu cầu rút tiền");
       setRejectionTarget(null);
       await queryClient.invalidateQueries({
         queryKey: withdrawalRequestsQueryKey,
@@ -86,10 +86,10 @@ function AdminWithdrawalRequestsDashboard() {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">
-            Withdrawal Requests
+            Yêu cầu rút tiền
           </h1>
           <p className="mt-1 text-muted-foreground">
-            Review expert bank details, transfer manually, then confirm or reject the request.
+            Kiểm tra thông tin ngân hàng của chuyên gia, chuyển khoản thủ công rồi xác nhận hoặc từ chối yêu cầu.
           </p>
         </div>
 
@@ -102,7 +102,7 @@ function AdminWithdrawalRequestsDashboard() {
           <RefreshCcw
             className={requestsQuery.isFetching ? "size-4 animate-spin" : "size-4"}
           />
-          Refresh
+          Làm mới
         </Button>
       </div>
 
@@ -112,13 +112,13 @@ function AdminWithdrawalRequestsDashboard() {
             <table className="w-full text-[13px]">
               <thead className="bg-muted/50">
                 <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  <th className="px-4 py-4">User</th>
-                  <th className="px-4 py-4">Wallet</th>
-                  <th className="px-4 py-4">Bank Account</th>
-                  <th className="px-4 py-4">Requested Amount</th>
-                  <th className="px-4 py-4">Status</th>
-                  <th className="px-4 py-4">Updated</th>
-                  <th className="px-4 py-4 text-right">Action</th>
+                  <th className="px-4 py-4">Người dùng</th>
+                  <th className="px-4 py-4">Ví</th>
+                  <th className="px-4 py-4">Tài khoản ngân hàng</th>
+                  <th className="px-4 py-4">Số tiền yêu cầu</th>
+                  <th className="px-4 py-4">Trạng thái</th>
+                  <th className="px-4 py-4">Ngày cập nhật</th>
+                  <th className="px-4 py-4 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody>
@@ -127,7 +127,7 @@ function AdminWithdrawalRequestsDashboard() {
                     <td colSpan={7} className="px-4 py-10">
                       <div className="flex items-center gap-2 text-muted-foreground">
                         <Spinner />
-                        Loading withdrawal requests...
+                        Đang tải yêu cầu rút tiền...
                       </div>
                     </td>
                   </tr>
@@ -141,10 +141,10 @@ function AdminWithdrawalRequestsDashboard() {
                           <ReceiptText className="size-6 text-muted-foreground" />
                         </div>
                         <h3 className="mt-4 font-semibold">
-                          No withdrawal requests
+                          Không có yêu cầu rút tiền
                         </h3>
                         <p className="mt-1 text-sm text-muted-foreground">
-                          New requests will appear here after users submit them.
+                          Yêu cầu mới sẽ xuất hiện tại đây sau khi người dùng gửi.
                         </p>
                       </div>
                     </td>
@@ -158,16 +158,16 @@ function AdminWithdrawalRequestsDashboard() {
                   >
                     <td className="px-4 py-5">
                       <div className="font-semibold">
-                        {wallet.fullName || wallet.username || "Unknown user"}
+                        {wallet.fullName || wallet.username || "Người dùng không xác định"}
                       </div>
                       <div className="mt-1 text-xs text-muted-foreground">
-                        {wallet.email || "No email"}
+                        {wallet.email || "Không có email"}
                       </div>
                     </td>
                     <td className="px-4 py-5">
                       <div className="font-medium">#{wallet.userWalletId}</div>
                       <div className="mt-1 text-xs text-muted-foreground">
-                        Balance: {formatWalletMoney(wallet.balance, wallet.currency)}
+                        Số dư: {formatWalletMoney(wallet.balance, wallet.currency)}
                       </div>
                     </td>
                     <td className="px-4 py-5">
@@ -178,13 +178,13 @@ function AdminWithdrawalRequestsDashboard() {
                             {wallet.bankAccount.bankCode}
                           </div>
                           <div className="text-xs text-muted-foreground">
-                            Account:{" "}
+                            Tài khoản:{" "}
                             <span className="font-semibold text-foreground">
                               {wallet.bankAccount.accountNumber}
                             </span>
                           </div>
                           <div className="text-xs text-muted-foreground">
-                            Holder:{" "}
+                            Chủ tài khoản:{" "}
                             <span className="font-semibold text-foreground">
                               {wallet.bankAccount.accountHolderName}
                             </span>
@@ -192,7 +192,7 @@ function AdminWithdrawalRequestsDashboard() {
                         </div>
                       ) : (
                         <span className="text-xs text-destructive">
-                          Missing verified bank account
+                          Chưa có tài khoản ngân hàng đã xác minh
                         </span>
                       )}
                     </td>
@@ -204,7 +204,7 @@ function AdminWithdrawalRequestsDashboard() {
                     </td>
                     <td className="px-4 py-5">
                       <Badge className="border border-orange-200 bg-orange-50 text-orange-700">
-                        Pending
+                        Đang chờ
                       </Badge>
                     </td>
                     <td className="px-4 py-5 text-muted-foreground">
@@ -219,7 +219,7 @@ function AdminWithdrawalRequestsDashboard() {
                           onClick={() => setRejectionTarget(wallet)}
                         >
                           <XCircle className="size-4" />
-                          Reject
+                          Từ chối
                         </Button>
                         <Button
                           type="button"
@@ -231,7 +231,7 @@ function AdminWithdrawalRequestsDashboard() {
                           onClick={() => setApprovalTarget(wallet)}
                         >
                           <CheckCircle2 className="size-4" />
-                          Confirm
+                          Xác nhận
                         </Button>
                       </div>
                     </td>
@@ -248,9 +248,9 @@ function AdminWithdrawalRequestsDashboard() {
         onOpenChange={(open) => {
           if (!open) setApprovalTarget(null);
         }}
-        title="Confirm manual transfer?"
-        description="Only confirm after you have manually transferred the requested amount to the expert bank account. This will deduct the amount from the expert wallet and create a withdrawal transaction."
-        confirmLabel="Confirm transfer"
+        title="Xác nhận chuyển khoản thủ công?"
+        description="Chỉ xác nhận sau khi bạn đã chuyển thủ công số tiền yêu cầu vào tài khoản ngân hàng của chuyên gia. Thao tác này sẽ trừ tiền trong ví chuyên gia và tạo giao dịch rút tiền."
+        confirmLabel="Xác nhận chuyển khoản"
         isPending={approveMutation.isPending}
         onConfirm={() => {
           if (!approvalTarget) return;
@@ -263,9 +263,9 @@ function AdminWithdrawalRequestsDashboard() {
         onOpenChange={(open) => {
           if (!open) setRejectionTarget(null);
         }}
-        title="Reject withdrawal?"
-        description="This will cancel the pending withdrawal request and keep the expert wallet balance unchanged."
-        confirmLabel="Reject"
+        title="Từ chối rút tiền?"
+        description="Thao tác này sẽ hủy yêu cầu rút tiền đang chờ và không làm thay đổi số dư ví của chuyên gia."
+        confirmLabel="Từ chối"
         destructive
         isPending={rejectMutation.isPending}
         onConfirm={() => {

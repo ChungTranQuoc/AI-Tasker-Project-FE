@@ -1,10 +1,10 @@
 
 export const errorForms = {
-  FIELD_REQUIRED: (field: string) => `${field} cannot be null`,
+  FIELD_REQUIRED: (field: string) => `${field} không được để trống`,
   MIN: (field: string, min: number) =>
-    `${field} must be at least ${min} characters long`,
+    `${field} phải có ít nhất ${min} ký tự`,
   MAX: (field: string, max: number) =>
-    `${field} must have a maximum of ${max} characters`,
-  INVALID: (field: string) => `${field} invalid`,
-  GEATER: (field: string, number: number) => `${field} must be greater than ${number}`,
+    `${field} được có tối đa ${max} ký tự`,
+  INVALID: (field: string) => `${field} không hợp lệ`,
+  GEATER: (field: string, number: number) => `${field} phải lớn hơn ${number}`,
 };

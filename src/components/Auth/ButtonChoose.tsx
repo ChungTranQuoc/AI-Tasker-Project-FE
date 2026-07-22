@@ -13,15 +13,15 @@ import { ROUTES } from "@/models/routePath";
 
 const registrationRoles = [
   {
-    label: "Client",
+    label: "Khách hàng",
     value: "CLIENT",
-    description: "Post projects, review proposals, and manage delivery.",
+    description: "Đăng dự án, xem xét đề xuất và quản lý bàn giao.",
     icon: Briefcase,
   },
   {
-    label: "Expert",
+    label: "Chuyên gia",
     value: "EXPERT",
-    description: "Offer AI services, receive invitations, and track earnings.",
+    description: "Cung cấp dịch vụ AI, nhận lời mời và theo dõi thu nhập.",
     icon: UserRound,
   },
 ];
@@ -33,9 +33,9 @@ function ButtonChoose() {
     <section className="flex min-h-screen items-center justify-center bg-background px-6 py-12">
       <Card className="w-full max-w-4xl">
         <CardHeader className="text-center">
-          <CardTitle className="text-4xl">Create your account</CardTitle>
+          <CardTitle className="text-4xl">Tạo tài khoản của bạn</CardTitle>
           <CardDescription>
-            Choose the account type that matches how you use AITasker.
+            Chọn loại tài khoản phù hợp với cách bạn sử dụng AITasker.
           </CardDescription>
         </CardHeader>
 

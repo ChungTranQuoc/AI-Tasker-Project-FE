@@ -4,15 +4,15 @@ function PaymentErrorPage() {
   return (
     <PaymentNotificationView
       variant="error"
-      title="Payment failed"
-      description="The transaction could not be completed. Please check your wallet or try again."
-      primaryAction="Dashboard"
-      secondaryAction="Back to wallet"
+      title="Thanh toán thất bại"
+      description="Không thể hoàn tất giao dịch. Vui lòng kiểm tra ví hoặc thử lại."
+      primaryAction="Bảng điều khiển"
+      secondaryAction="Quay lại ví"
       supportText={
         <span>
-          Need help?{" "}
+          Bạn cần hỗ trợ?{" "}
           <span className="font-semibold text-foreground">
-            Contact support for assistance.
+            Liên hệ bộ phận hỗ trợ để được giúp đỡ.
           </span>
         </span>
       }

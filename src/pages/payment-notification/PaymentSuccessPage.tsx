@@ -4,9 +4,9 @@ function PaymentSuccessPage() {
   return (
     <PaymentNotificationView
       variant="success"
-      title="Payment successful"
-      description="Your transaction has been processed successfully."
-      primaryAction="Dashboard"
+      title="Thanh toán thành công"
+      description="Giao dịch của bạn đã được xử lý thành công."
+      primaryAction="Bảng điều khiển"
     />
   );
 }

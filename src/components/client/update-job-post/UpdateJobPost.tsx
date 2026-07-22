@@ -78,17 +78,17 @@ function UpdateJobPost() {
 
   const handleSubmit = (values: CreateJobPostFormValues) => {
     if (!Number.isFinite(parsedJobPostId)) {
-      toast.error("Invalid job post id");
+      toast.error("Mã bài đăng dự án không hợp lệ");
       return;
     }
 
     updateJobPostMutation.mutate(buildCreateJobPostPayload(values), {
       onSuccess: () => {
-        toast.success("Update job post successfully");
+        toast.success("Cập nhật bài đăng dự án thành công");
         navigate(`${ROUTES.CLIENT_PAGE}/${ROUTES.CLIENTMYJOBPOST}`);
       },
       onError: () => {
-        toast.error("Update job post failed");
+        toast.error("Cập nhật bài đăng dự án thất bại");
       },
     });
   };
@@ -98,18 +98,17 @@ function UpdateJobPost() {
       <div className="mx-auto w-full max-w-3xl px-6 py-10">
         <div className="rounded-xl border bg-card p-8 text-center shadow-sm">
           <h1 className="text-2xl font-bold text-foreground">
-            Could not load job post
+            Không thể tải bài đăng dự án
           </h1>
           <p className="mt-3 text-sm text-muted-foreground">
-            Please open this page from My Job Posts so the form can load the
-            selected job post data.
+            Vui lòng mở trang này từ mục Bài đăng dự án của tôi để biểu mẫu tải dữ liệu bài đăng đã chọn.
           </p>
           <Button
             type="button"
             className="mt-6"
             onClick={() => navigate(`${ROUTES.CLIENT_PAGE}/${ROUTES.CLIENTMYJOBPOST}`)}
           >
-            Back to My Job Posts
+            Quay lại Bài đăng dự án của tôi
           </Button>
         </div>
       </div>
@@ -120,10 +119,10 @@ function UpdateJobPost() {
     <div className="mx-auto w-full max-w-4xl px-6 py-10">
       <div className="mb-8">
         <h1 className="text-3xl font-bold tracking-tight text-foreground">
-          Update Job Post
+          Cập nhật bài đăng dự án
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Edit the job post details and save your changes.
+          Chỉnh sửa thông tin bài đăng dự án và lưu thay đổi.
         </p>
       </div>
 
@@ -136,15 +135,15 @@ function UpdateJobPost() {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel>Job title</FieldLabel>
+              <FieldLabel>Tiêu đề dự án</FieldLabel>
               <Input
                 {...field}
                 aria-invalid={fieldState.invalid}
-                placeholder="e.g. Build an AI support chatbot for ecommerce order tracking automation"
+                placeholder="Ví dụ: Xây dựng chatbot AI hỗ trợ theo dõi đơn hàng thương mại điện tử"
                 className="h-11 border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
               />
               <p className="text-xs text-muted-foreground">
-                Use at least {JOB_POST_TITLE_MIN_WORDS} words.
+                Sử dụng ít nhất {JOB_POST_TITLE_MIN_WORDS} từ.
               </p>
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -156,11 +155,11 @@ function UpdateJobPost() {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field className="mt-5" data-invalid={fieldState.invalid}>
-              <FieldLabel>Requirement description</FieldLabel>
+              <FieldLabel>Mô tả yêu cầu</FieldLabel>
               <Textarea
                 {...field}
                 aria-invalid={fieldState.invalid}
-                placeholder="Describe the problem, data available, and expected deliverables..."
+                placeholder="Mô tả vấn đề, dữ liệu hiện có và sản phẩm bàn giao mong đợi..."
                 className="resize-none border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
               />
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -173,11 +172,11 @@ function UpdateJobPost() {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field className="mt-5" data-invalid={fieldState.invalid}>
-              <FieldLabel>Business goal</FieldLabel>
+              <FieldLabel>Mục tiêu kinh doanh</FieldLabel>
               <Textarea
                 {...field}
                 aria-invalid={fieldState.invalid}
-                placeholder="e.g. Improve customer experience and increase sales..."
+                placeholder="Ví dụ: Cải thiện trải nghiệm khách hàng và tăng doanh số..."
                 className="resize-none border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
               />
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -190,11 +189,11 @@ function UpdateJobPost() {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field className="mt-5" data-invalid={fieldState.invalid}>
-              <FieldLabel>Main features</FieldLabel>
+              <FieldLabel>Tính năng chính</FieldLabel>
               <Textarea
                 {...field}
                 aria-invalid={fieldState.invalid}
-                placeholder="List the main features or expected functions..."
+                placeholder="Liệt kê các tính năng chính hoặc chức năng mong đợi..."
                 className="resize-none border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
               />
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -208,7 +207,7 @@ function UpdateJobPost() {
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel>Budget (VND)</FieldLabel>
+                <FieldLabel>Ngân sách (VND)</FieldLabel>
                 <Input
                   inputMode="numeric"
                   value={formatVndInput(field.value)}
@@ -219,7 +218,7 @@ function UpdateJobPost() {
                   name={field.name}
                   ref={field.ref}
                   aria-invalid={fieldState.invalid}
-                  placeholder="Enter budget"
+                  placeholder="Nhập ngân sách"
                   className="h-11 border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
                 />
                 {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -256,14 +255,14 @@ function UpdateJobPost() {
         <div className="my-8 border-t" />
         <div className="flex justify-end gap-3">
           <Button type="button" variant="ghost" onClick={() => navigate(-1)}>
-            Cancel
+            Hủy
           </Button>
           <Button
             type="submit"
             disabled={updateJobPostMutation.isPending}
             className="bg-primary text-primary-foreground hover:bg-primary-dark"
           >
-            {updateJobPostMutation.isPending ? "Saving..." : "Save Changes"}
+            {updateJobPostMutation.isPending ? "Đang lưu..." : "Lưu thay đổi"}
           </Button>
         </div>
       </form>

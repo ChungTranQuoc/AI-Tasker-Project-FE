@@ -18,9 +18,9 @@ function AboutHomePage() {
       <TestimonialsSection />
       <FAQSection items={publicFaqs} />
       <CTASection
-        title="Join the AI project workflow AITasker is building"
-        description="Clients and experts both get a cleaner way to explain, compare, manage, and deliver AI work."
-        actionLabel="Create account to join"
+        title="Tham gia quy trình dự án AI do AITasker xây dựng"
+        description="Khách hàng và chuyên gia có cách rõ ràng hơn để mô tả, so sánh, quản lý và bàn giao công việc AI."
+        actionLabel="Tạo tài khoản để tham gia"
         actionHref={`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`}
       />
     </div>

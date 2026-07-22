@@ -58,11 +58,11 @@ function JobPostMarketplace() {
       <div className="app-page-header">
         <div>
           <h1 className="text-3xl font-extrabold tracking-tight text-foreground">
-            Browse Job Posts
+            Khám phá bài đăng dự án
           </h1>
 
           <p className="mt-1 text-muted-foreground">
-            Find the perfect AI project for your skills
+            Tìm dự án AI phù hợp với kỹ năng của bạn
           </p>
         </div>
       </div>
@@ -71,7 +71,7 @@ function JobPostMarketplace() {
         <SearchInput
           containerClassName="min-w-0"
           className="h-11 rounded-md bg-white"
-          placeholder="Search for jobs, skills, or projects..."
+          placeholder="Tìm công việc, kỹ năng hoặc dự án..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -80,12 +80,12 @@ function JobPostMarketplace() {
           onValueChange={(value) => setSortDirection(value as SortDirection)}
         >
           <SelectTrigger className="h-11 w-full rounded-md bg-white">
-            <SelectValue className="Sort by" />
+            <SelectValue className="Sắp xếp theo" />
           </SelectTrigger>
 
           <SelectContent>
-            <SelectItem value="DESCENDING">Sort by: Newest</SelectItem>
-            <SelectItem value="ASCENDING">Sort by: Oldest</SelectItem>
+            <SelectItem value="DESCENDING">Sắp xếp: Mới nhất</SelectItem>
+            <SelectItem value="ASCENDING">Sắp xếp: Cũ nhất</SelectItem>
           </SelectContent>
         </Select>
       </div>

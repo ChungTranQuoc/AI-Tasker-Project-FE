@@ -17,15 +17,15 @@ function ClientsHomePage() {
       <ClientsProcessSection />
       <ClientsUseCasesSection />
       <ComparisonShowcaseSection
-        title="Client work feels safer when the scope is visible"
-        description="Clients should understand the plan, price, and delivery steps before committing to an expert."
+        title="Công việc của khách hàng an tâm hơn khi phạm vi được minh bạch"
+        description="Khách hàng cần nắm rõ phương án, chi phí và các bước bàn giao trước khi lựa chọn chuyên gia."
       />
       <TestimonialsSection />
       <FAQSection items={publicFaqs} />
       <CTASection
-        title="Post your AI project with a clearer brief"
-        description="Start from the client flow and invite experts into a structured project workspace."
-        actionLabel="Create client account"
+        title="Đăng dự án AI với yêu cầu rõ ràng hơn"
+        description="Bắt đầu từ quy trình khách hàng và mời chuyên gia vào không gian dự án có cấu trúc."
+        actionLabel="Tạo tài khoản khách hàng"
         actionHref={`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`}
       />
     </div>

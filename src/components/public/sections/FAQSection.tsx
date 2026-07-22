@@ -16,7 +16,7 @@ function FAQSection({ items }: FAQSectionProps) {
     <section className="w-full bg-muted-section/70 px-4 py-16 sm:px-6 lg:px-8 lg:py-20 xl:px-10 2xl:px-12">
       <SectionHeader
         eyebrow="FAQ"
-        title="Questions clients and experts ask first"
+        title="Những câu hỏi khách hàng và chuyên gia thường quan tâm"
       />
       <div className="mx-auto grid max-w-4xl gap-4">
         {items.map((item) => (

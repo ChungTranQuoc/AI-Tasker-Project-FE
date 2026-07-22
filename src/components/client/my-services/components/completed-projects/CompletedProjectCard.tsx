@@ -69,11 +69,11 @@ const CompletedProjectCard = ({
                 : "border-emerald-200 bg-emerald-100 text-emerald-700"
             }
           >
-            {isClosed ? "Closed" : "Completed"}
+            {isClosed ? "Đã đóng" : "Đã hoàn thành"}
           </Badge>
         </div>
         <p className="mt-2 line-clamp-2 text-sm leading-5 text-muted-foreground">
-          {project.description || project.expectedOutput || "No project description"}
+          {project.description || project.expectedOutput || "Không có mô tả dự án"}
         </p>
       </div>
 
@@ -86,7 +86,7 @@ const CompletedProjectCard = ({
           disabled={!project.projectId}
         >
           <Eye className="size-4" />
-          Workspace
+          Không gian làm việc
         </Button>
 
         {!isClosed && project.projectId ? (
@@ -104,7 +104,7 @@ const CompletedProjectCard = ({
             ) : (
               <Star className="size-4" />
             )}
-            {isReviewed ? "Reviewed" : "Review Expert"}
+            {isReviewed ? "Đã duyệt" : "Đánh giá chuyên gia"}
           </Button>
         ) : null}
       </div>
@@ -114,16 +114,16 @@ const CompletedProjectCard = ({
       <div className="min-w-0 rounded-md border border-border bg-muted/30 p-3">
         <p className="flex items-center gap-2 text-xs font-bold uppercase text-muted-foreground">
           <UserRound className="size-3.5" />
-          Expert
+          Chuyên gia
         </p>
         <p className="mt-1 truncate font-bold text-foreground">
-          {project.expertName || "N/A"}
+          {project.expertName || "Không có"}
         </p>
       </div>
       <div className="min-w-0 rounded-md border border-border bg-muted/30 p-3">
         <p className="flex items-center gap-2 text-xs font-bold uppercase text-muted-foreground">
           <WalletCards className="size-3.5" />
-          Budget
+          Ngân sách
         </p>
         <p className="mt-1 truncate font-bold text-foreground">
           {formatMoney(project.budget)}
@@ -132,7 +132,7 @@ const CompletedProjectCard = ({
       <div className="min-w-0 rounded-md border border-border bg-muted/30 p-3">
         <p className="flex items-center gap-2 text-xs font-bold uppercase text-muted-foreground">
           <CalendarCheck2 className="size-3.5" />
-          {isClosed ? "Closed" : "Completed"}
+          {isClosed ? "Đã đóng" : "Đã hoàn thành"}
         </p>
         <p className="mt-1 truncate font-bold text-foreground">
           {formatDate(project.completedAt ?? project.updateAt)}
@@ -145,13 +145,13 @@ const CompletedProjectCard = ({
         {formatStatus(status)}
       </Badge>
       <Badge variant="outline">
-        {deliverables.length} deliverable
-        {deliverables.length === 1 ? "" : "s"}
+        {deliverables.length} sản phẩm bàn giao
+        {deliverables.length === 1 ? "" : ""}
       </Badge>
     </div>
 
     <div className="mt-auto space-y-3 border-t border-border pt-4">
-      <p className="text-sm font-bold text-foreground">Delivered files</p>
+      <p className="text-sm font-bold text-foreground">Tệp đã bàn giao</p>
       <ProjectFiles
         projectId={project.projectId}
         deliverables={deliverables}

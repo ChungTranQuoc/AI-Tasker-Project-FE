@@ -21,7 +21,7 @@ export const clientServiceRatingQueryKeys = {
 const getRatingErrorMessage = (error: ApiError) =>
   error.response?.data?.messages ??
   error.response?.data?.message ??
-  "Could not submit your review";
+  "Không thể gửi đánh giá của bạn";
 
 export function useCreateClientServiceRating() {
   const queryClient = useQueryClient();
@@ -37,7 +37,7 @@ export function useCreateClientServiceRating() {
         clientServiceRatingQueryKeys.my(variables.serviceId),
         rating,
       );
-      toast.success("Review submitted successfully");
+      toast.success("Đã gửi đánh giá thành công");
       await Promise.all([
         queryClient.invalidateQueries({
           queryKey: ["expert-public-ratings"],

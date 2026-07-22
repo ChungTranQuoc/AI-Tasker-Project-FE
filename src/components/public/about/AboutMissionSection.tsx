@@ -3,8 +3,8 @@
 function AboutMissionSection() {
   return (
     <MissionSection
-      title="Our mission"
-      description="Make AI project work easier to start, easier to understand, and easier to manage for both clients and experts."
+      title="Sứ mệnh của chúng tôi"
+      description="Giúp khách hàng và chuyên gia bắt đầu, tìm hiểu và quản lý công việc dự án AI dễ dàng hơn."
     />
   );
 }

@@ -66,16 +66,16 @@ const MilestoneStepperCard = ({
     <CardHeader className="border-b">
       <CardTitle className="flex items-center gap-2 text-base">
         <ShieldCheck className="size-4" />
-        Milestone Progress
+        Tiến độ cột mốc
       </CardTitle>
     </CardHeader>
     <CardContent className="space-y-5">
       <div>
         <p className="text-xs font-semibold uppercase text-muted-foreground">
-          Current Step
+          Bước hiện tại
         </p>
         <p className="mt-1 font-semibold">
-          {currentStepTitle ?? "Waiting for milestone data"}
+          {currentStepTitle ?? "Đang chờ dữ liệu cột mốc"}
         </p>
       </div>
 

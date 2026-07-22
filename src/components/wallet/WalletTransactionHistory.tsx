@@ -60,13 +60,20 @@ function getStatusClassName(status: WalletTransactionStatus) {
   }
 }
 
+const statusLabels: Record<WalletTransactionStatus, string> = {
+  EXPIRED: "Đã hết hạn",
+  FAILED: "Thất bại",
+  PENDING: "Đang chờ",
+  SUCCESS: "Thành công",
+};
+
 const formatTransactionDate = (value?: string | null) => {
   if (!value) return "N/A";
 
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "N/A";
 
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat("vi-VN", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -124,19 +131,19 @@ function WalletTransactionHistory({
   return (
     <Card className="rounded-2xl border bg-card p-6 shadow-none">
       <div className="mb-6">
-        <h2 className="text-xl font-bold text-foreground">Transaction History</h2>
+        <h2 className="text-xl font-bold text-foreground">Lịch sử giao dịch</h2>
       </div>
 
       <div className="max-h-[28rem] space-y-4 overflow-y-auto pr-2">
         {isLoading ? (
           <p className="rounded-xl border bg-muted/30 p-4 text-sm text-muted-foreground">
-            Loading transactions...
+            Đang tải giao dịch...
           </p>
         ) : null}
 
         {!isLoading && displayTransactions.length === 0 ? (
           <p className="rounded-xl border bg-muted/30 p-4 text-sm text-muted-foreground">
-            No wallet transactions yet.
+            Chưa có giao dịch ví.
           </p>
         ) : null}
 
@@ -181,7 +188,7 @@ function WalletTransactionHistory({
                   variant="outline"
                   className={`mt-2 rounded-full px-3 text-[10px] font-bold ${getStatusClassName(transaction.status)}`}
                 >
-                  {transaction.status}
+                  {statusLabels[transaction.status]}
                 </Badge>
               </div>
             </div>

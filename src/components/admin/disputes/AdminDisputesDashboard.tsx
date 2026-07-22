@@ -73,18 +73,18 @@ const decisionOptions: DisputeDecision[] = [
 ];
 
 const statusLabels: Record<DisputeStatusFilter, string> = {
-  ALL: "All statuses",
-  OPEN: "Open",
-  UNDER_REVIEW: "Under review",
-  RESOLVED: "Resolved",
-  REJECTED: "Rejected",
+  ALL: "Tất cả trạng thái",
+  OPEN: "Đang mở",
+  UNDER_REVIEW: "Đang xem xét",
+  RESOLVED: "Đã giải quyết",
+  REJECTED: "Đã từ chối",
 };
 
 const decisionLabels: Record<DisputeDecision, string> = {
-  RELEASE_EXPERT: "Release all to expert",
-  REFUND_CLIENT: "Refund all to client",
-  SPLIT: "Split escrow",
-  REJECT: "Reject and continue project",
+  RELEASE_EXPERT: "Giải ngân toàn bộ cho chuyên gia",
+  REFUND_CLIENT: "Hoàn toàn bộ cho khách hàng",
+  SPLIT: "Chia tiền ký quỹ",
+  REJECT: "Từ chối và tiếp tục dự án",
 };
 
 const statusClassNames: Record<DisputeStatus, string> = {
@@ -93,6 +93,20 @@ const statusClassNames: Record<DisputeStatus, string> = {
   RESOLVED: "border-emerald-200 bg-emerald-50 text-emerald-700",
   REJECTED: "border-border bg-muted text-muted-foreground",
 };
+
+const projectStatusLabels: Record<string, string> = {
+  ACTIVE: "Đang hoạt động",
+  CANCELED: "Đã hủy",
+  COMPLETED: "Đã hoàn thành",
+  DISPUTED: "Đang tranh chấp",
+  REVISION_REQUESTED: "Đã yêu cầu chỉnh sửa",
+  WAITING_CLIENT_REVIEW: "Chờ khách hàng xem xét",
+};
+
+const formatProjectStatus = (status?: string | null) =>
+  status
+    ? projectStatusLabels[status] ?? status.replaceAll("_", " ")
+    : "Không có";
 
 const formatDateTime = (value?: string | null) => {
   if (!value) return "N/A";
@@ -112,7 +126,7 @@ const formatDateTime = (value?: string | null) => {
 const getDisputeErrorMessage = (error: ApiError) =>
   error.response?.data?.messages ??
   error.response?.data?.message ??
-  "Dispute action failed";
+  "Xử lý tranh chấp thất bại";
 
 const formatMoneyInput = (value: number) =>
   new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 }).format(
@@ -266,7 +280,7 @@ const ResolveDisputeDialog = ({
     const refund = parseMoneyInput(refundAmount);
 
     if (!Number.isFinite(refund) || refund < 0 || refund > heldAmount) {
-      toast.error("Refund amount must be between 0 and held escrow amount");
+      toast.error("Số tiền hoàn phải từ 0 đến số tiền ký quỹ đang giữ");
       return;
     }
 
@@ -303,10 +317,9 @@ const ResolveDisputeDialog = ({
       <DialogContent className="grid max-h-[min(94vh,900px)] w-[calc(100vw-2rem)] max-w-none grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden p-0 sm:max-w-[calc(100vw-2rem)] lg:max-w-[1160px]">
         <DialogHeader>
           <div className="border-b px-6 py-5">
-            <DialogTitle>Resolve dispute</DialogTitle>
+            <DialogTitle>Giải quyết tranh chấp</DialogTitle>
             <DialogDescription>
-            Release, refund, or split closes the project. Reject keeps escrow
-            held and allows the project to continue.
+            Giải ngân, hoàn tiền hoặc chia tiền sẽ đóng dự án. Từ chối sẽ tiếp tục giữ khoản ký quỹ và cho phép dự án tiếp tục.
             </DialogDescription>
           </div>
         </DialogHeader>
@@ -314,61 +327,62 @@ const ResolveDisputeDialog = ({
         <div className="min-h-0 space-y-4 overflow-y-auto px-6 py-5">
           <div className="rounded-md border bg-muted/40 p-3 text-sm">
             <div className="font-semibold">
-              {dispute?.projectTitle ?? "Project"}
+              {dispute?.projectTitle ?? "Dự án"}
             </div>
             <div className="mt-1 text-muted-foreground">
-              Held escrow: {formatWalletMoney(heldAmount)}
+              Tiền ký quỹ đang giữ: {formatWalletMoney(heldAmount)}
             </div>
             <div className="mt-1 text-muted-foreground">
-              Platform fee retained: {formatWalletMoney(fullPlatformFee)}
+              Phí nền tảng được giữ lại: {formatWalletMoney(fullPlatformFee)}
             </div>
             <div className="mt-1 text-muted-foreground">
-              Expert receives if fully released:{" "}
+              Chuyên gia nhận được nếu giải ngân toàn bộ:{" "}
               {formatWalletMoney(fullExpertAmount)}
             </div>
             <div className="mt-1 text-xs text-muted-foreground">
-              Project #{dispute?.projectId ?? "N/A"}
+              Dự án #{dispute?.projectId ?? "Không có"}
               {dispute?.project?.jobPostId
-                ? ` | Job post #${dispute.project.jobPostId}`
+                ? ` | Bài đăng #${dispute.project.jobPostId}`
                 : ""}
               {dispute?.conversationId
-                ? ` | Conversation #${dispute.conversationId}`
+                ? ` | Cuộc trò chuyện #${dispute.conversationId}`
                 : ""}
             </div>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               <div className="rounded-md border bg-background p-2">
                 <p className="text-xs font-semibold text-muted-foreground">
-                  Disputed milestone
+                  Cột mốc bị tranh chấp
                 </p>
                 <p className="mt-1 break-words">
                   {dispute?.disputedStepTitle ??
                     dispute?.project?.currentStepTitle ??
-                    "N/A"}
+                    "Không có"}
                 </p>
               </div>
               <div className="rounded-md border bg-background p-2">
                 <p className="text-xs font-semibold text-muted-foreground">
-                  Current project status
+                  Trạng thái dự án hiện tại
                 </p>
                 <p className="mt-1 break-words">
-                  {dispute?.project?.milestoneStatus ??
-                    dispute?.project?.projectStatus ??
-                    "N/A"}
+                  {formatProjectStatus(
+                    dispute?.project?.milestoneStatus ??
+                      dispute?.project?.projectStatus,
+                  )}
                 </p>
               </div>
             </div>
             {dispute?.deliverables?.length ? (
               <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
                 <FileArchive className="size-4" />
-                {dispute.deliverables.length} deliverable version
-                {dispute.deliverables.length === 1 ? "" : "s"} submitted
+                {dispute.deliverables.length} phiên bản bàn giao
+                {dispute.deliverables.length === 1 ? "" : ""} đã gửi
               </div>
             ) : null}
             {dispute?.project?.description || dispute?.project?.expectedOutput ? (
               <div className="mt-3 grid gap-2 text-xs text-muted-foreground sm:grid-cols-2">
                 {dispute.project.description ? (
                   <div className="rounded-md border bg-background p-2">
-                    <p className="font-semibold text-foreground">Requirement</p>
+                    <p className="font-semibold text-foreground">Yêu cầu</p>
                     <p className="mt-1 line-clamp-3 break-words">
                       {dispute.project.description}
                     </p>
@@ -376,7 +390,7 @@ const ResolveDisputeDialog = ({
                 ) : null}
                 {dispute.project.expectedOutput ? (
                   <div className="rounded-md border bg-background p-2">
-                    <p className="font-semibold text-foreground">Expected output</p>
+                    <p className="font-semibold text-foreground">Kết quả mong đợi</p>
                     <p className="mt-1 line-clamp-3 break-words">
                       {dispute.project.expectedOutput}
                     </p>
@@ -385,20 +399,20 @@ const ResolveDisputeDialog = ({
               </div>
             ) : null}
             <div className="mt-3 rounded-md border bg-background p-2 text-xs">
-              <p className="font-semibold text-foreground">Dispute details</p>
+              <p className="font-semibold text-foreground">Chi tiết tranh chấp</p>
               <p className="mt-1 break-words text-muted-foreground">
                 {richTextToPlainText(dispute?.reason)}
               </p>
               {dispute?.evidence ? (
                 <p className="mt-2 break-words text-muted-foreground">
-                  Evidence: {richTextToPlainText(dispute.evidence)}
+                  Bằng chứng: {richTextToPlainText(dispute.evidence)}
                 </p>
               ) : null}
             </div>
             {recentMessages.length ? (
               <div className="mt-3 rounded-md border bg-background p-2 text-xs">
                 <p className="font-semibold text-foreground">
-                  Recent project messages
+                  Tin nhắn dự án gần đây
                 </p>
                 <div className="mt-2 space-y-2">
                   {recentMessages.map((message) => (
@@ -407,7 +421,7 @@ const ResolveDisputeDialog = ({
                       className="rounded-md bg-muted/40 p-2"
                     >
                       <p className="font-medium text-foreground">
-                        {message.senderName ?? `User #${message.senderId}`}
+                        {message.senderName ?? `Người dùng #${message.senderId}`}
                         <span className="ml-2 font-normal text-muted-foreground">
                           {formatDateTime(message.sendAt)}
                         </span>
@@ -423,7 +437,7 @@ const ResolveDisputeDialog = ({
           </div>
 
           <label className="space-y-2">
-            <span className="text-sm font-semibold">Decision</span>
+            <span className="text-sm font-semibold">Quyết định</span>
             <Select
               value={decision}
               disabled={isPending}
@@ -446,7 +460,7 @@ const ResolveDisputeDialog = ({
 
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="space-y-2">
-              <span className="text-sm font-semibold">Refund to client</span>
+              <span className="text-sm font-semibold">Hoàn tiền cho khách hàng</span>
               <Input
                 inputMode="numeric"
                 value={refundAmount}
@@ -455,7 +469,7 @@ const ResolveDisputeDialog = ({
               />
             </label>
             <label className="space-y-2">
-              <span className="text-sm font-semibold">Expert receives</span>
+              <span className="text-sm font-semibold">Chuyên gia nhận</span>
               <Input
                 inputMode="numeric"
                 value={releaseAmount}
@@ -466,27 +480,23 @@ const ResolveDisputeDialog = ({
 
           {activeReleaseGrossAmount > 0 ? (
             <p className="text-xs text-muted-foreground">
-              Gross release {formatWalletMoney(activeReleaseGrossAmount)} minus
-              platform fee {formatWalletMoney(activePlatformFee)} leaves expert
-              with {formatWalletMoney(activeExpertAmount)}.
+              Tổng tiền giải ngân {formatWalletMoney(activeReleaseGrossAmount)} trừ phí nền tảng {formatWalletMoney(activePlatformFee)} chuyên gia còn nhận {formatWalletMoney(activeExpertAmount)}.
             </p>
           ) : null}
 
           {decision === "SPLIT" ? (
             <p className="text-xs text-muted-foreground">
-              Split mode calculates the expert amount from the escrow remaining
-              after the client refund, then deducts the platform fee from that
-              expert side.
+              Chế độ chia tiền tính phần của chuyên gia từ khoản ký quỹ còn lại sau khi hoàn cho khách hàng, sau đó khấu trừ phí nền tảng từ phần của chuyên gia.
             </p>
           ) : null}
 
           <label className="space-y-2">
-            <span className="text-sm font-semibold">Admin response</span>
+            <span className="text-sm font-semibold">Phản hồi của quản trị viên</span>
             <Textarea
               rows={4}
               value={response}
               disabled={isPending}
-              placeholder="Explain the decision for client and expert."
+              placeholder="Giải thích quyết định cho khách hàng và chuyên gia."
               onChange={(event) => setResponse(event.target.value)}
             />
           </label>
@@ -500,7 +510,7 @@ const ResolveDisputeDialog = ({
             className="h-11 min-w-28 rounded-md border-border bg-background px-5 text-sm font-semibold text-foreground hover:border-primary/40 hover:bg-orange-50"
             onClick={() => onOpenChange(false)}
           >
-            Cancel
+            Hủy
           </Button>
           <Button
             type="button"
@@ -509,7 +519,7 @@ const ResolveDisputeDialog = ({
             onClick={handleSubmit}
           >
             {isPending ? <Spinner /> : <CheckCircle2 className="size-4" />}
-            Resolve
+            Giải quyết
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -551,7 +561,7 @@ function AdminDisputesDashboard() {
   >({
     mutationFn: disputeApi.resolveDispute,
     onSuccess: async () => {
-      toast.success("Dispute resolved");
+      toast.success("Đã giải quyết tranh chấp");
       setResolveTarget(null);
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: adminDisputesQueryKey }),
@@ -589,10 +599,10 @@ function AdminDisputesDashboard() {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">
-            Dispute Center
+            Trung tâm tranh chấp
           </h1>
           <p className="mt-1 text-muted-foreground">
-            Review paused projects, decide escrow ownership, and close disputes.
+            Xem xét dự án bị tạm dừng, quyết định phân bổ tiền ký quỹ và khép lại tranh chấp.
           </p>
         </div>
 
@@ -607,7 +617,7 @@ function AdminDisputesDashboard() {
               disputesQuery.isFetching ? "size-4 animate-spin" : "size-4"
             }
           />
-          Refresh
+          Làm mới
         </Button>
       </div>
 
@@ -619,7 +629,7 @@ function AdminDisputesDashboard() {
           >
             <Input
               value={searchDraft}
-              placeholder="Search project, reason, reporter..."
+              placeholder="Tìm theo dự án, lý do, người báo cáo..."
               onChange={(event) => setSearchDraft(event.target.value)}
             />
             <Select
@@ -642,7 +652,7 @@ function AdminDisputesDashboard() {
             </Select>
             <Button type="submit">
               <Search className="size-4" />
-              Search
+              Tìm kiếm
             </Button>
           </form>
         </CardContent>
@@ -654,13 +664,13 @@ function AdminDisputesDashboard() {
             <table className="w-full text-[13px]">
               <thead className="bg-muted/50">
                 <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  <th className="px-4 py-4">Case</th>
-                  <th className="px-4 py-4">Parties</th>
-                  <th className="px-4 py-4">Reason</th>
-                  <th className="px-4 py-4">Escrow</th>
-                  <th className="px-4 py-4">Status</th>
-                  <th className="px-4 py-4">Created</th>
-                  <th className="px-4 py-4 text-right">Action</th>
+                  <th className="px-4 py-4">Vụ việc</th>
+                  <th className="px-4 py-4">Các bên</th>
+                  <th className="px-4 py-4">Lý do</th>
+                  <th className="px-4 py-4">Ký quỹ</th>
+                  <th className="px-4 py-4">Trạng thái</th>
+                  <th className="px-4 py-4">Ngày tạo</th>
+                  <th className="px-4 py-4 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody>
@@ -669,7 +679,7 @@ function AdminDisputesDashboard() {
                     <td colSpan={7} className="px-4 py-10">
                       <div className="flex items-center gap-2 text-muted-foreground">
                         <Spinner />
-                        Loading disputes...
+                        Đang tải tranh chấp...
                       </div>
                     </td>
                   </tr>
@@ -682,9 +692,9 @@ function AdminDisputesDashboard() {
                         <div className="flex size-12 items-center justify-center rounded-full bg-muted">
                           <Scale className="size-6 text-muted-foreground" />
                         </div>
-                        <h3 className="mt-4 font-semibold">No disputes</h3>
+                        <h3 className="mt-4 font-semibold">Không có tranh chấp</h3>
                         <p className="mt-1 text-sm text-muted-foreground">
-                          New project disputes will appear here for admin review.
+                          Tranh chấp dự án mới sẽ xuất hiện tại đây để quản trị viên xem xét.
                         </p>
                       </div>
                     </td>
@@ -707,9 +717,9 @@ function AdminDisputesDashboard() {
                           #{dispute.disputeId} - {dispute.projectTitle}
                         </div>
                         <div className="mt-1 text-xs text-muted-foreground">
-                          Project #{dispute.projectId}
+                          Dự án #{dispute.projectId}
                           {dispute.deliverableId
-                            ? ` | Deliverable #${dispute.deliverableId}`
+                            ? ` | Bản bàn giao #${dispute.deliverableId}`
                             : ""}
                         </div>
                         <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
@@ -720,7 +730,7 @@ function AdminDisputesDashboard() {
                               className="max-w-full border-orange-200 bg-orange-50 text-orange-700 whitespace-normal"
                             >
                               <span className="break-words">
-                                Disputed:{" "}
+                                Đang tranh chấp:{" "}
                                 {dispute.disputedStepTitle ??
                                   dispute.project?.currentStepTitle}
                               </span>
@@ -728,23 +738,23 @@ function AdminDisputesDashboard() {
                           ) : null}
                           {dispute.project?.milestoneStatus ? (
                             <Badge variant="secondary">
-                              {dispute.project.milestoneStatus}
+                              {formatProjectStatus(dispute.project.milestoneStatus)}
                             </Badge>
                           ) : null}
                         </div>
                         {dispute.deliverables?.length ? (
                           <div className="mt-2 flex items-center gap-1 text-xs text-muted-foreground">
                             <FileArchive className="size-3.5" />
-                            {dispute.deliverables.length} deliverable versions
+                            {dispute.deliverables.length} phiên bản bàn giao
                           </div>
                         ) : null}
                       </td>
                       <td className="px-4 py-5">
                         <div className="font-medium">
-                          Reporter: {dispute.reporterName ?? "Unknown"}
+                          Người báo cáo: {dispute.reporterName ?? "Không xác định"}
                         </div>
                         <div className="mt-1 text-xs text-muted-foreground">
-                          Against: {dispute.reportedAgainstName ?? "Unknown"}
+                          Bên bị khiếu nại: {dispute.reportedAgainstName ?? "Không xác định"}
                         </div>
                       </td>
                       <td className="px-4 py-5">
@@ -753,28 +763,28 @@ function AdminDisputesDashboard() {
                         </p>
                         {dispute.evidence ? (
                           <p className="mt-2 line-clamp-2 break-words text-xs text-muted-foreground">
-                            Evidence: {richTextToPlainText(dispute.evidence)}
+                            Bằng chứng: {richTextToPlainText(dispute.evidence)}
                           </p>
                         ) : null}
                         {dispute.projectOutcome === "PENDING_ADMIN_REVIEW" ? (
                           <p className="mt-2 flex items-start gap-1 text-xs font-medium text-amber-700">
                             <AlertTriangle className="size-3.5" />
-                            Project paused for admin review
+                            Dự án tạm dừng để quản trị viên xem xét
                           </p>
                         ) : null}
                       </td>
                       <td className="px-4 py-5">
                         <div className="font-semibold text-primary">
-                          Held: {formatWalletMoney(displayEscrowAmount)}
+                          Đang giữ: {formatWalletMoney(displayEscrowAmount)}
                         </div>
                         <div className="mt-1 text-xs text-muted-foreground">
-                          Refund {formatWalletMoney(dispute.refundAmount ?? 0)}
+                          Hoàn tiền {formatWalletMoney(dispute.refundAmount ?? 0)}
                           {" | "}
-                          Expert {formatWalletMoney(dispute.releaseAmount ?? 0)}
+                          Chuyên gia {formatWalletMoney(dispute.releaseAmount ?? 0)}
                           {dispute.escrowPlatformFee ? (
                             <>
                               {" | "}
-                              Fee{" "}
+                              Phí{" "}
                               {formatWalletMoney(dispute.escrowPlatformFee)}
                             </>
                           ) : null}
@@ -796,7 +806,7 @@ function AdminDisputesDashboard() {
                         ) : null}
                         {dispute.projectOutcome ? (
                           <div className="mt-1 text-xs text-muted-foreground">
-                            Outcome: {dispute.projectOutcome}
+                            Kết quả: {dispute.projectOutcome}
                           </div>
                         ) : null}
                       </td>
@@ -816,7 +826,7 @@ function AdminDisputesDashboard() {
                             ) : (
                               <CheckCircle2 className="size-4" />
                             )}
-                            {isClosed ? "Closed" : "Resolve"}
+                            {isClosed ? "Đã đóng" : "Giải quyết"}
                           </Button>
                         </div>
                       </td>
@@ -829,8 +839,8 @@ function AdminDisputesDashboard() {
 
           <div className="flex flex-col gap-3 border-t px-6 py-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
             <span>
-              Page {(meta?.page ?? page) + 1}
-              {meta ? ` | ${meta.currentElements} items` : ""}
+              Trang {(meta?.page ?? page) + 1}
+              {meta ? ` | ${meta.currentElements} mục` : ""}
             </span>
             <div className="flex gap-2">
               <Button
@@ -839,7 +849,7 @@ function AdminDisputesDashboard() {
                 disabled={!meta?.hasPrevious || disputesQuery.isFetching}
                 onClick={() => setPage((current) => Math.max(current - 1, 0))}
               >
-                Previous
+                Trước
               </Button>
               <Button
                 type="button"
@@ -847,7 +857,7 @@ function AdminDisputesDashboard() {
                 disabled={!meta?.hasNext || disputesQuery.isFetching}
                 onClick={() => setPage((current) => current + 1)}
               >
-                Next
+                Tiếp
               </Button>
             </div>
           </div>

@@ -22,7 +22,7 @@ export function useSubmitJobApplication(
     mutationFn: applicationApi.submitApplication,
 
     onSuccess: async (data) => {
-      toast.success("Application submitted successfully");
+      toast.success("Đã gửi hồ sơ ứng tuyển thành công");
 
      // Gọi lại API để lấy data mới sau khi gửi form.
       await queryClient.invalidateQueries({
@@ -41,7 +41,7 @@ export function useSubmitJobApplication(
         ? error.response?.data?.messages
         : undefined;
 
-      toast.error(message ?? "Submit application failed");
+      toast.error(message ?? "Gửi hồ sơ ứng tuyển thất bại");
     },
   });
 }

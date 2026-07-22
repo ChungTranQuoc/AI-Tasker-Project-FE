@@ -21,7 +21,7 @@ function UnlockedProposalContent({ proposal }: UnlockedProposalContentProps) {
   return (
     <div className="mt-3 space-y-2">
       <p className="text-xs font-semibold text-foreground">
-        {proposal.title ?? "Proposal"}
+        {proposal.title ?? "Đề xuất"}
       </p>
 
       <TechnologyBadges technologies={proposal.technologies} />

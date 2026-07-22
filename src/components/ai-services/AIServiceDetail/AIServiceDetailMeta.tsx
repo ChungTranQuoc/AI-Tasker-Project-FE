@@ -41,15 +41,15 @@ function AIServiceDetailMeta({
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="rounded-md border border-border bg-background p-4">
             <p className="text-xs font-bold uppercase text-muted-foreground">
-              Category
+              Danh mục
             </p>
             <p className="mt-1 truncate text-sm font-semibold text-foreground">
-              {category?.categoryName ?? "N/A"}
+              {category?.categoryName ?? "Không có"}
             </p>
           </div>
           <div className="rounded-md border border-border bg-background p-4">
             <p className="text-xs font-bold uppercase text-muted-foreground">
-              Fee
+              Phí
             </p>
             <p className="mt-1 truncate text-sm font-semibold text-foreground">
               {formatServiceFee(serviceFee, currency)}
@@ -59,7 +59,7 @@ function AIServiceDetailMeta({
           {skills && skills.length > 0 ? (
             <div className="rounded-md border border-border bg-background p-4 sm:col-span-2">
               <p className="text-xs font-bold uppercase text-muted-foreground">
-                Required skills
+                Kỹ năng cần thiết
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {skills.map((skill) => (

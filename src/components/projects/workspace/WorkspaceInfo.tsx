@@ -9,9 +9,9 @@ export const InfoRow = ({
     <span className="text-muted-foreground">{label}</span>
     <span
       className="max-w-[180px] truncate text-right font-medium"
-      title={value ?? "N/A"}
+      title={value ?? "Không có"}
     >
-      {value || "N/A"}
+      {value || "Không có"}
     </span>
   </div>
 );
@@ -27,6 +27,6 @@ export const InfoBlock = ({
     <p className="text-xs font-semibold uppercase text-muted-foreground">
       {label}
     </p>
-    <p className="mt-1 font-semibold">{value || "N/A"}</p>
+    <p className="mt-1 font-semibold">{value || "Không có"}</p>
   </div>
 );

@@ -36,7 +36,7 @@ export function useJobPostApplications({
     const message =
       query.error.response?.data?.messages ??
       query.error.response?.data?.message ??
-      "Failed to load applications";
+      "Tải hồ sơ ứng tuyển thất bại";
 
     toast.error(message);
   }, [query.error, query.isError]);

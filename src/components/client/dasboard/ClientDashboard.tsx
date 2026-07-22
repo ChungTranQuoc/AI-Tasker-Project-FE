@@ -15,7 +15,7 @@ const formatMoney = (value: number) =>
 
 function ClientDashboard() {
   const user = useSelector((state: RootState) => state.currentUser);
-  const displayName = user?.fullName || user?.username || "Client";
+  const displayName = user?.fullName || user?.username || "Khách hàng";
   const projectsQuery = useMyProjects("");
   const jobPosts = useMyJobPosts();
   const invoicesQuery = useMyInvoices("ALL");
@@ -44,21 +44,21 @@ function ClientDashboard() {
     );
 
     return [
-      { title: "Active Projects", value: String(activeProjects), icon: Briefcase },
-      { title: "Proposals", value: String(proposalCount), icon: FileText },
+      { title: "Dự án đang hoạt động", value: String(activeProjects), icon: Briefcase },
+      { title: "Đề xuất", value: String(proposalCount), icon: FileText },
       {
-        title: "Tasks in Progress",
+        title: "Công việc đang thực hiện",
         value: String(waitingClientTasks),
         icon: ListChecks,
       },
-      { title: "Total Spend", value: formatMoney(totalSpend), icon: Wallet },
+      { title: "Tổng chi tiêu", value: formatMoney(totalSpend), icon: Wallet },
     ];
   }, [invoices, myJobPosts, projects]);
 
   return (
     <div>
       <h1 className="text-3xl font-bold text-foreground">
-        Welcome back, {displayName}
+        Chào mừng bạn trở lại, {displayName}
       </h1>
 
       <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">

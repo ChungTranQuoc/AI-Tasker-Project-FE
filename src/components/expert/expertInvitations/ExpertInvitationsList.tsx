@@ -42,6 +42,14 @@ import InvitationRowsSkeleton from "./InvitationRowsSkeleton";
 
 const INVITATION_REFERENCE_TYPES: ReferenceType[] = ["INVITATION"];
 
+const invitationStatusLabels: Record<string, string> = {
+  ACCEPTED: "Đã chấp nhận",
+  EXPIRED: "Đã hết hạn",
+  PAYMENT_EXPIRED: "Thanh toán đã hết hạn",
+  PENDING: "Đang chờ",
+  REJECTED: "Đã từ chối",
+};
+
 function canDeleteInvitation(invitation: InvitationResponse) {
   return invitation.invitationStatus !== "PENDING";
 }
@@ -62,10 +70,10 @@ function InvitationExpiryCell({
 
   return (
     <div className="mt-2">
-      Expires: {formatDate(invitation.expiresAt)}
+      Hết hạn: {formatDate(invitation.expiresAt)}
       {shouldCountDown ? (
         <span className="ml-2 rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 font-semibold text-amber-700">
-          {countdown.isExpired ? "Checking..." : countdown.label}
+          {countdown.isExpired ? "Đang kiểm tra..." : countdown.label}
         </span>
       ) : null}
     </div>
@@ -186,10 +194,10 @@ function ExpertInvitationsList() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">
-            Expert Invitations
+            Lời mời dành cho chuyên gia
           </h1>
           <p className="mt-1 text-muted-foreground">
-            Review and manage private project invitations from clients.
+            Xem xét và quản lý lời mời dự án riêng từ khách hàng.
           </p>
         </div>
 
@@ -200,14 +208,14 @@ function ExpertInvitationsList() {
           disabled={isFetching}
         >
           <RefreshCcw className={cn("size-4", isFetching && "animate-spin")} />
-          Refresh
+          Làm mới
         </Button>
       </div>
 
       {isError && (
         <Card className="border-destructive/30 bg-destructive/5">
           <CardContent className="p-4 text-sm text-destructive">
-            Failed to load invitations. Please refresh and try again.
+            Tải lời mời thất bại. Vui lòng làm mới và thử lại.
           </CardContent>
         </Card>
       )}
@@ -226,11 +234,11 @@ function ExpertInvitationsList() {
             <table className="w-full text-[13px]">
               <thead className="bg-muted/50">
                 <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  <th className="px-4 py-4">Project & Client</th>
-                  <th className="px-4 py-4">Budget & Timeline</th>
-                  <th className="px-4 py-4">Status</th>
-                  <th className="px-4 py-4">Dates</th>
-                  <th className="px-4 py-4 text-right">Action</th>
+                  <th className="px-4 py-4">Dự án & Khách hàng</th>
+                  <th className="px-4 py-4">Ngân sách & Thời gian</th>
+                  <th className="px-4 py-4">Trạng thái</th>
+                  <th className="px-4 py-4">Thời gian</th>
+                  <th className="px-4 py-4 text-right">Thao tác</th>
                 </tr>
               </thead>
 
@@ -282,7 +290,7 @@ function ExpertInvitationsList() {
                               statusStyles[invitation.invitationStatus],
                             )}
                           >
-                            {invitation.invitationStatus}
+                            {invitationStatusLabels[invitation.invitationStatus]}
                           </Badge>
                         </td>
 
@@ -290,7 +298,7 @@ function ExpertInvitationsList() {
                           <div className="flex items-center gap-2">
                             <CalendarDays className="size-4" />
                             <span>
-                              Created: {formatDate(invitation.createAt)}
+                              Ngày tạo: {formatDate(invitation.createAt)}
                             </span>
                           </div>
                           <InvitationExpiryCell
@@ -307,7 +315,7 @@ function ExpertInvitationsList() {
                               size="sm"
                               onClick={() => openDetail(invitation)}
                             >
-                              Detail
+                              Chi tiết
                             </Button>
 
                             {canRespond && (
@@ -321,8 +329,8 @@ function ExpertInvitationsList() {
                                 >
                                   {currentResponding &&
                                   rejectInvitation.isPending
-                                    ? "Rejecting..."
-                                    : "Reject"}
+                                    ? "Đang từ chối..."
+                                    : "Từ chối"}
                                 </Button>
 
                                 <Button
@@ -331,15 +339,15 @@ function ExpertInvitationsList() {
                                   disabled={isResponding || !verified}
                                   title={
                                     verified
-                                      ? "Accept invitation"
-                                      : "Expert verification is required"
+                                      ? "Chấp nhận lời mời"
+                                      : "Cần xác minh chuyên gia"
                                   }
                                   onClick={() => handleAccept(invitation)}
                                 >
                                   {currentResponding &&
                                   acceptInvitation.isPending
-                                    ? "Accepting..."
-                                    : "Accept"}
+                                    ? "Đang chấp nhận..."
+                                    : "Chấp nhận"}
                                 </Button>
                               </>
                             )}
@@ -351,13 +359,13 @@ function ExpertInvitationsList() {
                               disabled={!canDelete || deleteInvitation.isPending}
                               title={
                                 canDelete
-                                  ? "Delete invitation"
-                                  : "Pending invitation cannot be deleted"
+                                  ? "Xóa lời mời"
+                                  : "Không thể xóa lời mời đang chờ"
                               }
                               onClick={() => handleDeleteClick(invitation)}
                             >
                               <Trash2 className="size-4" />
-                              {isDeleting ? "Deleting..." : "Delete"}
+                              {isDeleting ? "Đang xóa..." : "Xóa"}
                             </Button>
                           </div>
                         </td>
@@ -373,11 +381,10 @@ function ExpertInvitationsList() {
                           <Inbox className="size-6 text-muted-foreground" />
                         </div>
                         <h3 className="mt-4 font-semibold">
-                          No invitations yet
+                          Chưa có lời mời
                         </h3>
                         <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-                          Client invitations will appear here when they invite
-                          you to a private project.
+                          Lời mời từ khách hàng sẽ xuất hiện tại đây khi họ mời bạn tham gia dự án riêng.
                         </p>
                       </div>
                     </td>
@@ -389,8 +396,8 @@ function ExpertInvitationsList() {
 
           {!isLoading && invitations.length > 0 && (
             <div className="border-t px-4 py-4 text-xs text-muted-foreground">
-              Showing {invitations.length} invitation
-              {invitations.length === 1 ? "" : "s"}
+              Đang hiển thị {invitations.length} lời mời
+              {invitations.length === 1 ? "" : ""}
             </div>
           )}
         </CardContent>
@@ -412,10 +419,10 @@ function ExpertInvitationsList() {
         onOpenChange={(open) => {
           if (!open) setDeleteInvitationTarget(null);
         }}
-        title="Delete invitation?"
-        description="This invitation will be hidden from your list. Pending invitations cannot be deleted."
-        confirmLabel="Delete"
-        cancelLabel="Cancel"
+        title="Xóa lời mời?"
+        description="Lời mời này sẽ bị ẩn khỏi danh sách. Không thể xóa lời mời đang chờ."
+        confirmLabel="Xóa"
+        cancelLabel="Hủy"
         destructive
         isPending={deleteInvitation.isPending}
         onConfirm={handleConfirmDelete}

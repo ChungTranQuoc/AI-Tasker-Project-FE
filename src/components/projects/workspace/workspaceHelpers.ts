@@ -8,15 +8,30 @@ import type {
   ProjectStep,
 } from "@/types/project.type";
 
+const statusLabels: Record<string, string> = {
+  ACTIVE: "Đang hoạt động",
+  CANCELED: "Đã hủy",
+  COMPLETED: "Đã hoàn thành",
+  CURRENT: "Hiện tại",
+  DISPUTED: "Đang tranh chấp",
+  DONE: "Hoàn thành",
+  HELD: "Đang được giữ",
+  LOCKED: "Đã khóa",
+  PENDING: "Đang chờ",
+  RELEASED: "Đã giải ngân",
+  REVISION_REQUESTED: "Đã yêu cầu chỉnh sửa",
+  WAITING_CLIENT_REVIEW: "Chờ khách hàng xem xét",
+};
+
 export const formatStatus = (status?: string | null) =>
-  status ? status.replaceAll("_", " ") : "N/A";
+  status ? statusLabels[status] ?? status.replaceAll("_", " ") : "N/A";
 
 export const formatDate = (value?: string | null) => {
   if (!value) {
     return "N/A";
   }
 
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat("vi-VN", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -140,44 +155,44 @@ export const getProgressValue = (steps: ProjectStep[]) => {
 
 export const getExpertWaitingText = (milestone?: ProjectMilestone) => {
   if (!milestone) {
-    return "Milestone data is loading.";
+    return "Đang tải dữ liệu cột mốc.";
   }
 
   if (milestone.status === "COMPLETED") {
-    return "This project is completed.";
+    return "Dự án đã hoàn thành.";
   }
 
   if (milestone.currentStep === "FINAL_CONFIRMATION") {
-    return "Final acceptance is waiting for client confirmation.";
+    return "Nghiệm thu cuối đang chờ khách hàng xác nhận.";
   }
 
   if (milestone.status === "WAITING_CLIENT_REVIEW") {
-    return "Your latest deliverable is waiting for client review.";
+    return "Bản bàn giao mới nhất đang chờ khách hàng xem xét.";
   }
 
-  return "No upload action is available in the current status.";
+  return "Không thể tải lên ở trạng thái hiện tại.";
 };
 
 export const getClientWaitingText = (milestone?: ProjectMilestone) => {
   if (!milestone) {
-    return "Milestone data is loading.";
+    return "Đang tải dữ liệu cột mốc.";
   }
 
   if (milestone.status === "COMPLETED") {
-    return "This project is completed.";
+    return "Dự án đã hoàn thành.";
   }
 
   if (milestone.currentStep === "FINAL_CONFIRMATION") {
     return milestone.status === "WAITING_CLIENT_REVIEW"
-      ? "Review the approved source code one final time, then confirm completion to release escrow."
-      : "Final acceptance is waiting for client confirmation.";
+      ? "Kiểm tra mã nguồn đã duyệt lần cuối, sau đó xác nhận hoàn thành để giải ngân ký quỹ."
+      : "Nghiệm thu cuối đang chờ khách hàng xác nhận.";
   }
 
   const waitingByStatus: Record<MilestoneStatus, string> = {
-    WAITING_EXPERT_SUBMIT: "The expert has not submitted this milestone yet.",
-    WAITING_CLIENT_REVIEW: "A deliverable is ready for your review.",
-    REVISION_REQUESTED: "Revision has been requested. Waiting for expert resubmission.",
-    COMPLETED: "This project is completed.",
+    WAITING_EXPERT_SUBMIT: "Chuyên gia chưa gửi sản phẩm cho cột mốc này.",
+    WAITING_CLIENT_REVIEW: "Có sản phẩm bàn giao đang chờ bạn xem xét.",
+    REVISION_REQUESTED: "Đã yêu cầu chỉnh sửa. Đang chờ chuyên gia gửi lại.",
+    COMPLETED: "Dự án đã hoàn thành.",
   };
 
   return waitingByStatus[milestone.status];

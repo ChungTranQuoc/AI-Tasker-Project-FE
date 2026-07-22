@@ -34,14 +34,14 @@ function LoginForm() {
     mutationFn: authLogin,
     onSuccess: (data) => {
       if (!data?.auth?.accessToken || !data.currentUser?.role) {
-        toast.error("Login response is invalid");
+        toast.error("Phản hồi đăng nhập không hợp lệ");
         return;
       }
 
       setAuthTokens(data.auth.accessToken, data.auth.refreshToken);
       dispatch(setAuth(data.auth));
       dispatch(setCurrentUser(data.currentUser));
-      toast.success("Login Success");
+      toast.success("Đăng nhập thành công");
 
       navigate(getDashboardRouteForRole(data.currentUser.role));
     },
@@ -50,7 +50,7 @@ function LoginForm() {
         ? error.response?.data?.messages
         : error.message;
 
-      toast.error(message || "Login Failed");
+      toast.error(message || "Đăng nhập thất bại");
     },
   });
 
@@ -75,31 +75,31 @@ function LoginForm() {
           iconClassName="size-12"
           textClassName="text-3xl"
         />
-        <CardTitle className="text-2xl">Welcome back</CardTitle>
+        <CardTitle className="text-2xl">Chào mừng bạn trở lại</CardTitle>
         <p className="text-sm text-muted-foreground">
-          Sign in to continue managing your AI projects.
+          Đăng nhập để tiếp tục quản lý các dự án AI của bạn.
         </p>
       </CardHeader>
 
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-5">
           <Field>
-            <FieldLabel>Username</FieldLabel>
+            <FieldLabel>Tên người dùng</FieldLabel>
             <Input
               name="username"
               type="text"
-              placeholder="Enter username"
+              placeholder="Nhập tên người dùng"
               autoComplete="username"
             />
           </Field>
 
           <Field>
-            <FieldLabel>Password</FieldLabel>
+            <FieldLabel>Mật khẩu</FieldLabel>
             <div className="relative">
               <Input
                 name="password"
                 type={showPassword ? "text" : "password"}
-                placeholder="Enter password"
+                placeholder="Nhập mật khẩu"
                 autoComplete="current-password"
                 className="pr-10"
               />
@@ -116,7 +116,7 @@ function LoginForm() {
                 ) : (
                   <Eye className="size-4" />
                 )}
-                <span className="sr-only">Toggle password visibility</span>
+                <span className="sr-only">Ẩn hoặc hiện mật khẩu</span>
               </Button>
             </div>
           </Field>
@@ -124,7 +124,7 @@ function LoginForm() {
           <div className="flex items-center justify-between gap-3 text-sm">
             <Label className="flex items-center gap-2 text-muted-foreground">
               <Checkbox name="remember" />
-              Remember me
+              Ghi nhớ đăng nhập
             </Label>
 
             <Button
@@ -133,7 +133,7 @@ function LoginForm() {
               className="h-auto p-0"
               onClick={() => setForgotPasswordOpen(true)}
             >
-              Forgot password?
+              Quên mật khẩu?
             </Button>
           </div>
 
@@ -142,22 +142,22 @@ function LoginForm() {
             disabled={loginMutation.isPending}
             className="h-11 w-full"
           >
-            {loginMutation.isPending ? "Logging in..." : "Log in"}
+            {loginMutation.isPending ? "Đang đăng nhập..." : "Đăng nhập"}
           </Button>
 
           <div className="flex items-center gap-3 text-xs uppercase text-muted-foreground">
             <span className="h-px flex-1 bg-border" />
-            or
+            hoặc
             <span className="h-px flex-1 bg-border" />
           </div>
 
-          <GoogleAuthButton intent="login" label="Log in with Google" />
+          <GoogleAuthButton intent="login" label="Đăng nhập bằng Google" />
 
           <p className="text-center text-sm text-muted-foreground">
-            Don&apos;t have an account?{" "}
+            Bạn chưa có tài khoản?{" "}
             <Button asChild variant="link" className="h-auto p-0 font-semibold">
               <Link to={`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`}>
-                Sign Up
+                Đăng ký
               </Link>
             </Button>
           </p>

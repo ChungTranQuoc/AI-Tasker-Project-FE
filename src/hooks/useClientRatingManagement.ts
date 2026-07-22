@@ -54,11 +54,11 @@ export function useUpdateClientRating() {
         clientRatingManagementQueryKeys.detail(rating.ratingId),
         rating,
       );
-      toast.success("Review updated successfully");
+      toast.success("Đã cập nhật đánh giá thành công");
       await invalidateRatingLists(queryClient);
     },
     onError: (error) => {
-      toast.error(getRatingErrorMessage(error, "Could not update your review"));
+      toast.error(getRatingErrorMessage(error, "Không thể cập nhật đánh giá của bạn"));
     },
   });
 }
@@ -72,11 +72,11 @@ export function useDeleteClientRating() {
       queryClient.removeQueries({
         queryKey: clientRatingManagementQueryKeys.detail(variables.ratingId),
       });
-      toast.success("Review deleted successfully");
+      toast.success("Đã xóa đánh giá thành công");
       await invalidateRatingLists(queryClient);
     },
     onError: (error) => {
-      toast.error(getRatingErrorMessage(error, "Could not delete your review"));
+      toast.error(getRatingErrorMessage(error, "Không thể xóa đánh giá của bạn"));
     },
   });
 }

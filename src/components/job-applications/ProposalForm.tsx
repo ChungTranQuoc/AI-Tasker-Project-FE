@@ -57,16 +57,16 @@ function ProposalForm({
             onClick={() => onBack(form.getValues())}
           >
             <ArrowLeft className="size-4" />
-            Back to Application
+            Quay lại hồ sơ ứng tuyển
           </Button>
         </div>
 
         <DialogTitle className="text-2xl">
-          Detailed Project Proposal
+          Đề xuất dự án chi tiết
         </DialogTitle>
 
         <DialogDescription>
-          Outline your technical solution and workflow for the client.
+          Trình bày giải pháp kỹ thuật và quy trình thực hiện cho khách hàng.
         </DialogDescription>
       </DialogHeader>
 
@@ -77,12 +77,12 @@ function ProposalForm({
             control={form.control}
             render={({ field, fieldState }) => (
               <div className="space-y-2">
-                <label className="text-sm font-medium">Proposal title</label>
+                <label className="text-sm font-medium">Tiêu đề đề xuất</label>
 
                 <Input
                   {...field}
                   aria-invalid={fieldState.invalid}
-                  placeholder="Example: AI Chatbot Solution"
+                  placeholder="Ví dụ: Giải pháp chatbot AI"
                   className="h-11"
                 />
 
@@ -112,7 +112,7 @@ function ProposalForm({
             control={form.control}
             render={({ field, fieldState }) => (
               <div className="space-y-2">
-                <label className="text-sm font-medium">Detailed solution</label>
+                <label className="text-sm font-medium">Giải pháp chi tiết</label>
 
                 <ProposalTiptapEditor
                   value={field.value}
@@ -135,7 +135,7 @@ function ProposalForm({
             render={({ field, fieldState }) => (
               <div className="space-y-2">
                 <label className="text-sm font-medium">
-                  Price to unlock proposal (VND)
+                  Giá mở khóa đề xuất (VND)
                 </label>
 
                 <Input
@@ -153,7 +153,7 @@ function ProposalForm({
                 />
 
                 <p className="text-xs text-muted-foreground">
-                  The client pays this amount to view the detailed proposal.
+                  Khách hàng thanh toán số tiền này để xem đề xuất chi tiết.
                 </p>
 
                 {fieldState.error && (
@@ -171,7 +171,7 @@ function ProposalForm({
 
       <div className="mt-6 flex flex-wrap justify-end gap-3 border-t pt-5">
         <Button type="button" variant="ghost" onClick={onCancel}>
-          Cancel
+          Hủy
         </Button>
 
         <Button
@@ -179,12 +179,12 @@ function ProposalForm({
           variant="outline"
           onClick={() => onBack(form.getValues())}
         >
-          Back to Application
+          Quay lại hồ sơ ứng tuyển
         </Button>
 
         <Button type="submit">
           <Send className="size-4" />
-          Submit Proposal
+          Gửi đề xuất
         </Button>
       </div>
     </form>

@@ -30,15 +30,15 @@ function ExpertInvitations({
   return (
     <Card>
       <CardHeader className="flex-row items-center justify-between">
-        <CardTitle className="text-xl">Active Invitations</CardTitle>
-        <Badge variant="secondary">{pendingInvitations.length} new</Badge>
+        <CardTitle className="text-xl">Lời mời đang hiệu lực</CardTitle>
+        <Badge variant="secondary">{pendingInvitations.length} mới</Badge>
       </CardHeader>
 
       <CardContent className="space-y-4">
         {isLoading ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Spinner />
-            Loading invitations...
+            Đang tải lời mời...
           </div>
         ) : previewInvitations.length ? (
           previewInvitations.map((item) => (
@@ -53,7 +53,7 @@ function ExpertInvitations({
                   {item.projectTitle}
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  {formatMoney(item.finalOfferedPrice)} Budget -{" "}
+                  {formatMoney(item.finalOfferedPrice)} Ngân sách -{" "}
                   {normalizeTimelineLabel(item.finalTimeline)}
                 </p>
               </div>
@@ -67,14 +67,14 @@ function ExpertInvitations({
                   navigate(`${ROUTES.EXPERT_PAGE}/${ROUTES.EXPERTINVITATIONS}`)
                 }
               >
-                Review
+                Xem xét
               </Button>
             </div>
           </div>
         ))
         ) : (
           <p className="text-sm text-muted-foreground">
-            No pending invitations.
+            Không có lời mời đang chờ.
           </p>
         )}
       </CardContent>

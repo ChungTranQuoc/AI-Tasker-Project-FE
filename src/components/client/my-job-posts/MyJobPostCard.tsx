@@ -86,12 +86,12 @@ function MyJobPostCard({ jobPost, relatedProject }: MyJobPostCardProps) {
         onSuccess: () => {
           toast.success(
             jobPostStatus === "OPEN"
-              ? "Job post is public now"
-              : "Job post status updated successfully",
+              ? "Bài đăng dự án hiện đã công khai"
+              : "Cập nhật trạng thái bài đăng dự án thành công",
           );
         },
         onError: () => {
-          toast.error("Update job post status failed");
+          toast.error("Cập nhật trạng thái bài đăng thất bại");
         },
       },
     );
@@ -101,10 +101,10 @@ function MyJobPostCard({ jobPost, relatedProject }: MyJobPostCardProps) {
     deleteJobPostMutation.mutate(jobPost.jobPostId, {
       onSuccess: () => {
         setIsDeleteConfirmOpen(false);
-        toast.success("Job post deleted successfully");
+        toast.success("Đã xóa bài đăng dự án thành công");
       },
       onError: () => {
-        toast.error("Delete job post failed");
+        toast.error("Xóa bài đăng dự án thất bại");
       },
     });
   };
@@ -148,11 +148,11 @@ function MyJobPostCard({ jobPost, relatedProject }: MyJobPostCardProps) {
                   <div className="min-w-0">
                     <p className="text-sm font-extrabold text-foreground">
                       {hasNewApplications
-                        ? `${unseenCount} new expert application${unseenCount === 1 ? "" : "s"}`
-                        : `${applicationCount} expert application${applicationCount === 1 ? "" : "s"} received`}
+                        ? `${unseenCount} hồ sơ ứng tuyển mới từ chuyên gia`
+                        : `Đã nhận ${applicationCount} hồ sơ ứng tuyển từ chuyên gia`}
                     </p>
                     <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                      Review experts for this job post before sending an invitation.
+                      Xem xét chuyên gia ứng tuyển bài đăng này trước khi gửi lời mời.
                     </p>
                   </div>
                 </div>
@@ -162,7 +162,7 @@ function MyJobPostCard({ jobPost, relatedProject }: MyJobPostCardProps) {
                   className="shrink-0 rounded-md"
                   onClick={handleOpenApplications}
                 >
-                  Review applications
+                  Xem hồ sơ ứng tuyển
                 </Button>
               </div>
             )}
@@ -171,7 +171,7 @@ function MyJobPostCard({ jobPost, relatedProject }: MyJobPostCardProps) {
               <div className="rounded-lg border bg-muted/40 p-4">
                 <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
                   <Target className="size-4 text-primary" />
-                  Business Goal
+                  Mục tiêu kinh doanh
                 </p>
                 <p className="mt-2 break-words text-sm leading-6 text-foreground">
                   {getText(jobPost.businessGoal)}
@@ -181,7 +181,7 @@ function MyJobPostCard({ jobPost, relatedProject }: MyJobPostCardProps) {
               <div className="rounded-lg border bg-muted/40 p-4">
                 <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-muted-foreground">
                   <WandSparkles className="size-4 text-primary" />
-                  Main Features
+                  Tính năng chính
                 </p>
                 <p className="mt-2 break-words text-sm leading-6 text-foreground">
                   {getText(jobPost.mainFeatures)}
@@ -198,7 +198,7 @@ function MyJobPostCard({ jobPost, relatedProject }: MyJobPostCardProps) {
                     </Badge>
                   ))
                 ) : (
-                  <Badge variant="muted">No skills</Badge>
+                  <Badge variant="muted">Không có kỹ năng</Badge>
                 )}
               </div>
             </div>
@@ -206,14 +206,14 @@ function MyJobPostCard({ jobPost, relatedProject }: MyJobPostCardProps) {
 
           <div className="rounded-lg border bg-muted/40 p-5 text-right">
             <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-              Budget
+              Ngân sách
             </p>
             <p className="mt-2 text-3xl font-black text-primary">
               {formatBudget(jobPost.budgets)}
             </p>
 
             <p className="mt-5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-              Timeline
+              Thời gian
             </p>
             <p className="mt-1 text-lg font-semibold text-foreground">
               {normalizeTimelineLabel(jobPost.timeLine)}
@@ -225,10 +225,10 @@ function MyJobPostCard({ jobPost, relatedProject }: MyJobPostCardProps) {
           <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-2">
               <CalendarDays className="size-4" />
-              Created: {formatDate(createdAt)}
+              Ngày tạo: {formatDate(createdAt)}
             </span>
             {updatedAt && updatedAt !== createdAt ? (
-              <span>Updated: {formatDate(updatedAt)}</span>
+              <span>Ngày cập nhật: {formatDate(updatedAt)}</span>
             ) : null}
           </div>
 
@@ -237,7 +237,7 @@ function MyJobPostCard({ jobPost, relatedProject }: MyJobPostCardProps) {
               <DropdownMenuTrigger asChild>
                 <Button type="button" variant="outline" className="rounded-md">
                   <Pencil className="size-4" />
-                  Edit
+                  Chỉnh sửa
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="min-w-44">
@@ -248,7 +248,7 @@ function MyJobPostCard({ jobPost, relatedProject }: MyJobPostCardProps) {
                 />
                 <DropdownMenuItem onClick={handleEditJobPost}>
                   <FilePenLine className="size-4" />
-                  Edit JobPost
+                  Chỉnh sửa bài đăng
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -261,7 +261,7 @@ function MyJobPostCard({ jobPost, relatedProject }: MyJobPostCardProps) {
               onClick={handleOpenApplications}
             >
               <MessageCircle className="size-4" />
-              Applications
+              Hồ sơ ứng tuyển
               {hasApplications ? (
                 <Badge variant="secondary" className="ml-1">
                   {applicationCount}
@@ -277,7 +277,7 @@ function MyJobPostCard({ jobPost, relatedProject }: MyJobPostCardProps) {
               onClick={() => setIsDeleteConfirmOpen(true)}
             >
               <X className="size-4" />
-              {deleteJobPostMutation.isPending ? "Deleting..." : "Delete"}
+              {deleteJobPostMutation.isPending ? "Đang xóa..." : "Xóa"}
             </Button>
           </div>
         </div>
@@ -303,9 +303,9 @@ function MyJobPostCard({ jobPost, relatedProject }: MyJobPostCardProps) {
       <ConfirmActionDialog
         open={isDeleteConfirmOpen}
         onOpenChange={setIsDeleteConfirmOpen}
-        title="Delete job post?"
-        description="This action will remove the job post from your list. Please confirm before continuing."
-        confirmLabel="Delete"
+        title="Xóa bài đăng dự án?"
+        description="Thao tác này sẽ xóa bài đăng khỏi danh sách của bạn. Vui lòng xác nhận trước khi tiếp tục."
+        confirmLabel="Xóa"
         destructive
         isPending={deleteJobPostMutation.isPending}
         onConfirm={handleConfirmDeleteJobPost}

@@ -25,8 +25,8 @@ const ClientActionCard = ({
   isApproving,
   isRequestingRevision,
   isLocked = false,
-  lockTitle = "Project actions locked",
-  lockDescription = "Actions are unavailable for the current project status.",
+  lockTitle = "Thao tác dự án đã bị khóa",
+  lockDescription = "Không thể thực hiện thao tác ở trạng thái hiện tại của dự án.",
   canOpenDispute = false,
   onApprove,
   onRequestRevision,
@@ -36,16 +36,16 @@ const ClientActionCard = ({
   const isFinalStep = milestone?.currentStep === "FINAL_CONFIRMATION";
   const canRequestRevision = milestone?.canRequestRevision === true;
   const approveLabel = isFinalStep
-    ? "Confirm Completion & Release Escrow"
-    : "Approve";
-  const revisionLabel = isFinalStep ? "Reject Final Review" : "Request Revision";
+    ? "Xác nhận hoàn thành và giải ngân ký quỹ"
+    : "Phê duyệt";
+  const revisionLabel = isFinalStep ? "Từ chối nghiệm thu cuối" : "Yêu cầu chỉnh sửa";
 
   return (
     <Card className="border-primary/30 bg-card shadow-sm">
       <CardHeader className="border-b">
         <CardTitle className="flex items-center gap-2 text-base">
           <UserRound className="size-4" />
-          Client Actions
+          Thao tác của khách hàng
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
@@ -88,7 +88,7 @@ const ClientActionCard = ({
         ) : (
           <EmptyInline
             icon={Clock}
-            title="Waiting for expert"
+            title="Đang chờ chuyên gia"
             description={getClientWaitingText(milestone)}
           />
         )}
@@ -102,7 +102,7 @@ const ClientActionCard = ({
             onClick={onOpenDispute}
           >
             <Flag className="size-4" />
-            Open Dispute
+            Mở tranh chấp
           </Button>
         ) : null}
       </CardContent>

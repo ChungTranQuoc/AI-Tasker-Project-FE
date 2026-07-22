@@ -27,13 +27,13 @@ function AIServiceExpertIdentity({
   expertAvatarUrl,
 }: AIServiceExpertIdentityProps) {
   const location = useLocation();
-  const displayName = expertName?.trim() || "Expert information unavailable";
+  const displayName = expertName?.trim() || "Không có thông tin chuyên gia";
   const content = (
     <>
       <Avatar className="size-6 border border-background shadow-sm ring-primary/40 transition-all group-hover:ring-2 group-focus-visible:ring-2">
         <AvatarImage
           src={expertAvatarUrl?.trim() || ""}
-          alt={`${displayName} avatar`}
+          alt={`Ảnh đại diện của ${displayName}`}
         />
         <AvatarFallback className="bg-primary/10 text-[9px] font-black text-primary">
           {getInitials(expertName)}
@@ -42,7 +42,7 @@ function AIServiceExpertIdentity({
 
       <div className="min-w-0">
         <p className="text-[7px] font-bold uppercase leading-none text-muted-foreground">
-          Expert
+          Chuyên gia
         </p>
         <p className="mt-0.5 truncate text-[10px] font-bold leading-3 text-foreground transition-colors group-hover:text-primary group-focus-visible:text-primary">
           {displayName}
@@ -72,7 +72,7 @@ function AIServiceExpertIdentity({
         },
       }}
       className="group -mx-1 mb-2 flex min-w-0 items-center gap-1.5 rounded px-1 py-0.5 outline-none transition-colors hover:bg-primary/5 focus-visible:bg-primary/5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
-      aria-label={`View ${displayName}'s profile`}
+      aria-label={`Xem hồ sơ của ${displayName}`}
     >
       {content}
     </Link>

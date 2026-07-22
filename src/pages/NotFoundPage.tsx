@@ -9,10 +9,9 @@ function NotFoundPage() {
         <h1 className="text-[7rem] font-black leading-none tracking-tight text-primary sm:text-[9rem]">
           404
         </h1>
-        <p className="mt-5 text-2xl font-bold">Page Not Found</p>
+        <p className="mt-5 text-2xl font-bold">Không tìm thấy trang</p>
         <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-muted-foreground">
-          Sorry, the page you are looking for does not exist or has been moved.
-          Please check the URL or return to the dashboard.
+          Trang bạn đang tìm không tồn tại hoặc đã được di chuyển. Vui lòng kiểm tra URL hoặc quay lại bảng điều khiển.
         </p>
       </section>
     </main>

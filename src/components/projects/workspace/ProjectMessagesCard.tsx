@@ -35,7 +35,7 @@ const ProjectMessagesCard = ({
   isSending,
   hasConversation,
   isLocked = false,
-  lockMessage = "Messaging is paused for this project.",
+  lockMessage = "Tính năng nhắn tin đang tạm dừng cho dự án này.",
   onValueChange,
   onSubmit,
 }: ProjectMessagesCardProps) => {
@@ -50,12 +50,12 @@ const ProjectMessagesCard = ({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <CardTitle className="flex items-center gap-2 text-base">
             <MessageSquare className="size-4" />
-            Milestone Messages
+            Tin nhắn cột mốc
           </CardTitle>
           <div className="text-right text-xs font-medium text-muted-foreground">
             {conversationName ? <p>{conversationName}</p> : null}
             {hasConversation ? (
-              <p>{isConnected ? "Realtime connected" : "REST fallback"}</p>
+              <p>{isConnected ? "Đã kết nối theo thời gian thực" : "Kết nối dự phòng REST"}</p>
             ) : null}
           </div>
         </div>
@@ -65,13 +65,13 @@ const ProjectMessagesCard = ({
         {!hasConversation ? (
           <EmptyInline
             icon={MessageSquare}
-            title="No project conversation"
-            description="Start a conversation from the proposal first, then it will continue here after the project starts."
+            title="Chưa có cuộc trò chuyện dự án"
+            description="Hãy bắt đầu cuộc trò chuyện từ đề xuất; nội dung sẽ tiếp tục tại đây sau khi dự án bắt đầu."
           />
         ) : isLoading ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Spinner />
-            Loading messages...
+            Đang tải tin nhắn...
           </div>
           ) : (
           <div className="max-h-80 space-y-3 overflow-y-auto rounded-lg border bg-muted/20 p-3">
@@ -121,7 +121,7 @@ const ProjectMessagesCard = ({
               })
             ) : (
               <p className="py-6 text-center text-sm text-muted-foreground">
-                No messages yet.
+                Chưa có tin nhắn.
               </p>
             )}
           </div>
@@ -138,7 +138,7 @@ const ProjectMessagesCard = ({
             value={value}
             onChange={(event) => onValueChange(event.target.value)}
             placeholder={
-              isLocked ? "Messaging paused during dispute" : "Type a message..."
+              isLocked ? "Tạm dừng nhắn tin trong thời gian tranh chấp" : "Nhập tin nhắn..."
             }
             disabled={!hasConversation || isSending || isLocked}
           />

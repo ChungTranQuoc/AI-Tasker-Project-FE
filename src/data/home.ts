@@ -9,31 +9,31 @@ import { ROUTES } from "@/models/routePath"
 
 export const homeFeatures = [
   {
-    title: "AI Expert Marketplace",
-    description: "Access verified AI experts and top-tier talent.",
+    title: "Chợ chuyên gia AI",
+    description: "Kết nối với các chuyên gia AI đã được xác minh và nguồn nhân lực hàng đầu.",
     href: ROUTES.EXPERT_PAGE,
-    action: "Explore Experts",
+    action: "Khám phá chuyên gia",
     icon: Network,
   },
   {
-    title: "Escrow Protection",
-    description: "Secure payments with milestone-based escrow.",
+    title: "Bảo vệ bằng ký quỹ",
+    description: "Thanh toán an toàn với cơ chế ký quỹ theo từng cột mốc.",
     href: ROUTES.ABOUT_PAGE,
-    action: "Learn More",
+    action: "Tìm hiểu thêm",
     icon: Shield,
   },
   {
-    title: "Real-time Collaboration",
-    description: "Chat, share files, and track progress in real time.",
+    title: "Cộng tác theo thời gian thực",
+    description: "Trao đổi, chia sẻ tệp và theo dõi tiến độ theo thời gian thực.",
     href: ROUTES.PROJECTS_PAGE,
-    action: "See How It Works",
+    action: "Xem cách hoạt động",
     icon: MessageSquare,
   },
   {
-    title: "AI Workflow Automation",
-    description: "Automate tasks and scale your AI workflows.",
+    title: "Tự động hóa quy trình AI",
+    description: "Tự động hóa công việc và mở rộng các quy trình AI của bạn.",
     href: ROUTES.MARKETPLACE_PAGE,
-    action: "Explore Automation",
+    action: "Khám phá tự động hóa",
     icon: CheckCircle2,
   },
 ]

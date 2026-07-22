@@ -12,12 +12,12 @@ export const statusStyles: Record<InvitationStatus, string> = {
 };
 
 const timelineUnitLabels = {
-  DAY: ["day", "days"],
-  WEEK: ["week", "weeks"],
-  MONTH: ["month", "months"],
+  DAY: ["ngày", "ngày"],
+  WEEK: ["tuần", "tuần"],
+  MONTH: ["tháng", "tháng"],
 } as const;
 
-const dateFormatter = new Intl.DateTimeFormat("en-GB", {
+const dateFormatter = new Intl.DateTimeFormat("vi-VN", {
   day: "2-digit",
   month: "2-digit",
   year: "numeric",
@@ -50,7 +50,7 @@ export const formatTimeLine = (invitation: InvitationResponse): string => {
   const value = invitation.finalTimelineValue;
   const unit = invitation.finalTimelineUnit;
 
-  if (!value || !isTimelineUnit(unit)) return "Not set";
+  if (!value || !isTimelineUnit(unit)) return "Chưa thiết lập";
 
   const [singular, plural] = timelineUnitLabels[unit];
   return `${value} ${value === 1 ? singular : plural}`;
@@ -61,7 +61,7 @@ export const getClientLabel = (invitation: InvitationResponse): string => {
   const contactName = invitation.contactName?.trim();
 
   if (companyName && contactName) return `${companyName} - ${contactName}`;
-  return companyName || contactName || "Unknown client";
+  return companyName || contactName || "Khách hàng không xác định";
 };
 
 export const splitInvitationDetailText = (

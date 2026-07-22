@@ -20,10 +20,10 @@ import { useDeleteClientRating } from "@/hooks/useClientRatingManagement";
 import type { ClientOwnReview } from "@/types/clientRating.type";
 
 const formatReviewDate = (value?: string | null) => {
-  if (!value) return "Date unavailable";
+  if (!value) return "Không có thông tin ngày";
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Date unavailable";
-  return new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(date);
+  if (Number.isNaN(date.getTime())) return "Không có thông tin ngày";
+  return new Intl.DateTimeFormat("vi-VN", { dateStyle: "medium" }).format(date);
 };
 
 function MyReviewsSection({
@@ -47,9 +47,9 @@ function MyReviewsSection({
   if (isError && reviews.length === 0) {
     return (
       <div className="rounded-md border border-border bg-card py-12 text-center">
-        <p className="font-extrabold text-foreground">Could not load your reviews</p>
+        <p className="font-extrabold text-foreground">Không thể tải đánh giá của bạn</p>
         <Button type="button" variant="outline" className="mt-4" onClick={onRetry}>
-          Try again
+          Thử lại
         </Button>
       </div>
     );
@@ -59,9 +59,9 @@ function MyReviewsSection({
     return (
       <div className="rounded-md border border-border bg-card py-12 text-center">
         <Star className="mx-auto size-9 text-muted-foreground" />
-        <p className="mt-3 font-extrabold text-foreground">No reviews yet</p>
+        <p className="mt-3 font-extrabold text-foreground">Chưa có đánh giá</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          Reviews you submit for AI services and projects will appear here.
+          Đánh giá bạn gửi cho dịch vụ AI và dự án sẽ xuất hiện tại đây.
         </p>
       </div>
     );
@@ -97,7 +97,7 @@ function MyReviewsSection({
                 <div className="min-w-0">
                   <Badge variant="outline" className="mb-2">
                     <SourceIcon className="size-3.5" />
-                    {item.sourceType === "AI_SERVICE" ? "AI Service" : "Project"}
+                    {item.sourceType === "AI_SERVICE" ? "Dịch vụ AI" : "Dự án"}
                   </Badge>
                   <h2 className="line-clamp-2 font-extrabold text-foreground">
                     {item.sourceTitle}
@@ -111,12 +111,12 @@ function MyReviewsSection({
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                 <ExpertRatingStars rating={item.rating.rating} showValue />
                 <span className="text-sm font-semibold text-muted-foreground">
-                  {item.rating.expertName || "Expert"}
+                  {item.rating.expertName || "Chuyên gia"}
                 </span>
               </div>
 
               <p className="mt-3 line-clamp-3 min-h-15 whitespace-pre-wrap break-words text-sm leading-5 text-muted-foreground">
-                {item.rating.review?.trim() || "No written review."}
+                {item.rating.review?.trim() || "Không có nhận xét bằng văn bản."}
               </p>
 
               <div className="mt-4 grid grid-cols-3 gap-2 border-t border-border pt-3">
@@ -127,7 +127,7 @@ function MyReviewsSection({
                   onClick={() => setDetailItem(item)}
                 >
                   <Eye className="size-4" />
-                  Details
+                  Chi tiết
                 </Button>
                 <Button
                   type="button"
@@ -136,7 +136,7 @@ function MyReviewsSection({
                   onClick={() => setEditItem(item)}
                 >
                   <Pencil className="size-4" />
-                  Edit
+                  Chỉnh sửa
                 </Button>
                 <Button
                   type="button"
@@ -145,7 +145,7 @@ function MyReviewsSection({
                   onClick={() => setDeleteItem(item)}
                 >
                   <Trash2 className="size-4" />
-                  Delete
+                  Xóa
                 </Button>
               </div>
             </Card>
@@ -175,9 +175,9 @@ function MyReviewsSection({
         onOpenChange={(open) => {
           if (!open && !deleteRatingMutation.isPending) setDeleteItem(null);
         }}
-        title="Delete review?"
-        description="This review will be permanently removed. You can submit a new review from the related item afterward."
-        confirmLabel="Delete review"
+        title="Xóa đánh giá?"
+        description="Đánh giá này sẽ bị xóa vĩnh viễn. Sau đó, bạn có thể gửi đánh giá mới từ mục liên quan."
+        confirmLabel="Xóa đánh giá"
         destructive
         isPending={deleteRatingMutation.isPending}
         onConfirm={() => void handleDelete()}

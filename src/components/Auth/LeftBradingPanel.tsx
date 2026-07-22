@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/models/routePath";
 
 const trustSignals = [
-  { label: "Verified experts", icon: ShieldCheck },
-  { label: "Secure project flow", icon: FileText },
-  { label: "Client-ready delivery", icon: Briefcase },
+  { label: "Chuyên gia đã xác minh", icon: ShieldCheck },
+  { label: "Quy trình dự án an toàn", icon: FileText },
+  { label: "Bàn giao sẵn sàng cho khách hàng", icon: Briefcase },
 ];
 
 function LeftBradingPanel() {
@@ -34,11 +34,10 @@ function LeftBradingPanel() {
 
       <div className="my-auto flex max-w-md flex-col gap-6">
         <h1 className="text-4xl font-bold leading-tight tracking-tight xl:text-5xl">
-          The premium hub for AI execution.
+          Nền tảng chuyên nghiệp để triển khai AI.
         </h1>
         <p className="text-sm leading-relaxed text-white/75 xl:text-base">
-          Connect with elite AI experts and orchestrate your project from brief
-          to delivery.
+          Kết nối với các chuyên gia AI hàng đầu và quản lý dự án từ yêu cầu đến bàn giao.
         </p>
 
         <div className="grid gap-3 pt-4">
@@ -54,7 +53,7 @@ function LeftBradingPanel() {
       </div>
 
       <div className="border-t border-white/15 pt-6 text-xs uppercase tracking-wider text-white/65">
-        Architectural AI excellence
+        Kiến tạo giải pháp AI xuất sắc
       </div>
     </section>
   );

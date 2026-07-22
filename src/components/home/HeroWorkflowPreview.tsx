@@ -11,27 +11,27 @@ import {
 const workflowSteps = [
   {
     icon: FileText,
-    label: "Brief",
-    description: "AI chatbot for customer support",
-    meta: "Budget, skills, timeline",
+    label: "Yêu cầu",
+    description: "Chatbot AI hỗ trợ khách hàng",
+    meta: "Ngân sách, kỹ năng, thời gian",
   },
   {
     icon: BadgeCheck,
-    label: "Proposals",
-    description: "3 expert plans ready to compare",
-    meta: "Scope and price visible",
+    label: "Đề xuất",
+    description: "3 phương án chuyên gia sẵn sàng để so sánh",
+    meta: "Hiển thị rõ phạm vi và chi phí",
   },
   {
     icon: CreditCard,
-    label: "Escrow",
-    description: "Milestone payment protected",
-    meta: "Invoice generated",
+    label: "Ký quỹ",
+    description: "Thanh toán theo cột mốc được bảo vệ",
+    meta: "Đã tạo hóa đơn",
   },
   {
     icon: FileArchive,
-    label: "Delivery",
-    description: "Files, source code, handoff notes",
-    meta: "Client approved",
+    label: "Bàn giao",
+    description: "Tệp, mã nguồn và ghi chú bàn giao",
+    meta: "Khách hàng đã phê duyệt",
   },
 ];
 
@@ -44,16 +44,16 @@ const HeroWorkflowPreview = () => (
         </div>
         <div>
           <p className="text-sm font-black text-foreground">
-            AI project command center
+            Trung tâm điều hành dự án AI
           </p>
           <p className="text-xs font-semibold text-muted-foreground">
-            Proposal, chat, milestones, invoice, and delivery in one flow
+            Đề xuất, trao đổi, cột mốc, hóa đơn và bàn giao trong một quy trình
           </p>
         </div>
       </div>
       <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-black text-emerald-700">
         <CheckCircle2 className="size-3.5" />
-        Ready for expert review
+        Sẵn sàng để chuyên gia xem xét
       </div>
     </div>
 
@@ -92,12 +92,12 @@ const HeroWorkflowPreview = () => (
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.16em] text-[#FFB454]">
-              Project health
+              Tình trạng dự án
             </p>
-            <h3 className="mt-1 text-xl font-black">Milestone 2 of 3</h3>
+            <h3 className="mt-1 text-xl font-black">Cột mốc 2/3</h3>
           </div>
           <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-black">
-            On track
+            Đúng tiến độ
           </span>
         </div>
 
@@ -109,19 +109,19 @@ const HeroWorkflowPreview = () => (
           <div className="rounded-md border border-white/10 bg-white/[0.08] p-3">
             <div className="flex items-center gap-2 text-sm font-black">
               <MessageSquareText className="size-4 text-orange-300" />
-              Client feedback received
+              Đã nhận phản hồi của khách hàng
             </div>
             <p className="mt-1 text-xs font-medium leading-5 text-white/60">
-              Expert is preparing source files and final deployment notes.
+              Chuyên gia đang chuẩn bị tệp nguồn và ghi chú triển khai cuối cùng.
             </p>
           </div>
           <div className="rounded-md border border-white/10 bg-white/[0.08] p-3">
             <div className="flex items-center gap-2 text-sm font-black">
               <CreditCard className="size-4 text-emerald-300" />
-              Escrow invoice linked
+              Đã liên kết hóa đơn ký quỹ
             </div>
             <p className="mt-1 text-xs font-medium leading-5 text-white/60">
-              Funds release after the client approves this milestone.
+              Khoản tiền sẽ được giải ngân sau khi khách hàng phê duyệt cột mốc này.
             </p>
           </div>
         </div>

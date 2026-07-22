@@ -109,15 +109,15 @@ const ProjectWorkspaceDashboard = () => {
       isProjectClosed ||
       projectWorkspaceStatus !== "ACTIVE");
   const lockTitle = isProjectDisputed
-    ? "Project under dispute"
+    ? "Dự án đang tranh chấp"
     : isProjectClosed
-      ? "Project is closed"
-      : "Project is not active";
+      ? "Dự án đã đóng"
+      : "Dự án chưa hoạt động";
   const lockDescription = isProjectDisputed
-    ? "Admin is reviewing this project. Actions are paused until the dispute is closed."
+    ? "Quản trị viên đang xem xét dự án này. Các thao tác tạm dừng cho đến khi tranh chấp được xử lý."
     : isProjectClosed
-      ? "This project has been closed. Deliverable, approval, revision, dispute, and message actions are disabled."
-      : "Escrow must be funded and the project must be active before workspace actions are available.";
+      ? "Dự án đã đóng. Các thao tác bàn giao, phê duyệt, chỉnh sửa, tranh chấp và nhắn tin đã bị vô hiệu hóa."
+      : "Khoản ký quỹ phải được thanh toán và dự án phải hoạt động trước khi có thể thao tác trong không gian làm việc.";
   const canOpenDispute =
     (project?.canOpenDispute ?? projectWorkspaceStatus === "ACTIVE") &&
     !isProjectActionLocked &&
@@ -138,7 +138,7 @@ const ProjectWorkspaceDashboard = () => {
       void messagesQuery.refetch();
     },
     onError: () => {
-      toast.error("Could not send message");
+      toast.error("Không thể gửi tin nhắn");
     },
   });
   const currentMessages = useMemo(() => {
@@ -182,7 +182,7 @@ const ProjectWorkspaceDashboard = () => {
     }
 
     if (!selectedFile) {
-      toast.error("Please choose a file first");
+      toast.error("Vui lòng chọn tệp trước");
       return;
     }
 
@@ -226,7 +226,7 @@ const ProjectWorkspaceDashboard = () => {
     }
 
     if (!conversationId) {
-      toast.error("Project conversation is not available yet");
+      toast.error("Cuộc trò chuyện dự án chưa khả dụng");
       return;
     }
 
@@ -263,14 +263,13 @@ const ProjectWorkspaceDashboard = () => {
                 <AlertTriangle className="size-5 text-amber-700" />
               </div>
               <div className="min-w-0">
-                <p className="font-bold">Project is under dispute</p>
+                <p className="font-bold">Dự án đang có tranh chấp</p>
                 <p className="mt-1 break-words text-amber-800">
-                  Work is paused at{" "}
+                  Công việc đang tạm dừng tại{" "}
                   <span className="font-semibold">
-                    {project?.currentStepTitle ?? "the current milestone"}
+                    {project?.currentStepTitle ?? "cột mốc hiện tại"}
                   </span>
-                  . Deliverable, approval, revision, and escrow actions are
-                  locked until admin posts a decision.
+                  . Các thao tác bàn giao, phê duyệt, yêu cầu chỉnh sửa và ký quỹ bị khóa cho đến khi quản trị viên đưa ra quyết định.
                 </p>
               </div>
             </div>
@@ -281,7 +280,7 @@ const ProjectWorkspaceDashboard = () => {
               onClick={handleOpenStatusReport}
             >
               <Scale className="size-4" />
-              Status report
+              Báo cáo trạng thái
             </Button>
           </div>
         </div>

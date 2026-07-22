@@ -226,14 +226,14 @@ function MessagesForm() {
     <Card className="grid h-[calc(100vh-120px)] min-h-0 overflow-hidden lg:grid-cols-[340px_1fr]">
       <aside className="border-r bg-muted/20">
         <div className="border-b p-4">
-          <h1 className="text-xl font-bold">Messenger</h1>
+          <h1 className="text-xl font-bold">Tin nhắn</h1>
 
           <div className="mt-4 flex items-center gap-2 rounded-lg border bg-background px-3">
             <Search className="size-4 text-muted-foreground" />
             <Input
               value={conversationSearch}
               onChange={(event) => setConversationSearch(event.target.value)}
-              placeholder="Search conversations"
+              placeholder="Tìm cuộc trò chuyện"
               className="border-0 px-0 shadow-none focus-visible:ring-0"
             />
           </div>
@@ -241,14 +241,14 @@ function MessagesForm() {
 
         <div className="h-full overflow-y-auto p-3">
           {isLoading ? (
-            <p className="p-3 text-sm text-muted-foreground">Loading...</p>
+            <p className="p-3 text-sm text-muted-foreground">Đang tải...</p>
           ) : conversations.length === 0 ? (
             <p className="p-3 text-sm text-muted-foreground">
-              No conversations yet
+              Chưa có cuộc trò chuyện
             </p>
           ) : filteredGroupedConversations.length === 0 ? (
             <p className="p-3 text-sm text-muted-foreground">
-              No conversations found
+              Không tìm thấy cuộc trò chuyện
             </p>
           ) : (
             filteredGroupedConversations.map((item) => {
@@ -318,7 +318,7 @@ function MessagesForm() {
                   {getOtherName(selectedConversation, currentUser?.userId)}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {isConnected ? "Active now" : "Connecting..."}
+                  {isConnected ? "Đang hoạt động" : "Đang kết nối..."}
                 </p>
               </div>
             </header>
@@ -350,7 +350,7 @@ function MessagesForm() {
 
                 {shouldShowSeen && (
                   <p className="text-right text-xs text-muted-foreground">
-                    Seen
+                    Đã xem
                   </p>
                 )}
                 <div ref={messagesEndRef}/>
@@ -361,7 +361,7 @@ function MessagesForm() {
               <Input
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="Type a message..."
+                placeholder="Nhập tin nhắn..."
                 disabled={!isConnected}
                 className="h-11 rounded-full"
               />
@@ -379,7 +379,7 @@ function MessagesForm() {
         ) : (
           <div className="flex flex-1 flex-col items-center justify-center text-muted-foreground">
             <MessageSquare className="mb-3 size-10" />
-            <p>Select a conversation to start mesaging</p>
+            <p>Chọn một cuộc trò chuyện để bắt đầu nhắn tin</p>
           </div>
         )}
       </section>

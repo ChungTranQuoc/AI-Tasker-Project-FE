@@ -39,6 +39,14 @@ type DetailListProps = {
   value: string | null | undefined;
 };
 
+const invitationStatusLabels: Record<string, string> = {
+  ACCEPTED: "Đã chấp nhận",
+  EXPIRED: "Đã hết hạn",
+  PAYMENT_EXPIRED: "Thanh toán đã hết hạn",
+  PENDING: "Đang chờ",
+  REJECTED: "Đã từ chối",
+};
+
 function DetailList({ title, value }: DetailListProps) {
   const items = splitInvitationDetailText(value);
 
@@ -59,7 +67,7 @@ function DetailList({ title, value }: DetailListProps) {
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-muted-foreground">N/A</p>
+        <p className="text-sm text-muted-foreground">Không có</p>
       )}
     </div>
   );
@@ -97,19 +105,19 @@ function InvitationDetailDialog({
         <div className="space-y-6">
           <div className="grid gap-4 rounded-xl border bg-muted/30 p-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <p className="text-muted-foreground">Offered price</p>
+              <p className="text-muted-foreground">Giá đề nghị</p>
               <p className="font-semibold">
                 {formatMoney(invitation.finalOfferedPrice)}
               </p>
             </div>
 
             <div>
-              <p className="text-muted-foreground">Timeline</p>
+              <p className="text-muted-foreground">Thời gian</p>
               <p className="font-semibold">{formatTimeLine(invitation)}</p>
             </div>
 
             <div>
-              <p className="text-muted-foreground">Status</p>
+              <p className="text-muted-foreground">Trạng thái</p>
               <Badge
                 variant="secondary"
                 className={cn(
@@ -117,12 +125,12 @@ function InvitationDetailDialog({
                   statusStyles[invitation.invitationStatus],
                 )}
               >
-                {invitation.invitationStatus}
+                {invitationStatusLabels[invitation.invitationStatus]}
               </Badge>
             </div>
 
             <div>
-              <p className="text-muted-foreground">Job post</p>
+              <p className="text-muted-foreground">Bài đăng dự án</p>
               <p className="font-semibold">{invitation.jobPostTitle}</p>
             </div>
           </div>
@@ -130,42 +138,42 @@ function InvitationDetailDialog({
           <div className="rounded-xl border bg-background p-4">
             <div className="mb-3 flex items-center gap-2 font-semibold">
               <FileText className="size-4 text-primary" />
-              <h4>Final Requirement</h4>
+              <h4>Yêu cầu cuối cùng</h4>
             </div>
             <p className="whitespace-pre-wrap text-sm leading-6 text-muted-foreground">
-              {invitation.finalRequirement || "N/A"}
+              {invitation.finalRequirement || "Không có"}
             </p>
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
             <DetailList
-              title="Expected output"
+              title="Kết quả mong đợi"
               value={invitation.expectedOutput}
             />
             <DetailList
-              title="Acceptance criteria"
+              title="Tiêu chí nghiệm thu"
               value={invitation.acceptanceCriteria}
             />
           </div>
 
           <div className="grid gap-3 rounded-xl border p-4 text-sm sm:grid-cols-3">
             <div>
-              <p className="text-muted-foreground">Created</p>
+              <p className="text-muted-foreground">Ngày tạo</p>
               <p className="font-medium">{formatDate(invitation.createAt)}</p>
             </div>
 
             <div>
-              <p className="text-muted-foreground">Expires</p>
+              <p className="text-muted-foreground">Hết hạn</p>
               <p className="font-medium">{formatDate(invitation.expiresAt)}</p>
               {canRespond ? (
                 <p className="mt-1 text-xs font-semibold text-amber-700">
-                  Time left: {countdown.isExpired ? "Checking..." : countdown.label}
+                  Thời gian còn lại: {countdown.isExpired ? "Đang kiểm tra..." : countdown.label}
                 </p>
               ) : null}
             </div>
 
             <div>
-              <p className="text-muted-foreground">Responded</p>
+              <p className="text-muted-foreground">Đã phản hồi</p>
               <p className="font-medium">
                 {formatDate(invitation.respondedAt)}
               </p>
@@ -181,19 +189,19 @@ function InvitationDetailDialog({
               disabled={isResponding}
               onClick={() => onReject(invitation)}
             >
-              Reject
+              Từ chối
             </Button>
             <Button
               type="button"
               disabled={isResponding || !canAccept}
               title={
                 canAccept
-                  ? "Accept invitation"
-                  : "Expert verification is required"
+                  ? "Chấp nhận lời mời"
+                  : "Cần xác minh chuyên gia"
               }
               onClick={() => onAccept(invitation)}
             >
-              Accept
+              Chấp nhận
             </Button>
           </DialogFooter>
         )}

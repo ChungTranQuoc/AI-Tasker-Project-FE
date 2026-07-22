@@ -6,21 +6,21 @@ import { ROUTES } from "@/models/routePath";
 
 const footerSections = [
   {
-    title: "Resources",
+    title: "Tài nguyên",
     links: [
-      { label: "Documentation", href: ROUTES.ABOUT_PAGE },
-      { label: "AI Integration Guide", href: ROUTES.ABOUT_PAGE },
-      { label: "Escrow Security", href: ROUTES.ABOUT_PAGE },
-      { label: "Success Stories", href: ROUTES.ABOUT_PAGE },
+      { label: "Tài liệu hướng dẫn", href: ROUTES.ABOUT_PAGE },
+      { label: "Hướng dẫn tích hợp AI", href: ROUTES.ABOUT_PAGE },
+      { label: "An toàn ký quỹ", href: ROUTES.ABOUT_PAGE },
+      { label: "Câu chuyện thành công", href: ROUTES.ABOUT_PAGE },
     ],
   },
   {
-    title: "Legal",
+    title: "Pháp lý",
     links: [
-      { label: "Privacy Policy", href: ROUTES.ABOUT_PAGE },
-      { label: "Terms of Service", href: ROUTES.ABOUT_PAGE },
-      { label: "Escrow Agreement", href: ROUTES.ABOUT_PAGE },
-      { label: "Cookie Settings", href: ROUTES.ABOUT_PAGE },
+      { label: "Chính sách quyền riêng tư", href: ROUTES.ABOUT_PAGE },
+      { label: "Điều khoản dịch vụ", href: ROUTES.ABOUT_PAGE },
+      { label: "Thỏa thuận ký quỹ", href: ROUTES.ABOUT_PAGE },
+      { label: "Cài đặt cookie", href: ROUTES.ABOUT_PAGE },
     ],
   },
 ];
@@ -34,14 +34,13 @@ function Footer() {
             <AppLogo />
 
             <p className="max-w-md text-sm leading-7 text-muted-foreground">
-              A marketplace connecting businesses with vetted AI developers,
-              prompt engineers, and machine learning experts.
+              Chợ dịch vụ kết nối doanh nghiệp với các nhà phát triển AI, kỹ sư prompt và chuyên gia học máy đã được tuyển chọn.
             </p>
           </div>
 
           <div className="flex flex-col gap-5">
             <h5 className="text-sm font-bold uppercase text-foreground">
-              Navigation
+              Điều hướng
             </h5>
 
             <ul className="flex flex-col gap-3">

@@ -58,10 +58,10 @@ function AdminTaxonomyPage() {
           if (!open) taxonomy.setDeleteTarget(null);
         }}
         title={`Delete ${
-          taxonomy.deleteTarget?.type === "CATEGORY" ? "category" : "skill"
+          taxonomy.deleteTarget?.type === "CATEGORY" ? "danh mục" : "kỹ năng"
         }?`}
-        description="This removes the item from the taxonomy list. Existing content may still reference old data in history."
-        confirmLabel="Delete"
+        description="Thao tác này sẽ xóa mục khỏi danh sách phân loại. Nội dung hiện có vẫn có thể tham chiếu dữ liệu cũ trong lịch sử."
+        confirmLabel="Xóa"
         destructive
         isPending={taxonomy.isDeletePending}
         onConfirm={taxonomy.confirmDeleteTaxonomy}

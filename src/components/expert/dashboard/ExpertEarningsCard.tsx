@@ -54,7 +54,7 @@ function ExpertEarningsCard({
     <Card>
       <CardContent className="p-6">
         <p className="text-sm font-medium uppercase text-muted-foreground">
-          Total Earnings (MTD)
+          Tổng thu nhập trong tháng
         </p>
 
         <h2 className="mt-4 text-5xl font-bold text-foreground">
@@ -63,7 +63,7 @@ function ExpertEarningsCard({
 
         <p className="mt-4 inline-flex items-center gap-1 text-sm text-emerald-700">
           <TrendingUp className="size-4" />
-          Wallet balance: {formatMoney(wallet?.balance ?? 0)}
+          Số dư ví: {formatMoney(wallet?.balance ?? 0)}
         </p>
 
         <div className="my-28 border-t" />
@@ -71,7 +71,7 @@ function ExpertEarningsCard({
         <div className="flex items-center justify-between text-sm">
           <div className="flex items-center gap-2 text-muted-foreground">
             <span className="size-2 rounded-full bg-primary" />
-            Withdrawal Pending
+            Khoản rút đang chờ
           </div>
 
           <p className="font-bold text-foreground">

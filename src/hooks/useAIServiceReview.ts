@@ -29,7 +29,7 @@ export function useApproveAIService() {
   return useMutation<AIService, ApiError, number>({
     mutationFn: aiServiceApi.approveAIService,
     onSuccess: async () => {
-      toast.success("AI service approved");
+      toast.success("Đã phê duyệt dịch vụ AI");
       await Promise.all([
         queryClient.invalidateQueries({
           queryKey: adminAIServiceReviewQueryKey,
@@ -40,7 +40,7 @@ export function useApproveAIService() {
     },
     onError: (error) => {
       toast.error(
-        getAIServiceReviewErrorMessage(error, "Failed to approve AI service"),
+        getAIServiceReviewErrorMessage(error, "Phê duyệt dịch vụ AI thất bại"),
       );
     },
   });
@@ -56,7 +56,7 @@ export function useRejectAIService() {
   >({
     mutationFn: aiServiceApi.rejectAIService,
     onSuccess: async () => {
-      toast.success("AI service rejected");
+      toast.success("Đã từ chối dịch vụ AI");
       await Promise.all([
         queryClient.invalidateQueries({
           queryKey: adminAIServiceReviewQueryKey,
@@ -66,7 +66,7 @@ export function useRejectAIService() {
     },
     onError: (error) => {
       toast.error(
-        getAIServiceReviewErrorMessage(error, "Failed to reject AI service"),
+        getAIServiceReviewErrorMessage(error, "Từ chối dịch vụ AI thất bại"),
       );
     },
   });
@@ -78,7 +78,7 @@ export function useResubmitAIService() {
   return useMutation<AIService, ApiError, number>({
     mutationFn: aiServiceApi.resubmitAIService,
     onSuccess: async () => {
-      toast.success("AI service submitted for review");
+      toast.success("Đã gửi dịch vụ AI để xét duyệt");
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: myAIServiceQueryKey }),
         queryClient.invalidateQueries({
@@ -90,7 +90,7 @@ export function useResubmitAIService() {
       toast.error(
         getAIServiceReviewErrorMessage(
           error,
-          "Failed to resubmit AI service",
+          "Gửi lại dịch vụ AI thất bại",
         ),
       );
     },

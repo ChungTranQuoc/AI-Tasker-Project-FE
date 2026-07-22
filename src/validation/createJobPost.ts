@@ -14,31 +14,31 @@ export const createJobPostSchema = z.object({
     .string()
     .trim()
     .refine(hasMinimumWords, {
-      message: `Job title must contain at least ${JOB_POST_TITLE_MIN_WORDS} words`,
+      message: `Tiêu đề dự án phải có ít nhất ${JOB_POST_TITLE_MIN_WORDS} từ`,
     }),
   requirementDescription: z
     .string()
-    .min(20, errorForms.MIN("Requirement Description", 20)),
-  businessGoal: z.string().min(5, errorForms.MIN("Business goal", 5)),
-  mainFeatures: z.string().min(5, errorForms.MIN("Main features", 5)),
-  budgets: z.number().min(1, errorForms.GEATER("Budgets", 1)),
+    .min(20, errorForms.MIN("Mô tả yêu cầu", 20)),
+  businessGoal: z.string().min(5, errorForms.MIN("Mục tiêu kinh doanh", 5)),
+  mainFeatures: z.string().min(5, errorForms.MIN("Tính năng chính", 5)),
+  budgets: z.number().min(1, errorForms.GEATER("Ngân sách", 1)),
   timeLineValue: z
     .number()
-    .int("Timeline must be a whole number")
-    .min(1, "Timeline must be greater than 0"),
+    .int("Thời gian phải là số nguyên")
+    .min(1, "Thời gian phải lớn hơn 0"),
   timeLineUnit: z.enum(["DAY", "WEEK", "MONTH"]),
-  selectedSkillIds: z.array(z.number()).min(1, errorForms.FIELD_REQUIRED("Required skills")),
+  selectedSkillIds: z.array(z.number()).min(1, errorForms.FIELD_REQUIRED("Kỹ năng cần thiết")),
 });
 
 const optionalAiTextSchema = z.string().trim().optional();
 
 export const createJobPostAiDraftSchema = () =>
   z.object({
-    title: z.string().trim().min(1, errorForms.FIELD_REQUIRED("Title")),
+    title: z.string().trim().min(1, errorForms.FIELD_REQUIRED("Tiêu đề")),
     requirementDescription: optionalAiTextSchema,
     businessGoal: optionalAiTextSchema,
     mainFeatures: optionalAiTextSchema,
-    budgets: z.number().positive(errorForms.GEATER("Budgets", 0)).optional(),
+    budgets: z.number().positive(errorForms.GEATER("Ngân sách", 0)).optional(),
     timeLine: optionalAiTextSchema,
     selectedSkillIds: z.array(z.number().int().positive()).optional(),
   });

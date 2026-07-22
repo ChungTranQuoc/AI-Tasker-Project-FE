@@ -20,7 +20,7 @@ type CreateClientProjectRatingVariables = {
 const getProjectRatingErrorMessage = (error: ApiError) =>
   error.response?.data?.messages ??
   error.response?.data?.message ??
-  "Could not submit your review";
+  "Không thể gửi đánh giá của bạn";
 
 export function useMyClientProjectRating(projectId?: number | null) {
   return useQuery({
@@ -45,7 +45,7 @@ export function useCreateClientProjectRating() {
         clientProjectRatingQueryKeys.my(variables.projectId),
         rating,
       );
-      toast.success("Expert review submitted successfully");
+      toast.success("Đã gửi đánh giá chuyên gia thành công");
       await queryClient.invalidateQueries({
         queryKey: ["expert-public-ratings"],
       });

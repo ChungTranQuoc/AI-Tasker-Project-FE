@@ -8,20 +8,20 @@ function AboutHeroSection() {
 
   return (
     <PageHero
-      eyebrow="About AITasker"
-      title="A better way to buy and deliver AI work"
-      description="AITasker connects clients who need practical AI solutions with experts who can scope, build, manage, and hand off the work professionally."
-      primaryAction={{ label: "Create account to join", href: registerPath }}
-      secondaryAction={{ label: "Sign in to continue", href: loginPath }}
+      eyebrow="Giới thiệu AITasker"
+      title="Cách tốt hơn để mua và bàn giao sản phẩm AI"
+      description="AITasker kết nối khách hàng cần giải pháp AI thực tế với chuyên gia có thể xác định phạm vi, xây dựng, quản lý và bàn giao chuyên nghiệp."
+      primaryAction={{ label: "Tạo tài khoản để tham gia", href: registerPath }}
+      secondaryAction={{ label: "Đăng nhập để tiếp tục", href: loginPath }}
       imageUrl={publicHeroImages.about}
-      imageAlt="AITasker collaboration"
+      imageAlt="Cộng tác trên AITasker"
       stats={[
-        { value: "AI", label: "Specialized marketplace" },
-        { value: "2", label: "Client and expert roles" },
-        { value: "Trust", label: "Workflow-first platform" },
+        { value: "AI", label: "Chợ dịch vụ chuyên biệt" },
+        { value: "2", label: "Vai trò khách hàng và chuyên gia" },
+        { value: "Tin cậy", label: "Nền tảng ưu tiên quy trình" },
       ]}
-      previewTitle="Platform mission"
-      previewItems={["Clear briefs", "Verified profiles", "Project workspace", "Safer handoff"]}
+      previewTitle="Sứ mệnh nền tảng"
+      previewItems={["Yêu cầu rõ ràng", "Hồ sơ đã xác minh", "Không gian làm việc dự án", "Bàn giao an toàn hơn"]}
     />
   );
 }

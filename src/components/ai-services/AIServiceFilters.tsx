@@ -47,13 +47,13 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
         <CardHeader className="border-b p-4">
           <CardTitle className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wide">
             <SlidersHorizontal className="size-4" />
-            Filters
+            Bộ lọc
           </CardTitle>
         </CardHeader>
 
         <CardContent className="space-y-6 p-4">
           <label className="block space-y-2.5">
-            <span className="text-sm font-bold">Category</span>
+            <span className="text-sm font-bold">Danh mục</span>
             {isLoadingCategories ? (
               <SpinnerButton />
             ) : (
@@ -68,10 +68,10 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
                 }
               >
                 <SelectTrigger className="h-10 w-full bg-background">
-                  <SelectValue placeholder="Select category" />
+                  <SelectValue placeholder="Chọn danh mục" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All categories</SelectItem>
+                  <SelectItem value="all">Tất cả danh mục</SelectItem>
                   {categories.map((category) => (
                     <SelectItem
                       key={category.categoryId}
@@ -86,7 +86,7 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
           </label>
 
           <label className="block space-y-2.5">
-            <span className="text-sm font-bold">Skill</span>
+            <span className="text-sm font-bold">Kỹ năng</span>
             {isLoadingSkills ? (
               <SpinnerButton />
             ) : (
@@ -101,10 +101,10 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
                 }
               >
                 <SelectTrigger className="h-10 w-full bg-background">
-                  <SelectValue placeholder="Select skill" />
+                  <SelectValue placeholder="Chọn kỹ năng" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All skills</SelectItem>
+                  <SelectItem value="all">Tất cả kỹ năng</SelectItem>
                   {skills.map((skill) => (
                     <SelectItem
                       key={skill.skillId}
@@ -119,16 +119,16 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
           </label>
 
           <div className="space-y-3">
-            <span className="text-sm font-bold">Fee (VND)</span>
+            <span className="text-sm font-bold">Phí (VND)</span>
             <div className="grid gap-3">
               <label className="block space-y-1.5">
                 <span className="text-xs font-semibold text-muted-foreground">
-                  From
+                  Từ
                 </span>
                 <Input
                   inputMode="numeric"
                   value={value.feeFrom > 0 ? formatVndInput(value.feeFrom) : ""}
-                  placeholder="From"
+                  placeholder="Từ"
                   className="h-10 bg-background"
                   onChange={(event) =>
                     onChange({
@@ -141,12 +141,12 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
 
               <label className="block space-y-1.5">
                 <span className="text-xs font-semibold text-muted-foreground">
-                  To
+                  Đến
                 </span>
                 <Input
                   inputMode="numeric"
                   value={value.feeTo > 0 ? formatVndInput(value.feeTo) : ""}
-                  placeholder="To"
+                  placeholder="Đến"
                   className="h-10 bg-background"
                   onChange={(event) =>
                     onChange({
@@ -172,7 +172,7 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
               });
             }}
           >
-            Clear Filters
+            Xóa bộ lọc
           </Button>
         </CardContent>
       </Card>

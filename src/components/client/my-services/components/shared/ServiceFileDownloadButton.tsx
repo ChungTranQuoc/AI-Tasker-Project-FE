@@ -42,7 +42,7 @@ const ServiceFileDownloadButton = ({
 
   const handleDownload = async () => {
     if (!serviceId || !serviceFileId) {
-      toast.error("This file is missing download metadata");
+      toast.error("Tệp này thiếu thông tin tải xuống");
       return;
     }
 
@@ -56,7 +56,7 @@ const ServiceFileDownloadButton = ({
 
       saveBlob(download.blob, download.fileName || label);
     } catch {
-      toast.error("Could not download service file");
+      toast.error("Không thể tải tệp dịch vụ xuống");
     } finally {
       setIsDownloading(false);
     }

@@ -27,8 +27,8 @@ const ExpertActionCard = ({
   selectedFile,
   isSubmitting,
   isLocked = false,
-  lockTitle = "Project actions locked",
-  lockDescription = "Actions are unavailable for the current project status.",
+  lockTitle = "Thao tác dự án đã bị khóa",
+  lockDescription = "Không thể thực hiện thao tác ở trạng thái hiện tại của dự án.",
   canOpenDispute = false,
   onFileChange,
   onSubmit,
@@ -45,7 +45,7 @@ const ExpertActionCard = ({
       <CardHeader className="border-b">
         <CardTitle className="flex items-center gap-2 text-base">
           <UploadCloud className="size-4" />
-          Expert Action
+          Thao tác của chuyên gia
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -59,10 +59,10 @@ const ExpertActionCard = ({
           <>
             <div className="rounded-lg border border-dashed bg-muted/35 p-4">
               <p className="text-sm font-semibold">
-                Submit {stepLabels[milestone.currentStep]}
+                Gửi {stepLabels[milestone.currentStep]}
               </p>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                Upload one deliverable file for the current milestone.
+                Tải lên một tệp bàn giao cho cột mốc hiện tại.
               </p>
               <Input
                 type="file"
@@ -73,7 +73,7 @@ const ExpertActionCard = ({
               />
               {selectedFile && (
                 <p className="mt-2 truncate text-xs text-muted-foreground">
-                  Selected: {selectedFile.name}
+                  Đã chọn: {selectedFile.name}
                 </p>
               )}
             </div>
@@ -85,13 +85,13 @@ const ExpertActionCard = ({
               onClick={onSubmit}
             >
               {isSubmitting ? <Spinner /> : <Send className="size-4" />}
-              Submit Deliverable
+              Gửi sản phẩm bàn giao
             </Button>
           </>
         ) : (
           <EmptyInline
             icon={Clock}
-            title="No expert action needed"
+            title="Không cần thao tác từ chuyên gia"
             description={getExpertWaitingText(milestone)}
           />
         )}
@@ -105,7 +105,7 @@ const ExpertActionCard = ({
             onClick={onOpenDispute}
           >
             <Flag className="size-4" />
-            Open Dispute
+            Mở tranh chấp
           </Button>
         ) : null}
       </CardContent>

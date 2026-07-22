@@ -12,7 +12,7 @@ import type {
 export const submittedExpertVerificationsQueryKey = [
   "admin",
   "expert-verifications",
-  "submitted",
+  "đã gửi",
 ] as const;
 
 function getVerificationErrorMessage(error: ApiError, fallback: string) {
@@ -36,14 +36,14 @@ export function useApproveExpertVerification() {
   return useMutation<ExpertVerificationResponse, ApiError, number>({
     mutationFn: expertVerificationApi.approve,
     onSuccess: async () => {
-      toast.success("Expert verification approved");
+      toast.success("Đã phê duyệt xác minh chuyên gia");
       await queryClient.invalidateQueries({
         queryKey: submittedExpertVerificationsQueryKey,
       });
     },
     onError: (error) => {
       toast.error(
-        getVerificationErrorMessage(error, "Failed to approve verification"),
+        getVerificationErrorMessage(error, "Phê duyệt xác minh thất bại"),
       );
     },
   });
@@ -59,14 +59,14 @@ export function useRejectExpertVerification() {
   >({
     mutationFn: expertVerificationApi.reject,
     onSuccess: async () => {
-      toast.success("Expert verification rejected");
+      toast.success("Đã từ chối xác minh chuyên gia");
       await queryClient.invalidateQueries({
         queryKey: submittedExpertVerificationsQueryKey,
       });
     },
     onError: (error) => {
       toast.error(
-        getVerificationErrorMessage(error, "Failed to reject verification"),
+        getVerificationErrorMessage(error, "Từ chối xác minh thất bại"),
       );
     },
   });
@@ -82,12 +82,12 @@ export function useResubmitExpertCertificate() {
   >({
     mutationFn: expertVerificationApi.resubmit,
     onSuccess: async () => {
-      toast.success("Certificate resubmitted");
+      toast.success("Đã gửi lại chứng chỉ");
       await queryClient.invalidateQueries({ queryKey: ["expert-profile"] });
     },
     onError: (error) => {
       toast.error(
-        getVerificationErrorMessage(error, "Failed to resubmit certificate"),
+        getVerificationErrorMessage(error, "Gửi lại chứng chỉ thất bại"),
       );
     },
   });

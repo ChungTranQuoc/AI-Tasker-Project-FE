@@ -4,10 +4,9 @@ function ExpertNotice() {
   return (
     <Card>
       <CardContent className="p-5 text-sm text-muted-foreground">
-        <p>You are viewing this AI service as an expert.</p>
+        <p>Bạn đang xem dịch vụ AI này với vai trò chuyên gia.</p>
         <p className="mt-2">
-          You can review the public information here. Buying is not available
-          for expert accounts.
+          Bạn có thể xem thông tin công khai tại đây. Tài khoản chuyên gia không thể mua dịch vụ.
         </p>
       </CardContent>
     </Card>

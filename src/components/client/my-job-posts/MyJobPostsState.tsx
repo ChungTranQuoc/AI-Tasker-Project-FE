@@ -21,13 +21,13 @@ export function MyJobPostsError({ onRetry }: MyJobPostsErrorProps) {
     <div className="rounded-lg border bg-background p-10 text-center">
       <FileText className="mx-auto size-10 text-muted-foreground" />
       <h2 className="mt-4 text-xl font-semibold text-foreground">
-        Could not load job posts
+        Không thể tải bài đăng dự án
       </h2>
       <p className="mt-2 text-sm text-muted-foreground">
-        Please check your connection and try again.
+        Vui lòng kiểm tra kết nối và thử lại.
       </p>
       <Button type="button" variant="outline" className="mt-5" onClick={onRetry}>
-        Try again
+        Thử lại
       </Button>
     </div>
   );
@@ -38,7 +38,7 @@ export function MyJobPostsEmpty() {
     <div className="rounded-lg border bg-background p-10 text-center">
       <FileText className="mx-auto size-10 text-muted-foreground" />
       <h2 className="mt-4 text-xl font-semibold text-foreground">
-        No job posts found
+        Không tìm thấy bài đăng dự án
       </h2>
     </div>
   );

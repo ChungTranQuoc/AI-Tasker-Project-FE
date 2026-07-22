@@ -57,7 +57,7 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
         : expertNavigationItems;
   const navigationItems = expertBlocked
     ? baseNavigationItems.filter((item) =>
-        ["Verification", "Review Center", "Profile"].includes(item.title),
+        ["Xác minh", "Trung tâm đánh giá", "Hồ sơ"].includes(item.title),
       )
     : baseNavigationItems;
   const actionUrl =
@@ -68,7 +68,7 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
           ? null
           : `${ROUTES.EXPERT_PAGE}/${ROUTES.CREATEAISERVICE}`
         : null;
-  const actionLabel = role === "CLIENT" ? "Post a Job" : "Create Service";
+  const actionLabel = role === "CLIENT" ? "Đăng dự án" : "Tạo dịch vụ";
 
   const conversationsQuery = useQuery({
     queryKey: ["conversations"],
@@ -117,24 +117,24 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
 
   const getRawBadgeCount = (title: string) => {
     if (role === "ADMIN") {
-      if (title === "Disputes") return unreadDisputeNotificationCount;
-      if (title === "Withdrawal Requests") {
+      if (title === "Tranh chấp") return unreadDisputeNotificationCount;
+      if (title === "Yêu cầu rút tiền") {
         return unreadWithdrawalNotificationCount;
       }
-      if (title === "AI Service Reviews") return unreadAIServiceNotificationCount;
-      if (title === "Expert Verifications") {
+      if (title === "Xét duyệt dịch vụ AI") return unreadAIServiceNotificationCount;
+      if (title === "Xác minh chuyên gia") {
         return unreadExpertVerificationNotificationCount;
       }
 
       return 0;
     }
-    if (title === "Messages") return unreadMessageCount;
-    if (title === "Projects") return unreadProjectNotificationCount;
-    if (title === "Status Reports") {
+    if (title === "Tin nhắn") return unreadMessageCount;
+    if (title === "Dự án") return unreadProjectNotificationCount;
+    if (title === "Báo cáo trạng thái") {
       return unreadDisputeNotificationCount;
     }
-    if (title === "My Job Posts") return unreadJobPostNotificationCount;
-    if (title === "Invitations") return unreadInvitationNotificationCount;
+    if (title === "Bài đăng dự án của tôi") return unreadJobPostNotificationCount;
+    if (title === "Lời mời") return unreadInvitationNotificationCount;
 
     return 0;
   };
@@ -275,7 +275,7 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
           >
             <HelpCircle className="size-4 group-data-[collapsible=icon]:size-5" />
             <span className="group-data-[collapsible=icon]:hidden">
-              Help Center
+              Trung tâm trợ giúp
             </span>
           </Button>
         </SidebarFooter>

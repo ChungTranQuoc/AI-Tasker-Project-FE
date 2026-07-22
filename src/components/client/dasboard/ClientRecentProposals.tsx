@@ -17,11 +17,11 @@ function ClientRecentProposals({
     .slice(0, 4);
 
   return (
-    <SectionCard title="Recent Proposals">
+    <SectionCard title="Đề xuất gần đây">
       {isLoading ? (
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Spinner />
-          Loading proposals...
+          Đang tải đề xuất...
         </div>
       ) : recentProposals.length ? (
         <div className="space-y-5">
@@ -33,7 +33,7 @@ function ClientRecentProposals({
               <div className="flex items-start justify-between gap-3">
                 <h3 className="font-semibold text-foreground">{jobPost.title}</h3>
                 <Badge variant="secondary">
-                  {count} proposal{count === 1 ? "" : "s"}
+                  {count} đề xuất{count === 1 ? "" : ""}
                 </Badge>
               </div>
               <p className="line-clamp-2 text-sm text-muted-foreground">
@@ -45,7 +45,7 @@ function ClientRecentProposals({
         </div>
       ) : (
         <p className="text-sm text-muted-foreground">
-          No proposals yet. New expert applications will appear here.
+          Chưa có đề xuất. Hồ sơ ứng tuyển mới của chuyên gia sẽ xuất hiện tại đây.
         </p>
       )}
     </SectionCard>

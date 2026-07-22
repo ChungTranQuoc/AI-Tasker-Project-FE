@@ -137,7 +137,7 @@ function JobPostApplicationsDialog({
       setPaymentApplication(null);
       setPaymentOpen(false);
       setActiveTab("unlocked");
-      toast.success("Proposal unlocked");
+      toast.success("Đã mở khóa đề xuất");
       await queryClient.invalidateQueries({
         queryKey: ["job-post-applications", jobPost.jobPostId],
       });
@@ -162,7 +162,7 @@ function JobPostApplicationsDialog({
       setLatestSepayPayment(response);
       setPaymentApplication(null);
       setPaymentOpen(false);
-      toast.success("SePay proposal payment created");
+      toast.success("Đã tạo thanh toán đề xuất qua SePay");
     },
     onError: (error) => {
       toast.error(getPaymentErrorMessage(error));
@@ -208,12 +208,12 @@ function JobPostApplicationsDialog({
 
   const handleUnlock = (application: ExpertApplicationResponse) => {
     if (isReadOnly) {
-      toast.info("This job already has an active or completed project.");
+      toast.info("Bài đăng này đã có dự án đang hoạt động hoặc đã hoàn thành.");
       return;
     }
 
     if (!application.proposal?.proposalId) {
-      toast.error("Proposal is not available");
+      toast.error("Đề xuất không khả dụng");
       return;
     }
 
@@ -235,7 +235,7 @@ function JobPostApplicationsDialog({
     const proposalId = paymentApplication.proposal?.proposalId;
 
     if (!proposalId) {
-      toast.error("Proposal is not available");
+      toast.error("Đề xuất không khả dụng");
       return;
     }
 
@@ -256,7 +256,7 @@ function JobPostApplicationsDialog({
         <DialogContent className="max-h-[85vh] gap-0 overflow-hidden p-0 sm:max-w-2xl lg:max-w-3xl">
           <DialogHeader className="px-6 py-4">
             <DialogTitle>
-              Applications for:{" "}
+              Hồ sơ ứng tuyển cho:{" "}
               <span className="font-bold">{jobPost.title}</span>
             </DialogTitle>
 
@@ -265,13 +265,12 @@ function JobPostApplicationsDialog({
                 {totalCount}
               </Badge>
               {totalCount === 1
-                ? "expert has applied to this post"
-                : "experts have applied to this post"}
+                ? "chuyên gia đã ứng tuyển vào bài đăng này"
+                : "chuyên gia đã ứng tuyển vào bài đăng này"}
             </p>
             {isReadOnly ? (
               <p className="mt-2 rounded-md border border-orange-100 bg-orange-50 px-3 py-2 text-xs font-medium text-orange-700">
-                This application list is view-only because the job is closed or
-                already connected to an active project.
+                Danh sách hồ sơ này chỉ được xem vì bài đăng đã đóng hoặc đã liên kết với một dự án đang hoạt động.
               </p>
             ) : null}
           </DialogHeader>
@@ -291,9 +290,9 @@ function JobPostApplicationsDialog({
               <div className="px-6 py-4">
                 <div className="flex flex-col gap-3 rounded-md border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <p className="font-semibold">Invoice issued</p>
+                    <p className="font-semibold">Đã phát hành hóa đơn</p>
                     <p className="mt-1 text-emerald-700">
-                      The proposal unlock payment has been recorded.
+                      Khoản thanh toán mở khóa đề xuất đã được ghi nhận.
                     </p>
                   </div>
                   <Button
@@ -303,7 +302,7 @@ function JobPostApplicationsDialog({
                     onClick={() => setIsInvoiceOpen(true)}
                   >
                     <ReceiptText className="size-4" />
-                    View invoice
+                    Xem hóa đơn
                   </Button>
                 </div>
               </div>
@@ -332,12 +331,12 @@ function JobPostApplicationsDialog({
       <PaymentMethodDialog
         open={paymentOpen}
         onOpenChange={handlePaymentOpenChange}
-        title="Unlock proposal"
-        description="Choose how you want to pay to unlock this proposal."
+        title="Mở khóa đề xuất"
+        description="Chọn phương thức thanh toán để mở khóa đề xuất này."
         amount={paymentApplication?.proposal?.priceToUnlock}
         paymentSubject={paymentApplication?.proposal?.title ?? jobPost.title}
         paymentDescription={paymentApplication?.expertName ?? undefined}
-        referenceLabel="Proposal"
+        referenceLabel="Đề xuất"
         referenceValue={paymentApplication?.proposal?.proposalId}
         isSubmitting={unlockMutation.isPending || sepayUnlockMutation.isPending}
         onConfirm={handlePaymentMethod}
@@ -347,9 +346,9 @@ function JobPostApplicationsDialog({
         invoice={latestInvoice}
         open={isInvoiceOpen}
         onOpenChange={setIsInvoiceOpen}
-        title="Proposal unlock invoice"
-        panelTitle="Proposal invoice"
-        description="Review the invoice created for this proposal unlock payment."
+        title="Hóa đơn mở khóa đề xuất"
+        panelTitle="Hóa đơn đề xuất"
+        description="Xem hóa đơn được tạo cho khoản thanh toán mở khóa đề xuất này."
       />
 
       <SepayPaymentDialog
@@ -358,8 +357,8 @@ function JobPostApplicationsDialog({
           if (!nextOpen) setLatestSepayPayment(null);
         }}
         payment={latestSepayPayment}
-        title="Proposal SePay payment"
-        itemTitle="Proposal unlock payment"
+        title="Thanh toán đề xuất qua SePay"
+        itemTitle="Thanh toán mở khóa đề xuất"
         itemDescription={jobPost.title}
       />
     </>

@@ -44,7 +44,7 @@ const ProjectDisputeDialog = ({
     const trimmedReason = richTextToPlainText(reason);
 
     if (!trimmedReason) {
-      toast.error("Please enter the dispute reason");
+      toast.error("Vui lòng nhập lý do tranh chấp");
       return;
     }
 
@@ -62,11 +62,10 @@ const ProjectDisputeDialog = ({
         <DialogHeader className="border-b px-6 py-5 lg:px-8">
           <DialogTitle className="flex items-center gap-2">
             <Flag className="size-4" />
-            Open Project Dispute
+            Mở tranh chấp dự án
           </DialogTitle>
           <DialogDescription>
-            Send the case to admin review. The project will pause while the
-            dispute is open.
+            Gửi vụ việc để quản trị viên xem xét. Dự án sẽ tạm dừng khi tranh chấp đang mở.
           </DialogDescription>
         </DialogHeader>
 
@@ -74,7 +73,7 @@ const ProjectDisputeDialog = ({
           <div className="space-y-5">
             {projectTitle ? (
               <div className="min-w-0 rounded-md border bg-muted/40 px-4 py-3 text-sm">
-                <span className="font-semibold">Project:</span> {projectTitle}
+                <span className="font-semibold">Dự án:</span> {projectTitle}
               </div>
             ) : null}
 
@@ -89,10 +88,10 @@ const ProjectDisputeDialog = ({
                 />
                 <span>
                   <span className="block font-semibold">
-                    Attach latest deliverable #{latestDeliverableId}
+                    Đính kèm sản phẩm bàn giao mới nhất #{latestDeliverableId}
                   </span>
                   <span className="text-muted-foreground">
-                    Admin can use this deliverable as dispute context.
+                    Quản trị viên có thể dùng sản phẩm bàn giao này làm bối cảnh tranh chấp.
                   </span>
                 </span>
               </label>
@@ -101,31 +100,30 @@ const ProjectDisputeDialog = ({
             <div className="flex gap-3 rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
               <AlertTriangle className="mt-0.5 size-4 shrink-0" />
               <p>
-                After submission, milestone actions are paused until admin
-                rejects or resolves the dispute.
+                Sau khi gửi, các thao tác cột mốc sẽ tạm dừng cho đến khi quản trị viên từ chối hoặc giải quyết tranh chấp.
               </p>
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-semibold">Reason</label>
+              <label className="text-sm font-semibold">Lý do</label>
               <RichTextEditor
                 value={reason}
                 disabled={isSubmitting}
-                placeholder="Describe what happened and what admin should review."
+                placeholder="Mô tả sự việc và nội dung quản trị viên cần xem xét."
                 minHeightClassName="min-h-72"
-                ariaLabel="Dispute reason"
+                ariaLabel="Lý do tranh chấp"
                 onChange={setReason}
               />
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-semibold">Evidence</label>
+              <label className="text-sm font-semibold">Bằng chứng</label>
               <RichTextEditor
                 value={evidence}
                 disabled={isSubmitting}
-                placeholder="Add links, notes, acceptance criteria, and copied message details."
+                placeholder="Thêm liên kết, ghi chú, tiêu chí nghiệm thu và nội dung tin nhắn đã sao chép."
                 minHeightClassName="min-h-56"
-                ariaLabel="Dispute evidence"
+                ariaLabel="Bằng chứng tranh chấp"
                 onChange={setEvidence}
               />
             </div>
@@ -140,7 +138,7 @@ const ProjectDisputeDialog = ({
             className="h-11 min-w-28 rounded-md border-border bg-background px-5 text-sm font-semibold text-foreground hover:border-primary/40 hover:bg-orange-50"
             onClick={() => onOpenChange(false)}
           >
-            Cancel
+            Hủy
           </Button>
           <Button
             type="button"
@@ -149,7 +147,7 @@ const ProjectDisputeDialog = ({
             onClick={handleSubmit}
           >
             {isSubmitting ? <Spinner /> : <Flag className="size-4" />}
-            Submit Dispute
+            Gửi tranh chấp
           </Button>
         </DialogFooter>
       </DialogContent>

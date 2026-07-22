@@ -32,7 +32,7 @@ type ForgotPasswordDialogProps = {
 const getAuthErrorMessage = (error: ApiError) =>
   error.response?.data?.messages ??
   error.response?.data?.message ??
-  "Password reset failed";
+  "Đặt lại mật khẩu thất bại";
 
 function ForgotPasswordDialog({
   open,
@@ -46,7 +46,7 @@ function ForgotPasswordDialog({
   const forgotPasswordMutation = useMutation<void, ApiError, ForgotPasswordRequest>({
     mutationFn: authForgotPassword,
     onSuccess: () => {
-      toast.success("Reset OTP sent to your email");
+      toast.success("Mã OTP đặt lại mật khẩu đã được gửi tới email của bạn");
       setStep("RESET");
     },
     onError: (error) => {
@@ -57,7 +57,7 @@ function ForgotPasswordDialog({
   const resetPasswordMutation = useMutation<void, ApiError, ResetPasswordRequest>({
     mutationFn: authResetPassword,
     onSuccess: () => {
-      toast.success("Password reset successfully");
+      toast.success("Đặt lại mật khẩu thành công");
       setOtp("");
       setNewPassword("");
       setStep("EMAIL");
@@ -83,7 +83,7 @@ function ForgotPasswordDialog({
     const trimmedEmail = email.trim();
 
     if (!trimmedEmail) {
-      toast.error("Please enter your email");
+      toast.error("Vui lòng nhập email");
       return;
     }
 
@@ -97,7 +97,7 @@ function ForgotPasswordDialog({
     const trimmedOtp = otp.trim();
 
     if (!trimmedEmail || !trimmedOtp || newPassword.length < 8) {
-      toast.error("Enter email, OTP, and a password with at least 8 characters");
+      toast.error("Nhập email, mã OTP và mật khẩu có ít nhất 8 ký tự");
       return;
     }
 
@@ -117,12 +117,12 @@ function ForgotPasswordDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <MailCheck className="size-5 text-primary" />
-            Reset password
+            Đặt lại mật khẩu
           </DialogTitle>
           <DialogDescription>
             {step === "EMAIL"
-              ? "Enter your email and we will send a reset OTP."
-              : "Enter the OTP from your email and choose a new password."}
+              ? "Nhập email của bạn, chúng tôi sẽ gửi mã OTP đặt lại mật khẩu."
+              : "Nhập mã OTP trong email và chọn mật khẩu mới."}
           </DialogDescription>
         </DialogHeader>
 
@@ -133,14 +133,14 @@ function ForgotPasswordDialog({
               <Input
                 type="email"
                 value={email}
-                placeholder="you@example.com"
+                placeholder="ban@example.com"
                 autoComplete="email"
                 disabled={isSubmitting}
                 onChange={(event) => setEmail(event.target.value)}
               />
             </Field>
             <Button type="submit" className="w-full" disabled={isSubmitting}>
-              {forgotPasswordMutation.isPending ? "Sending..." : "Send OTP"}
+              {forgotPasswordMutation.isPending ? "Đang gửi..." : "Gửi mã OTP"}
             </Button>
           </form>
         ) : (
@@ -167,12 +167,12 @@ function ForgotPasswordDialog({
               />
             </Field>
             <Field>
-              <FieldLabel>New password</FieldLabel>
+              <FieldLabel>Mật khẩu mới</FieldLabel>
               <Input
                 type="password"
                 value={newPassword}
                 autoComplete="new-password"
-                placeholder="At least 8 characters"
+                placeholder="Ít nhất 8 ký tự"
                 disabled={isSubmitting}
                 onChange={(event) => setNewPassword(event.target.value)}
               />
@@ -184,10 +184,10 @@ function ForgotPasswordDialog({
                 disabled={isSubmitting}
                 onClick={() => setStep("EMAIL")}
               >
-                Back
+                Quay lại
               </Button>
               <Button type="submit" disabled={isSubmitting}>
-                {resetPasswordMutation.isPending ? "Resetting..." : "Reset password"}
+                {resetPasswordMutation.isPending ? "Đang đặt lại..." : "Đặt lại mật khẩu"}
               </Button>
             </div>
           </form>

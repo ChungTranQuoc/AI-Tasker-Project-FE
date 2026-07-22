@@ -8,20 +8,20 @@ function PricingHeroSection() {
 
   return (
     <PageHero
-      eyebrow="Pricing"
-      title="Transparent project terms before work starts"
-      description="AITasker helps clients and experts understand scope, milestones, payment status, invoice details, and delivery expectations."
-      primaryAction={{ label: "Create account to get started", href: registerPath }}
-      secondaryAction={{ label: "Sign in to continue", href: loginPath }}
+      eyebrow="Định giá"
+      title="Điều khoản dự án minh bạch trước khi bắt đầu"
+      description="AITasker giúp khách hàng và chuyên gia nắm rõ phạm vi, cột mốc, trạng thái thanh toán, chi tiết hóa đơn và kỳ vọng bàn giao."
+      primaryAction={{ label: "Tạo tài khoản để bắt đầu", href: registerPath }}
+      secondaryAction={{ label: "Đăng nhập để tiếp tục", href: loginPath }}
       imageUrl={publicHeroImages.pricing}
-      imageAlt="Transparent AI project workflow"
+      imageAlt="Quy trình dự án AI minh bạch"
       stats={[
-        { value: "0", label: "Hidden subscription copy" },
-        { value: "Escrow", label: "Payment clarity" },
-        { value: "Invoice", label: "Reusable dialog" },
+        { value: "0", label: "Không có phí đăng ký ẩn" },
+        { value: "Ký quỹ", label: "Thanh toán minh bạch" },
+        { value: "Hóa đơn", label: "Hộp thoại dùng lại" },
       ]}
-      previewTitle="Pricing confidence"
-      previewItems={["Scope clarity", "Milestone payment", "Invoice records", "Dispute support"]}
+      previewTitle="Minh bạch chi phí"
+      previewItems={["Phạm vi rõ ràng", "Thanh toán cột mốc", "Lịch sử hóa đơn", "Hỗ trợ tranh chấp"]}
     />
   );
 }

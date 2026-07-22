@@ -8,20 +8,20 @@ function MarketplaceHeroSection() {
 
   return (
     <PageHero
-      eyebrow="Marketplace"
-      title="Find AI services by outcome, not buzzword"
-      description="Browse expert-ready AI service ideas, compare what each project should include, and move from inspiration to a clear brief faster."
-      primaryAction={{ label: "Create account to explore", href: registerPath }}
-      secondaryAction={{ label: "Sign in to continue", href: loginPath }}
+      eyebrow="Chợ dịch vụ"
+      title="Tìm dịch vụ AI theo kết quả, không theo thuật ngữ quảng cáo"
+      description="Khám phá ý tưởng dịch vụ AI sẵn sàng triển khai, so sánh nội dung cần có của từng dự án và nhanh chóng chuyển cảm hứng thành yêu cầu rõ ràng."
+      primaryAction={{ label: "Tạo tài khoản để khám phá", href: registerPath }}
+      secondaryAction={{ label: "Đăng nhập để tiếp tục", href: loginPath }}
       imageUrl={publicHeroImages.marketplace}
-      imageAlt="AI service marketplace"
+      imageAlt="Chợ dịch vụ AI"
       stats={[
-        { value: "6+", label: "AI service lanes" },
-        { value: "Expert", label: "Ready categories" },
-        { value: "Fast", label: "Brief planning" },
+        { value: "6+", label: "Nhóm dịch vụ AI" },
+        { value: "Chuyên gia", label: "Danh mục sẵn sàng" },
+        { value: "Nhanh", label: "Lập kế hoạch yêu cầu" },
       ]}
-      previewTitle="Service discovery"
-      previewItems={["Category match", "Scope checklist", "Expert skills", "Project brief"]}
+      previewTitle="Khám phá dịch vụ"
+      previewItems={["Danh mục phù hợp", "Danh sách kiểm tra phạm vi", "Kỹ năng chuyên gia", "Yêu cầu dự án"]}
     />
   );
 }

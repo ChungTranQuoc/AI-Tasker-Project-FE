@@ -26,7 +26,7 @@ function ConfirmActionDialog({
   title,
   description,
   confirmLabel,
-  cancelLabel = "Cancel",
+  cancelLabel = "Hủy",
   destructive = false,
   isPending = false,
   onConfirm,
@@ -54,7 +54,7 @@ function ConfirmActionDialog({
             disabled={isPending}
             onClick={onConfirm}
           >
-            {isPending ? "Processing..." : confirmLabel}
+            {isPending ? "Đang xử lý..." : confirmLabel}
           </Button>
         </DialogFooter>
       </DialogContent>

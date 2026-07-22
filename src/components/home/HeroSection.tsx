@@ -20,27 +20,26 @@ function HeroSection() {
           className="mb-5 rounded-full border-white/20 bg-white/[0.08] px-4 py-1.5 font-black text-white"
         >
           <Sparkles className="size-3.5 text-[#FF9D12]" />
-          AI expert marketplace - real projects, cleaner delivery
+          Chợ chuyên gia AI - dự án thực tế, bàn giao rõ ràng
         </Badge>
 
         <h1 className="max-w-5xl text-4xl font-black leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-7xl">
-          Build AI projects with experts who can ship the work.
+          Xây dựng dự án AI cùng những chuyên gia có năng lực bàn giao.
         </h1>
 
         <p className="mt-6 max-w-3xl text-base font-medium leading-8 text-white/70 md:text-lg">
-          Post an AI brief, compare expert plans, protect payment through
-          milestones, and keep every file, invoice, and message in one place.
+          Đăng yêu cầu AI, so sánh phương án chuyên gia, bảo vệ thanh toán theo cột mốc và quản lý mọi tệp, hóa đơn, tin nhắn tại một nơi.
         </p>
 
         <div className="mt-8 flex w-full max-w-3xl flex-col gap-3 rounded-md border border-white/15 bg-white p-2 shadow-[0_22px_70px_rgb(0_0_0/0.28)] sm:flex-row">
           <button
             type="button"
-            aria-label="Search AI products after creating an account"
+            aria-label="Tìm sản phẩm AI sau khi tạo tài khoản"
             className="flex min-h-12 min-w-0 flex-1 cursor-default items-center gap-3 rounded-md px-4 text-left text-sm font-semibold text-muted-foreground transition-[background-color,box-shadow] hover:bg-muted hover:shadow-[0_10px_24px_rgb(15_23_42/0.12)] focus:outline-none focus:ring-2 focus:ring-[#FF8A00]/35 focus:shadow-[0_10px_24px_rgb(15_23_42/0.12)]"
           >
             <Search className="size-5 shrink-0 text-muted-foreground" />
             <span className="truncate">
-              Create an account to search AI products, such as "customer chatbot" or "invoice OCR"...
+              Tạo tài khoản để tìm sản phẩm AI như "chatbot khách hàng" hoặc "OCR hóa đơn"...
             </span>
           </button>
           <Button
@@ -48,7 +47,7 @@ function HeroSection() {
             className="h-12 rounded-md bg-[#FF8A00] px-6 font-extrabold text-white hover:bg-[#F97316]"
           >
             <Link to={registerPath}>
-              Create account to start
+              Tạo tài khoản để bắt đầu
               <ArrowUpRight className="size-4" />
             </Link>
           </Button>
@@ -56,7 +55,7 @@ function HeroSection() {
 
         <div className="mt-4 flex max-w-4xl flex-wrap items-center justify-center gap-2">
           <span className="mr-1 text-xs font-black uppercase tracking-[0.18em] text-white/50">
-            Popular
+            Phổ biến
           </span>
           {homePopularTasks.map((task) => (
             <span

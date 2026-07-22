@@ -11,7 +11,7 @@ import { projectApi } from "@/services/projectApi";
 import type { ProjectDeliverable, ProjectServiceFile } from "@/types/project.type";
 
 const getFallbackFileName = (fileUrl?: string | null) => {
-  if (!fileUrl) return "Deliverable file";
+  if (!fileUrl) return "Tệp bàn giao";
 
   const filename = fileUrl.substring(fileUrl.lastIndexOf("/") + 1);
   const separatorIndex = filename.indexOf("_");
@@ -20,7 +20,7 @@ const getFallbackFileName = (fileUrl?: string | null) => {
     return filename.substring(separatorIndex + 1);
   }
 
-  return filename || "Deliverable file";
+  return filename || "Tệp bàn giao";
 };
 
 const saveBlob = (blob: Blob, fileName: string) => {
@@ -59,7 +59,7 @@ const FileDownloadButton = ({
 
       saveBlob(download.blob, download.fileName || fileName);
     } catch {
-      toast.error("Could not download deliverable file");
+      toast.error("Không thể tải tệp bàn giao xuống");
     } finally {
       setIsDownloading(false);
     }
@@ -73,7 +73,7 @@ const FileDownloadButton = ({
       className="h-auto min-h-9 w-full min-w-0 max-w-full justify-start rounded-md px-3 py-2 text-left"
       disabled={isDownloading}
       title={fileName}
-      aria-label={`Download ${fileName}`}
+      aria-label={`Tải xuống ${fileName}`}
       onClick={handleDownload}
     >
       {isDownloading ? (
@@ -113,18 +113,18 @@ const DeliverableItem = ({
             <Badge variant="outline">v{deliverable.version}</Badge>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            Submitted: {formatDate(deliverable.submittedAt)}
+            Ngày gửi: {formatDate(deliverable.submittedAt)}
           </p>
           {deliverable.reviewedAt && (
             <p className="mt-1 text-xs text-muted-foreground">
-              Reviewed: {formatDate(deliverable.reviewedAt)}
+              Ngày duyệt: {formatDate(deliverable.reviewedAt)}
             </p>
           )}
         </div>
 
         <div className="min-w-0 border-t pt-3">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Files
+            Tệp
           </p>
           <div className="grid min-w-0 gap-2 sm:grid-cols-2">
           {files.length > 0 ? (
@@ -137,7 +137,7 @@ const DeliverableItem = ({
             ))
           ) : (
             <span className="text-xs text-muted-foreground">
-              No file attached
+              Không có tệp đính kèm
             </span>
           )}
           </div>

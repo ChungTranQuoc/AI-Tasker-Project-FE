@@ -8,20 +8,20 @@ function ClientsHeroSection() {
 
   return (
     <PageHero
-      eyebrow="For Clients"
-      title="Hire AI experts with a clearer plan"
-      description="Turn an AI idea into a structured brief, compare expert proposals, and keep delivery, payment, and files inside one workflow."
-      primaryAction={{ label: "Create client account", href: registerPath }}
-      secondaryAction={{ label: "Sign in to continue", href: loginPath }}
+      eyebrow="Dành cho khách hàng"
+      title="Thuê chuyên gia AI với kế hoạch rõ ràng hơn"
+      description="Chuyển ý tưởng AI thành yêu cầu có cấu trúc, so sánh đề xuất của chuyên gia và quản lý bàn giao, thanh toán cùng tệp trong một quy trình."
+      primaryAction={{ label: "Tạo tài khoản khách hàng", href: registerPath }}
+      secondaryAction={{ label: "Đăng nhập để tiếp tục", href: loginPath }}
       imageUrl={publicHeroImages.clients}
-      imageAlt="Clients working with AI experts"
+      imageAlt="Khách hàng làm việc cùng chuyên gia AI"
       stats={[
-        { value: "Brief", label: "Scope-first project" },
-        { value: "3+", label: "Plans to compare" },
-        { value: "Escrow", label: "Milestone support" },
+        { value: "Yêu cầu", label: "Dự án ưu tiên phạm vi" },
+        { value: "3+", label: "Phương án để so sánh" },
+        { value: "Ký quỹ", label: "Hỗ trợ theo cột mốc" },
       ]}
-      previewTitle="Client workflow"
-      previewItems={["Post requirements", "Compare proposals", "Fund milestone", "Approve delivery"]}
+      previewTitle="Quy trình của khách hàng"
+      previewItems={["Đăng yêu cầu", "So sánh đề xuất", "Thanh toán cột mốc", "Phê duyệt bàn giao"]}
     />
   );
 }

@@ -38,7 +38,7 @@ export const useAcceptInvitation = () => {
   return useMutation<InvitationResponse, ApiError, number>({
     mutationFn: invitationApi.acceptInvitation,
     onSuccess: async (invitation) => {
-      toast.success("Invitation accepted successfully");
+      toast.success("Đã chấp nhận lời mời thành công");
       await Promise.all([
         queryClient.invalidateQueries({
           queryKey: expertInvitationsQueryKey,
@@ -59,7 +59,7 @@ export const useAcceptInvitation = () => {
     },
     onError: (error) => {
       toast.error(
-        getInvitationErrorMessage(error, "Failed to accept invitation"),
+        getInvitationErrorMessage(error, "Chấp nhận lời mời thất bại"),
       );
     },
   });
@@ -71,7 +71,7 @@ export const useRejectInvitation = () => {
   return useMutation<InvitationResponse, ApiError, number>({
     mutationFn: invitationApi.rejectInvitation,
     onSuccess: async () => {
-      toast.success("Invitation rejected successfully");
+      toast.success("Đã từ chối lời mời thành công");
       await Promise.all([
         queryClient.invalidateQueries({
           queryKey: expertInvitationsQueryKey,
@@ -83,7 +83,7 @@ export const useRejectInvitation = () => {
     },
     onError: (error) => {
       toast.error(
-        getInvitationErrorMessage(error, "Failed to reject invitation"),
+        getInvitationErrorMessage(error, "Từ chối lời mời thất bại"),
       );
     },
   });
@@ -95,7 +95,7 @@ export const useDeleteInvitation = () => {
   return useMutation<void, ApiError, number>({
     mutationFn: invitationApi.deleteInvitation,
     onSuccess: async () => {
-      toast.success("Invitation deleted successfully");
+      toast.success("Đã xóa lời mời thành công");
       await Promise.all([
         queryClient.invalidateQueries({
           queryKey: expertInvitationsQueryKey,
@@ -110,7 +110,7 @@ export const useDeleteInvitation = () => {
     },
     onError: (error) => {
       toast.error(
-        getInvitationErrorMessage(error, "Failed to delete invitation"),
+        getInvitationErrorMessage(error, "Xóa lời mời thất bại"),
       );
     },
   });

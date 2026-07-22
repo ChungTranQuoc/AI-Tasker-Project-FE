@@ -6,18 +6,18 @@ import { ROUTES } from "@/models/routePath";
 
 const modelJobPost = [
   {
-    label: "Use AI Analysis",
+    label: "Phân tích bằng AI",
     value: "ai",
     description:
-      "Let AI analyze your job post, suggest skills, and improve your requirement.",
+      "Để AI phân tích bài đăng, đề xuất kỹ năng và cải thiện yêu cầu của bạn.",
     icon: Bot,
     url: `${ROUTES.CLIENT_PAGE}/${ROUTES.FORMCREATEJOBPOST}?mode=ai`,
   },
   {
-    label: "Write Manually",
+    label: "Tự nhập nội dung",
     value: "manual",
     description:
-      "Create your job post manually with full control over title, description, skills, and budget.",
+      "Tự tạo bài đăng và toàn quyền chỉnh sửa tiêu đề, mô tả, kỹ năng cùng ngân sách.",
     icon: PenLine,
     url: `${ROUTES.CLIENT_PAGE}/${ROUTES.FORMCREATEJOBPOST}?mode=manual`,
   },
@@ -29,11 +29,11 @@ function ChooseModelForm() {
       <div className="w-full">
         <div className="mb-8 text-center">
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            How do you want to create your job post?
+            Bạn muốn tạo bài đăng dự án theo cách nào?
           </h1>
 
           <p className="mt-3 text-sm text-muted-foreground">
-            Choose a creation method that fits your workflow.
+            Chọn phương thức phù hợp với quy trình của bạn.
           </p>
         </div>
 
@@ -73,7 +73,7 @@ function ChooseModelForm() {
                     </p>
 
                     <div className="mt-5 text-sm font-semibold text-foreground">
-                      Continue →
+                      Tiếp tục →
                     </div>
                   </div>
                 </Link>

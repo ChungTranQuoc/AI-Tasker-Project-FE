@@ -4,8 +4,8 @@ import { marketplaceFeatures } from "@/data/public-pages/marketplace";
 function MarketplaceFeaturesSection() {
   return (
     <FeatureSection
-      title="Why use the marketplace"
-      description="Quickly compare service directions before starting a project."
+      title="Vì sao nên dùng chợ dịch vụ"
+      description="Nhanh chóng so sánh các hướng dịch vụ trước khi bắt đầu dự án."
       features={marketplaceFeatures}
     />
   );

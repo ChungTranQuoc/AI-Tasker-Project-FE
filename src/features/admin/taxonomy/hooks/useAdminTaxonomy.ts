@@ -43,62 +43,62 @@ export const useAdminTaxonomy = () => {
   const createCategoryMutation = useMutation({
     mutationFn: createCategory,
     onSuccess: async () => {
-      toast.success("Category created");
+      toast.success("Đã tạo danh mục");
       setFormTarget(null);
       await queryClient.invalidateQueries({ queryKey: categoriesQueryKey });
     },
     onError: (error) =>
-      toast.error(getApiErrorMessage(error, "Create category failed")),
+      toast.error(getApiErrorMessage(error, "Tạo danh mục thất bại")),
   });
   const updateCategoryMutation = useMutation({
     mutationFn: updateCategory,
     onSuccess: async () => {
-      toast.success("Category updated");
+      toast.success("Đã cập nhật danh mục");
       setFormTarget(null);
       await queryClient.invalidateQueries({ queryKey: categoriesQueryKey });
     },
     onError: (error) =>
-      toast.error(getApiErrorMessage(error, "Update category failed")),
+      toast.error(getApiErrorMessage(error, "Cập nhật danh mục thất bại")),
   });
   const deleteCategoryMutation = useMutation({
     mutationFn: deleteCategory,
     onSuccess: async () => {
-      toast.success("Category deleted");
+      toast.success("Đã xóa danh mục");
       setDeleteTarget(null);
       await queryClient.invalidateQueries({ queryKey: categoriesQueryKey });
     },
     onError: (error) =>
-      toast.error(getApiErrorMessage(error, "Delete category failed")),
+      toast.error(getApiErrorMessage(error, "Xóa danh mục thất bại")),
   });
   const createSkillMutation = useMutation({
     mutationFn: createSkill,
     onSuccess: async () => {
-      toast.success("Skill created");
+      toast.success("Đã tạo kỹ năng");
       setFormTarget(null);
       await queryClient.invalidateQueries({ queryKey: skillsQueryKey });
     },
     onError: (error) =>
-      toast.error(getApiErrorMessage(error, "Create skill failed")),
+      toast.error(getApiErrorMessage(error, "Tạo kỹ năng thất bại")),
   });
   const updateSkillMutation = useMutation({
     mutationFn: updateSkill,
     onSuccess: async () => {
-      toast.success("Skill updated");
+      toast.success("Đã cập nhật kỹ năng");
       setFormTarget(null);
       await queryClient.invalidateQueries({ queryKey: skillsQueryKey });
     },
     onError: (error) =>
-      toast.error(getApiErrorMessage(error, "Update skill failed")),
+      toast.error(getApiErrorMessage(error, "Cập nhật kỹ năng thất bại")),
   });
   const deleteSkillMutation = useMutation({
     mutationFn: deleteSkill,
     onSuccess: async () => {
-      toast.success("Skill deleted");
+      toast.success("Đã xóa kỹ năng");
       setDeleteTarget(null);
       await queryClient.invalidateQueries({ queryKey: skillsQueryKey });
     },
     onError: (error) =>
-      toast.error(getApiErrorMessage(error, "Delete skill failed")),
+      toast.error(getApiErrorMessage(error, "Xóa kỹ năng thất bại")),
   });
 
   const visibleCategories = useMemo(() => {

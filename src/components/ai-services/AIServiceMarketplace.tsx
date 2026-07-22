@@ -117,10 +117,10 @@ function AIServiceMarketplace() {
       <div className="app-page-header">
         <div>
           <h1 className="text-3xl font-extrabold tracking-tight">
-            AI Service Marketplace
+            Chợ dịch vụ AI
           </h1>
           <p className="mt-1 text-muted-foreground">
-            Discover ready-to-use AI services from experts
+            Khám phá các dịch vụ AI sẵn sàng sử dụng từ chuyên gia
           </p>
         </div>
       </div>
@@ -129,7 +129,7 @@ function AIServiceMarketplace() {
         <SearchInput
           containerClassName="min-w-0"
           className="h-11 rounded-md bg-white"
-          placeholder="Search AI services, skills, or categories..."
+          placeholder="Tìm dịch vụ AI, kỹ năng hoặc danh mục..."
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
@@ -140,11 +140,11 @@ function AIServiceMarketplace() {
           }
         >
           <SelectTrigger className="h-11 w-full rounded-md bg-white">
-            <SelectValue placeholder="Sort services" />
+            <SelectValue placeholder="Sắp xếp dịch vụ" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="DESCENDING">Sort by: Newest</SelectItem>
-            <SelectItem value="ASCENDING">Sort by: Oldest</SelectItem>
+            <SelectItem value="DESCENDING">Sắp xếp: Mới nhất</SelectItem>
+            <SelectItem value="ASCENDING">Sắp xếp: Cũ nhất</SelectItem>
           </SelectContent>
         </Select>
       </div>

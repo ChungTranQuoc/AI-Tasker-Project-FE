@@ -1,9 +1,9 @@
 import { CheckCircle2 } from "lucide-react";
 
 const missionPoints = [
-  "Make AI project requirements easier to explain.",
-  "Help clients compare expert work with clearer context.",
-  "Keep project delivery easier to follow from start to handoff.",
+  "Giúp yêu cầu dự án AI dễ trình bày hơn.",
+  "Giúp khách hàng so sánh năng lực chuyên gia với thông tin rõ ràng hơn.",
+  "Giúp quá trình thực hiện dự án dễ theo dõi từ khi bắt đầu đến lúc bàn giao.",
 ];
 
 type MissionSectionProps = {
@@ -17,7 +17,7 @@ function MissionSection({ title, description }: MissionSectionProps) {
       <div className="grid w-full grid-cols-1 gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:items-start">
         <div>
           <p className="mb-3 inline-flex rounded-full border border-white/10 bg-white/[0.08] px-3 py-1 text-xs font-black uppercase tracking-[0.16em] text-[#FFB454]">
-            Mission
+            Sứ mệnh
           </p>
           <h2 className="text-3xl font-black tracking-tight text-white md:text-5xl">
             {title}

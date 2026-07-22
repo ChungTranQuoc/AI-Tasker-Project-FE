@@ -33,7 +33,7 @@ function AIServiceDetailMedia({
             />
           ) : (
             <div className="flex size-full items-center justify-center text-sm text-muted-foreground">
-              No preview image
+              Không có ảnh xem trước
             </div>
           )}
         </div>

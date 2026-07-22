@@ -23,14 +23,14 @@ function ExpertServicePerformance({
   );
   const maxCount = Math.max(services.length, 1);
   const performanceBars = [
-    { label: "Draft", value: services.filter((s) => s.serviceStatus === "DRAFT").length },
-    { label: "Review", value: pendingServices },
-    { label: "Open", value: openServices },
-    { label: "Rejected", value: services.filter((s) => s.serviceStatus === "REJECTED").length },
+    { label: "Bản nháp", value: services.filter((s) => s.serviceStatus === "DRAFT").length },
+    { label: "Xem xét", value: pendingServices },
+    { label: "Đang mở", value: openServices },
+    { label: "Đã từ chối", value: services.filter((s) => s.serviceStatus === "REJECTED").length },
   ];
   const performanceMetrics = [
-    { label: "Services", value: String(services.length) },
-    { label: "Listed Value", value: `${totalFees.toLocaleString("vi-VN")} VND` },
+    { label: "Dịch vụ", value: String(services.length) },
+    { label: "Tổng giá trị niêm yết", value: `${totalFees.toLocaleString("vi-VN")} VND` },
   ];
 
   return (
@@ -38,10 +38,10 @@ function ExpertServicePerformance({
       <CardContent className="p-6">
         <div className="flex items-start justify-between">
           <p className="text-sm font-medium uppercase text-muted-foreground">
-            Service Performance
+            Hiệu suất dịch vụ
           </p>
 
-          <p className="text-sm font-semibold text-foreground">Live data</p>
+          <p className="text-sm font-semibold text-foreground">Dữ liệu trực tiếp</p>
         </div>
 
         {isLoading ? (

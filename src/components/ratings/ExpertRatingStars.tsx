@@ -19,7 +19,7 @@ function ExpertRatingStars({
   return (
     <span
       className={cn("inline-flex items-center gap-1", className)}
-      aria-label={`${normalizedRating.toFixed(1)} out of 5 stars`}
+      aria-label={`${normalizedRating.toFixed(1)} trên 5 sao`}
     >
       <span className="inline-flex gap-0.5" aria-hidden="true">
         {Array.from({ length: 5 }, (_, index) => (

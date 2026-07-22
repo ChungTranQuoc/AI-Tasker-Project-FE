@@ -8,20 +8,20 @@ function ProjectsHeroSection() {
 
   return (
     <PageHero
-      eyebrow="Projects"
-      title="See how AI projects move from brief to handoff"
-      description="Explore common AI project examples and the workflow that keeps proposals, chat, milestones, payment, and files connected."
-      primaryAction={{ label: "Create account to start", href: registerPath }}
-      secondaryAction={{ label: "Sign in to continue", href: loginPath }}
+      eyebrow="Dự án"
+      title="Xem dự án AI đi từ yêu cầu đến bàn giao"
+      description="Khám phá các dự án AI phổ biến và quy trình kết nối đề xuất, trao đổi, cột mốc, thanh toán cùng tệp."
+      primaryAction={{ label: "Tạo tài khoản để bắt đầu", href: registerPath }}
+      secondaryAction={{ label: "Đăng nhập để tiếp tục", href: loginPath }}
       imageUrl={publicHeroImages.projects}
-      imageAlt="AI project planning"
+      imageAlt="Lập kế hoạch dự án AI"
       stats={[
-        { value: "6", label: "Workflow stages" },
-        { value: "Files", label: "Final deliverables" },
-        { value: "Chat", label: "Context in project" },
+        { value: "6", label: "Các giai đoạn quy trình" },
+        { value: "Tệp", label: "Sản phẩm bàn giao cuối cùng" },
+        { value: "Chat", label: "Bối cảnh trong dự án" },
       ]}
-      previewTitle="Project lifecycle"
-      previewItems={["Requirements", "Expert match", "Milestones", "Source files"]}
+      previewTitle="Vòng đời dự án"
+      previewItems={["Yêu cầu", "Chuyên gia phù hợp", "Cột mốc", "Tệp mã nguồn"]}
     />
   );
 }

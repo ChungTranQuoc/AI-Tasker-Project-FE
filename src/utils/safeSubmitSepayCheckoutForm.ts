@@ -10,7 +10,7 @@ export const safeSubmitSepayCheckoutForm = (
     submitSepayCheckoutForm(checkoutForm);
   } catch (error) {
     const message =
-      error instanceof Error ? error.message : "Could not open SePay checkout";
+      error instanceof Error ? error.message : "Không thể mở trang thanh toán SePay";
 
     toast.error(message);
   }

@@ -55,7 +55,7 @@ export function useMyClientRatings({
           rating: rating as ClientRatingRecord,
           sourceId: service.serviceId,
           sourceTitle:
-            rating.expertServiceName || service.serviceName || "AI Service",
+            rating.expertServiceName || service.serviceName || "Dịch vụ AI",
           sourceType: "AI_SERVICE" as const,
         },
       ];
@@ -72,7 +72,7 @@ export function useMyClientRatings({
         {
           rating: rating as ClientRatingRecord,
           sourceId: project.projectId,
-          sourceTitle: rating.projectTitle || project.title || "Project",
+          sourceTitle: rating.projectTitle || project.title || "Dự án",
           sourceType: "PROJECT" as const,
         },
       ];

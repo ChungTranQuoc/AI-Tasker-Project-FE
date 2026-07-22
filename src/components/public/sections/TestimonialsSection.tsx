@@ -7,9 +7,9 @@ function TestimonialsSection() {
   return (
     <section className="w-full px-4 py-16 sm:px-6 lg:px-8 lg:py-20 xl:px-10 2xl:px-12">
       <SectionHeader
-        eyebrow="Reviews"
-        title="The platform feels clearer from both sides"
-        description="Public-facing copy should help clients and experts trust the workflow before they ever sign in."
+        eyebrow="Đánh giá"
+        title="Nền tảng rõ ràng hơn từ góc nhìn của hai bên"
+        description="Nội dung công khai giúp khách hàng và chuyên gia tin tưởng quy trình ngay cả trước khi đăng nhập."
       />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">

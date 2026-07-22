@@ -88,10 +88,10 @@ function ExpertProfileForm() {
       };
       dispatch(setCurrentUser(updatedUser));
       form.reset(getProfileFormValues(updatedUser));
-      toast.success("Update profile successfully");
+      toast.success("Cập nhật hồ sơ thành công");
     },
     onError: () => {
-      toast.error("Update profile failed");
+      toast.error("Cập nhật hồ sơ thất bại");
     },
   });
 
@@ -159,7 +159,7 @@ function ExpertProfileForm() {
         data: updateExpertProfileRequest,
       });
     } catch {
-      toast.error("Failed to upload avatar. Please try again.");
+      toast.error("Tải ảnh đại diện lên thất bại. Vui lòng thử lại.");
     } finally {
       setIsSaving(false);
     }
@@ -175,20 +175,20 @@ function ExpertProfileForm() {
             render={({ field }) => (
               <Card>
                 <CardHeader>
-                  <CardTitle>Profile Avatar</CardTitle>
-                  <CardDescription>Change your profile picture</CardDescription>
+                  <CardTitle>Ảnh đại diện hồ sơ</CardTitle>
+                  <CardDescription>Thay đổi ảnh đại diện của bạn</CardDescription>
                 </CardHeader>
 
                 <CardContent className="flex flex-col items-center gap-4">
                   <Avatar className="size-36 border-4 border-primary/10">
-                    <AvatarImage src={field.value ?? ""} alt="Avatar preview" />
+                    <AvatarImage src={field.value ?? ""} alt="Xem trước ảnh đại diện" />
                     <AvatarFallback className="text-xl font-semibold">
-                      EX
+                      CG
                     </AvatarFallback>
                   </Avatar>
 
                   <Label className="cursor-pointer rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
-                    Upload avatar
+                    Tải ảnh đại diện lên
                     <Input
                       type="file"
                       accept="image/*"
@@ -210,9 +210,9 @@ function ExpertProfileForm() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Account Information</CardTitle>
+              <CardTitle>Thông tin tài khoản</CardTitle>
               <CardDescription>
-                Basic information from your registered account
+                Thông tin cơ bản từ tài khoản đã đăng ký
               </CardDescription>
             </CardHeader>
 
@@ -222,7 +222,7 @@ function ExpertProfileForm() {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Full Name</FieldLabel>
+                    <FieldLabel>Họ và tên</FieldLabel>
                     <Input
                       {...field}
                       readOnly
@@ -239,7 +239,7 @@ function ExpertProfileForm() {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Username</FieldLabel>
+                    <FieldLabel>Tên người dùng</FieldLabel>
                     <Input
                       {...field}
                       readOnly
@@ -256,7 +256,7 @@ function ExpertProfileForm() {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Phone</FieldLabel>
+                    <FieldLabel>Số điện thoại</FieldLabel>
                     <Input
                       {...field}
                       readOnly
@@ -293,16 +293,16 @@ function ExpertProfileForm() {
 
         <Card className="flex h-full flex-col">
           <CardHeader>
-            <CardTitle>Professional Information</CardTitle>
+            <CardTitle>Thông tin chuyên môn</CardTitle>
             <CardDescription>
-              Information about your expert profile and skills
+              Thông tin về hồ sơ chuyên gia và kỹ năng của bạn
             </CardDescription>
           </CardHeader>
 
           <CardContent className="flex flex-1 flex-col">
             <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="rounded-xl bg-muted p-4">
-                <p className="text-sm text-muted-foreground">Rating</p>
+                <p className="text-sm text-muted-foreground">Đánh giá</p>
                 <p className="mt-1 text-2xl font-bold text-foreground">
                   {rating}
                 </p>
@@ -310,7 +310,7 @@ function ExpertProfileForm() {
 
               <div className="rounded-xl bg-muted p-4">
                 <p className="text-sm text-muted-foreground">
-                  Completed Projects
+                  Dự án đã hoàn thành
                 </p>
                 <p className="mt-1 text-2xl font-bold text-foreground">
                   {completedProjects}
@@ -324,7 +324,7 @@ function ExpertProfileForm() {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Category</FieldLabel>
+                    <FieldLabel>Danh mục</FieldLabel>
                     <Input
                       {...field}
                       value={field.value ?? ""}
@@ -340,7 +340,7 @@ function ExpertProfileForm() {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Years Of Experience</FieldLabel>
+                    <FieldLabel>Số năm kinh nghiệm</FieldLabel>
                     <Input
                       {...field}
                       type="number"
@@ -364,7 +364,7 @@ function ExpertProfileForm() {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field className="sm:col-span-2">
-                    <FieldLabel>Skills</FieldLabel>
+                    <FieldLabel>Kỹ năng</FieldLabel>
                     <Textarea
                       {...field}
                       value={field.value ?? ""}
@@ -381,7 +381,7 @@ function ExpertProfileForm() {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field className="sm:col-span-2">
-                    <FieldLabel>Bio</FieldLabel>
+                    <FieldLabel>Giới thiệu</FieldLabel>
                     <Textarea
                       {...field}
                       value={field.value ?? ""}
@@ -402,8 +402,8 @@ function ExpertProfileForm() {
               >
                 <Save className="mr-2 size-4" />
                 {isSaving || saveExpertProfileMutation.isPending
-                  ? "Saving..."
-                  : "Save changes"}
+                  ? "Đang lưu..."
+                  : "Lưu thay đổi"}
               </Button>
             </div>
           </CardContent>

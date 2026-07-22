@@ -1,7 +1,7 @@
 import type { AdminRole, AdminUserStatus } from "@/types/admin-dashboard";
 
 export const formatNumber = (value?: number | null) =>
-  new Intl.NumberFormat("en").format(value ?? 0);
+  new Intl.NumberFormat("vi-VN").format(value ?? 0);
 
 export const formatDate = (value?: string | null) => {
   if (!value) return "N/A";
@@ -9,7 +9,7 @@ export const formatDate = (value?: string | null) => {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "N/A";
 
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat("vi-VN", {
     month: "short",
     day: "numeric",
     year: "numeric",

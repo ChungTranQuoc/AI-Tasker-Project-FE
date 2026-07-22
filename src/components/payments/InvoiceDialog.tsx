@@ -21,13 +21,13 @@ type InvoiceDialogProps = {
 };
 
 const InvoiceDialog = ({
-  description = "Review payment method, status, and amount breakdown.",
+  description = "Kiểm tra phương thức, trạng thái và chi tiết số tiền thanh toán.",
   invoice,
   isLoading = false,
   open,
   onOpenChange,
-  panelTitle = "Payment invoice",
-  title = "Invoice details",
+  panelTitle = "Hóa đơn thanh toán",
+  title = "Chi tiết hóa đơn",
 }: InvoiceDialogProps) => {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -41,13 +41,13 @@ const InvoiceDialog = ({
           {isLoading ? (
             <div className="flex min-h-56 items-center justify-center gap-2 text-muted-foreground">
               <Spinner />
-              Loading invoice...
+              Đang tải hóa đơn...
             </div>
           ) : invoice ? (
             <InvoicePanel invoice={invoice} title={panelTitle} />
           ) : (
             <div className="rounded-lg border border-dashed bg-muted/30 p-8 text-center text-sm text-muted-foreground">
-              Invoice data is not available yet.
+              Dữ liệu hóa đơn chưa khả dụng.
             </div>
           )}
         </div>

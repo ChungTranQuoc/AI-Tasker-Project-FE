@@ -33,7 +33,7 @@ function MyAIServiceOrderRequests({
               {requests.length}
             </span>
           )}
-          <span className="sr-only">View service order requests</span>
+          <span className="sr-only">Xem yêu cầu đặt dịch vụ</span>
         </Button>
       </DropdownMenuTrigger>
 
@@ -41,7 +41,7 @@ function MyAIServiceOrderRequests({
         align="start"
         className="w-[min(24rem,calc(100vw-2rem))] p-2"
       >
-        <DropdownMenuLabel>Service order requests</DropdownMenuLabel>
+        <DropdownMenuLabel>Yêu cầu đặt dịch vụ</DropdownMenuLabel>
         <DropdownMenuSeparator />
 
         {requests.length ? (
@@ -61,7 +61,7 @@ function MyAIServiceOrderRequests({
                     </p>
                     {request.clientTitle && (
                       <p className="text-xs text-muted-foreground">
-                        {request.clientTitle} sent an order request
+                        {request.clientTitle} đã gửi yêu cầu đặt dịch vụ
                       </p>
                     )}
                     {request.message && (
@@ -74,7 +74,7 @@ function MyAIServiceOrderRequests({
 
                 <div className="mt-3 grid grid-cols-3 gap-2">
                   <Button type="button" size="sm" className="h-8">
-                    Accept
+                    Chấp nhận
                   </Button>
                   <Button
                     type="button"
@@ -82,10 +82,10 @@ function MyAIServiceOrderRequests({
                     variant="ghost"
                     className="h-8 text-red-600 hover:text-red-700"
                   >
-                    Reject
+                    Từ chối
                   </Button>
                   <Button type="button" size="sm" variant="outline" className="h-8">
-                    View client
+                    Xem khách hàng
                   </Button>
                 </div>
               </div>
@@ -93,7 +93,7 @@ function MyAIServiceOrderRequests({
           </div>
         ) : (
           <p className="px-2 py-4 text-center text-sm text-muted-foreground">
-            No service order requests yet.
+            Chưa có yêu cầu đặt dịch vụ.
           </p>
         )}
       </DropdownMenuContent>

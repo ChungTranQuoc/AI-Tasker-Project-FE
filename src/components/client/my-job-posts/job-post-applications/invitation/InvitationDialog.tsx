@@ -88,11 +88,10 @@ function InvitationDialog({
         <form onSubmit={form.handleSubmit(handleSubmit)}>
           <DialogHeader className="border-b px-6 py-5">
             <DialogTitle className="text-xl">
-              Invite {application.expertName ?? "Expert"}
+              Gửi lời mời {application.expertName ?? "Chuyên gia"}
             </DialogTitle>
             <DialogDescription>
-              Review and adjust the final project details before sending the
-              invitation.
+              Xem lại và điều chỉnh thông tin dự án cuối cùng trước khi gửi lời mời.
             </DialogDescription>
           </DialogHeader>
 
@@ -114,7 +113,7 @@ function InvitationDialog({
               disabled={invitationMutation.isPending}
               onClick={() => handleOpenChange(false)}
             >
-              Cancel
+              Hủy
             </Button>
             <Button
               type="submit"
@@ -124,8 +123,8 @@ function InvitationDialog({
             >
               <Send className="size-4" />
               {invitationMutation.isPending
-                ? "Sending..."
-                : "Send Invitation"}
+                ? "Đang gửi..."
+                : "Gửi lời mời"}
             </Button>
           </div>
         </form>

@@ -23,7 +23,7 @@ function ServiceCard({ title, description, tags, icon: Icon }: ServiceCardProps)
             </div>
           )}
           <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">
-            Expert-ready
+            Sẵn sàng cho chuyên gia
           </span>
         </div>
 

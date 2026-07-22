@@ -25,12 +25,12 @@ function JobPostModerationTable({
     <table className="w-full min-w-[1080px] text-sm">
       <thead className="bg-muted/50">
         <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          <th className="px-6 py-4">Job Post</th>
-          <th className="px-6 py-4">Owner</th>
-          <th className="px-6 py-4">Budget</th>
-          <th className="px-6 py-4">Status</th>
-          <th className="px-6 py-4">Created</th>
-          <th className="px-6 py-4 text-right">Action</th>
+          <th className="px-6 py-4">Bài đăng dự án</th>
+          <th className="px-6 py-4">Chủ sở hữu</th>
+          <th className="px-6 py-4">Ngân sách</th>
+          <th className="px-6 py-4">Trạng thái</th>
+          <th className="px-6 py-4">Ngày tạo</th>
+          <th className="px-6 py-4 text-right">Thao tác</th>
         </tr>
       </thead>
       <tbody>
@@ -39,7 +39,7 @@ function JobPostModerationTable({
             <td colSpan={6} className="px-6 py-10">
               <div className="flex items-center gap-2 text-muted-foreground">
                 <Spinner />
-                Loading job posts...
+                Đang tải bài đăng dự án...
               </div>
             </td>
           </tr>
@@ -50,7 +50,7 @@ function JobPostModerationTable({
               colSpan={6}
               className="px-6 py-16 text-center text-muted-foreground"
             >
-              No job posts found.
+              Không tìm thấy bài đăng dự án.
             </td>
           </tr>
         ) : null}
@@ -64,10 +64,10 @@ function JobPostModerationTable({
             </td>
             <td className="max-w-[260px] px-6 py-5">
               <div className="break-words font-medium">
-                {jobPost.clientName ?? "Unknown client"}
+                {jobPost.clientName ?? "Khách hàng không xác định"}
               </div>
               <div className="mt-1 break-all text-xs text-muted-foreground">
-                {jobPost.clientEmail ?? `Client #${jobPost.clientId}`}
+                {jobPost.clientEmail ?? `Khách hàng #${jobPost.clientId}`}
               </div>
             </td>
             <td className="px-6 py-5 font-semibold text-primary">
@@ -95,7 +95,7 @@ function JobPostModerationTable({
                   }
                 >
                   <Trash2 className="size-4" />
-                  Remove
+                  Gỡ bỏ
                 </Button>
               </div>
             </td>

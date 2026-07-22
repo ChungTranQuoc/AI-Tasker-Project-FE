@@ -37,7 +37,7 @@ function ApplicationsFeedback(props: ApplicationsFeedbackProps) {
     return (
       <div className="flex flex-col items-center gap-3 py-10">
         <p className="text-sm text-destructive">
-          Failed to load applications.
+          Tải hồ sơ ứng tuyển thất bại.
         </p>
         <Button
           type="button"
@@ -45,7 +45,7 @@ function ApplicationsFeedback(props: ApplicationsFeedbackProps) {
           size="sm"
           onClick={props.onRetry}
         >
-          Try again
+          Thử lại
         </Button>
       </div>
     );
@@ -55,8 +55,8 @@ function ApplicationsFeedback(props: ApplicationsFeedbackProps) {
     <div className="py-10 text-center">
       <p className="text-sm text-muted-foreground">
         {props.activeTab === "unlocked"
-          ? "No unlocked proposals yet."
-          : "No applications have been submitted to this post yet."}
+          ? "Chưa có đề xuất nào được mở khóa."
+          : "Chưa có hồ sơ nào được gửi tới bài đăng này."}
       </p>
     </div>
   );

@@ -57,7 +57,7 @@ function AIServiceCard({ service }: { service: AIService }) {
           ) : (
             <div className="flex size-full flex-col items-center justify-center gap-2 rounded-md border border-dashed border-border bg-background text-xs font-semibold text-muted-foreground">
               <Bot className="size-10 text-primary" />
-              No image
+              Không có ảnh
             </div>
           )}
         </div>
@@ -111,7 +111,7 @@ function AIServiceCard({ service }: { service: AIService }) {
 
         <div className="mt-1.5 flex min-h-7 items-center gap-1 border-y border-border py-1.5 text-[8px] font-semibold text-muted-foreground">
           <ShieldCheck className="size-3 shrink-0 text-primary" />
-          <span className="truncate">Platform payment protected</span>
+          <span className="truncate">Thanh toán được nền tảng bảo vệ</span>
         </div>
 
         <div className="mt-auto flex min-w-0 items-center gap-1.5 pt-2">
@@ -126,7 +126,7 @@ function AIServiceCard({ service }: { service: AIService }) {
             onClick={handlePrimary}
           >
             <span className="truncate">
-              {viewerRole === "CLIENT" ? "View & Buy" : "View Details"}
+              {viewerRole === "CLIENT" ? "Xem & Mua" : "Xem chi tiết"}
             </span>
             <ExternalLink className="size-3.5 shrink-0" />
           </Button>

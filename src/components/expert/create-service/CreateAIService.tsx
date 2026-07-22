@@ -54,7 +54,7 @@ function CreateAIService() {
       "message" in error &&
       typeof error.message === "string"
     ) return error.message;
-    return "Create AI service failed";
+    return "Tạo dịch vụ AI thất bại";
   };
 
   const createServiceMutation = useMutation({
@@ -62,12 +62,12 @@ function CreateAIService() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["my-ai-services"] });
       queryClient.invalidateQueries({ queryKey: aiServicesQueryKeys.all });
-      toast.success("AI service submitted for admin review");
+      toast.success("Đã gửi dịch vụ AI để quản trị viên xét duyệt");
       navigate(`${ROUTES.EXPERT_PAGE}/${ROUTES.REVIEW_CENTER}`);
     },
     onError: (error) => {
       const message = getErrorMessage(error);
-      console.error("Create AI service failed:", error);
+      console.error("Tạo dịch vụ AI thất bại:", error);
       toast.error(message);
     },
   });
@@ -102,7 +102,7 @@ function CreateAIService() {
 
         <div className="mt-8 flex justify-end gap-3 border-t pt-6">
           <Button type="button" variant="outline" onClick={() => navigate(-1)}>
-            Cancel
+            Hủy
           </Button>
 
           <Button
@@ -111,8 +111,8 @@ function CreateAIService() {
             className="bg-primary text-primary-foreground hover:bg-primary-dark"
           >
             {createServiceMutation.isPending
-              ? "Submitting..."
-              : "Submit for Review"}
+              ? "Đang gửi..."
+              : "Gửi để xét duyệt"}
           </Button>
         </div>
       </form>

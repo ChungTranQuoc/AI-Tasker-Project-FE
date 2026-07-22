@@ -22,9 +22,9 @@ function HomePage() {
       <TestimonialsSection />
       <FAQSection items={publicFaqs} />
       <CTASection
-        title="Ready to turn an AI idea into a managed project?"
-        description="Create a client or expert account and use the same workflow shown on the public pages."
-        actionLabel="Create account to start"
+        title="Sẵn sàng biến ý tưởng AI thành một dự án được quản lý bài bản?"
+        description="Tạo tài khoản khách hàng hoặc chuyên gia và bắt đầu sử dụng quy trình của nền tảng."
+        actionLabel="Tạo tài khoản để bắt đầu"
         actionHref={`${ROUTES.AUTH_PAGE}/${ROUTES.REGISTER_PAGE}`}
       />
     </div>

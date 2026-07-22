@@ -39,6 +39,13 @@ const statusClasses: Record<string, string> = {
   UNKNOWN: "border-border bg-muted text-muted-foreground",
 };
 
+const statusLabels: Record<string, string> = {
+  REJECTED: "Đã từ chối",
+  SUBMITTED: "Đã gửi",
+  UNKNOWN: "Chưa xác định",
+  VERIFIED: "Đã xác minh",
+};
+
 function ExpertVerificationStatusCard() {
   const user = useSelector((state: RootState) => state.currentUser);
   const dispatch = useDispatch();
@@ -52,7 +59,7 @@ function ExpertVerificationStatusCard() {
   const handleResubmit = async () => {
     const expertProfile = user?.expertProfile;
     if (!user || !expertProfile || !certificateFile) {
-      toast.error("Please upload your certificate PDF.");
+      toast.error("Vui lòng tải lên chứng chỉ dạng PDF.");
       return;
     }
 
@@ -89,13 +96,15 @@ function ExpertVerificationStatusCard() {
           <div>
             <CardTitle className="flex items-center gap-2">
               <ShieldCheck className="size-5 text-primary" />
-              Expert Verification
+              Xác minh chuyên gia
             </CardTitle>
             <CardDescription>
-              Admin approval is required before using expert features.
+              Bạn cần được quản trị viên phê duyệt trước khi sử dụng các tính năng chuyên gia.
             </CardDescription>
           </div>
-          <Badge className={cn("border", statusClasses[status])}>{status}</Badge>
+          <Badge className={cn("border", statusClasses[status])}>
+            {statusLabels[status]}
+          </Badge>
         </div>
       </CardHeader>
 
@@ -106,7 +115,7 @@ function ExpertVerificationStatusCard() {
 
         {verification?.rejectReason ? (
           <div className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-            <p className="font-bold">Reject reason</p>
+            <p className="font-bold">Lý do từ chối</p>
             <p className="mt-1 leading-6">{verification.rejectReason}</p>
           </div>
         ) : null}
@@ -119,7 +128,7 @@ function ExpertVerificationStatusCard() {
               rel="noreferrer"
             >
               <ExternalLink className="size-4" />
-              Open current certificate
+              Mở chứng chỉ hiện tại
             </a>
           </Button>
         ) : null}
@@ -127,7 +136,7 @@ function ExpertVerificationStatusCard() {
         {canResubmit ? (
           <div className="space-y-3 rounded-md border bg-muted/35 p-3">
             <label className="text-sm font-semibold text-foreground">
-              New certificate PDF
+              Chứng chỉ PDF mới
             </label>
             <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed bg-background px-4 py-5 text-center transition-colors hover:border-primary hover:bg-primary/5">
               <Input
@@ -142,10 +151,10 @@ function ExpertVerificationStatusCard() {
               />
               <Upload className="size-5 text-primary" />
               <span className="text-sm font-semibold text-foreground">
-                {certificateFile ? "Change PDF" : "Upload PDF certificate"}
+                {certificateFile ? "Thay tệp PDF" : "Tải chứng chỉ PDF lên"}
               </span>
               <span className="text-xs text-muted-foreground">
-                PDF only, maximum 10MB.
+                Chỉ nhận PDF, tối đa 10 MB.
               </span>
             </label>
 
@@ -162,7 +171,7 @@ function ExpertVerificationStatusCard() {
                   onClick={() => setCertificateFile(null)}
                 >
                   <X className="size-4" />
-                  <span className="sr-only">Remove certificate</span>
+                  <span className="sr-only">Gỡ chứng chỉ</span>
                 </Button>
               </div>
             ) : null}
@@ -181,7 +190,7 @@ function ExpertVerificationStatusCard() {
               ) : (
                 <FileCheck2 className="size-4" />
               )}
-              {verification ? "Resubmit certificate" : "Submit certificate"}
+              {verification ? "Gửi lại chứng chỉ" : "Gửi chứng chỉ"}
             </Button>
           </div>
         ) : null}

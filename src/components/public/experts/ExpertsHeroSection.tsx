@@ -8,20 +8,20 @@ function ExpertsHeroSection() {
 
   return (
     <PageHero
-      eyebrow="For Experts"
-      title="Turn AI skills into project-ready services"
-      description="Build a stronger expert profile, package your AI services, receive invitations, and manage client work with milestones."
-      primaryAction={{ label: "Create expert account", href: registerPath }}
-      secondaryAction={{ label: "Sign in to continue", href: loginPath }}
+      eyebrow="Dành cho chuyên gia"
+      title="Biến kỹ năng AI thành dịch vụ sẵn sàng cho dự án"
+      description="Xây dựng hồ sơ chuyên gia nổi bật, đóng gói dịch vụ AI, nhận lời mời và quản lý công việc khách hàng theo cột mốc."
+      primaryAction={{ label: "Tạo tài khoản chuyên gia", href: registerPath }}
+      secondaryAction={{ label: "Đăng nhập để tiếp tục", href: loginPath }}
       imageUrl={publicHeroImages.experts}
-      imageAlt="AI experts building projects"
+      imageAlt="Các chuyên gia AI đang triển khai dự án"
       stats={[
-        { value: "Profile", label: "Skills and proof" },
-        { value: "Service", label: "Packaged offers" },
-        { value: "Project", label: "Delivery workspace" },
+        { value: "Hồ sơ", label: "Kỹ năng và năng lực" },
+        { value: "Dịch vụ", label: "Dịch vụ được đóng gói" },
+        { value: "Dự án", label: "Không gian bàn giao" },
       ]}
-      previewTitle="Expert workspace"
-      previewItems={["Create profile", "List services", "Receive invites", "Deliver milestones"]}
+      previewTitle="Không gian làm việc của chuyên gia"
+      previewItems={["Tạo hồ sơ", "Đăng dịch vụ", "Nhận lời mời", "Bàn giao theo cột mốc"]}
     />
   );
 }

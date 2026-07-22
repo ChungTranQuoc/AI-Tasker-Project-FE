@@ -15,12 +15,12 @@ export function AIServiceError({ onRetry }: { onRetry: () => void }) {
   return (
     <div className="rounded-lg border bg-background p-10 text-center">
       <Bot className="mx-auto size-10 text-muted-foreground" />
-      <h2 className="mt-4 text-xl font-semibold">Could not load AI services</h2>
+      <h2 className="mt-4 text-xl font-semibold">Không thể tải dịch vụ AI</h2>
       <p className="mt-2 text-sm text-muted-foreground">
-        Please check your connection and try again.
+        Vui lòng kiểm tra kết nối và thử lại.
       </p>
       <Button type="button" variant="outline" className="mt-5" onClick={onRetry}>
-        Try again
+        Thử lại
       </Button>
     </div>
   );
@@ -39,13 +39,13 @@ export function AIServiceEmpty({
         <Bot className="mx-auto size-10 text-muted-foreground" />
         <h2 className="mt-4 text-xl font-semibold">
           {isMine
-            ? "You have not published any services"
-            : "No AI services found"}
+            ? "Bạn chưa đăng dịch vụ nào"
+            : "Không tìm thấy dịch vụ AI"}
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
           {isMine
-            ? "Create your first service to make it available in the marketplace."
-            : "Try changing your search or filters."}
+            ? "Tạo dịch vụ đầu tiên để hiển thị trên chợ dịch vụ."
+            : "Hãy thử thay đổi nội dung tìm kiếm hoặc bộ lọc."}
         </p>
       </CardContent>
     </Card>

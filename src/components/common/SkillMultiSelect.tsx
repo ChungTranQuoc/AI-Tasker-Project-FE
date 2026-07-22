@@ -36,10 +36,10 @@ type SkillMultiSelectProps = {
 function SkillMultiSelect({
   value = [],
   onValueChange,
-  label = "Required skills (choose one or more)",
-  placeholder = "Select one or more skills...",
-  searchPlaceholder = "Search skills...",
-  emptyMessage = "No skill found.",
+  label = "Kỹ năng bắt buộc (chọn một hoặc nhiều)",
+  placeholder = "Chọn một hoặc nhiều kỹ năng...",
+  searchPlaceholder = "Tìm kiếm kỹ năng...",
+  emptyMessage = "Không tìm thấy kỹ năng.",
   disabled = false,
   error,
   triggerClassName,
@@ -110,9 +110,9 @@ function SkillMultiSelect({
               ) : (
                 <span className="text-muted-foreground">
                   {isLoading
-                    ? "Loading skills..."
+                    ? "Đang tải kỹ năng..."
                     : isError
-                      ? "Could not load skills"
+                      ? "Không thể tải kỹ năng"
                       : placeholder}
                 </span>
               )}
@@ -164,21 +164,21 @@ function SkillMultiSelect({
 
       {isError ? (
         <p className="text-sm text-destructive">
-          Could not load skills from database.{" "}
+          Không thể tải kỹ năng từ cơ sở dữ liệu.{" "}
           <button
             type="button"
             className="font-semibold underline underline-offset-4"
             onClick={() => void refetch()}
           >
-            Retry
+            Thử lại
           </button>
         </p>
       ) : null}
 
       {!error && !isError && selectedSkills.length > 0 && (
         <p className="text-xs text-muted-foreground">
-          {selectedSkills.length} skill
-          {selectedSkills.length > 1 ? "s" : ""} selected. You can choose multiple skills.
+          {selectedSkills.length} kỹ năng
+          {selectedSkills.length > 1 ? "" : ""} đã chọn. Bạn có thể chọn nhiều kỹ năng.
         </p>
       )}
 

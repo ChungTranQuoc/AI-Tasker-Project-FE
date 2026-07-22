@@ -25,7 +25,7 @@ function InvitationDetailsFields({
         control={form.control}
         render={({ field, fieldState }) => (
           <div className="space-y-2">
-            <label className="text-sm font-medium">Project title</label>
+            <label className="text-sm font-medium">Tiêu đề dự án</label>
             <Input
               {...field}
               disabled={disabled}
@@ -47,7 +47,7 @@ function InvitationDetailsFields({
         render={({ field, fieldState }) => (
           <div className="space-y-2">
             <label className="text-sm font-medium">
-              Final requirements
+              Yêu cầu cuối cùng
             </label>
             <Textarea
               {...field}
@@ -72,7 +72,7 @@ function InvitationDetailsFields({
           render={({ field, fieldState }) => (
             <div className="space-y-2">
               <label className="text-sm font-medium">
-                Expected output
+                Kết quả mong đợi
               </label>
               <Textarea
                 {...field}
@@ -96,7 +96,7 @@ function InvitationDetailsFields({
           render={({ field, fieldState }) => (
             <div className="space-y-2">
               <label className="text-sm font-medium">
-                Acceptance criteria
+                Tiêu chí nghiệm thu
               </label>
               <Textarea
                 {...field}
@@ -122,7 +122,7 @@ function InvitationDetailsFields({
           render={({ field, fieldState }) => (
             <div className="space-y-2">
               <label className="text-sm font-medium">
-                Final offered price (VND)
+                Giá đề nghị cuối cùng (VND)
               </label>
               <Input
                 name={field.name}

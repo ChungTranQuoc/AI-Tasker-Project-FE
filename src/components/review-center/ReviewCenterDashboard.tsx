@@ -37,7 +37,7 @@ const formatDate = (value?: string | null) => {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "N/A";
 
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat("vi-VN", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -93,7 +93,7 @@ function AIServicesReviewList({
     return (
       <div className="flex items-center gap-2 rounded-md border bg-card p-6 text-muted-foreground">
         <Spinner />
-        Loading AI service review status...
+        Đang tải trạng thái xét duyệt dịch vụ AI...
       </div>
     );
   }
@@ -101,7 +101,7 @@ function AIServicesReviewList({
   if (services.length === 0) {
     return (
       <div className="rounded-md border border-dashed bg-muted/30 p-6 text-sm text-muted-foreground">
-        No AI services have been submitted yet.
+        Chưa có dịch vụ AI nào được gửi.
       </div>
     );
   }
@@ -138,7 +138,7 @@ function AIServicesReviewList({
                 </p>
                 {service.rejectionReason ? (
                   <div className="mt-3 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-                    <p className="font-bold">Reject reason</p>
+                    <p className="font-bold">Lý do từ chối</p>
                     <p className="mt-1 leading-6">{service.rejectionReason}</p>
                   </div>
                 ) : null}
@@ -146,9 +146,9 @@ function AIServicesReviewList({
 
               <div className="flex flex-col justify-between gap-3 rounded-md bg-muted/35 p-3">
                 <div className="space-y-1 text-xs text-muted-foreground">
-                  <p>Submitted: {formatDate(service.submittedAt)}</p>
-                  <p>Reviewed: {formatDate(service.reviewedAt)}</p>
-                  <p>Review #{service.reviewCount ?? 1}</p>
+                  <p>Ngày gửi: {formatDate(service.submittedAt)}</p>
+                  <p>Ngày duyệt: {formatDate(service.reviewedAt)}</p>
+                  <p>Lượt duyệt #{service.reviewCount ?? 1}</p>
                 </div>
                 <div className="grid gap-2">
                   <Button
@@ -160,7 +160,7 @@ function AIServicesReviewList({
                       )
                     }
                   >
-                    Edit
+                    Chỉnh sửa
                   </Button>
                   {canResubmit ? (
                     <Button
@@ -177,7 +177,7 @@ function AIServicesReviewList({
                             : "size-4"
                         }
                       />
-                      Resubmit
+                      Gửi lại
                     </Button>
                   ) : null}
                 </div>
@@ -244,20 +244,20 @@ function ReviewCenterDashboard() {
       <div>
         <div className="flex items-center gap-2 text-sm font-bold uppercase text-primary">
           <ShieldCheck className="size-4" />
-          Review Center
+          Trung tâm đánh giá
         </div>
         <h1 className="mt-2 text-3xl font-bold tracking-tight">
-          Admin Review Status
+          Trạng thái quản trị viên xét duyệt
         </h1>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-          Track certificates and AI services that need admin action.
+          Theo dõi chứng chỉ và dịch vụ AI cần quản trị viên xử lý.
         </p>
       </div>
 
       <div className="grid gap-3 md:grid-cols-3">
-        <StatusMetric icon={Clock3} label="Pending" value={pendingCount} />
-        <StatusMetric icon={CheckCircle2} label="Approved" value={approvedCount} />
-        <StatusMetric icon={AlertTriangle} label="Needs attention" value={issueCount} />
+        <StatusMetric icon={Clock3} label="Đang chờ" value={pendingCount} />
+        <StatusMetric icon={CheckCircle2} label="Đã phê duyệt" value={approvedCount} />
+        <StatusMetric icon={AlertTriangle} label="Cần xử lý" value={issueCount} />
       </div>
 
       {isExpert ? <ExpertVerificationStatusCard /> : null}
@@ -267,7 +267,7 @@ function ReviewCenterDashboard() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Bot className="size-5 text-primary" />
-              AI Services
+              Dịch vụ AI
             </CardTitle>
           </CardHeader>
           <CardContent>

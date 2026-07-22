@@ -38,7 +38,7 @@ function LockedAssetField({
         className="mt-4 w-full cursor-not-allowed justify-center gap-2 opacity-70"
       >
         <Lock className="size-4" />
-        Locked
+        Bị khóa
       </Button>
     </div>
   );
@@ -47,35 +47,34 @@ function LockedAssetField({
 function AIServiceDetailAssets({ serviceFileResponse }: AIServiceDetailAssetsProps) {
   const hasAttachedFile = Boolean(serviceFileResponse?.productFile);
   const lockedDescription = hasAttachedFile
-    ? "Available after purchase."
-    : "No file attached.";
+    ? "Có sẵn sau khi mua."
+    : "Chưa đính kèm tệp.";
 
   return (
     <Card className="border-dashed bg-muted/40">
       <CardContent className="space-y-4 p-5">
         <div>
           <p className="text-sm font-semibold text-foreground">
-            Delivery files are locked
+            Tệp bàn giao đang bị khóa
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            You can see that files exist, but downloading will be enabled only
-            after the purchase flow is connected.
+            Bạn có thể thấy các tệp hiện có, nhưng chỉ có thể tải xuống sau khi hoàn tất quy trình mua.
           </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <LockedAssetField
             icon={FileText}
-            label="Document file"
+            label="Tệp tài liệu"
             description={
               serviceFileResponse?.productType === "DOCUMENT"
                 ? lockedDescription
-                : "No document attached."
+                : "Không có tài liệu đính kèm."
             }
           />
           <LockedAssetField
             icon={FileArchive}
-            label="Source file"
+            label="Tệp nguồn"
             description={lockedDescription}
           />
         </div>
@@ -90,7 +89,7 @@ function AIServiceDetailAssetsSection({
   return (
     <div className="space-y-4">
       <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-        Delivery assets
+        Tài nguyên bàn giao
       </h2>
       <AIServiceDetailAssets serviceFileResponse={serviceFileResponse} />
     </div>

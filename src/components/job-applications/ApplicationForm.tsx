@@ -31,10 +31,10 @@ function ApplicationForm({
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className="p-6">
       <DialogHeader className="mb-6">
-        <DialogTitle className="text-xl">Apply for Job Post</DialogTitle>
+        <DialogTitle className="text-xl">Ứng tuyển dự án</DialogTitle>
 
         <DialogDescription>
-          Fill in your application details to catch the client&apos;s attention.
+          Điền thông tin ứng tuyển để thu hút sự chú ý của khách hàng.
         </DialogDescription>
       </DialogHeader>
 
@@ -44,7 +44,7 @@ function ApplicationForm({
           control={form.control}
           render={({ field, fieldState }) => (
             <div className="space-y-2">
-              <label className="text-sm font-medium">Expected price (VND)</label>
+              <label className="text-sm font-medium">Mức giá mong muốn (VND)</label>
 
               <Input
                 name={field.name}
@@ -56,7 +56,7 @@ function ApplicationForm({
                   field.onChange(parseVndInput(event.target.value))
                 }
                 aria-invalid={fieldState.invalid}
-                placeholder="Example: 500.000"
+                placeholder="Ví dụ: 500.000"
                 className="h-11"
               />
 
@@ -96,14 +96,14 @@ function ApplicationForm({
         control={form.control}
         render={({ field, fieldState }) => (
           <div className="mt-5 space-y-2">
-            <label className="text-sm font-medium">Message to client</label>
+            <label className="text-sm font-medium">Tin nhắn gửi khách hàng</label>
 
             <Textarea
               {...field}
               value={field.value ?? ""}
               rows={5}
               aria-invalid={fieldState.invalid}
-              placeholder="Briefly explain why you are suitable for this job..."
+              placeholder="Giải thích ngắn gọn vì sao bạn phù hợp với dự án này..."
               className="resize-none"
             />
 
@@ -124,7 +124,7 @@ function ApplicationForm({
 
               <div>
                 <p className="font-semibold text-emerald-950">
-                  Proposal attached
+                  Đã đính kèm đề xuất
                 </p>
 
                 <p className="mt-1 text-sm text-emerald-800">
@@ -132,7 +132,7 @@ function ApplicationForm({
                 </p>
 
                 <p className="mt-1 text-xs text-emerald-700">
-                  {proposal.technologies.join(", ") || "No technologies"}
+                  {proposal.technologies.join(", ") || "Không có công nghệ"}
                 </p>
               </div>
             </div>
@@ -144,7 +144,7 @@ function ApplicationForm({
               onClick={onRemoveProposal}
             >
               <Trash2 className="size-4" />
-              <span className="sr-only">Remove proposal</span>
+              <span className="sr-only">Gỡ đề xuất</span>
             </Button>
           </div>
 
@@ -154,7 +154,7 @@ function ApplicationForm({
             className="mt-4"
             onClick={onCreateProposal}
           >
-            Edit Proposal
+            Chỉnh sửa đề xuất
           </Button>
         </div>
       ) : (
@@ -166,7 +166,7 @@ function ApplicationForm({
             onClick={onCreateProposal}
           >
             <FileText className="size-4" />
-            Create Proposal
+            Tạo đề xuất
           </Button>
         </div>
       )}
@@ -178,13 +178,13 @@ function ApplicationForm({
           disabled={isSubmitting}
           onClick={onCancel}
         >
-          Cancel
+          Hủy
         </Button>
 
         <Button type="submit" disabled={isSubmitting}>
           <Send className="size-4" />
 
-          {isSubmitting ? "Submitting..." : "Submit Application"}
+          {isSubmitting ? "Đang gửi..." : "Gửi hồ sơ ứng tuyển"}
         </Button>
       </div>
     </form>

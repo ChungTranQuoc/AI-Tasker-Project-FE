@@ -58,31 +58,31 @@
 
 export const NAVIGATION_ITEMS = [
   {
-    name: "Home",
+    name: "Trang chủ",
     path: ROUTES.HOME_PAGE,
   },
   {
-    name: "Marketplace",
+    name: "Chợ dịch vụ",
     path: ROUTES.MARKETPLACE_PAGE,
   },
   {
-    name: "Clients",
+    name: "Khách hàng",
     path: ROUTES.CLIENTS_PUBLIC_PAGE,
   },
   {
-    name: "Experts",
+    name: "Chuyên gia",
     path: ROUTES.EXPERTS_PUBLIC_PAGE,
   },
   {
-    name: "Projects",
+    name: "Dự án",
     path: ROUTES.PROJECTS_PAGE,
   },
   {
-    name: "Pricing",
+    name: "Định giá",
     path: ROUTES.PRICING_PAGE,
   },
   {
-    name: "About",
+    name: "Giới thiệu",
     path: ROUTES.ABOUT_PAGE,
   },
 ];

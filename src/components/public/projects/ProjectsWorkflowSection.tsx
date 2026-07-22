@@ -6,9 +6,9 @@ function ProjectsWorkflowSection() {
     <>
       <section className="w-full px-4 py-16 sm:px-6 lg:px-8 lg:py-20 xl:px-10 2xl:px-12">
         <SectionHeader
-          eyebrow="Project workflow"
-          title="What happens inside an AI project?"
-          description="AITasker projects are where clients and experts turn an AI idea into real work: requirements, invitations, proposals, chat, payment tracking, and final delivery."
+          eyebrow="Quy trình dự án"
+          title="Điều gì diễn ra trong một dự án AI?"
+          description="Dự án trên AITasker là nơi khách hàng và chuyên gia biến ý tưởng AI thành công việc thực tế: yêu cầu, lời mời, đề xuất, trao đổi, theo dõi thanh toán và bàn giao cuối cùng."
         />
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -35,14 +35,13 @@ function ProjectsWorkflowSection() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 lg:grid-cols-[0.36fr_0.64fr] lg:items-start">
           <div>
             <div className="mb-3 inline-flex rounded-full border border-primary/15 bg-primary/10 px-3 py-1 text-xs font-black uppercase tracking-[0.16em] text-primary">
-              Why it matters
+              Vì sao điều này quan trọng
             </div>
             <h2 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">
-              More transparent for clients and experts
+              Minh bạch hơn cho khách hàng và chuyên gia
             </h2>
             <p className="mt-4 text-base font-medium leading-7 text-muted-foreground">
-              The project flow helps both sides know what is being built, who is
-              responsible, and how the delivery should move forward.
+              Quy trình dự án giúp hai bên biết sản phẩm đang được xây dựng, ai chịu trách nhiệm và việc bàn giao cần tiến triển thế nào.
             </p>
           </div>
 

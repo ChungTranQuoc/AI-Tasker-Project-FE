@@ -42,13 +42,13 @@ type ClientRegisterFormProps = {
 };
 
 const businessFieldOptions = [
-  "AI Solutions",
-  "Healthcare",
-  "Finance",
-  "Education",
-  "Retail",
-  "Manufacturing",
-  "Other",
+  { value: "AI Solutions", label: "Giải pháp AI" },
+  { value: "Healthcare", label: "Y tế" },
+  { value: "Finance", label: "Tài chính" },
+  { value: "Education", label: "Giáo dục" },
+  { value: "Retail", label: "Bán lẻ" },
+  { value: "Manufacturing", label: "Sản xuất" },
+  { value: "Other", label: "Khác" },
 ];
 
 const inputClassName =
@@ -72,7 +72,7 @@ function ClientRegisterForm({
     mutationFn: googleClientRegisterApi,
     onSuccess: (data) => {
       if (!data?.auth?.accessToken || !data.currentUser?.role) {
-        toast.error("Register response is invalid");
+        toast.error("Phản hồi đăng ký không hợp lệ");
         return;
       }
 
@@ -80,7 +80,7 @@ function ClientRegisterForm({
       dispatch(setAuth(data.auth));
       dispatch(setCurrentUser(data.currentUser));
       window.sessionStorage.removeItem(GOOGLE_REGISTER_PROFILE_KEY);
-      toast.success("Register Success");
+      toast.success("Đăng ký thành công");
       navigate(getDashboardRouteForRole(data.currentUser.role));
     },
     onError: (error) => {
@@ -88,7 +88,7 @@ function ClientRegisterForm({
         ? error.response?.data?.messages
         : undefined;
 
-      toast.error(message || "Register failed");
+      toast.error(message || "Đăng ký thất bại");
     },
   });
 
@@ -125,7 +125,7 @@ function ClientRegisterForm({
         !googleProfile?.accessToken ||
         googleProfile.intent !== "register-client"
       ) {
-        toast.error("Please connect your Google account before registering.");
+        toast.error("Vui lòng kết nối tài khoản Google trước khi đăng ký.");
         return;
       }
 
@@ -148,7 +148,7 @@ function ClientRegisterForm({
 
       clientRegister.mutate(request);
     } catch {
-      toast.error("Failed to upload avatar. Please try again.");
+      toast.error("Tải ảnh đại diện lên thất bại. Vui lòng thử lại.");
     } finally {
       setIsUploadingAvatar(false);
     }
@@ -172,12 +172,12 @@ function ClientRegisterForm({
               control={formRegister.control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel className={labelClassName}>Full Name</FieldLabel>
+                  <FieldLabel className={labelClassName}>Họ và tên</FieldLabel>
                   <Input
                     {...field}
                     autoComplete="off"
                     aria-invalid={fieldState.invalid}
-                    placeholder="e.g. Alexander Pierce"
+                    placeholder="Ví dụ: Nguyễn Văn An"
                     className={inputClassName}
                   />
                   {fieldState.error && (
@@ -192,12 +192,12 @@ function ClientRegisterForm({
               control={formRegister.control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel className={labelClassName}>Username</FieldLabel>
+                  <FieldLabel className={labelClassName}>Tên người dùng</FieldLabel>
                   <Input
                     {...field}
                     autoComplete="one-time-code"
                     aria-invalid={fieldState.invalid}
-                    placeholder="alex_pierce"
+                    placeholder="nguyen_van_an"
                     className={inputClassName}
                   />
                   {fieldState.error && (
@@ -212,14 +212,14 @@ function ClientRegisterForm({
               control={formRegister.control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel className={labelClassName}>Password</FieldLabel>
+                  <FieldLabel className={labelClassName}>Mật khẩu</FieldLabel>
                   <div className="relative">
                     <Input
                       {...field}
                       type={showPassword ? "text" : "password"}
                       autoComplete="new-password"
                       aria-invalid={fieldState.invalid}
-                      placeholder="Minimum 8 characters"
+                      placeholder="Tối thiểu 8 ký tự"
                       className={`${inputClassName} pr-10`}
                     />
                     <Button
@@ -235,7 +235,7 @@ function ClientRegisterForm({
                         <Eye className="size-4" />
                       )}
                       <span className="sr-only">
-                        Toggle password visibility
+                        Ẩn hoặc hiện mật khẩu
                       </span>
                     </Button>
                   </div>
@@ -251,7 +251,7 @@ function ClientRegisterForm({
               control={formRegister.control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel className={labelClassName}>Phone</FieldLabel>
+                  <FieldLabel className={labelClassName}>Số điện thoại</FieldLabel>
                   <Input
                     {...field}
                     autoComplete="off"
@@ -276,12 +276,12 @@ function ClientRegisterForm({
             control={formRegister.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel className={labelClassName}>Company Name</FieldLabel>
+                <FieldLabel className={labelClassName}>Tên công ty</FieldLabel>
                 <Input
                   {...field}
                   autoComplete="off"
                   aria-invalid={fieldState.invalid}
-                  placeholder="AI Solutions Inc."
+                  placeholder="Công ty Giải pháp AI"
                   className={inputClassName}
                 />
                 {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -294,12 +294,12 @@ function ClientRegisterForm({
             control={formRegister.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel className={labelClassName}>Contact Name</FieldLabel>
+                <FieldLabel className={labelClassName}>Tên người liên hệ</FieldLabel>
                 <Input
                   {...field}
                   autoComplete="off"
                   aria-invalid={fieldState.invalid}
-                  placeholder="Project Lead Name"
+                  placeholder="Tên người phụ trách dự án"
                   className={inputClassName}
                 />
                 {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -312,18 +312,18 @@ function ClientRegisterForm({
             control={formRegister.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel className={labelClassName}>Business Field</FieldLabel>
+                <FieldLabel className={labelClassName}>Lĩnh vực kinh doanh</FieldLabel>
                 <Select value={field.value || undefined} onValueChange={field.onChange}>
                   <SelectTrigger
                     aria-invalid={fieldState.invalid}
                     className={`${inputClassName} w-full`}
                   >
-                    <SelectValue placeholder="Select industry" />
+                    <SelectValue placeholder="Chọn ngành nghề" />
                   </SelectTrigger>
                   <SelectContent>
                     {businessFieldOptions.map((item) => (
-                      <SelectItem key={item} value={item}>
-                        {item}
+                      <SelectItem key={item.value} value={item.value}>
+                        {item.label}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -338,12 +338,12 @@ function ClientRegisterForm({
             control={formRegister.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel className={labelClassName}>Address</FieldLabel>
+                <FieldLabel className={labelClassName}>Địa chỉ</FieldLabel>
                 <Input
                   {...field}
                   autoComplete="off"
                   aria-invalid={fieldState.invalid}
-                  placeholder="Street, City, Country"
+                  placeholder="Đường, thành phố, quốc gia"
                   className={inputClassName}
                 />
                 {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -356,11 +356,11 @@ function ClientRegisterForm({
             control={formRegister.control}
             render={({ field, fieldState }) => (
               <Field className="sm:col-span-2" data-invalid={fieldState.invalid}>
-                <FieldLabel className={labelClassName}>Description</FieldLabel>
+                <FieldLabel className={labelClassName}>Mô tả</FieldLabel>
                 <Textarea
                   {...field}
                   aria-invalid={fieldState.invalid}
-                  placeholder="Briefly describe your company's mission and AI needs..."
+                  placeholder="Mô tả ngắn gọn sứ mệnh của công ty và nhu cầu về AI..."
                   className="min-h-24 resize-none rounded-md border-input bg-background/70 px-3 py-3 text-sm placeholder:text-muted-foreground"
                 />
                 {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -394,7 +394,7 @@ function ClientRegisterForm({
             />
             {field.value ? (
               <p className="text-center text-xs text-muted-foreground">
-                Connected as {field.value}
+                Đã kết nối với tài khoản {field.value}
               </p>
             ) : null}
             {fieldState.error && <FieldError errors={[fieldState.error]} />}
@@ -408,18 +408,18 @@ function ClientRegisterForm({
         className="h-12 w-full rounded-md text-base font-bold shadow-lg shadow-primary/20"
       >
         {isUploadingAvatar || clientRegister.isPending
-          ? "Registering..."
-          : "Register"}
+          ? "Đang đăng ký..."
+          : "Đăng ký"}
       </Button>
 
       <p className="text-center text-[11px] text-muted-foreground">
-        By registering, you agree to our{" "}
+        Khi đăng ký, bạn đồng ý với{" "}
         <a className="font-semibold text-primary" href="/about">
-          Terms of Service
+          Điều khoản dịch vụ
         </a>{" "}
-        and{" "}
+        và{" "}
         <a className="font-semibold text-primary" href="/about">
-          Privacy Policy
+          Chính sách quyền riêng tư
         </a>
         .
       </p>

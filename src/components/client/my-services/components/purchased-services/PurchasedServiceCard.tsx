@@ -57,7 +57,7 @@ const PurchasedServiceCard = ({
           ) : (
             <div className="flex size-full min-h-28 flex-col items-center justify-center gap-2 bg-muted text-muted-foreground">
               <ImageIcon className="size-8" />
-              <span className="text-xs font-semibold">No image</span>
+              <span className="text-xs font-semibold">Không có ảnh</span>
             </div>
           )}
           {serviceType ? (
@@ -88,7 +88,7 @@ const PurchasedServiceCard = ({
                 ) : (
                   <Star className="size-3.5" />
                 )}
-                {isReviewed ? "Reviewed" : "Review"}
+                {isReviewed ? "Đã duyệt" : "Xem xét"}
               </Button>
             </div>
 
@@ -126,13 +126,13 @@ const PurchasedServiceCard = ({
               onClick={onViewDetail}
             >
               <Eye className="size-4" />
-              Details
+              Chi tiết
             </Button>
             <ServiceFileDownloadButton
               fallbackHref={productFile}
               icon={Download}
               kind="product"
-              label="Download"
+              label="Tải xuống"
               serviceFileId={serviceFileId}
               serviceId={item.serviceId}
               className="w-full rounded-md"

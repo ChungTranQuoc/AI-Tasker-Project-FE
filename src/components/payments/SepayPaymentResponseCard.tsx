@@ -46,21 +46,31 @@ const getStatusClassName = (status?: string | null) => {
   return "border-border bg-muted text-muted-foreground";
 };
 
+const displayLabels: Record<string, string> = {
+  EXPIRED: "Đã hết hạn",
+  FAILED: "Thất bại",
+  PAID: "Đã thanh toán",
+  PENDING: "Đang chờ",
+  SEPAY: "SePay",
+  SUCCESS: "Thành công",
+  WALLET: "Ví",
+};
+
 const formatLabel = (value?: string | null) =>
-  value ? value.replaceAll("_", " ") : null;
+  value ? displayLabels[value] ?? value.replaceAll("_", " ") : null;
 
 const copyPaymentCode = async (paymentCode: string) => {
   try {
     await navigator.clipboard.writeText(paymentCode);
-    toast.success("Payment code copied");
+    toast.success("Đã sao chép mã thanh toán");
   } catch {
-    toast.error("Cannot copy payment code");
+    toast.error("Không thể sao chép mã thanh toán");
   }
 };
 
 const SepayPaymentResponseCard = ({
   payment,
-  title = "SePay Payment Invoice",
+  title = "Hóa đơn thanh toán SePay",
   itemTitle,
   itemDescription,
 }: SepayPaymentResponseCardProps) => {
@@ -70,23 +80,23 @@ const SepayPaymentResponseCard = ({
   const createdAt = formatDateTime(payment.createAt);
   const referenceText =
     payment.referenceId != null
-      ? `${formatLabel(payment.paymentReferenceType) ?? "Reference"} #${
+      ? `${formatLabel(payment.paymentReferenceType) ?? "Tham chiếu"} #${
           payment.referenceId
         }`
       : null;
   const metaItems = [
     {
-      label: "Payment method",
+      label: "Phương thức thanh toán",
       value: formatLabel(payment.paymentMethod),
       icon: Landmark,
     },
-    { label: "Provider", value: payment.providerName, icon: Landmark },
+    { label: "Nhà cung cấp", value: payment.providerName, icon: Landmark },
     {
-      label: "Transaction type",
+      label: "Loại giao dịch",
       value: formatLabel(payment.transactionType),
       icon: ReceiptText,
     },
-    { label: "Created at", value: createdAt, icon: Clock },
+    { label: "Tạo lúc", value: createdAt, icon: Clock },
   ].filter((item) => Boolean(item.value));
   const canSubmit = Boolean(payment.checkoutForm);
 
@@ -106,7 +116,7 @@ const SepayPaymentResponseCard = ({
             {expiredAt ? (
               <span className="flex items-center gap-1 text-xs font-semibold text-destructive">
                 <Clock className="size-3.5" />
-                Expired at: {expiredAt}
+                Hết hạn lúc: {expiredAt}
               </span>
             ) : null}
             {payment.paymentStatus ? (
@@ -116,7 +126,7 @@ const SepayPaymentResponseCard = ({
                   getStatusClassName(payment.paymentStatus),
                 )}
               >
-                {payment.paymentStatus}
+                {formatLabel(payment.paymentStatus)}
               </Badge>
             ) : null}
           </div>
@@ -145,11 +155,11 @@ const SepayPaymentResponseCard = ({
 
           <div className="rounded-lg bg-muted/40 p-4">
             <div className="flex items-center justify-between gap-4 text-sm">
-              <span className="font-semibold text-foreground">Amount</span>
+              <span className="font-semibold text-foreground">Số tiền</span>
               <span className="text-right font-bold">{amount}</span>
             </div>
             <div className="mt-3 flex items-center justify-between gap-4 border-t pt-3">
-              <span className="font-extrabold text-foreground">Total due</span>
+              <span className="font-extrabold text-foreground">Tổng cần thanh toán</span>
               <span className="text-right text-xl font-extrabold text-primary">
                 {amount}
               </span>
@@ -180,7 +190,7 @@ const SepayPaymentResponseCard = ({
         {payment.paymentCode ? (
           <section className="rounded-lg border border-primary/20 bg-primary/5 p-4">
             <p className="text-xs font-bold uppercase text-muted-foreground">
-              Payment code
+              Mã thanh toán
             </p>
             <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="break-all font-mono text-lg font-extrabold tracking-widest text-foreground">
@@ -193,11 +203,11 @@ const SepayPaymentResponseCard = ({
                 onClick={() => copyPaymentCode(payment.paymentCode ?? "")}
               >
                 <Copy className="size-4" />
-                Copy
+                Sao chép
               </Button>
             </div>
             <p className="mt-3 text-xs italic text-muted-foreground">
-              Use this exact code in the bank transfer description.
+              Dùng chính xác mã này trong nội dung chuyển khoản.
             </p>
           </section>
         ) : null}
@@ -212,7 +222,7 @@ const SepayPaymentResponseCard = ({
               }
             }}
           >
-            Continue to SePay
+            Tiếp tục đến SePay
             <ArrowRight className="size-4" />
           </Button>
         ) : null}

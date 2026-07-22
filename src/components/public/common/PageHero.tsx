@@ -30,9 +30,9 @@ type PageHeroProps = {
 };
 
 const defaultStats: HeroStat[] = [
-  { value: "3+", label: "Plans to compare" },
-  { value: "Escrow", label: "Milestone-ready" },
-  { value: "AI", label: "Focused delivery" },
+  { value: "3+", label: "Phương án để so sánh" },
+  { value: "Ký quỹ", label: "Sẵn sàng theo cột mốc" },
+  { value: "AI", label: "Bàn giao đúng trọng tâm" },
 ];
 
 function PageHero({
@@ -44,12 +44,12 @@ function PageHero({
   imageUrl,
   imageAlt,
   stats = defaultStats,
-  previewTitle = "Project preview",
+  previewTitle = "Xem trước dự án",
   previewItems = [
-    "Clear scope",
-    "Expert plan",
-    "Milestone tracking",
-    "Final handoff",
+    "Phạm vi rõ ràng",
+    "Kế hoạch của chuyên gia",
+    "Theo dõi cột mốc",
+    "Bàn giao cuối",
   ],
   children,
 }: PageHeroProps) {
@@ -142,7 +142,7 @@ function PageHero({
               <div className="space-y-3 rounded-md border border-white/10 bg-[#0B1220] p-4">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFB454]">
-                    Live flow
+                    Quy trình trực tiếp
                   </p>
                   <h3 className="mt-2 text-lg font-black text-white">
                     {previewTitle}

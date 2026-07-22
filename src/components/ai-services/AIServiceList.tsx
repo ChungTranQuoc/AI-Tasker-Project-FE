@@ -39,7 +39,7 @@ function AIServiceList({
       {services.length > 0 ? (
         <>
           <p className="rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold text-muted-foreground">
-            {services.length} services loaded
+            {services.length} dịch vụ đã tải
           </p>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] items-stretch gap-3">
             {services.map((service) => (
@@ -49,7 +49,7 @@ function AIServiceList({
         </>
       ) : (
         <p className="rounded-lg border bg-card p-6 text-sm text-muted-foreground">
-          Looking for more available services...
+          Đang tìm thêm dịch vụ khả dụng...
         </p>
       )}
       <InfiniteScrollSentinel
@@ -58,7 +58,7 @@ function AIServiceList({
       />
       {!hasNextPage && (
         <p className="py-6 text-center text-sm text-muted-foreground">
-          You have reached the end
+          Bạn đã xem hết danh sách
         </p>
       )}
     </section>

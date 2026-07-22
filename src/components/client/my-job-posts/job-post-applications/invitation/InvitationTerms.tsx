@@ -21,24 +21,20 @@ function InvitationTerms({ form, disabled }: InvitationTermsProps) {
         </div>
         <div className="min-w-0">
           <h3 className="text-sm font-semibold text-foreground">
-            Invitation terms
+            Điều khoản lời mời
           </h3>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-xs leading-5 text-muted-foreground">
             <li>
-              The client confirms that the scope, deliverables, offered price,
-              and timeline above are the final details sent to the expert.
+              Khách hàng xác nhận phạm vi, sản phẩm bàn giao, mức giá đề nghị và thời gian ở trên là thông tin cuối cùng gửi tới chuyên gia.
             </li>
             <li>
-              The project is created only after the expert accepts the
-              invitation and agrees to the project terms.
+              Dự án chỉ được tạo sau khi chuyên gia chấp nhận lời mời và đồng ý với các điều khoản dự án.
             </li>
             <li>
-              This invitation expires after 24 hours if the expert does not
-              respond.
+              Lời mời sẽ hết hạn sau 24 giờ nếu chuyên gia không phản hồi.
             </li>
             <li>
-              Any changes after acceptance must be agreed by both parties and
-              recorded in the system.
+              Mọi thay đổi sau khi chấp nhận phải được cả hai bên đồng ý và ghi nhận trên hệ thống.
             </li>
           </ul>
         </div>
@@ -58,8 +54,7 @@ function InvitationTerms({ form, disabled }: InvitationTermsProps) {
                 onCheckedChange={(checked) => field.onChange(checked === true)}
               />
               <span className="text-sm font-medium leading-5 text-foreground">
-                I have read, understood, and agree to the invitation terms
-                above.
+                Tôi đã đọc, hiểu và đồng ý với các điều khoản lời mời ở trên.
               </span>
             </label>
 
