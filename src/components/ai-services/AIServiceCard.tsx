@@ -28,8 +28,6 @@ function AIServiceCard({ service }: { service: AIService }) {
   const visibleSkills = service.skills.slice(0, 2);
   const hiddenSkillCount = Math.max(service.skills.length - visibleSkills.length, 0);
   const rating = service.rating ?? 0;
-  const ratingCount = service.ratingCount ?? 0;
-  const hasRating = ratingCount > 0;
   const canViewReviews = Number(service.expertProfileId) > 0;
 
   const handlePrimary = () => {
@@ -96,19 +94,10 @@ function AIServiceCard({ service }: { service: AIService }) {
           </p>
           <div className="mt-1 flex min-h-8 w-full items-center gap-2 px-0.5">
             <ExpertRatingStars
-              rating={hasRating ? rating : 0}
-              spread={!hasRating}
-              className={
-                hasRating
-                  ? "min-w-0 flex-1 [&_svg]:size-3.5"
-                  : "min-w-0 flex-1 [&_svg]:size-6"
-              }
+              rating={rating}
+              spread
+              className="min-w-0 flex-1 [&_svg]:size-6"
             />
-            {hasRating ? (
-              <span className="shrink-0 text-[9px] font-semibold text-muted-foreground">
-                {ratingCount} lượt đánh giá
-              </span>
-            ) : null}
           </div>
         </div>
 
