@@ -2,7 +2,9 @@ import SectionCard from "@/components/dashboard/SectionCard";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Spinner } from "@/components/ui/spinner";
+import { ROUTES } from "@/models/routePath";
 import type { ProjectCard } from "@/types/project.type";
+import { useNavigate } from "react-router-dom";
 
 type ExpertCurrentProjectsProps = {
   projects: ProjectCard[];
@@ -50,6 +52,7 @@ function ExpertCurrentProjects({
   projects,
   isLoading = false,
 }: ExpertCurrentProjectsProps) {
+  const navigate = useNavigate();
   const currentProjects = projects
     .filter((project) =>
       ["ACTIVE", "DISPUTED"].includes(
@@ -59,65 +62,84 @@ function ExpertCurrentProjects({
     .slice(0, 5);
 
   return (
-    <SectionCard title="Dự án hiện tại" actionText="Xem tất cả dự án">
+    <SectionCard
+      title="Dự án hiện tại"
+      actionText="Xem tất cả dự án"
+      onAction={() =>
+        navigate(`${ROUTES.EXPERT_PAGE}/${ROUTES.PROJECTS_DASHBOARD}`)
+      }
+    >
       {isLoading ? (
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Spinner />
           Đang tải dự án...
         </div>
       ) : currentProjects.length ? (
-      <div className="app-contained-table">
-        <table className="w-full text-left text-sm">
-          <thead>
-            <tr className="border-b text-sm uppercase text-muted-foreground">
-              <th className="pb-4 font-bold">Tên dự án</th>
-              <th className="pb-4 font-bold">Khách hàng</th>
-              <th className="pb-4 font-bold">Tiến độ cột mốc</th>
-              <th className="pb-4 font-bold">Hạn hoàn thành</th>
-              <th className="pb-4 font-bold">Trạng thái</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {currentProjects.map((project) => (
-              <tr
-                key={project.projectId ?? project.invitationId}
-                className="border-b last:border-b-0"
-              >
-                <td className="py-4">
-                  <h3 className="font-bold text-foreground">{project.title}</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Dự án #{project.projectId}
-                  </p>
-                </td>
-
-                <td className="py-4 text-sm text-muted-foreground">
-                  {project.clientName ?? project.companyName ?? "Không có"}
-                </td>
-
-                <td className="py-4">
-                  <div className="mb-2 flex justify-between text-xs">
-                    <span>{project.currentStepTitle ?? "Cột mốc"}</span>
-                    <span>{getProgress(project)}%</span>
-                  </div>
-
-                  <Progress value={getProgress(project)} />
-                </td>
-
-                <td className="py-4 text-sm text-muted-foreground">
-                  {formatDate(project.deadlineAt)}
-                </td>
-
-                <td className="py-4">
-                  <Badge variant="secondary">
-                    {formatStatus(project.workflowStatus ?? project.projectStatus)}
-                  </Badge>
-                </td>
+        <div className="max-w-full overflow-x-auto">
+          <table className="w-full min-w-[1040px] table-fixed text-left text-sm">
+            <colgroup>
+              <col className="w-[34%]" />
+              <col className="w-[14%]" />
+              <col className="w-[28%]" />
+              <col className="w-[12%]" />
+              <col className="w-[12%]" />
+            </colgroup>
+            <thead>
+              <tr className="border-b text-sm uppercase text-muted-foreground">
+                <th className="pb-4 pr-8 font-bold">Tên dự án</th>
+                <th className="pb-4 pr-6 font-bold">Khách hàng</th>
+                <th className="pb-4 pr-8 font-bold">Tiến độ cột mốc</th>
+                <th className="pb-4 pr-5 font-bold">Hạn hoàn thành</th>
+                <th className="pb-4 font-bold">Trạng thái</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+
+            <tbody>
+              {currentProjects.map((project) => (
+                <tr
+                  key={project.projectId ?? project.invitationId}
+                  className="border-b last:border-b-0"
+                >
+                  <td className="py-4 pr-8 align-middle">
+                    <h3 className="break-words font-bold text-foreground">
+                      {project.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground">
+                      Dự án #{project.projectId}
+                    </p>
+                  </td>
+
+                  <td className="py-4 pr-6 align-middle text-sm text-muted-foreground">
+                    {project.clientName ?? project.companyName ?? "Không có"}
+                  </td>
+
+                  <td className="py-4 pr-8 align-middle">
+                    <div className="mb-2 flex items-center justify-between gap-3 text-xs">
+                      <span className="truncate">
+                        {project.currentStepTitle ?? "Cột mốc"}
+                      </span>
+                      <span className="shrink-0">{getProgress(project)}%</span>
+                    </div>
+
+                    <Progress value={getProgress(project)} />
+                  </td>
+
+                  <td className="whitespace-nowrap py-4 pr-5 align-middle text-sm text-muted-foreground">
+                    {formatDate(project.deadlineAt)}
+                  </td>
+
+                  <td className="py-4 align-middle">
+                    <Badge variant="secondary" className="whitespace-nowrap">
+                      {formatStatus(
+                        project.workflowStatus ?? project.projectStatus,
+                      )}
+                    </Badge>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : (
         <p className="text-sm text-muted-foreground">
           Chưa có dự án đang hoạt động.

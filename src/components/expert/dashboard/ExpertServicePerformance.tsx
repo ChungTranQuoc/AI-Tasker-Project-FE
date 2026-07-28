@@ -45,11 +45,11 @@ function ExpertServicePerformance({
         </div>
 
         {isLoading ? (
-          <div className="mt-8 flex h-36 items-center justify-center text-muted-foreground">
+          <div className="mt-6 flex h-28 items-center justify-center text-muted-foreground">
             <Spinner />
           </div>
         ) : (
-          <div className="mt-8 flex h-36 items-end gap-3">
+          <div className="mt-6 flex h-28 items-end gap-3">
             {performanceBars.map((bar) => (
               <div key={bar.label} className="flex h-full w-full flex-col justify-end gap-2">
                 <div
@@ -67,7 +67,7 @@ function ExpertServicePerformance({
           </div>
         )}
 
-        <div className="mt-6 border-t pt-5">
+        <div className="mt-5 border-t pt-4">
           <div className="grid grid-cols-2 gap-5">
             {performanceMetrics.map((metric) => (
               <div key={metric.label}>

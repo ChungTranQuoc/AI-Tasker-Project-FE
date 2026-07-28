@@ -38,45 +38,40 @@ function UserGrowthChart({
       : "Chưa ghi nhận";
 
   const width = 720;
-  const height = 260;
-  const padding = 34;
-  const chartWidth = width - padding * 2;
-  const chartHeight = height - padding * 2;
-
-  const toPoints = (values: number[]) =>
-    values
-      .map((value, index) => {
-        const x =
-          padding +
-          (labels.length <= 1 ? 0 : (index / (labels.length - 1)) * chartWidth);
-        const y = padding + chartHeight - (value / maxValue) * chartHeight;
-
-        return `${x},${y}`;
-      })
-      .join(" ");
+  const height = 360;
+  const paddingTop = 28;
+  const paddingRight = 24;
+  const paddingBottom = 44;
+  const paddingLeft = 40;
+  const chartWidth = width - paddingLeft - paddingRight;
+  const chartHeight = height - paddingTop - paddingBottom;
+  const groupWidth = chartWidth / Math.max(labels.length, 1);
+  const barGap = 4;
+  const barWidth = Math.min(18, Math.max(6, (groupWidth - 10) / 2));
+  const getBarHeight = (value: number) => (value / maxValue) * chartHeight;
 
   return (
     <div className="flex h-full w-full flex-col overflow-hidden">
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="h-[280px] w-full max-w-full"
+        className="h-[300px] w-full max-w-full sm:h-[360px]"
         role="img"
-        aria-label="Biểu đồ tăng trưởng người dùng"
+        aria-label="Biểu đồ cột tăng trưởng khách hàng và chuyên gia"
       >
         {[0, 1, 2, 3].map((line) => {
-          const y = padding + (line / 3) * chartHeight;
+          const y = paddingTop + (line / 3) * chartHeight;
 
           return (
             <g key={line}>
               <line
-                x1={padding}
-                x2={width - padding}
+                x1={paddingLeft}
+                x2={width - paddingRight}
                 y1={y}
                 y2={y}
                 className="stroke-border"
               />
               <text
-                x={padding - 10}
+                x={paddingLeft - 10}
                 y={y + 4}
                 textAnchor="end"
                 className="fill-muted-foreground text-[11px]"
@@ -88,42 +83,46 @@ function UserGrowthChart({
         })}
 
         {labels.map((label, index) => {
-          const x =
-            padding +
-            (labels.length <= 1
-              ? 0
-              : (index / (labels.length - 1)) * chartWidth);
+          const groupCenter =
+            paddingLeft + groupWidth * index + groupWidth / 2;
+          const clientValue = clients[index] ?? 0;
+          const expertValue = experts[index] ?? 0;
+          const clientBarHeight = getBarHeight(clientValue);
+          const expertBarHeight = getBarHeight(expertValue);
 
           return (
-            <text
-              key={label}
-              x={x}
-              y={height - 8}
-              textAnchor="middle"
-              className="fill-muted-foreground text-[11px]"
-            >
-              {label}
-            </text>
+            <g key={`${label}-${index}`}>
+              <rect
+                x={groupCenter - barGap / 2 - barWidth}
+                y={paddingTop + chartHeight - clientBarHeight}
+                width={barWidth}
+                height={clientBarHeight}
+                rx="3"
+                className="fill-orange-500"
+              >
+                <title>{`${label}: ${formatNumber(clientValue)} khách hàng`}</title>
+              </rect>
+              <rect
+                x={groupCenter + barGap / 2}
+                y={paddingTop + chartHeight - expertBarHeight}
+                width={barWidth}
+                height={expertBarHeight}
+                rx="3"
+                className="fill-emerald-600"
+              >
+                <title>{`${label}: ${formatNumber(expertValue)} chuyên gia`}</title>
+              </rect>
+              <text
+                x={groupCenter}
+                y={height - 14}
+                textAnchor="middle"
+                className="fill-muted-foreground text-[11px]"
+              >
+                {label}
+              </text>
+            </g>
           );
         })}
-
-        <polyline
-          fill="none"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          points={toPoints(clients)}
-          className="stroke-orange-500"
-        />
-
-        <polyline
-          fill="none"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          points={toPoints(experts)}
-          className="stroke-emerald-600"
-        />
       </svg>
 
       <div className="mt-2 flex items-center justify-center gap-5 text-xs text-muted-foreground">
@@ -137,7 +136,7 @@ function UserGrowthChart({
         </span>
       </div>
 
-      <div className="mt-auto grid grid-cols-2 border-y border-border pt-5 sm:grid-cols-4">
+      <div className="mt-5 grid grid-cols-2 border-y border-border sm:grid-cols-4">
         <GrowthSummaryItem
           label="Khách hàng cuối kỳ"
           value={formatNumber(clientEndValue)}

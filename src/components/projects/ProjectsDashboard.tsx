@@ -549,7 +549,7 @@ function ProjectActions({
           onClick={onOpenWorkspace}
         >
           <ExternalLink className="size-4" />
-          Mở không gian làm việc
+          Vào làm việc
         </Button>
         <ProjectDeleteButton
           project={project}

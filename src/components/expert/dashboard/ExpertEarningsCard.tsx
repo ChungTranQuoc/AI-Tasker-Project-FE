@@ -66,7 +66,7 @@ function ExpertEarningsCard({
           Số dư ví: {formatMoney(wallet?.balance ?? 0)}
         </p>
 
-        <div className="my-28 border-t" />
+        <div className="my-12 border-t" />
 
         <div className="flex items-center justify-between text-sm">
           <div className="flex items-center gap-2 text-muted-foreground">

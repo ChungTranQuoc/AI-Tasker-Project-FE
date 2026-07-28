@@ -11,17 +11,28 @@ import {
 type SectionCardProps = {
   title: string;
   actionText?: string;
+  onAction?: () => void;
   children: ReactNode;
 };
 
-function SectionCard({ title, actionText, children }: SectionCardProps) {
+function SectionCard({
+  title,
+  actionText,
+  onAction,
+  children,
+}: SectionCardProps) {
   return (
     <Card>
       <CardHeader className="flex-row items-center justify-between border-b">
         <CardTitle className="text-xl">{title}</CardTitle>
 
         {actionText && (
-          <Button type="button" variant="ghost" size="sm">
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={onAction}
+          >
             {actionText}
           </Button>
         )}
