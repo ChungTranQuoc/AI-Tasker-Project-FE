@@ -159,7 +159,7 @@ function AdminDashboardForm() {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1fr_360px]">
-        <Card>
+        <Card className="flex h-full flex-col">
           <CardHeader className="flex flex-row items-center justify-between gap-4">
             <CardTitle>Xu hướng tăng trưởng người dùng</CardTitle>
 
@@ -168,7 +168,7 @@ function AdminDashboardForm() {
             </div>
           </CardHeader>
 
-          <CardContent>
+          <CardContent className="flex flex-1">
             <UserGrowthChart
               data={growthQuery.data}
               loading={isLoadingGrowth}

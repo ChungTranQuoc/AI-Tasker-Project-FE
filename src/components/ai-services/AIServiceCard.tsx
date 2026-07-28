@@ -1,8 +1,11 @@
-import { Bot, ExternalLink, ShieldCheck } from "lucide-react";
+import { Bot, ExternalLink, MessageSquareText, ShieldCheck } from "lucide-react";
+import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import AIServiceVideoDemoButton from "@/components/ai-services/AIServiceVideoDemoButton";
 import AIServiceExpertIdentity from "@/components/ai-services/AIServiceExpertIdentity";
+import ExpertReviewsPanel from "@/components/ratings/ExpertReviewsPanel";
+import ExpertRatingStars from "@/components/ratings/ExpertRatingStars";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -18,11 +21,16 @@ import type { AIService } from "@/types/aiService.type";
 function AIServiceCard({ service }: { service: AIService }) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const [isReviewsOpen, setIsReviewsOpen] = useState(false);
   const viewerRole = pathname.startsWith(ROUTES.EXPERT_PAGE)
     ? "EXPERT"
     : "CLIENT";
   const visibleSkills = service.skills.slice(0, 2);
   const hiddenSkillCount = Math.max(service.skills.length - visibleSkills.length, 0);
+  const rating = service.rating ?? 0;
+  const ratingCount = service.ratingCount ?? 0;
+  const hasRating = ratingCount > 0;
+  const canViewReviews = Number(service.expertProfileId) > 0;
 
   const handlePrimary = () => {
     const basePath =
@@ -77,12 +85,31 @@ function AIServiceCard({ service }: { service: AIService }) {
         />
 
         <div className="min-w-0">
-          <h2 className="line-clamp-2 min-h-10 break-words text-sm font-black leading-5 text-foreground">
-              {service.serviceName}
+          <h2
+            className="h-5 truncate whitespace-nowrap text-sm font-black leading-5 text-foreground"
+            title={service.serviceName}
+          >
+            {service.serviceName}
           </h2>
           <p className="mt-1 text-lg font-black leading-6 text-primary">
             {formatServiceFee(service.serviceFee, service.currency)}
           </p>
+          <div className="mt-1 flex min-h-8 w-full items-center gap-2 px-0.5">
+            <ExpertRatingStars
+              rating={hasRating ? rating : 0}
+              spread={!hasRating}
+              className={
+                hasRating
+                  ? "min-w-0 flex-1 [&_svg]:size-3.5"
+                  : "min-w-0 flex-1 [&_svg]:size-6"
+              }
+            />
+            {hasRating ? (
+              <span className="shrink-0 text-[9px] font-semibold text-muted-foreground">
+                {ratingCount} lượt đánh giá
+              </span>
+            ) : null}
+          </div>
         </div>
 
         <p className="mt-1 line-clamp-3 min-h-12 break-words text-[9px] leading-4 text-muted-foreground">
@@ -114,15 +141,26 @@ function AIServiceCard({ service }: { service: AIService }) {
           <span className="truncate">Thanh toán được nền tảng bảo vệ</span>
         </div>
 
-        <div className="mt-auto flex min-w-0 items-center gap-1.5 pt-2">
+        <div className="mt-auto grid min-w-0 grid-cols-2 gap-1.5 pt-2">
           <AIServiceVideoDemoButton
             videoDemo={service.videoDemo}
             compact
-            className="size-8 shrink-0"
+            className="h-8 w-full rounded-md"
           />
           <Button
             type="button"
-            className="h-8 min-w-0 flex-1 rounded-md px-2.5 text-[11px] font-bold"
+            variant="secondary"
+            className="h-8 min-w-0 rounded-md px-1.5 text-[9px] font-bold"
+            disabled={!canViewReviews}
+            title="Xem đánh giá dịch vụ"
+            onClick={() => setIsReviewsOpen(true)}
+          >
+            <MessageSquareText className="size-3.5 shrink-0" />
+            <span className="truncate">Xem đánh giá</span>
+          </Button>
+          <Button
+            type="button"
+            className="col-span-2 h-8 min-w-0 rounded-md px-2.5 text-[11px] font-bold"
             onClick={handlePrimary}
           >
             <span className="truncate">
@@ -132,6 +170,16 @@ function AIServiceCard({ service }: { service: AIService }) {
           </Button>
         </div>
       </div>
+
+      {canViewReviews ? (
+        <ExpertReviewsPanel
+          expertProfileId={Number(service.expertProfileId)}
+          expertServiceId={service.serviceId}
+          open={isReviewsOpen}
+          serviceName={service.serviceName}
+          onOpenChange={setIsReviewsOpen}
+        />
+      ) : null}
     </Card>
   );
 }

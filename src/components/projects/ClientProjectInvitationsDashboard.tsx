@@ -484,11 +484,12 @@ function ClientProjectInvitationsDashboard() {
                         />
 
                         <td className="px-4 py-5">
-                          <div className="flex flex-wrap justify-end gap-2">
+                          <div className="grid justify-items-end gap-2">
                             <Button
                               type="button"
                               variant="outline"
                               size="sm"
+                              className="w-36 justify-center"
                               onClick={() => openDetail(invitation)}
                             >
                               <Eye className="size-4" />
@@ -499,6 +500,7 @@ function ClientProjectInvitationsDashboard() {
                               <Button
                                 type="button"
                                 size="sm"
+                                className="w-36 justify-center"
                                 disabled={isPaying}
                                 onClick={() => handlePay(invitation)}
                               >
@@ -515,6 +517,7 @@ function ClientProjectInvitationsDashboard() {
                               type="button"
                               variant="outline"
                               size="sm"
+                              className="w-36 justify-center"
                               disabled={!canDelete || deleteInvitation.isPending}
                               title={
                                 canDelete

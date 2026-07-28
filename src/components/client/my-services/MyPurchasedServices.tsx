@@ -48,7 +48,6 @@ const MyPurchasedServices = () => {
     [projectsQuery.data],
   );
   const clientRatings = useMyClientRatings({
-    projects: completedProjects,
     services: purchasedServices,
   });
 

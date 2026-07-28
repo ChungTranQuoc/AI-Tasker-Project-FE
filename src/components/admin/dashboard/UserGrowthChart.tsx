@@ -1,5 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import type { AdminUserGrowth } from "@/types/admin-dashboard";
+import { formatNumber } from "./adminHepter";
 
 function UserGrowthChart({
   data,
@@ -16,6 +17,25 @@ function UserGrowthChart({
   const clients = data?.clients ?? [];
   const experts = data?.experts ?? [];
   const maxValue = Math.max(...clients, ...experts, 1);
+  const clientEndValue = clients.at(-1) ?? 0;
+  const expertEndValue = experts.at(-1) ?? 0;
+  const totalEndValue = clientEndValue + expertEndValue;
+  const combinedValues = labels.map(
+    (_, index) => (clients[index] ?? 0) + (experts[index] ?? 0),
+  );
+  const strongestGrowth = combinedValues.reduce(
+    (result, value, index) => {
+      if (index === 0) return result;
+
+      const increase = value - (combinedValues[index - 1] ?? 0);
+      return increase > result.increase ? { increase, index } : result;
+    },
+    { increase: 0, index: 0 },
+  );
+  const strongestGrowthLabel =
+    strongestGrowth.increase > 0 && labels[strongestGrowth.index]
+      ? `${labels[strongestGrowth.index]} (+${formatNumber(strongestGrowth.increase)})`
+      : "Chưa ghi nhận";
 
   const width = 720;
   const height = 260;
@@ -36,7 +56,7 @@ function UserGrowthChart({
       .join(" ");
 
   return (
-    <div className="w-full overflow-hidden">
+    <div className="flex h-full w-full flex-col overflow-hidden">
       <svg
         viewBox={`0 0 ${width} ${height}`}
         className="h-[280px] w-full max-w-full"
@@ -116,7 +136,50 @@ function UserGrowthChart({
           Chuyên gia
         </span>
       </div>
+
+      <div className="mt-auto grid grid-cols-2 border-y border-border pt-5 sm:grid-cols-4">
+        <GrowthSummaryItem
+          label="Khách hàng cuối kỳ"
+          value={formatNumber(clientEndValue)}
+          valueClassName="text-orange-600"
+        />
+        <GrowthSummaryItem
+          label="Chuyên gia cuối kỳ"
+          value={formatNumber(expertEndValue)}
+          valueClassName="text-emerald-700"
+        />
+        <GrowthSummaryItem
+          label="Tổng cuối kỳ"
+          value={formatNumber(totalEndValue)}
+        />
+        <GrowthSummaryItem
+          label="Tăng mạnh nhất"
+          value={strongestGrowthLabel}
+        />
+      </div>
     </div>
   );
 }
+
+function GrowthSummaryItem({
+  label,
+  value,
+  valueClassName = "text-foreground",
+}: {
+  label: string;
+  value: string;
+  valueClassName?: string;
+}) {
+  return (
+    <div className="min-w-0 border-b border-r border-border px-3 py-4 last:border-r-0 sm:border-b-0">
+      <p className="truncate text-[11px] font-semibold text-muted-foreground">
+        {label}
+      </p>
+      <p className={`mt-1 truncate text-base font-extrabold ${valueClassName}`}>
+        {value}
+      </p>
+    </div>
+  );
+}
+
 export default UserGrowthChart;

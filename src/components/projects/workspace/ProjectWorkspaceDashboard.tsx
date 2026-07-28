@@ -316,30 +316,6 @@ const ProjectWorkspaceDashboard = () => {
             latestDeliverable={latestDeliverable}
           />
 
-          <DeliverableHistoryCard
-            projectId={projectId}
-            deliverables={deliverables}
-            isLoading={deliverablesQuery.isLoading}
-          />
-
-          <ProjectMessagesCard
-            conversationName={
-              projectConversation
-                ? `${projectConversation.clientName} - ${projectConversation.expertName}`
-                : null
-            }
-            currentUserId={currentUser?.userId}
-            messages={currentMessages}
-            value={messageText}
-            isLoading={messagesQuery.isLoading || projectConversationQuery.isLoading}
-            isConnected={isConnected}
-            isSending={sendMessageMutation.isPending}
-            hasConversation={Boolean(conversationId)}
-            isLocked={isProjectActionLocked}
-            lockMessage={lockDescription}
-            onValueChange={setMessageText}
-            onSubmit={handleSendProjectMessage}
-          />
         </div>
 
         <div className="space-y-5">
@@ -375,6 +351,33 @@ const ProjectWorkspaceDashboard = () => {
           <ProjectSummaryCard project={project} projectId={projectId} />
           <EscrowCard project={project} />
         </div>
+      </div>
+
+      <div className="grid items-stretch gap-5 lg:h-[420px] lg:grid-cols-2">
+        <DeliverableHistoryCard
+          projectId={projectId}
+          deliverables={deliverables}
+          isLoading={deliverablesQuery.isLoading}
+        />
+
+        <ProjectMessagesCard
+          conversationName={
+            projectConversation
+              ? `${projectConversation.clientName} - ${projectConversation.expertName}`
+              : null
+          }
+          currentUserId={currentUser?.userId}
+          messages={currentMessages}
+          value={messageText}
+          isLoading={messagesQuery.isLoading || projectConversationQuery.isLoading}
+          isConnected={isConnected}
+          isSending={sendMessageMutation.isPending}
+          hasConversation={Boolean(conversationId)}
+          isLocked={isProjectActionLocked}
+          lockMessage={lockDescription}
+          onValueChange={setMessageText}
+          onSubmit={handleSendProjectMessage}
+        />
       </div>
 
       {isDisputeDialogOpen ? (

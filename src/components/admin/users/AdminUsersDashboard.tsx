@@ -371,10 +371,11 @@ function AdminUsersDashboard() {
                         {formatDate(user.createAt)}
                       </td>
                       <td className="px-4 py-5">
-                        <div className="flex flex-wrap justify-end gap-2">
+                        <div className="grid justify-items-end gap-2">
                           <Button
                             type="button"
                             variant="outline"
+                            className="w-32 justify-center"
                             onClick={() => openEditDialog(user)}
                           >
                             <Edit3 className="size-4" />
@@ -384,6 +385,7 @@ function AdminUsersDashboard() {
                             <Button
                               type="button"
                               variant="outline"
+                              className="w-32 justify-center"
                               disabled={isMutatingStatus || isCurrentAdmin}
                               onClick={() => banMutation.mutate(user.userId)}
                             >
@@ -394,6 +396,7 @@ function AdminUsersDashboard() {
                             <Button
                               type="button"
                               variant="outline"
+                              className="w-32 justify-center"
                               disabled={isMutatingStatus}
                               onClick={() =>
                                 activateMutation.mutate(user.userId)
@@ -406,6 +409,7 @@ function AdminUsersDashboard() {
                           <Button
                             type="button"
                             variant="outline"
+                            className="w-32 justify-center"
                             disabled={isMutatingStatus || isCurrentAdmin}
                             onClick={() =>
                               deactivateMutation.mutate(user.userId)

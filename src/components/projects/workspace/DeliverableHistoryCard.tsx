@@ -18,7 +18,7 @@ const DeliverableHistoryCard = ({
   deliverables,
   isLoading,
 }: DeliverableHistoryCardProps) => (
-  <Card className="border-border bg-card shadow-sm">
+  <Card className="flex h-full min-h-0 flex-col border-border bg-card shadow-sm">
     <CardHeader className="flex-row items-center justify-between gap-3 border-b">
       <CardTitle className="flex items-center gap-2 text-base">
         <History className="size-4" />
@@ -30,7 +30,7 @@ const DeliverableHistoryCard = ({
         </Badge>
       )}
     </CardHeader>
-    <CardContent className="pt-6">
+    <CardContent className="min-h-0 flex-1 overflow-y-auto pt-6">
       {isLoading ? (
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Spinner />

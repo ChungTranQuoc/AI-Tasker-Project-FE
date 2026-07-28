@@ -1,7 +1,6 @@
 import {
   Bot,
   Eye,
-  FolderCheck,
   Pencil,
   Star,
   Trash2,
@@ -61,7 +60,7 @@ function MyReviewsSection({
         <Star className="mx-auto size-9 text-muted-foreground" />
         <p className="mt-3 font-extrabold text-foreground">Chưa có đánh giá</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          Đánh giá bạn gửi cho dịch vụ AI và dự án sẽ xuất hiện tại đây.
+          Đánh giá bạn gửi cho dịch vụ AI đã mua sẽ xuất hiện tại đây.
         </p>
       </div>
     );
@@ -86,8 +85,6 @@ function MyReviewsSection({
     <>
       <div className="grid gap-4 xl:grid-cols-2">
         {reviews.map((item) => {
-          const SourceIcon = item.sourceType === "AI_SERVICE" ? Bot : FolderCheck;
-
           return (
             <Card
               key={item.rating.ratingId}
@@ -96,8 +93,8 @@ function MyReviewsSection({
               <div className="flex min-w-0 items-start justify-between gap-3">
                 <div className="min-w-0">
                   <Badge variant="outline" className="mb-2">
-                    <SourceIcon className="size-3.5" />
-                    {item.sourceType === "AI_SERVICE" ? "Dịch vụ AI" : "Dự án"}
+                    <Bot className="size-3.5" />
+                    Dịch vụ AI
                   </Badge>
                   <h2 className="line-clamp-2 font-extrabold text-foreground">
                     {item.sourceTitle}

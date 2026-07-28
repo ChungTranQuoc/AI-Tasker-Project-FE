@@ -1,4 +1,4 @@
-import { type FormEvent } from "react";
+import { type FormEvent, useEffect, useRef } from "react";
 import { MessageSquare, Send } from "lucide-react";
 
 import { EmptyInline } from "@/components/projects/workspace/WorkspaceEmptyState";
@@ -39,13 +39,27 @@ const ProjectMessagesCard = ({
   onValueChange,
   onSubmit,
 }: ProjectMessagesCardProps) => {
+  const messageListRef = useRef<HTMLDivElement>(null);
+  const latestMessageId = messages.at(-1)?.messageId;
+
+  useEffect(() => {
+    if (isLoading) return;
+
+    const frameId = window.requestAnimationFrame(() => {
+      const messageList = messageListRef.current;
+      if (messageList) messageList.scrollTop = messageList.scrollHeight;
+    });
+
+    return () => window.cancelAnimationFrame(frameId);
+  }, [isLoading, latestMessageId]);
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     onSubmit();
   };
 
   return (
-    <Card className="border-border bg-card shadow-sm">
+    <Card className="flex h-full min-h-0 flex-col border-border bg-card shadow-sm">
       <CardHeader className="border-b">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <CardTitle className="flex items-center gap-2 text-base">
@@ -61,7 +75,7 @@ const ProjectMessagesCard = ({
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-4">
+      <CardContent className="flex min-h-0 flex-1 flex-col gap-4">
         {!hasConversation ? (
           <EmptyInline
             icon={MessageSquare}
@@ -74,7 +88,10 @@ const ProjectMessagesCard = ({
             Đang tải tin nhắn...
           </div>
           ) : (
-          <div className="max-h-80 space-y-3 overflow-y-auto rounded-lg border bg-muted/20 p-3">
+          <div
+            ref={messageListRef}
+            className="min-h-52 flex-1 space-y-3 overflow-y-auto rounded-lg border bg-muted/20 p-3 lg:min-h-0"
+          >
             {messages.length ? (
               messages.map((message) => {
                 const isMine = message.senderId === currentUserId;

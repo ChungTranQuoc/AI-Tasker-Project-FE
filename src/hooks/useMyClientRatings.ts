@@ -1,15 +1,12 @@
 import { useQueries } from "@tanstack/react-query";
 
-import { clientProjectRatingQueryKeys } from "@/hooks/useClientProjectRating";
 import { clientServiceRatingQueryKeys } from "@/hooks/useCreateClientServiceRating";
-import { clientProjectRatingApi } from "@/services/clientProjectRatingApi";
 import { clientServiceRatingApi } from "@/services/clientServiceRatingApi";
 import type {
   ClientOwnReview,
   ClientRatingRecord,
 } from "@/types/clientRating.type";
 import type { ClientServiceResponse } from "@/types/aiService.type";
-import type { ProjectCard } from "@/types/project.type";
 
 const getRatingTimestamp = (review: ClientOwnReview) => {
   const value = review.rating.updateAt ?? review.rating.createAt;
@@ -17,29 +14,14 @@ const getRatingTimestamp = (review: ClientOwnReview) => {
 };
 
 export function useMyClientRatings({
-  projects,
   services,
 }: {
-  projects: ProjectCard[];
   services: ClientServiceResponse[];
 }) {
-  const validProjects = projects.filter(
-    (project): project is ProjectCard & { projectId: number } =>
-      Boolean(project.projectId),
-  );
-
   const serviceQueries = useQueries({
     queries: services.map((service) => ({
       queryKey: clientServiceRatingQueryKeys.my(service.serviceId),
       queryFn: () => clientServiceRatingApi.getMy(service.serviceId),
-      retry: false,
-    })),
-  });
-
-  const projectQueries = useQueries({
-    queries: validProjects.map((project) => ({
-      queryKey: clientProjectRatingQueryKeys.my(project.projectId),
-      queryFn: () => clientProjectRatingApi.getMy(project.projectId),
       retry: false,
     })),
   });
@@ -62,27 +44,10 @@ export function useMyClientRatings({
     },
   );
 
-  const projectReviews: ClientOwnReview[] = projectQueries.flatMap(
-    (query, index) => {
-      const rating = query.data;
-      const project = validProjects[index];
-      if (!rating || !project) return [];
-
-      return [
-        {
-          rating: rating as ClientRatingRecord,
-          sourceId: project.projectId,
-          sourceTitle: rating.projectTitle || project.title || "Dự án",
-          sourceType: "PROJECT" as const,
-        },
-      ];
-    },
-  );
-
-  const reviews = [...serviceReviews, ...projectReviews].sort(
+  const reviews = [...serviceReviews].sort(
     (left, right) => getRatingTimestamp(right) - getRatingTimestamp(left),
   );
-  const allQueries = [...serviceQueries, ...projectQueries];
+  const allQueries = [...serviceQueries];
 
   return {
     reviews,

@@ -1,4 +1,3 @@
-import ClientAIAssistant from "@/components/client/dasboard/ClientAIAssistant";
 import ClientRecentProjects from "@/components/client/dasboard/ClientRecentProjects";
 import ClientRecentProposals from "@/components/client/dasboard/ClientRecentProposals";
 import StatCard from "@/components/dashboard/StatCard";
@@ -67,19 +66,16 @@ function ClientDashboard() {
         ))}
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[2fr_1fr]">
+      <div className="mt-8 grid grid-cols-1 items-start gap-6 xl:grid-cols-[2fr_1fr]">
         <ClientRecentProjects
           projects={projects}
           isLoading={projectsQuery.isLoading}
         />
 
-        <div className="space-y-6">
-          <ClientRecentProposals
-            jobPosts={myJobPosts}
-            isLoading={jobPosts.isLoading}
-          />
-          <ClientAIAssistant />
-        </div>
+        <ClientRecentProposals
+          jobPosts={myJobPosts}
+          isLoading={jobPosts.isLoading}
+        />
       </div>
     </div>
   );

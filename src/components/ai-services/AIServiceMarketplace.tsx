@@ -83,6 +83,8 @@ function AIServiceMarketplace() {
         expertName: author?.expertName?.trim() || null,
         expertAvatarUrl:
           author?.expertAvatarUrl?.trim() || null,
+        rating: author?.rating ?? service.rating ?? null,
+        ratingCount: author?.ratingCount ?? service.ratingCount ?? 0,
       };
     });
   }, [publicAIServiceAuthorsQuery.data, services]);

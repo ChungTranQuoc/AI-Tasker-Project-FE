@@ -2,6 +2,7 @@ import {
   ArrowLeft,
   BadgeCheck,
   BriefcaseBusiness,
+  ChevronRight,
   FolderCheck,
   LayoutGrid,
   MessageSquareText,
@@ -24,8 +25,9 @@ import ExpertReviewsPanel from "@/components/ratings/ExpertReviewsPanel";
 import { useExpertPublicProfile } from "@/hooks/useExpertPublicProfile";
 import { formatServiceFee } from "@/lib/aiServiceFormat";
 import { usePublicAIServiceAuthors } from "@/hooks/usePublicAIServiceAuthors";
+import type { AIService } from "@/types/aiService.type";
 
-type ProfileTab = "overview" | "services" | "reviews";
+type ProfileTab = "overview" | "services";
 
 type ExpertIdentityState = {
   expertIdentity?: {
@@ -42,7 +44,6 @@ const profileTabs: Array<{
 }> = [
   { value: "overview", label: "Tổng quan", icon: UserRound },
   { value: "services", label: "Dịch vụ AI", icon: LayoutGrid },
-  { value: "reviews", label: "Đánh giá", icon: MessageSquareText },
 ];
 
 function getInitials(name: string) {
@@ -67,6 +68,7 @@ function ExpertPublicProfile({
   const locationState = location.state as ExpertIdentityState | null;
   const routeIdentity = locationState?.expertIdentity;
   const [activeTab, setActiveTab] = useState<ProfileTab>("overview");
+  const [reviewService, setReviewService] = useState<AIService | null>(null);
   const profileQuery = useExpertPublicProfile(expertProfileId);
   const publicServicesQuery = usePublicAIServiceAuthors();
   const services = useMemo(
@@ -110,7 +112,7 @@ function ExpertPublicProfile({
   const rating =
     ratingCount > 0
       ? weightedRatingTotal / ratingCount
-      : (profile?.rating ?? 0);
+      : 0;
   const isVerified = profile?.verification?.verificationStatus === "VERIFIED";
 
   return (
@@ -172,7 +174,7 @@ function ExpertPublicProfile({
           </div>
 
           <div
-            className="mt-7 grid w-full grid-cols-3 rounded-md bg-muted p-1 sm:w-fit"
+            className="mt-7 grid w-full grid-cols-2 rounded-md bg-muted p-1 sm:w-fit"
             role="tablist"
             aria-label="Lượt xem hồ sơ chuyên gia"
           >
@@ -204,17 +206,29 @@ function ExpertPublicProfile({
 
       <div className="mx-auto w-full max-w-7xl px-5 py-8 lg:px-8 lg:py-10">
         {activeTab === "overview" ? (
-          <div className="grid gap-9 lg:grid-cols-[minmax(0,1fr)_300px]">
-            <section>
-              <h2 className="text-xl font-extrabold">Giới thiệu chuyên gia</h2>
+          <div className="grid border-y border-border lg:grid-cols-[minmax(0,1fr)_320px]">
+            <section className="min-w-0 py-7 lg:pr-10">
+              <div className="flex items-center gap-3">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                  <UserRound className="size-5" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold uppercase text-muted-foreground">
+                    Hồ sơ chuyên môn
+                  </p>
+                  <h2 className="mt-1 text-xl font-extrabold">
+                    Giới thiệu chuyên gia
+                  </h2>
+                </div>
+              </div>
               {profileQuery.isLoading ? (
-                <div className="mt-4 space-y-3">
+                <div className="mt-6 space-y-3">
                   <Skeleton className="h-4 w-full" />
                   <Skeleton className="h-4 w-5/6" />
                   <Skeleton className="h-4 w-2/3" />
                 </div>
               ) : profileQuery.isError ? (
-                <div className="mt-4 border-l-2 border-amber-400 pl-4">
+                <div className="mt-6 border-l-2 border-amber-400 pl-4">
                   <p className="font-bold">Thông tin hồ sơ không khả dụng</p>
                   <p className="mt-1 text-sm text-muted-foreground">
                     Thông tin hồ sơ bổ sung hiện không khả dụng.
@@ -229,29 +243,32 @@ function ExpertPublicProfile({
                   </Button>
                 </div>
               ) : (
-                <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-7 text-muted-foreground">
+                <p className="mt-6 max-w-3xl whitespace-pre-wrap break-words border-l-2 border-primary/30 pl-4 text-[15px] leading-7 text-foreground/80">
                   {profile?.bio?.trim() ||
                     "Chuyên gia này chưa thêm phần giới thiệu công khai."}
                 </p>
               )}
             </section>
 
-            <aside className="space-y-6 border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-              <section>
+            <aside className="border-t border-border bg-muted/20 lg:border-l lg:border-t-0">
+              <section className="px-6 py-7">
                 <h2 className="text-sm font-extrabold uppercase">
                   Kinh nghiệm
                 </h2>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {yearsOfExperience} năm
+                <p className="mt-3 text-2xl font-black text-foreground">
+                  {yearsOfExperience}
+                  <span className="ml-1 text-sm font-semibold text-muted-foreground">
+                    năm
+                  </span>
                 </p>
               </section>
 
-              <section>
+              <section className="border-t border-border px-6 py-7">
                 <h2 className="text-sm font-extrabold uppercase">Kỹ năng</h2>
                 {skills.length > 0 ? (
                   <div className="mt-3 flex flex-wrap gap-2">
                     {skills.map((skill) => (
-                      <Badge key={skill} variant="secondary">
+                      <Badge key={skill} variant="secondary" className="rounded-md px-2.5 py-1">
                         {skill}
                       </Badge>
                     ))}
@@ -293,14 +310,14 @@ function ExpertPublicProfile({
                 {services.map((service) => (
                   <Card
                     key={service.serviceId}
-                    className="h-full overflow-hidden rounded-md shadow-none"
+                    className="group flex h-full flex-col overflow-hidden rounded-md shadow-none transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md focus-within:-translate-y-1 focus-within:border-primary/40 focus-within:shadow-md focus-within:ring-2 focus-within:ring-primary/10"
                   >
                     <div className="aspect-[4/3] overflow-hidden border-b bg-muted/45 p-2">
                       {service.serviceImage ? (
                         <img
                           src={service.serviceImage}
                           alt={service.serviceName}
-                          className="size-full rounded-sm object-contain"
+                          className="size-full rounded-sm object-contain transition-transform duration-200 group-hover:scale-[1.02] group-focus-within:scale-[1.02]"
                         />
                       ) : (
                         <div className="flex size-full items-center justify-center text-xs font-semibold text-muted-foreground">
@@ -308,18 +325,39 @@ function ExpertPublicProfile({
                         </div>
                       )}
                     </div>
-                    <div className="p-4">
+                    <div className="flex flex-1 flex-col p-4">
                       <h3 className="line-clamp-2 min-h-12 font-extrabold leading-6">
                         {service.serviceName}
                       </h3>
                       <p className="mt-2 text-lg font-black text-primary">
                         {formatServiceFee(service.serviceFee, service.currency)}
                       </p>
-                      <div className="mt-3 flex items-center justify-between gap-3">
-                        <ExpertRatingStars rating={service.rating ?? 0} />
-                        <span className="shrink-0 text-xs text-muted-foreground">
-                          {service.ratingCount ?? 0} lượt đánh giá
-                        </span>
+                      <div className="relative mt-auto flex min-h-20 flex-col items-stretch gap-2 border-t border-border pt-3 md:min-h-10 md:flex-row md:items-center md:gap-3">
+                        <ExpertRatingStars
+                          rating={service.rating ?? 0}
+                          className="shrink-0"
+                        />
+                        {(service.ratingCount ?? 0) > 0 ? (
+                          <>
+                            <span className="ml-auto hidden shrink-0 text-xs text-muted-foreground transition-opacity duration-200 md:block md:group-hover:opacity-0 md:group-focus-within:opacity-0">
+                              {service.ratingCount} lượt đánh giá
+                            </span>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              className="h-8 w-full shrink-0 gap-1.5 rounded-md px-2 text-xs font-bold text-primary hover:bg-primary/5 hover:text-primary md:pointer-events-none md:absolute md:right-0 md:w-auto md:translate-y-1 md:opacity-0 md:transition-all md:duration-200 md:group-hover:pointer-events-auto md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100 md:focus-visible:pointer-events-auto md:focus-visible:translate-y-0 md:focus-visible:opacity-100"
+                              onClick={() => setReviewService(service)}
+                            >
+                              <MessageSquareText className="size-3.5" />
+                              Xem chi tiết đánh giá
+                              <ChevronRight className="size-3.5" />
+                            </Button>
+                          </>
+                        ) : (
+                          <span className="ml-auto text-xs text-muted-foreground">
+                            Chưa có đánh giá
+                          </span>
+                        )}
                       </div>
                     </div>
                   </Card>
@@ -329,8 +367,17 @@ function ExpertPublicProfile({
           </section>
         ) : null}
 
-        {activeTab === "reviews" ? (
-          <ExpertReviewsPanel expertProfileId={expertProfileId} />
+        {reviewService ? (
+          <ExpertReviewsPanel
+            key={reviewService.serviceId}
+            expertProfileId={expertProfileId}
+            expertServiceId={reviewService.serviceId}
+            open
+            serviceName={reviewService.serviceName}
+            onOpenChange={(open) => {
+              if (!open) setReviewService(null);
+            }}
+          />
         ) : null}
       </div>
     </div>

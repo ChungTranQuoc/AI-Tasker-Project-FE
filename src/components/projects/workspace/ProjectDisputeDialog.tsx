@@ -58,8 +58,8 @@ const ProjectDisputeDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="grid max-h-[min(94vh,900px)] !w-[min(820px,calc(100vw-2rem))] !max-w-none grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden p-0">
-        <DialogHeader className="border-b px-6 py-5 lg:px-8">
+      <DialogContent className="grid max-h-[min(90vh,720px)] !w-[min(720px,calc(100vw-2rem))] !max-w-none grid-rows-[auto_minmax(0,1fr)_auto] gap-0 overflow-hidden p-0">
+        <DialogHeader className="border-b px-5 py-4 sm:px-6">
           <DialogTitle className="flex items-center gap-2">
             <Flag className="size-4" />
             Mở tranh chấp dự án
@@ -69,16 +69,16 @@ const ProjectDisputeDialog = ({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="min-h-0 overflow-y-auto px-6 py-5 lg:px-8">
-          <div className="space-y-5">
+        <div className="min-h-0 overflow-y-auto px-5 py-4 sm:px-6">
+          <div className="space-y-4">
             {projectTitle ? (
-              <div className="min-w-0 rounded-md border bg-muted/40 px-4 py-3 text-sm">
+              <div className="min-w-0 rounded-md border bg-muted/40 px-3 py-2.5 text-sm">
                 <span className="font-semibold">Dự án:</span> {projectTitle}
               </div>
             ) : null}
 
             {latestDeliverableId ? (
-              <label className="flex items-start gap-3 rounded-md border p-4 text-sm">
+              <label className="flex items-start gap-3 rounded-md border p-3 text-sm">
                 <Checkbox
                   checked={attachDeliverable}
                   disabled={isSubmitting}
@@ -97,7 +97,7 @@ const ProjectDisputeDialog = ({
               </label>
             ) : null}
 
-            <div className="flex gap-3 rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+            <div className="flex gap-3 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
               <AlertTriangle className="mt-0.5 size-4 shrink-0" />
               <p>
                 Sau khi gửi, các thao tác cột mốc sẽ tạm dừng cho đến khi quản trị viên từ chối hoặc giải quyết tranh chấp.
@@ -110,7 +110,7 @@ const ProjectDisputeDialog = ({
                 value={reason}
                 disabled={isSubmitting}
                 placeholder="Mô tả sự việc và nội dung quản trị viên cần xem xét."
-                minHeightClassName="min-h-72"
+                minHeightClassName="min-h-32"
                 ariaLabel="Lý do tranh chấp"
                 onChange={setReason}
               />
@@ -122,7 +122,7 @@ const ProjectDisputeDialog = ({
                 value={evidence}
                 disabled={isSubmitting}
                 placeholder="Thêm liên kết, ghi chú, tiêu chí nghiệm thu và nội dung tin nhắn đã sao chép."
-                minHeightClassName="min-h-56"
+                minHeightClassName="min-h-28"
                 ariaLabel="Bằng chứng tranh chấp"
                 onChange={setEvidence}
               />
@@ -130,12 +130,12 @@ const ProjectDisputeDialog = ({
           </div>
         </div>
 
-        <DialogFooter className="border-t bg-muted/25 px-6 py-4 lg:px-8">
+        <DialogFooter className="m-0 border-t bg-muted/25 px-5 py-3 sm:px-6">
           <Button
             type="button"
             variant="outline"
             disabled={isSubmitting}
-            className="h-11 min-w-28 rounded-md border-border bg-background px-5 text-sm font-semibold text-foreground hover:border-primary/40 hover:bg-orange-50"
+            className="h-10 min-w-28 rounded-md border-border bg-background px-5 text-sm font-semibold text-foreground hover:border-primary/40 hover:bg-orange-50"
             onClick={() => onOpenChange(false)}
           >
             Hủy
@@ -143,7 +143,7 @@ const ProjectDisputeDialog = ({
           <Button
             type="button"
             disabled={isSubmitting}
-            className="h-11 min-w-36 rounded-md px-5 text-sm font-bold shadow-md shadow-primary/25"
+            className="h-10 min-w-36 rounded-md px-5 text-sm font-bold shadow-md shadow-primary/25"
             onClick={handleSubmit}
           >
             {isSubmitting ? <Spinner /> : <Flag className="size-4" />}

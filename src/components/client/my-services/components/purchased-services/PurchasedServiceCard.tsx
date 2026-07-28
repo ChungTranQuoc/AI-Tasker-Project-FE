@@ -88,7 +88,7 @@ const PurchasedServiceCard = ({
                 ) : (
                   <Star className="size-3.5" />
                 )}
-                {isReviewed ? "Đã duyệt" : "Xem xét"}
+                {isReviewed ? "Đã đánh giá" : "Đánh giá"}
               </Button>
             </div>
 
