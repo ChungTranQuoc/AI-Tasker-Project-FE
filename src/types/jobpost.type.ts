@@ -23,6 +23,8 @@ export type CreateJobPostPayload = {
 };
 
 export type JobPostDraft = CreateJobPostPayload & {
+  isValid?: boolean;
+  rejectionReason?: string | null;
   skills?: Array<{ skillId: number }>;
 };
 

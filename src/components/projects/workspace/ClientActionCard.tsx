@@ -5,6 +5,7 @@ import { getClientWaitingText } from "@/components/projects/workspace/workspaceH
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
+import { useInvitationDeadlineCountdown } from "@/hooks/useInvitationDeadlineCountdown";
 import type { ProjectMilestone } from "@/types/project.type";
 
 type ClientActionCardProps = {
@@ -18,7 +19,20 @@ type ClientActionCardProps = {
   onApprove: () => void;
   onRequestRevision: () => void;
   onOpenDispute: () => void;
+  onAutoReleaseExpire: () => void;
 };
+
+function formatDateTime(value?: string | null) {
+  if (!value) return null;
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+
+  return new Intl.DateTimeFormat("vi-VN", {
+    dateStyle: "short",
+    timeStyle: "medium",
+  }).format(date);
+}
 
 const ClientActionCard = ({
   milestone,
@@ -31,10 +45,20 @@ const ClientActionCard = ({
   onApprove,
   onRequestRevision,
   onOpenDispute,
+  onAutoReleaseExpire,
 }: ClientActionCardProps) => {
   const canApprove = milestone?.canApprove === true;
   const isFinalStep = milestone?.currentStep === "FINAL_CONFIRMATION";
   const canRequestRevision = milestone?.canRequestRevision === true;
+  const autoReleaseAt = isFinalStep ? milestone?.autoReleaseAt : null;
+  const autoReleaseCountdown = useInvitationDeadlineCountdown({
+    deadline: autoReleaseAt,
+    enabled:
+      !isLocked &&
+      milestone?.status === "WAITING_CLIENT_REVIEW" &&
+      Boolean(autoReleaseAt),
+    onExpire: onAutoReleaseExpire,
+  });
   const approveLabel = isFinalStep
     ? "Xác nhận hoàn thành và giải ngân ký quỹ"
     : "Phê duyệt";
@@ -49,6 +73,20 @@ const ClientActionCard = ({
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
+        {!isLocked && autoReleaseAt ? (
+          <div className="rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">
+            <p className="flex items-center gap-2 font-semibold">
+              <Clock className="size-4 shrink-0" />
+              Hạn nghiệm thu: {formatDateTime(autoReleaseAt)}
+            </p>
+            <p className="mt-1 text-xs leading-5 text-amber-800">
+              {autoReleaseCountdown.isExpired
+                ? "Đã đến hạn, đang đồng bộ trạng thái giải ngân từ hệ thống."
+                : `Còn ${autoReleaseCountdown.label} trước khi hệ thống tự động giải ngân cho chuyên gia.`}
+            </p>
+          </div>
+        ) : null}
+
         {isLocked ? (
           <EmptyInline
             icon={AlertTriangle}

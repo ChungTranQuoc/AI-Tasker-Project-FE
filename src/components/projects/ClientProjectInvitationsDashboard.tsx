@@ -91,20 +91,7 @@ function canHavePaymentDeadline(invitation: InvitationResponse) {
 }
 
 function getPaymentDeadline(invitation: InvitationResponse) {
-  if (invitation.paymentDeadline) {
-    return invitation.paymentDeadline;
-  }
-
-  if (!canHavePaymentDeadline(invitation) || !invitation.respondedAt) {
-    return null;
-  }
-
-  const respondedAt = new Date(invitation.respondedAt);
-  if (Number.isNaN(respondedAt.getTime())) {
-    return null;
-  }
-
-  return new Date(respondedAt.getTime() + 24 * 60 * 60 * 1000).toISOString();
+  return invitation.paymentDeadline ?? null;
 }
 
 function isPaymentDeadlineExpired(invitation: InvitationResponse) {

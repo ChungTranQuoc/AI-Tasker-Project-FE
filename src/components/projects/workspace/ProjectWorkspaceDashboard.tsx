@@ -101,8 +101,6 @@ const ProjectWorkspaceDashboard = () => {
   const isProjectClosed = statusSignals.some((status) =>
     ["CANCELED", "COMPLETED"].includes(status),
   );
-  const isFinalConfirmationStep =
-    milestone?.currentStep === "FINAL_CONFIRMATION";
   const isProjectActionLocked =
     Boolean(project) &&
     (isProjectDisputed ||
@@ -120,8 +118,7 @@ const ProjectWorkspaceDashboard = () => {
       : "Khoản ký quỹ phải được thanh toán và dự án phải hoạt động trước khi có thể thao tác trong không gian làm việc.";
   const canOpenDispute =
     (project?.canOpenDispute ?? projectWorkspaceStatus === "ACTIVE") &&
-    !isProjectActionLocked &&
-    !isFinalConfirmationStep;
+    !isProjectActionLocked;
 
   const handleIncomingMessage = useCallback((message: MessageResponse) => {
     setLiveMessages((current) =>
@@ -371,6 +368,7 @@ const ProjectWorkspaceDashboard = () => {
               onApprove={handleApproveMilestone}
               onRequestRevision={handleRequestRevision}
               onOpenDispute={() => setIsDisputeDialogOpen(true)}
+              onAutoReleaseExpire={handleRefresh}
             />
           )}
 

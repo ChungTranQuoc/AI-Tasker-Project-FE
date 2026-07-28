@@ -89,6 +89,7 @@ export type ProjectMilestone = {
   step1ApprovedAt?: string | null;
   step2ApprovedAt?: string | null;
   finalApprovedAt?: string | null;
+  autoReleaseAt?: string | null;
   canApprove?: boolean;
   canRequestRevision?: boolean;
 };

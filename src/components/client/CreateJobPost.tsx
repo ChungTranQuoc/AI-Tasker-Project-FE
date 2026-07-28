@@ -27,6 +27,8 @@ import {
 } from "@/validation/createJobPost";
 
 type JobPostAiDraftResult = {
+  isValid?: boolean | null;
+  rejectionReason?: string | null;
   title?: string | null;
   requirementDescription?: string | null;
   businessGoal?: string | null;
@@ -103,6 +105,17 @@ function CreateJobPost() {
     mutationFn: jobPostApi.createJobPostByAIDraft,
     onSuccess: (response) => {
       const result = getAiDraftResult(response);
+
+      if (result.isValid === false) {
+        const message =
+          result.rejectionReason?.trim() ||
+          "Nội dung chưa phù hợp với một dự án công nghệ hoặc AI.";
+
+        form.setError("title", { type: "server", message });
+        toast.error(message);
+        return;
+      }
+
       const timeline = parseTimeline(getAiDraftTimeline(result));
 
       form.reset({
