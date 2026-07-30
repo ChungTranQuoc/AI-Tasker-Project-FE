@@ -50,6 +50,7 @@ export type AIServiceFilter = {
   skillIds: number[];
   feeFrom: number;
   feeTo: number;
+  minRating: number;
 };
 
 export type AIServiceFilterRequest = {

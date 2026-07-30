@@ -1,4 +1,5 @@
-import { SlidersHorizontal } from "lucide-react";
+import { SlidersHorizontal, Star } from "lucide-react";
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { SpinnerButton } from "@/components/SpinnerButton";
@@ -25,6 +26,7 @@ type AIServiceFiltersProps = {
 };
 
 function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
+  const [hoveredRating, setHoveredRating] = useState(0);
   const { data: skills = [], isLoading: isLoadingSkills } = useQuery<Skill[]>({
     queryKey: ["skills"],
     queryFn: skillApi.getSkills,
@@ -40,20 +42,21 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
   const selectedCategoryValue =
     value.categoryId > 0 ? value.categoryId.toString() : "all";
   const selectedSkillValue = value.skillIds[0]?.toString() ?? "all";
+  const visibleRating = hoveredRating || value.minRating;
 
   return (
     <aside className="w-full space-y-4 lg:sticky lg:top-20 lg:z-20 lg:self-start">
       <Card className="border-border bg-card shadow-sm">
-        <CardHeader className="border-b p-4">
-          <CardTitle className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wide">
+        <CardHeader className="border-b p-3">
+          <CardTitle className="flex items-center gap-2 text-xs font-extrabold uppercase">
             <SlidersHorizontal className="size-4" />
             Bộ lọc
           </CardTitle>
         </CardHeader>
 
-        <CardContent className="space-y-6 p-4">
-          <label className="block space-y-2.5">
-            <span className="text-sm font-bold">Danh mục</span>
+        <CardContent className="space-y-4 p-3">
+          <label className="block space-y-1.5">
+            <span className="text-xs font-bold">Danh mục</span>
             {isLoadingCategories ? (
               <SpinnerButton />
             ) : (
@@ -67,7 +70,7 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
                   })
                 }
               >
-                <SelectTrigger className="h-10 w-full bg-background">
+                <SelectTrigger className="h-9 w-full bg-background text-sm">
                   <SelectValue placeholder="Chọn danh mục" />
                 </SelectTrigger>
                 <SelectContent>
@@ -85,8 +88,8 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
             )}
           </label>
 
-          <label className="block space-y-2.5">
-            <span className="text-sm font-bold">Kỹ năng</span>
+          <label className="block space-y-1.5">
+            <span className="text-xs font-bold">Kỹ năng</span>
             {isLoadingSkills ? (
               <SpinnerButton />
             ) : (
@@ -100,7 +103,7 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
                   })
                 }
               >
-                <SelectTrigger className="h-10 w-full bg-background">
+                <SelectTrigger className="h-9 w-full bg-background text-sm">
                   <SelectValue placeholder="Chọn kỹ năng" />
                 </SelectTrigger>
                 <SelectContent>
@@ -118,10 +121,54 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
             )}
           </label>
 
-          <div className="space-y-3">
-            <span className="text-sm font-bold">Phí (VND)</span>
-            <div className="grid gap-3">
-              <label className="block space-y-1.5">
+          <fieldset className="space-y-1.5">
+            <legend className="text-xs font-bold">Đánh giá</legend>
+            <div
+              className="flex w-fit gap-0.5"
+              onMouseLeave={() => setHoveredRating(0)}
+            >
+              {[1, 2, 3, 4, 5].map((rating) => {
+                const isActive = rating <= visibleRating;
+
+                return (
+                  <button
+                    key={rating}
+                    type="button"
+                    className="rounded-sm p-0.5 outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
+                    aria-label={`Từ ${rating} sao`}
+                    aria-pressed={value.minRating === rating}
+                    onMouseEnter={() => setHoveredRating(rating)}
+                    onFocus={() => setHoveredRating(rating)}
+                    onBlur={() => setHoveredRating(0)}
+                    onClick={() =>
+                      onChange({
+                        ...value,
+                        minRating: value.minRating === rating ? 0 : rating,
+                      })
+                    }
+                  >
+                    <Star
+                      className={
+                        isActive
+                          ? "size-5 fill-amber-400 text-amber-400"
+                          : "size-5 text-muted-foreground/45"
+                      }
+                    />
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-xs font-medium text-muted-foreground">
+              {value.minRating > 0
+                ? `Từ ${value.minRating} sao trở lên`
+                : "Tất cả mức đánh giá"}
+            </p>
+          </fieldset>
+
+          <div className="space-y-2">
+            <span className="text-xs font-bold">Phí (VND)</span>
+            <div className="grid grid-cols-2 gap-2">
+              <label className="block space-y-1">
                 <span className="text-xs font-semibold text-muted-foreground">
                   Từ
                 </span>
@@ -129,7 +176,7 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
                   inputMode="numeric"
                   value={value.feeFrom > 0 ? formatVndInput(value.feeFrom) : ""}
                   placeholder="Từ"
-                  className="h-10 bg-background"
+                  className="h-9 bg-background px-2 text-sm"
                   onChange={(event) =>
                     onChange({
                       ...value,
@@ -139,7 +186,7 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
                 />
               </label>
 
-              <label className="block space-y-1.5">
+              <label className="block space-y-1">
                 <span className="text-xs font-semibold text-muted-foreground">
                   Đến
                 </span>
@@ -147,7 +194,7 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
                   inputMode="numeric"
                   value={value.feeTo > 0 ? formatVndInput(value.feeTo) : ""}
                   placeholder="Đến"
-                  className="h-10 bg-background"
+                  className="h-9 bg-background px-2 text-sm"
                   onChange={(event) =>
                     onChange({
                       ...value,
@@ -162,13 +209,14 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
           <Button
             type="button"
             variant="outline"
-            className="w-full rounded-md font-bold"
+            className="h-9 w-full rounded-md text-sm font-bold"
             onClick={() => {
               onChange({
                 categoryId: 0,
                 skillIds: [],
                 feeFrom: 0,
                 feeTo: 0,
+                minRating: 0,
               });
             }}
           >

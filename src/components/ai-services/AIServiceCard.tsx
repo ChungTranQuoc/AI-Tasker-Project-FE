@@ -1,11 +1,16 @@
-import { Bot, ExternalLink, MessageSquareText, ShieldCheck } from "lucide-react";
+import {
+  Bot,
+  ExternalLink,
+  MessageSquareText,
+  ShieldCheck,
+  Star,
+} from "lucide-react";
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import AIServiceVideoDemoButton from "@/components/ai-services/AIServiceVideoDemoButton";
 import AIServiceExpertIdentity from "@/components/ai-services/AIServiceExpertIdentity";
 import ExpertReviewsPanel from "@/components/ratings/ExpertReviewsPanel";
-import ExpertRatingStars from "@/components/ratings/ExpertRatingStars";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -38,8 +43,8 @@ function AIServiceCard({ service }: { service: AIService }) {
   };
 
   return (
-    <Card className="group flex h-full min-w-0 flex-col overflow-hidden rounded-md border border-border bg-card shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_12px_30px_rgb(7_26_61/0.1)]">
-      <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border bg-muted/45">
+    <Card className="group flex h-[26rem] min-w-0 flex-col overflow-hidden rounded-md border border-border bg-card shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_12px_30px_rgb(7_26_61/0.1)]">
+      <div className="relative h-36 w-full shrink-0 overflow-hidden border-b border-border bg-muted/45">
         <div className="absolute right-2.5 top-2.5 z-10">
           {service.serviceStatus ? (
             <Badge
@@ -89,19 +94,30 @@ function AIServiceCard({ service }: { service: AIService }) {
           >
             {service.serviceName}
           </h2>
-          <p className="mt-1 text-lg font-black leading-6 text-primary">
-            {formatServiceFee(service.serviceFee, service.currency)}
-          </p>
-          <div className="mt-1 flex min-h-8 w-full items-center gap-2 px-0.5">
-            <ExpertRatingStars
-              rating={rating}
-              spread
-              className="min-w-0 flex-1 [&_svg]:size-6"
-            />
+          <div className="mt-1 flex min-h-6 items-center justify-between gap-2">
+            <p className="min-w-0 truncate text-lg font-black leading-6 text-primary">
+              {formatServiceFee(service.serviceFee, service.currency)}
+            </p>
+            <div
+              className="flex shrink-0 items-center gap-1.5"
+              aria-label={`${rating.toFixed(1)} trên 5 sao`}
+            >
+              <Star
+                className={
+                  rating > 0
+                    ? "size-[18px] fill-amber-400 text-amber-400"
+                    : "size-[18px] text-muted-foreground/45"
+                }
+                aria-hidden="true"
+              />
+              <span className="text-base font-black leading-5 text-foreground">
+                {rating.toFixed(1)}
+              </span>
+            </div>
           </div>
         </div>
 
-        <p className="mt-1 line-clamp-3 min-h-12 break-words text-[9px] leading-4 text-muted-foreground">
+        <p className="mt-1 line-clamp-2 min-h-8 break-words text-[9px] leading-4 text-muted-foreground">
           {getAIServiceText(service.serviceDescription)}
         </p>
 

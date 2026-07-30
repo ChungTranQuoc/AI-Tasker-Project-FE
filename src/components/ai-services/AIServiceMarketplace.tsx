@@ -44,6 +44,7 @@ function AIServiceMarketplace() {
     skillIds: [],
     feeFrom: 0,
     feeTo: 0,
+    minRating: 0,
   });
   const debouncedSearch = useDebouncedValue(search);
   const {
@@ -89,6 +90,16 @@ function AIServiceMarketplace() {
     });
   }, [publicAIServiceAuthorsQuery.data, services]);
 
+  const ratingFilteredServices = useMemo(
+    () =>
+      filter.minRating > 0
+        ? servicesWithAuthors.filter(
+            (service) => (service.rating ?? 0) >= filter.minRating,
+          )
+        : servicesWithAuthors,
+    [filter.minRating, servicesWithAuthors],
+  );
+
   const purchasedServiceIds = useMemo(
     () =>
       new Set(
@@ -102,14 +113,14 @@ function AIServiceMarketplace() {
   const availableServices = useMemo(
     () =>
       shouldLoadPurchasedServices && !purchasedServicesQuery.isError
-        ? servicesWithAuthors.filter(
+        ? ratingFilteredServices.filter(
             (service) => !purchasedServiceIds.has(service.serviceId),
           )
-        : servicesWithAuthors,
+        : ratingFilteredServices,
     [
       purchasedServiceIds,
       purchasedServicesQuery.isError,
-      servicesWithAuthors,
+      ratingFilteredServices,
       shouldLoadPurchasedServices,
     ],
   );

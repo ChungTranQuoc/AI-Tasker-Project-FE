@@ -9,6 +9,7 @@ import {
 import AIServiceDetailContent from "@/components/ai-services/AIServiceDetail/AIServiceDetailContent";
 import { aiServicesQueryKeys } from "@/hooks/useInfiniteAIServices";
 import { useMyPurchasedAIServices } from "@/hooks/useMyPurchasedAIServices";
+import { usePublicAIServiceAuthors } from "@/hooks/usePublicAIServiceAuthors";
 import { ROUTES } from "@/models/routePath";
 import { aiServiceApi } from "@/services/aiServiceApi";
 
@@ -23,6 +24,7 @@ function AIServiceDetailDashboard() {
   const purchasedServicesQuery = useMyPurchasedAIServices(
     isClient && isServiceIdValid,
   );
+  const publicServicesQuery = usePublicAIServiceAuthors();
 
   const {
     data,
@@ -53,10 +55,20 @@ function AIServiceDetailDashboard() {
         serviceIdValue,
     ),
   );
+  const publicService = publicServicesQuery.data?.find(
+    (service) => service.serviceId === serviceIdValue,
+  );
+  const service = {
+    ...data,
+    expertProfileId:
+      publicService?.expertProfileId ?? data.expertProfileId ?? undefined,
+    rating: publicService?.rating ?? data.rating ?? null,
+    ratingCount: publicService?.ratingCount ?? data.ratingCount ?? 0,
+  };
 
   return (
     <AIServiceDetailContent
-      service={data}
+      service={service}
       isExpert={isExpert}
       isPurchased={isPurchased}
       isPurchaseStatusLoading={purchasedServicesQuery.isLoading}
