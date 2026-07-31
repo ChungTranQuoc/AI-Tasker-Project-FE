@@ -2,6 +2,7 @@ import SectionCard from "@/components/dashboard/SectionCard";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Spinner } from "@/components/ui/spinner";
+import { formatStatusLabel } from "@/lib/statusLabel";
 import { ROUTES } from "@/models/routePath";
 import type { ProjectCard } from "@/types/project.type";
 import { useNavigate } from "react-router-dom";
@@ -25,16 +26,7 @@ function formatDate(value?: string | null) {
 }
 
 function formatStatus(value?: string | null) {
-  const statusLabels: Record<string, string> = {
-    ACTIVE: "Đang hoạt động",
-    CANCELED: "Đã hủy",
-    COMPLETED: "Đã hoàn thành",
-    DISPUTED: "Đang tranh chấp",
-    WAITING_ESCROW: "Chờ ký quỹ",
-    WAITING_EXPERT_ACCEPT: "Chờ chuyên gia chấp nhận",
-  };
-
-  return value ? statusLabels[value] ?? value.replaceAll("_", " ") : "Không xác định";
+  return formatStatusLabel(value);
 }
 
 function getProgress(project: ProjectCard) {

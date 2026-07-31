@@ -94,7 +94,15 @@ function AIServiceMarketplace() {
     () =>
       filter.minRating > 0
         ? servicesWithAuthors.filter(
-            (service) => (service.rating ?? 0) >= filter.minRating,
+            (service) => {
+              const rating = service.rating ?? 0;
+              return (
+                rating >= filter.minRating &&
+                (filter.minRating === 5
+                  ? rating <= 5
+                  : rating < filter.minRating + 1)
+              );
+            },
           )
         : servicesWithAuthors,
     [filter.minRating, servicesWithAuthors],

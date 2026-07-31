@@ -135,7 +135,7 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
                     key={rating}
                     type="button"
                     className="rounded-sm p-0.5 outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1"
-                    aria-label={`Từ ${rating} sao`}
+                    aria-label={`${rating} sao`}
                     aria-pressed={value.minRating === rating}
                     onMouseEnter={() => setHoveredRating(rating)}
                     onFocus={() => setHoveredRating(rating)}
@@ -160,7 +160,7 @@ function AIServiceFilters({ value, onChange }: AIServiceFiltersProps) {
             </div>
             <p className="text-xs font-medium text-muted-foreground">
               {value.minRating > 0
-                ? `Từ ${value.minRating} sao trở lên`
+                ? `${value.minRating} sao`
                 : "Tất cả mức đánh giá"}
             </p>
           </fieldset>

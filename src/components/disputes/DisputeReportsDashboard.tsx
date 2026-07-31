@@ -20,6 +20,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { formatWalletMoney } from "@/components/wallet/walletFormat";
 import { useMyDisputes } from "@/hooks/useDisputes";
 import { useMarkNotificationsReadByReference } from "@/hooks/useNotificationReads";
+import { formatStatusLabel } from "@/lib/statusLabel";
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/models/routePath";
 import type {
@@ -73,7 +74,9 @@ const projectStatusLabels: Record<string, string> = {
 };
 
 const formatProjectStatus = (status?: string | null) =>
-  status ? projectStatusLabels[status] ?? status.replaceAll("_", " ") : "Không có";
+  status
+    ? projectStatusLabels[status] ?? formatStatusLabel(status)
+    : "Không có";
 
 const formatDateTime = (value?: string | null) => {
   if (!value) return "N/A";

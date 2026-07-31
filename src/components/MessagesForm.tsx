@@ -1,10 +1,15 @@
 import { MessageSquare, Search, Send } from "lucide-react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "react-toastify";
 import { Card } from "./ui/card";
 import { Input } from "./ui/input";
 import { NavLink, useNavigate, useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/redux/store";
-import { useConversations } from "@/hooks/useConversations";
+import {
+  clearConversationUnreadCount,
+  useConversations,
+} from "@/hooks/useConversations";
 import {
   type FormEvent,
   useCallback,
@@ -25,10 +30,14 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { getFallBack } from "@/utils/getFallBack";
 import { useStompConversation } from "@/hooks/useStompConversationOptions";
 import { Button } from "./ui/button";
+import { messageApi } from "@/services/messagesApi";
+import { getApiErrorMessage } from "@/utils/apiErrorMessage";
 
 type ConversationGroup = {
   conversationId: number;
   unreadCount: number;
+  selectedConversationUnreadCount: number;
+  selectedConversationUpdatedAt?: string | null;
   displayName: string;
   avatarUrl?: string | null;
   conversationType: string;
@@ -44,9 +53,15 @@ const getConversationTimestamp = (conversation: ConversationResponse) =>
 const getTimestampValue = (value?: string | null) =>
   value ? new Date(value).getTime() : 0;
 
+const conversationTypeLabels: Record<string, string> = {
+  APPLICATION: "Ứng tuyển",
+  PROJECT: "Dự án",
+};
+
 function MessagesForm() {
   const { conversationId } = useParams();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const currentUser = useSelector((state: RootState) => state.currentUser);
 
   const selectedConversationId = conversationId
@@ -55,9 +70,12 @@ function MessagesForm() {
 
   const { data: conversations = [], isLoading } = useConversations();
   // Lấy lịch sử chat của conversation đang chọn.
-  const { data: historyMessages = [] } = useConversationMessages(
-    selectedConversationId,
-  );
+  const {
+    data: historyMessages = [],
+    dataUpdatedAt: historyUpdatedAt,
+    isFetchedAfterMount: isHistoryFetchedAfterMount,
+    isSuccess: isHistoryLoaded,
+  } = useConversationMessages(selectedConversationId);
 
   const [text, setText] = useState("");
   const [conversationSearch, setConversationSearch] = useState("");
@@ -99,6 +117,8 @@ function MessagesForm() {
         map.set(otherUserId, {
           conversationId: conversation.conversationId,
           unreadCount,
+          selectedConversationUnreadCount: unreadCount,
+          selectedConversationUpdatedAt: updatedAt,
           displayName,
           avatarUrl,
           conversationType: conversation.conversationType,
@@ -107,20 +127,37 @@ function MessagesForm() {
         return;
       }
 
-      const isNewer =
+      const isLatestGroupConversation =
         getTimestampValue(updatedAt) >= getTimestampValue(existing.updatedAt);
+      const isNewerSelectedConversation =
+        getTimestampValue(updatedAt) >=
+        getTimestampValue(existing.selectedConversationUpdatedAt);
+      const shouldSelectConversation =
+        unreadCount > 0
+          ? existing.selectedConversationUnreadCount === 0 ||
+            isNewerSelectedConversation
+          : existing.selectedConversationUnreadCount === 0 &&
+            isNewerSelectedConversation;
 
       map.set(otherUserId, {
-        conversationId: isNewer
+        conversationId: shouldSelectConversation
           ? conversation.conversationId
           : existing.conversationId,
         unreadCount: existing.unreadCount + unreadCount,
-        displayName: isNewer ? displayName : existing.displayName,
-        avatarUrl: isNewer ? avatarUrl : existing.avatarUrl,
-        conversationType: isNewer
+        selectedConversationUnreadCount: shouldSelectConversation
+          ? unreadCount
+          : existing.selectedConversationUnreadCount,
+        selectedConversationUpdatedAt: shouldSelectConversation
+          ? updatedAt
+          : existing.selectedConversationUpdatedAt,
+        displayName: isLatestGroupConversation
+          ? displayName
+          : existing.displayName,
+        avatarUrl: isLatestGroupConversation ? avatarUrl : existing.avatarUrl,
+        conversationType: isLatestGroupConversation
           ? conversation.conversationType
           : existing.conversationType,
-        updatedAt: isNewer ? updatedAt : existing.updatedAt,
+        updatedAt: isLatestGroupConversation ? updatedAt : existing.updatedAt,
       });
     });
 
@@ -147,6 +184,33 @@ function MessagesForm() {
         replace: true, // Thay URL hiện tại, không thêm lịch sử mới vào nút Back.
       });
   }, [groupedConversations, messagesRoot, navigate, selectedConversationId]);
+
+  const clearConversationUnread = useCallback(
+    (readConversationId: number) => {
+      void clearConversationUnreadCount(queryClient, readConversationId);
+    },
+    [queryClient],
+  );
+
+  // The history endpoint marks received messages as read. Keep the shared
+  // conversations cache in sync so both this list and the sidebar update.
+  useEffect(() => {
+    if (
+      !selectedConversationId ||
+      !isHistoryLoaded ||
+      !isHistoryFetchedAfterMount
+    ) {
+      return;
+    }
+
+    clearConversationUnread(selectedConversationId);
+  }, [
+    clearConversationUnread,
+    historyUpdatedAt,
+    isHistoryFetchedAfterMount,
+    isHistoryLoaded,
+    selectedConversationId,
+  ]);
 
   // Tin nhắn mới nhận từ WebSocket sẽ được lưu vào state này.
   const [liveMessages, setLiveMessages] = useState<MessageResponse[]>([]);
@@ -201,25 +265,45 @@ function MessagesForm() {
   );
 
   // Xử lý trạng thái đã xem.
-  const handleReadReceipt = useCallback((nextReceipt: ReadReceiptResponse) => {
-    setReceipt(nextReceipt);
-  }, []);
+  const handleReadReceipt = useCallback(
+    (nextReceipt: ReadReceiptResponse) => {
+      setReceipt(nextReceipt);
 
-  const { isConnected, sendMessage } = useStompConversation({
+      if (nextReceipt.readerId === currentUser?.userId) {
+        clearConversationUnread(nextReceipt.conversationId);
+      }
+    },
+    [clearConversationUnread, currentUser?.userId],
+  );
+
+  const { isConnected } = useStompConversation({
     conversationId: selectedConversationId,
     onMessage: handleIncomingMessage,
     onReadReceipt: handleReadReceipt,
+  });
+
+  const sendMessageMutation = useMutation({
+    mutationFn: messageApi.sendMessage,
+    onSuccess: (message) => {
+      handleIncomingMessage(message);
+      setText("");
+    },
+    onError: (error) => {
+      toast.error(getApiErrorMessage(error, "Không thể gửi tin nhắn"));
+    },
   });
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const content = text.trim();
-    if (!content) return;
+    if (!content || !selectedConversationId) return;
 
     setReceipt(null);
-    sendMessage(content);
-    setText("");
+    sendMessageMutation.mutate({
+      conversationId: selectedConversationId,
+      content,
+    });
   };
 
   return (
@@ -282,7 +366,8 @@ function MessagesForm() {
                       {item.displayName}
                     </p>
                     <p className="truncate text-xs text-muted-foreground">
-                      {item.conversationType}
+                      {conversationTypeLabels[item.conversationType] ??
+                        "Cuộc trò chuyện"}
                     </p>
                   </div>
                 </NavLink>
@@ -362,14 +447,14 @@ function MessagesForm() {
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Nhập tin nhắn..."
-                disabled={!isConnected}
+                disabled={sendMessageMutation.isPending}
                 className="h-11 rounded-full"
               />
 
               <Button
                 type="submit"
                 size="icon"
-                disabled={!text.trim() || !isConnected}
+                disabled={!text.trim() || sendMessageMutation.isPending}
                 className="size-11 rounded-full"
               >
                 <Send className="size-4" />

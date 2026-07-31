@@ -18,7 +18,7 @@ import { buildCreateJobPostPayload } from "@/utils/jobPostForm.utils";
 import { parseTimeline } from "@/utils/timeline";
 import { formatVndInput, parseVndInput } from "@/utils/vndFormat";
 import {
-  JOB_POST_TITLE_MIN_WORDS,
+  JOB_POST_TITLE_MIN_LENGTH,
   createJobPostSchema,
   type CreateJobPostFormValues,
 } from "@/validation/createJobPost";
@@ -143,7 +143,7 @@ function UpdateJobPost() {
                 className="h-11 border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
               />
               <p className="text-xs text-muted-foreground">
-                Sử dụng ít nhất {JOB_POST_TITLE_MIN_WORDS} từ.
+                Sử dụng ít nhất {JOB_POST_TITLE_MIN_LENGTH} ký tự.
               </p>
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
             </Field>

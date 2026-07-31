@@ -64,6 +64,7 @@ export type AIServiceFilterRequest = {
     skillIds: number[];
     feeFrom: number | null;
     feeTo: number | null;
+    minRating: number | null;
   };
 };
 

@@ -1,23 +1,9 @@
+import { formatStatusLabel } from "@/lib/statusLabel";
+
 // Các hàm định dạng dùng chung cho AI service card.
 
 export function formatAIServiceStatus(status?: string) {
-  if (!status) return "Không có thông tin";
-
-  const statusLabels: Record<string, string> = {
-    DRAFT: "Bản nháp",
-    PENDING_REVIEW: "Đang chờ xét duyệt",
-    OPEN: "Đang mở",
-    REJECTED: "Đã từ chối",
-    DELETED: "Đã xóa",
-  };
-
-  if (statusLabels[status]) return statusLabels[status];
-
-  return status
-    .toLowerCase()
-    .split("_")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
+  return formatStatusLabel(status);
 }
 
 export function formatServiceFee(value?: number, currency = "VND") {

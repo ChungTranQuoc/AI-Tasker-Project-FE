@@ -1,22 +1,10 @@
+import { formatStatusLabel } from "@/lib/statusLabel";
+
 // Các hàm định dạng chung cho job post, tránh lặp code trong nhiều component.
 // Card không tự format trực tiếp mà dùng helper từ myJobPostFormat.ts.
 
 export function formatStatus(status: string) {
-  const statusLabels: Record<string, string> = {
-    DRAFT: "Bản nháp",
-    OPEN: "Đang mở",
-    HIDDEN: "Đã ẩn",
-    CLOSED: "Đã đóng",
-    CANCELED: "Đã hủy",
-  };
-
-  if (statusLabels[status]) return statusLabels[status];
-
-  return status
-    .toLowerCase()
-    .split("_") // Tách chuỗi thành mảng dựa vào dấu _.
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" "); // Nối mảng lại thành chuỗi, cách nhau bằng dấu cách.
+  return formatStatusLabel(status);
 } // Hàm này đổi status BE trả về thành dạng dễ đọc trên UI.
 
 export function formatBudget(value?: number) {

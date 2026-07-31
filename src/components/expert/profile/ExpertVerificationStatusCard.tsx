@@ -1,6 +1,5 @@
 import { useState } from "react";
 import {
-  ExternalLink,
   FileCheck2,
   FileText,
   RefreshCcw,
@@ -14,6 +13,7 @@ import { toast } from "react-toastify";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import CertificateActions from "@/components/expert-verification/CertificateActions";
 import {
   Card,
   CardContent,
@@ -121,16 +121,11 @@ function ExpertVerificationStatusCard() {
         ) : null}
 
         {verification?.certificateUrl ? (
-          <Button variant="outline" asChild>
-            <a
-              href={verification.certificateUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <ExternalLink className="size-4" />
-              Mở chứng chỉ hiện tại
-            </a>
-          </Button>
+          <CertificateActions
+            certificateUrl={verification.certificateUrl}
+            className="max-w-sm"
+            fileName={`chung-chi-${user?.expertProfile?.expertProfileId ?? "chuyen-gia"}.pdf`}
+          />
         ) : null}
 
         {canResubmit ? (

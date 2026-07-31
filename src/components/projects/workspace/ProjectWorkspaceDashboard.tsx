@@ -39,6 +39,7 @@ import { useStompConversation } from "@/hooks/useStompConversationOptions";
 import { ROUTES } from "@/models/routePath";
 import type { RootState } from "@/redux/store";
 import { messageApi } from "@/services/messagesApi";
+import { getApiErrorMessage } from "@/utils/apiErrorMessage";
 import type { CreateDisputeRequest } from "@/types/dispute.type";
 import type { MessageResponse } from "@/types/message.type";
 
@@ -132,10 +133,11 @@ const ProjectWorkspaceDashboard = () => {
     mutationFn: messageApi.sendMessage,
     onSuccess: (message) => {
       handleIncomingMessage(message);
+      setMessageText("");
       void messagesQuery.refetch();
     },
-    onError: () => {
-      toast.error("Không thể gửi tin nhắn");
+    onError: (error) => {
+      toast.error(getApiErrorMessage(error, "Không thể gửi tin nhắn"));
     },
   });
   const currentMessages = useMemo(() => {
@@ -152,7 +154,7 @@ const ProjectWorkspaceDashboard = () => {
     );
   }, [conversationId, liveMessages, messagesQuery.data]);
 
-  const { isConnected, sendMessage } = useStompConversation({
+  const { isConnected } = useStompConversation({
     conversationId,
     onMessage: handleIncomingMessage,
   });
@@ -227,13 +229,7 @@ const ProjectWorkspaceDashboard = () => {
       return;
     }
 
-    if (isConnected) {
-      sendMessage(content);
-    } else {
-      sendMessageMutation.mutate({ conversationId, content });
-    }
-
-    setMessageText("");
+    sendMessageMutation.mutate({ conversationId, content });
   };
 
   if (!projectId) {

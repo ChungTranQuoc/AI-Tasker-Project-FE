@@ -20,6 +20,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { useDeleteInvitation } from "@/hooks/useInvitations";
 import { useDeleteProject, useMyProjects } from "@/hooks/useMyProjects";
 import { useMarkNotificationsReadByReference } from "@/hooks/useNotificationReads";
+import { formatStatusLabel } from "@/lib/statusLabel";
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/models/routePath";
 import type { ReferenceType } from "@/types/notification.type";
@@ -73,23 +74,7 @@ function formatDate(value?: string | null) {
 }
 
 function formatStatus(status: string) {
-  const statusLabels: Record<string, string> = {
-    ACTIVE: "Đang hoạt động",
-    CANCELED: "Đã hủy",
-    COMPLETED: "Đã hoàn thành",
-    DISPUTED: "Đang tranh chấp",
-    EXPIRED: "Đã hết hạn",
-    HELD: "Đang được giữ",
-    PAYMENT_EXPIRED: "Thanh toán đã hết hạn",
-    PENDING: "Đang chờ",
-    REJECTED: "Đã từ chối",
-    RELEASED: "Đã giải ngân",
-    UNPAID: "Chưa thanh toán",
-    WAITING_ESCROW: "Chờ ký quỹ",
-    WAITING_EXPERT_ACCEPT: "Chờ chuyên gia chấp nhận",
-  };
-
-  return statusLabels[status] ?? status.replaceAll("_", " ");
+  return formatStatusLabel(status);
 }
 
 function getDisplayDeadline(project: ProjectCard) {

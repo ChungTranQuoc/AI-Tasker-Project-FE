@@ -38,6 +38,7 @@ import { adminDisputesQueryKey, myDisputesQueryKey } from "@/hooks/useDisputes";
 import { myProjectsQueryKey } from "@/hooks/useMyProjects";
 import { useMarkNotificationsReadByReference } from "@/hooks/useNotificationReads";
 import { walletQueryKeys } from "@/hooks/useWalletDashboard";
+import { formatStatusLabel } from "@/lib/statusLabel";
 import { cn } from "@/lib/utils";
 import { disputeApi } from "@/services/disputeApi";
 import type { ApiError } from "@/types/ApiError.type";
@@ -105,7 +106,7 @@ const projectStatusLabels: Record<string, string> = {
 
 const formatProjectStatus = (status?: string | null) =>
   status
-    ? projectStatusLabels[status] ?? status.replaceAll("_", " ")
+    ? projectStatusLabels[status] ?? formatStatusLabel(status)
     : "Không có";
 
 const formatDateTime = (value?: string | null) => {

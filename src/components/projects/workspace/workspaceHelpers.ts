@@ -1,4 +1,5 @@
 import { stepLabels } from "@/components/projects/workspace/workspaceConstants";
+import { formatStatusLabel } from "@/lib/statusLabel";
 import type {
   MilestoneStatus,
   MilestoneStep,
@@ -8,23 +9,8 @@ import type {
   ProjectStep,
 } from "@/types/project.type";
 
-const statusLabels: Record<string, string> = {
-  ACTIVE: "Đang hoạt động",
-  CANCELED: "Đã hủy",
-  COMPLETED: "Đã hoàn thành",
-  CURRENT: "Hiện tại",
-  DISPUTED: "Đang tranh chấp",
-  DONE: "Hoàn thành",
-  HELD: "Đang được giữ",
-  LOCKED: "Đã khóa",
-  PENDING: "Đang chờ",
-  RELEASED: "Đã giải ngân",
-  REVISION_REQUESTED: "Đã yêu cầu chỉnh sửa",
-  WAITING_CLIENT_REVIEW: "Chờ khách hàng xem xét",
-};
-
 export const formatStatus = (status?: string | null) =>
-  status ? statusLabels[status] ?? status.replaceAll("_", " ") : "N/A";
+  formatStatusLabel(status);
 
 export const formatDate = (value?: string | null) => {
   if (!value) {

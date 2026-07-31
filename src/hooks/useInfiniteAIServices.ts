@@ -45,6 +45,7 @@ export function useInfiniteAIServices({
           skillIds: filter.skillIds,
           feeFrom: filter.feeFrom > 0 ? filter.feeFrom : null,
           feeTo: filter.feeTo > 0 ? filter.feeTo : null,
+          minRating: filter.minRating > 0 ? filter.minRating : null,
         },
       }),
     staleTime: 0,

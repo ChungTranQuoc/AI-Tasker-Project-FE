@@ -1,21 +1,16 @@
 import { errorForms } from "@/components/error/errorForm";
 import z from "zod";
 
-export const JOB_POST_TITLE_MIN_WORDS = 10;
-
-const countWords = (value: string) =>
-  value.trim().split(/\s+/).filter(Boolean).length;
-
-const hasMinimumWords = (value: string) =>
-  countWords(value) >= JOB_POST_TITLE_MIN_WORDS;
+export const JOB_POST_TITLE_MIN_LENGTH = 20;
 
 export const createJobPostSchema = z.object({
   title: z
     .string()
     .trim()
-    .refine(hasMinimumWords, {
-      message: `Tiêu đề dự án phải có ít nhất ${JOB_POST_TITLE_MIN_WORDS} từ`,
-    }),
+    .min(
+      JOB_POST_TITLE_MIN_LENGTH,
+      `Tiêu đề dự án phải có ít nhất ${JOB_POST_TITLE_MIN_LENGTH} ký tự`,
+    ),
   requirementDescription: z
     .string()
     .min(20, errorForms.MIN("Mô tả yêu cầu", 20)),
@@ -34,7 +29,13 @@ const optionalAiTextSchema = z.string().trim().optional();
 
 export const createJobPostAiDraftSchema = () =>
   z.object({
-    title: z.string().trim().min(1, errorForms.FIELD_REQUIRED("Tiêu đề")),
+    title: z
+      .string()
+      .trim()
+      .min(
+        JOB_POST_TITLE_MIN_LENGTH,
+        `Tiêu đề dự án phải có ít nhất ${JOB_POST_TITLE_MIN_LENGTH} ký tự`,
+      ),
     requirementDescription: optionalAiTextSchema,
     businessGoal: optionalAiTextSchema,
     mainFeatures: optionalAiTextSchema,

@@ -14,6 +14,10 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { formatVndInput, parseVndInput } from "@/utils/vndFormat";
 import type { CreateAIServiceFormValues } from "@/validation/createAIService";
+import {
+  AI_SERVICE_DESCRIPTION_MAX_LENGTH,
+  AI_SERVICE_NAME_MAX_LENGTH,
+} from "@/validation/aiServiceRules";
 
 type FileUploadControlProps = {
   id: string;
@@ -106,6 +110,7 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
               <>
                 <Input
                   {...field}
+                  maxLength={AI_SERVICE_NAME_MAX_LENGTH}
                   aria-invalid={fieldState.invalid}
                   placeholder="Ví dụ: LLM tinh chỉnh cho phân tích tài chính"
                   className="h-14 border-border bg-card text-base text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
@@ -150,6 +155,7 @@ function CreateAIServiceFields({ control }: CreateAIServiceFieldsProps) {
                 <Textarea
                   {...field}
                   rows={6}
+                  maxLength={AI_SERVICE_DESCRIPTION_MAX_LENGTH}
                   aria-invalid={fieldState.invalid}
                   placeholder="Mô tả dịch vụ, phương pháp kỹ thuật, kết quả mong đợi và những gì khách hàng sẽ nhận được..."
                   className="resize-none border-border bg-card text-base text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"

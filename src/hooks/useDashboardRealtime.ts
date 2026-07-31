@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import SockJS from "sockjs-client";
 
 import { aiServicesQueryKeys } from "@/hooks/useInfiniteAIServices";
+import { clearConversationUnreadCount } from "@/hooks/useConversations";
 import { adminDisputesQueryKey, myDisputesQueryKey } from "@/hooks/useDisputes";
 import { myProjectsQueryKey } from "@/hooks/useMyProjects";
 import { myPurchasedAIServicesQueryKey } from "@/hooks/useMyPurchasedAIServices";
@@ -177,7 +178,13 @@ export const useDashboardRealtime = ({
       const walletId = event.walletId ?? event.referenceId;
       const conversationId = event.conversationId ?? event.referenceId;
 
-      if (referenceType === "CONVERSATION") {
+      if (
+        referenceType === "CONVERSATION" &&
+        eventType === "CONVERSATION_READ" &&
+        conversationId
+      ) {
+        void clearConversationUnreadCount(queryClient, conversationId);
+      } else if (referenceType === "CONVERSATION") {
         invalidateConversations(conversationId);
       }
 

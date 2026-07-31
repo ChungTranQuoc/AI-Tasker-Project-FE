@@ -20,7 +20,7 @@ import { buildCreateJobPostPayload } from "@/utils/jobPostForm.utils";
 import { parseTimeline } from "@/utils/timeline";
 import { formatVndInput, parseVndInput } from "@/utils/vndFormat";
 import {
-  JOB_POST_TITLE_MIN_WORDS,
+  JOB_POST_TITLE_MIN_LENGTH,
   createJobPostAiDraftSchema,
   createJobPostSchema,
   type CreateJobPostFormValues,
@@ -79,7 +79,8 @@ function CreateJobPost() {
     },
   });
   const titleValue = form.watch("title");
-  const canUseAiFromTitle = isAiDraftStep && titleValue.trim().length > 0;
+  const canUseAiFromTitle =
+    isAiDraftStep && titleValue.trim().length >= JOB_POST_TITLE_MIN_LENGTH;
 
   const createJobPostMutation = useMutation({
     mutationFn: jobPostApi.createJobPost,
@@ -226,7 +227,7 @@ function CreateJobPost() {
                 className="h-11 border-border bg-card text-foreground placeholder:text-muted-foreground focus-visible:ring-ring"
               />
               <p className="text-xs text-muted-foreground">
-                Sử dụng ít nhất {JOB_POST_TITLE_MIN_WORDS} từ.
+                Sử dụng ít nhất {JOB_POST_TITLE_MIN_LENGTH} ký tự.
               </p>
 
               {fieldState.error && <FieldError errors={[fieldState.error]} />}

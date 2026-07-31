@@ -2,6 +2,7 @@ import { CalendarCheck2, CreditCard, FileText, ReceiptText } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge";
 import { formatWalletMoney } from "@/components/wallet/walletFormat";
+import { formatStatusLabel } from "@/lib/statusLabel";
 import { cn } from "@/lib/utils";
 import type { InvoiceResponse } from "@/types/payment.type";
 
@@ -135,8 +136,7 @@ const InvoicePanel = ({ className, invoice, title = "Hóa đơn" }: InvoicePanel
   const isDisputeInvoice = invoice.invoiceType === "DISPUTE_RESOLUTION";
   const paymentMethod =
     formatInvoiceToken(invoice.paymentMethod) ?? invoice.paymentMethod;
-  const invoiceStatus =
-    formatInvoiceToken(invoice.invoiceStatus) ?? invoice.invoiceStatus;
+  const invoiceStatus = formatStatusLabel(invoice.invoiceStatus);
   const amountRows = [
     {
       label: isDisputeInvoice ? "Chuyên gia đã nhận" : "Tạm tính",

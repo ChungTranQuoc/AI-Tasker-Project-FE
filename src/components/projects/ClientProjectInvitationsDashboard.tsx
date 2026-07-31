@@ -44,6 +44,7 @@ import {
 import { useInvitationDeadlineCountdown } from "@/hooks/useInvitationDeadlineCountdown";
 import { myProjectsQueryKey, useMyProjects } from "@/hooks/useMyProjects";
 import { useMarkNotificationsReadByReference } from "@/hooks/useNotificationReads";
+import { formatStatusLabel } from "@/lib/statusLabel";
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/models/routePath";
 import { paymentApi } from "@/services/paymentApi";
@@ -58,16 +59,7 @@ import { toast } from "react-toastify";
 const INVITATION_REFERENCE_TYPES: ReferenceType[] = ["INVITATION"];
 
 function formatStatus(status: string) {
-  const statusLabels: Record<string, string> = {
-    ACCEPTED: "Đã chấp nhận",
-    CANCELED: "Đã hủy",
-    EXPIRED: "Đã hết hạn",
-    PAYMENT_EXPIRED: "Thanh toán đã hết hạn",
-    PENDING: "Đang chờ",
-    REJECTED: "Đã từ chối",
-  };
-
-  return statusLabels[status] ?? status.replaceAll("_", " ");
+  return formatStatusLabel(status);
 }
 
 function getClientProjectPath(projectId?: number | null) {

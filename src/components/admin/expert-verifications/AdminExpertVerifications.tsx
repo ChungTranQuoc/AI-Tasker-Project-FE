@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   BadgeCheck,
-  ExternalLink,
   FileCheck2,
   RefreshCcw,
   ShieldCheck,
@@ -9,6 +8,7 @@ import {
 } from "lucide-react";
 
 import ConfirmActionDialog from "@/components/common/ConfirmActionDialog";
+import CertificateActions from "@/components/expert-verification/CertificateActions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -186,20 +186,11 @@ function AdminExpertVerifications() {
                       </div>
                     </td>
                     <td className="px-4 py-5">
-                      <Button
-                        variant="outline"
-                        className="w-full justify-center whitespace-normal"
-                        asChild
-                      >
-                        <a
-                          href={verification.certificateUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          <ExternalLink className="size-4" />
-                          Mở chứng chỉ
-                        </a>
-                      </Button>
+                      <CertificateActions
+                        certificateUrl={verification.certificateUrl}
+                        className="min-w-56"
+                        fileName={`chung-chi-${verification.expertProfileId ?? verification.verificationId}.pdf`}
+                      />
                     </td>
                     <td className="px-4 py-5">
                       <Badge

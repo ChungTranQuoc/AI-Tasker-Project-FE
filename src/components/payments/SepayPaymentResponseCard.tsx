@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatWalletMoney } from "@/components/wallet/walletFormat";
+import { formatStatusLabel } from "@/lib/statusLabel";
 import { cn } from "@/lib/utils";
 import type { SepayPaymentResponse } from "@/types/payment.type";
 import { safeSubmitSepayCheckoutForm } from "@/utils/safeSubmitSepayCheckoutForm";
@@ -126,7 +127,7 @@ const SepayPaymentResponseCard = ({
                   getStatusClassName(payment.paymentStatus),
                 )}
               >
-                {formatLabel(payment.paymentStatus)}
+                {formatStatusLabel(payment.paymentStatus)}
               </Badge>
             ) : null}
           </div>

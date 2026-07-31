@@ -95,7 +95,9 @@ function CreateAIService() {
 
       <form
         id="create-ai-service-form"
-        onSubmit={form.handleSubmit(onSubmit)}
+        onSubmit={form.handleSubmit(onSubmit, () => {
+          toast.error("Vui lòng kiểm tra lại các trường chưa hợp lệ");
+        })}
         className="rounded-xl border bg-card p-10 shadow-sm"
       >
         <CreateAIServiceFields control={form.control} />

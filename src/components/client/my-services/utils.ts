@@ -1,5 +1,6 @@
 import type { ClientServiceResponse } from "@/types/aiService.type";
 import type { ProjectCard as ProjectCardType } from "@/types/project.type";
+import { formatStatusLabel } from "@/lib/statusLabel";
 
 export const formatDate = (value?: string | null) => {
   if (!value) return "N/A";
@@ -29,20 +30,8 @@ export const formatCurrency = (
   return value.toLocaleString("vi-VN") + " " + (currency || "VND");
 };
 
-const statusLabels: Record<string, string> = {
-  ACTIVE: "Đang hoạt động",
-  CANCELED: "Đã hủy",
-  COMPLETED: "Đã hoàn thành",
-  DISPUTED: "Đang tranh chấp",
-  HELD: "Đang được giữ",
-  OPEN: "Đang mở",
-  PENDING: "Đang chờ",
-  REJECTED: "Đã từ chối",
-  RELEASED: "Đã giải ngân",
-};
-
 export const formatStatus = (value?: string | null) =>
-  value ? statusLabels[value] ?? value.replaceAll("_", " ") : "N/A";
+  formatStatusLabel(value);
 
 export const getPurchasedDescription = (item: ClientServiceResponse) =>
   item.description ??
