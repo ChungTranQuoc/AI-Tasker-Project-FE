@@ -11,6 +11,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatBudget } from "@/lib/myJobPostFormat";
+import { normalizeTimelineLabel } from "@/utils/timeline";
 import type { ExpertApplicationResponse } from "@/types/application.type";
 
 type ApplicationNotificationPanelProps = {
@@ -129,7 +130,9 @@ function ApplicationNotificationPanel({
                       {application.estimatedTimeline ? (
                         <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-1">
                           <Clock3 className="size-3" />
-                          {application.estimatedTimeline}
+                          {normalizeTimelineLabel(
+                            application.estimatedTimeline,
+                          )}
                         </span>
                       ) : null}
                     </div>

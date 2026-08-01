@@ -2,6 +2,10 @@ import type {
   InvitationResponse,
   InvitationStatus,
 } from "@/types/invitation.type";
+import {
+  formatTimelineLabel,
+  normalizeTimelineLabel,
+} from "@/utils/timeline";
 
 export const statusStyles: Record<InvitationStatus, string> = {
   PENDING: "border-amber-200 bg-amber-100 text-amber-700",
@@ -44,7 +48,7 @@ export const isTimelineUnit = (
 
 export const formatTimeLine = (invitation: InvitationResponse): string => {
   if (invitation.finalTimeline?.trim()) {
-    return invitation.finalTimeline.trim();
+    return normalizeTimelineLabel(invitation.finalTimeline);
   }
 
   const value = invitation.finalTimelineValue;
@@ -52,8 +56,7 @@ export const formatTimeLine = (invitation: InvitationResponse): string => {
 
   if (!value || !isTimelineUnit(unit)) return "Chưa thiết lập";
 
-  const [singular, plural] = timelineUnitLabels[unit];
-  return `${value} ${value === 1 ? singular : plural}`;
+  return formatTimelineLabel(value, unit);
 };
 
 export const getClientLabel = (invitation: InvitationResponse): string => {

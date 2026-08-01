@@ -147,10 +147,7 @@ function DisputeReportCard({
               {dispute.projectTitle}
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Vụ việc #{dispute.disputeId} | Dự án #{dispute.projectId}
-              {dispute.deliverableId
-                ? ` | Bản bàn giao #${dispute.deliverableId}`
-                : ""}
+              Yêu cầu xử lý tranh chấp dự án
             </p>
           </div>
 

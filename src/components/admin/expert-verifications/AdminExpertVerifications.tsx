@@ -181,9 +181,6 @@ function AdminExpertVerifications() {
                       <div className="mt-1 text-xs text-muted-foreground">
                         {verification.expertEmail || "Không có email"}
                       </div>
-                      <div className="mt-1 text-xs text-muted-foreground">
-                        Hồ sơ #{verification.expertProfileId ?? "Không có"}
-                      </div>
                     </td>
                     <td className="px-4 py-5">
                       <CertificateActions

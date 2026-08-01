@@ -7,6 +7,7 @@ import type { ProjectCard } from "@/types/project.type";
 type ClientRecentProjectsProps = {
   projects: ProjectCard[];
   isLoading?: boolean;
+  onViewAll?: () => void;
 };
 
 function formatStatus(value?: string | null) {
@@ -16,11 +17,16 @@ function formatStatus(value?: string | null) {
 function ClientRecentProjects({
   projects,
   isLoading = false,
+  onViewAll,
 }: ClientRecentProjectsProps) {
   const recentProjects = projects.slice(0, 4);
 
   return (
-    <SectionCard title="Dự án gần đây" actionText="Xem tất cả dự án">
+    <SectionCard
+      title="Dự án gần đây"
+      actionText="Xem tất cả dự án"
+      onAction={onViewAll}
+    >
       {isLoading ? (
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Spinner />

@@ -47,7 +47,7 @@ function ExpertCurrentProjects({
   const navigate = useNavigate();
   const currentProjects = projects
     .filter((project) =>
-      ["ACTIVE", "DISPUTED"].includes(
+      ["WAITING_ESCROW", "ACTIVE", "DISPUTED"].includes(
         String(project.workflowStatus ?? project.projectStatus ?? ""),
       ),
     )
@@ -55,6 +55,7 @@ function ExpertCurrentProjects({
 
   return (
     <SectionCard
+      className="h-full"
       title="Dự án hiện tại"
       actionText="Xem tất cả dự án"
       onAction={() =>
@@ -96,9 +97,6 @@ function ExpertCurrentProjects({
                     <h3 className="break-words font-bold text-foreground">
                       {project.title}
                     </h3>
-                    <p className="text-sm text-muted-foreground">
-                      Dự án #{project.projectId}
-                    </p>
                   </td>
 
                   <td className="py-4 pr-6 align-middle text-sm text-muted-foreground">
@@ -134,7 +132,7 @@ function ExpertCurrentProjects({
         </div>
       ) : (
         <p className="text-sm text-muted-foreground">
-          Chưa có dự án đang hoạt động.
+          Chưa có dự án cần xử lý.
         </p>
       )}
     </SectionCard>

@@ -2,6 +2,7 @@ import { Circle, FileText, ListChecks } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
   DialogContent,
@@ -11,6 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useInvitationDeadlineCountdown } from "@/hooks/useInvitationDeadlineCountdown";
+import TermsDocumentLink from "@/components/invitations/TermsDocumentLink";
 import { cn } from "@/lib/utils";
 import type { InvitationResponse } from "@/types/invitation.type";
 
@@ -29,6 +31,8 @@ type DetailDialogProps = {
   onOpenChange: (open: boolean) => void;
   isResponding: boolean;
   canAccept: boolean;
+  acceptedTerms: boolean;
+  onAcceptedTermsChange: (accepted: boolean) => void;
   onAccept: (invitation: InvitationResponse) => void;
   onReject: (invitation: InvitationResponse) => void;
   onDeadlineExpire?: () => void;
@@ -79,6 +83,8 @@ function InvitationDetailDialog({
   onOpenChange,
   isResponding,
   canAccept,
+  acceptedTerms,
+  onAcceptedTermsChange,
   onAccept,
   onReject,
   onDeadlineExpire,
@@ -135,6 +141,33 @@ function InvitationDetailDialog({
             </div>
           </div>
 
+          <div className="rounded-md border border-primary/20 bg-primary/5 p-4 text-sm">
+            <p className="font-semibold text-foreground">
+              Điều khoản và hợp đồng dự án
+            </p>
+            <p className="mt-1 leading-6 text-muted-foreground">
+              Vui lòng đọc toàn văn trước khi chấp nhận lời mời này.
+            </p>
+            <TermsDocumentLink className="mt-2" />
+
+            {canRespond ? (
+              <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-md border bg-background p-3 transition-colors hover:bg-muted/30">
+                <Checkbox
+                  checked={acceptedTerms}
+                  disabled={isResponding}
+                  onCheckedChange={(checked) =>
+                    onAcceptedTermsChange(checked === true)
+                  }
+                  aria-label="Đồng ý với điều khoản và hợp đồng"
+                />
+                <span className="text-sm font-medium leading-5 text-foreground">
+                  Tôi đã đọc, hiểu và đồng ý với toàn bộ điều khoản và hợp
+                  đồng của AITaster.
+                </span>
+              </label>
+            ) : null}
+          </div>
+
           <div className="rounded-xl border bg-background p-4">
             <div className="mb-3 flex items-center gap-2 font-semibold">
               <FileText className="size-4 text-primary" />
@@ -179,6 +212,7 @@ function InvitationDetailDialog({
               </p>
             </div>
           </div>
+
         </div>
 
         {canRespond && (
@@ -193,11 +227,13 @@ function InvitationDetailDialog({
             </Button>
             <Button
               type="button"
-              disabled={isResponding || !canAccept}
+              disabled={isResponding || !canAccept || !acceptedTerms}
               title={
-                canAccept
-                  ? "Chấp nhận lời mời"
-                  : "Cần xác minh chuyên gia"
+                !canAccept
+                  ? "Cần xác minh chuyên gia"
+                  : acceptedTerms
+                    ? "Chấp nhận lời mời"
+                    : "Cần đọc và đồng ý với điều khoản"
               }
               onClick={() => onAccept(invitation)}
             >

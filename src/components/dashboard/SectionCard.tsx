@@ -7,11 +7,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 type SectionCardProps = {
   title: string;
   actionText?: string;
   onAction?: () => void;
+  className?: string;
   children: ReactNode;
 };
 
@@ -19,10 +21,11 @@ function SectionCard({
   title,
   actionText,
   onAction,
+  className,
   children,
 }: SectionCardProps) {
   return (
-    <Card>
+    <Card className={cn(className)}>
       <CardHeader className="flex-row items-center justify-between border-b">
         <CardTitle className="text-xl">{title}</CardTitle>
 

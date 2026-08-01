@@ -214,7 +214,7 @@ function AdminAIServiceReviews() {
                           {formatAIServiceStatus(service.serviceStatus)}
                         </Badge>
                         <div className="mt-2 text-xs text-muted-foreground">
-                          Lượt duyệt #{service.reviewCount ?? 1}
+                          Lượt duyệt: {service.reviewCount ?? 1}
                         </div>
                       </td>
                       <td className="px-4 py-5">

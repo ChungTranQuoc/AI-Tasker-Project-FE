@@ -2,51 +2,26 @@ import { useCallback, useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import {
-  CalendarDays,
-  Circle,
-  CreditCard,
-  Eye,
-  FileText,
   Inbox,
-  ListChecks,
   RefreshCcw,
-  Trash2,
-  UserRound,
 } from "lucide-react";
 
 import ConfirmActionDialog from "@/components/common/ConfirmActionDialog";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Spinner } from "@/components/ui/spinner";
 import PaymentMethodDialog from "@/components/payments/PaymentMethodDialog";
 import SepayPaymentDialog from "@/components/payments/SepayPaymentDialog";
-import {
-  formatDate,
-  formatMoney,
-  formatTimeLine,
-  splitInvitationDetailText,
-  statusStyles,
-} from "@/components/expert/expertInvitations/ExpertInvitationsHelperCode";
+import ClientInvitationDetailDialog from "./client-invitations/ClientInvitationDetailDialog";
+import ClientInvitationRowsSkeleton from "./client-invitations/ClientInvitationRowsSkeleton";
+import ClientInvitationRow from "./client-invitations/ClientInvitationRow";
 import { useCreateSepayInvitationPayment } from "@/hooks/useCreateSepayInvitationPayment";
 import {
   useClientInvitations,
   useDeleteInvitation,
 } from "@/hooks/useInvitations";
-import { useInvitationDeadlineCountdown } from "@/hooks/useInvitationDeadlineCountdown";
 import { myProjectsQueryKey, useMyProjects } from "@/hooks/useMyProjects";
 import { useMarkNotificationsReadByReference } from "@/hooks/useNotificationReads";
-import { formatStatusLabel } from "@/lib/statusLabel";
 import { cn } from "@/lib/utils";
-import { ROUTES } from "@/models/routePath";
 import { paymentApi } from "@/services/paymentApi";
 import type { ApiError } from "@/types/ApiError.type";
 import type { InvitationResponse } from "@/types/invitation.type";
@@ -56,121 +31,14 @@ import type { ProjectCard as ProjectCardType } from "@/types/project.type";
 import { getPaymentErrorMessage } from "@/utils/paymentError";
 import { toast } from "react-toastify";
 
+import {
+  canDeleteInvitation,
+  getClientProjectPath,
+  isFundedProject,
+  isPaymentDeadlineExpired,
+} from "./client-invitations/clientInvitationHelpers";
+
 const INVITATION_REFERENCE_TYPES: ReferenceType[] = ["INVITATION"];
-
-function formatStatus(status: string) {
-  return formatStatusLabel(status);
-}
-
-function getClientProjectPath(projectId?: number | null) {
-  const projectsPath = `${ROUTES.CLIENT_PAGE}/${ROUTES.PROJECTS_DASHBOARD}`;
-
-  return projectId
-    ? `${projectsPath}/${projectId}/workspace`
-    : projectsPath;
-}
-
-function getExpertLabel(invitation: InvitationResponse) {
-  return invitation.expertName?.trim() || "Chuyên gia không xác định";
-}
-
-function canDeleteInvitation(invitation: InvitationResponse) {
-  return invitation.invitationStatus !== "PENDING";
-}
-
-function canHavePaymentDeadline(invitation: InvitationResponse) {
-  return ["ACCEPTED", "PAYMENT_EXPIRED"].includes(invitation.invitationStatus);
-}
-
-function getPaymentDeadline(invitation: InvitationResponse) {
-  return invitation.paymentDeadline ?? null;
-}
-
-function isPaymentDeadlineExpired(invitation: InvitationResponse) {
-  const paymentDeadline = getPaymentDeadline(invitation);
-  if (!paymentDeadline) {
-    return false;
-  }
-
-  const deadlineTime = new Date(paymentDeadline).getTime();
-  return Number.isNaN(deadlineTime) ? false : deadlineTime <= Date.now();
-}
-
-function formatDateTime(value?: string | null) {
-  if (!value) return "N/A";
-
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "N/A";
-
-  return new Intl.DateTimeFormat("vi-VN", {
-    dateStyle: "short",
-    timeStyle: "short",
-  }).format(date);
-}
-
-function isFundedProject(project: ProjectCardType) {
-  const projectStatus = String(
-    project.projectStatus ?? project.workflowStatus ?? "",
-  ).toUpperCase();
-  const escrowStatus = String(
-    project.escrowStatus ?? project.paymentStatus ?? "",
-  ).toUpperCase();
-
-  return Boolean(project.projectId) && (
-    project.canOpenWorkspace ||
-    ["ACTIVE", "COMPLETED"].includes(projectStatus) ||
-    ["HELD", "RELEASED"].includes(escrowStatus)
-  );
-}
-
-function ClientInvitationDatesCell({
-  invitation,
-  fundedProject,
-  onPaymentDeadlineExpire,
-}: {
-  invitation: InvitationResponse;
-  fundedProject?: ProjectCardType | null;
-  onPaymentDeadlineExpire: () => void;
-}) {
-  const paymentDeadline = getPaymentDeadline(invitation);
-  const shouldCountDownPayment =
-    invitation.invitationStatus === "ACCEPTED" &&
-    Boolean(paymentDeadline) &&
-    !fundedProject;
-  const paymentCountdown = useInvitationDeadlineCountdown({
-    deadline: paymentDeadline,
-    enabled: shouldCountDownPayment,
-    onExpire: onPaymentDeadlineExpire,
-  });
-
-  return (
-    <td className="px-4 py-5 text-xs text-muted-foreground">
-      <div className="flex items-center gap-2">
-        <CalendarDays className="size-4 shrink-0" />
-        <span>Ngày tạo: {formatDate(invitation.createAt)}</span>
-      </div>
-      {invitation.invitationStatus === "PENDING" ? (
-        <div className="mt-2">
-          Hạn phản hồi: {formatDateTime(invitation.expiresAt)}
-        </div>
-      ) : null}
-      {fundedProject ? (
-        <div className="mt-2 font-semibold text-emerald-700">
-          Đã thanh toán ký quỹ. Không gian làm việc đã sẵn sàng.
-        </div>
-      ) : paymentDeadline && canHavePaymentDeadline(invitation) ? (
-        <div className="mt-2">
-          Hạn thanh toán: {formatDateTime(paymentDeadline)}
-          {shouldCountDownPayment ? (
-            <span className="ml-2 rounded-full border border-orange-200 bg-orange-50 px-2 py-0.5 font-semibold text-orange-700">
-              {paymentCountdown.isExpired ? "Đang kiểm tra..." : paymentCountdown.label}
-            </span>
-          ) : null}
-        </div>
-      ) : null}
-    </td>
-  );
-}
 
 function ClientProjectInvitationsDashboard() {
   const navigate = useNavigate();
@@ -421,113 +289,25 @@ function ClientProjectInvitationsDashboard() {
                     const fundedProject = fundedProjectByInvitationId.get(
                       invitation.invitationId,
                     );
-                    const canPay =
-                      invitation.invitationStatus === "ACCEPTED" &&
-                      !isPaymentDeadlineExpired(invitation) &&
-                      !fundedProject &&
-                      isProjectLookupReady;
-                    const canDelete = canDeleteInvitation(invitation);
                     const isPaying = isPayingInvitation(invitation.invitationId);
                     const isDeleting =
                       deleteInvitation.isPending &&
                       deleteInvitation.variables === invitation.invitationId;
 
                     return (
-                      <tr
+                      <ClientInvitationRow
                         key={invitation.invitationId}
-                        className="border-t transition-colors hover:bg-muted/30"
-                      >
-                        <td className="px-4 py-5">
-                          <div className="font-semibold text-foreground">
-                            {invitation.projectTitle}
-                          </div>
-                          <div className="mt-2 flex items-center gap-2 text-muted-foreground">
-                            <UserRound className="size-4" />
-                            <span>{getExpertLabel(invitation)}</span>
-                          </div>
-                        </td>
-
-                        <td className="px-4 py-5">
-                          <div className="font-semibold text-primary">
-                            {formatMoney(invitation.finalOfferedPrice)}
-                          </div>
-                          <div className="mt-2 flex items-center gap-2 text-muted-foreground">
-                            <FileText className="size-4" />
-                            <span>{formatTimeLine(invitation)}</span>
-                          </div>
-                        </td>
-
-                        <td className="px-4 py-5">
-                          <Badge
-                            variant="secondary"
-                            className={cn(
-                              "border uppercase",
-                              statusStyles[invitation.invitationStatus],
-                            )}
-                          >
-                            {formatStatus(invitation.invitationStatus)}
-                          </Badge>
-                        </td>
-
-                        <ClientInvitationDatesCell
-                          invitation={invitation}
-                          fundedProject={fundedProject}
-                          onPaymentDeadlineExpire={handlePaymentDeadlineExpired}
-                        />
-
-                        <td className="px-4 py-5">
-                          <div className="grid justify-items-end gap-2">
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="sm"
-                              className="w-36 justify-center"
-                              onClick={() => openDetail(invitation)}
-                            >
-                              <Eye className="size-4" />
-                              Chi tiết
-                            </Button>
-
-                            {canPay && (
-                              <Button
-                                type="button"
-                                size="sm"
-                                className="w-36 justify-center"
-                                disabled={isPaying}
-                                onClick={() => handlePay(invitation)}
-                              >
-                                {isPaying ? (
-                                  <Spinner />
-                                ) : (
-                                  <CreditCard className="size-4" />
-                                )}
-                                Thanh toán ký quỹ
-                              </Button>
-                            )}
-
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="sm"
-                              className="w-36 justify-center"
-                              disabled={!canDelete || deleteInvitation.isPending}
-                              title={
-                                canDelete
-                                  ? "Xóa lời mời"
-                                  : "Không thể xóa lời mời đang chờ"
-                              }
-                              onClick={() => handleDeleteClick(invitation)}
-                            >
-                              {isDeleting ? (
-                                <Spinner />
-                              ) : (
-                                <Trash2 className="size-4" />
-                              )}
-                              Xóa
-                            </Button>
-                          </div>
-                        </td>
-                      </tr>
+                        invitation={invitation}
+                        fundedProject={fundedProject}
+                        isProjectLookupReady={isProjectLookupReady}
+                        isPaying={isPaying}
+                        isDeleting={isDeleting}
+                        isDeletePending={deleteInvitation.isPending}
+                        onOpenDetail={openDetail}
+                        onPay={handlePay}
+                        onDelete={handleDeleteClick}
+                        onPaymentDeadlineExpire={handlePaymentDeadlineExpired}
+                      />
                     );
                   })}
 
@@ -590,8 +370,6 @@ function ClientProjectInvitationsDashboard() {
         amount={paymentInvitation?.finalOfferedPrice}
         paymentSubject={paymentInvitation?.projectTitle}
         paymentDescription={paymentInvitation?.expertName ?? undefined}
-        referenceLabel="Lời mời"
-        referenceValue={paymentInvitation?.invitationId}
         isSubmitting={paymentMutation.isPending || walletPaymentMutation.isPending}
         onConfirm={handlePaymentMethod}
       />
@@ -621,206 +399,6 @@ function ClientProjectInvitationsDashboard() {
         onConfirm={handleConfirmDelete}
       />
     </section>
-  );
-}
-
-function ClientInvitationRowsSkeleton() {
-  return (
-    <>
-      {Array.from({ length: 4 }).map((_, index) => (
-        <tr key={index} className="border-t">
-          {Array.from({ length: 5 }).map((__, cellIndex) => (
-            <td key={cellIndex} className="px-4 py-5">
-              <div className="h-4 w-3/4 animate-pulse rounded bg-muted" />
-              <div className="mt-3 h-3 w-1/2 animate-pulse rounded bg-muted" />
-            </td>
-          ))}
-        </tr>
-      ))}
-    </>
-  );
-}
-
-type ClientInvitationDetailDialogProps = {
-  invitation: InvitationResponse | null;
-  fundedProject?: ProjectCardType | null;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  onPay: (invitation: InvitationResponse) => void;
-  isProjectLookupReady: boolean;
-  onPaymentDeadlineExpire: () => void;
-  isPaying: boolean;
-};
-
-function ClientInvitationDetailDialog({
-  invitation,
-  fundedProject,
-  open,
-  onOpenChange,
-  onPay,
-  isProjectLookupReady,
-  onPaymentDeadlineExpire,
-  isPaying,
-}: ClientInvitationDetailDialogProps) {
-  const paymentDeadline = invitation ? getPaymentDeadline(invitation) : null;
-  const shouldCountDownPayment =
-    invitation?.invitationStatus === "ACCEPTED" &&
-    Boolean(paymentDeadline) &&
-    !fundedProject;
-  const paymentCountdown = useInvitationDeadlineCountdown({
-    deadline: paymentDeadline,
-    enabled: shouldCountDownPayment,
-    onExpire: onPaymentDeadlineExpire,
-  });
-  const canPay =
-    invitation?.invitationStatus === "ACCEPTED" &&
-    !isPaymentDeadlineExpired(invitation) &&
-    !fundedProject &&
-    isProjectLookupReady;
-
-  if (!invitation) return null;
-
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-4xl lg:max-w-5xl">
-        <DialogHeader>
-          <DialogTitle className="text-2xl">
-            {invitation.projectTitle}
-          </DialogTitle>
-          <DialogDescription>{getExpertLabel(invitation)}</DialogDescription>
-        </DialogHeader>
-
-        <div className="space-y-6">
-          <div className="grid gap-4 rounded-xl border bg-muted/30 p-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <p className="text-muted-foreground">Giá đề nghị</p>
-              <p className="font-semibold">
-                {formatMoney(invitation.finalOfferedPrice)}
-              </p>
-            </div>
-
-            <div>
-              <p className="text-muted-foreground">Thời gian</p>
-              <p className="font-semibold">{formatTimeLine(invitation)}</p>
-            </div>
-
-            <div>
-              <p className="text-muted-foreground">Trạng thái</p>
-              <Badge
-                variant="secondary"
-                className={cn(
-                  "mt-1 border uppercase",
-                  statusStyles[invitation.invitationStatus],
-                )}
-              >
-                {formatStatus(invitation.invitationStatus)}
-              </Badge>
-            </div>
-
-            <div>
-              <p className="text-muted-foreground">Bài đăng dự án</p>
-              <p className="font-semibold">{invitation.jobPostTitle}</p>
-            </div>
-          </div>
-
-          <div className="rounded-xl border bg-background p-4">
-            <div className="mb-3 flex items-center gap-2 font-semibold">
-              <FileText className="size-4 text-primary" />
-              <h4>Yêu cầu cuối cùng</h4>
-            </div>
-            <p className="whitespace-pre-wrap text-sm leading-6 text-muted-foreground">
-              {invitation.finalRequirement || "Không có"}
-            </p>
-          </div>
-
-          <div className="grid gap-4 lg:grid-cols-2">
-            <DetailList
-              title="Kết quả mong đợi"
-              value={invitation.expectedOutput}
-            />
-            <DetailList
-              title="Tiêu chí nghiệm thu"
-              value={invitation.acceptanceCriteria}
-            />
-          </div>
-
-          <div className="grid gap-3 rounded-xl border p-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <p className="text-muted-foreground">Ngày tạo</p>
-              <p className="font-medium">{formatDate(invitation.createAt)}</p>
-            </div>
-
-            {invitation.invitationStatus === "PENDING" ? (
-              <div>
-                <p className="text-muted-foreground">Hạn phản hồi</p>
-                <p className="font-medium">{formatDateTime(invitation.expiresAt)}</p>
-              </div>
-            ) : null}
-
-            <div>
-              <p className="text-muted-foreground">
-                {fundedProject ? "Thanh toán" : "Hạn thanh toán"}
-              </p>
-              <p className="font-medium">
-                {fundedProject ? "Đã thanh toán ký quỹ" : formatDateTime(paymentDeadline)}
-              </p>
-              {fundedProject ? (
-                <p className="mt-1 text-xs font-semibold text-emerald-700">
-                  Không gian làm việc đã sẵn sàng.
-                </p>
-              ) : shouldCountDownPayment ? (
-                <p className="mt-1 text-xs font-semibold text-orange-700">
-                  Thời gian còn lại: {paymentCountdown.isExpired ? "Đang kiểm tra..." : paymentCountdown.label}
-                </p>
-              ) : null}
-            </div>
-          </div>
-        </div>
-
-        <DialogFooter className="gap-2 sm:justify-end">
-          <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-            Đóng
-          </Button>
-          {canPay && (
-            <Button type="button" disabled={isPaying} onClick={() => onPay(invitation)}>
-              {isPaying ? <Spinner /> : <CreditCard className="size-4" />}
-              Thanh toán ký quỹ
-            </Button>
-          )}
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-type DetailListProps = {
-  title: string;
-  value: string | null | undefined;
-};
-
-function DetailList({ title, value }: DetailListProps) {
-  const items = splitInvitationDetailText(value);
-
-  return (
-    <div className="rounded-xl border bg-background p-4">
-      <div className="mb-3 flex items-center gap-2 font-semibold">
-        <ListChecks className="size-4 text-primary" />
-        <h4>{title}</h4>
-      </div>
-
-      {items.length > 0 ? (
-        <ul className="space-y-2 text-sm text-muted-foreground">
-          {items.map((item) => (
-            <li key={item} className="flex gap-2 leading-6">
-              <Circle className="mt-2 size-2 shrink-0 fill-primary text-primary" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="text-sm text-muted-foreground">Không có</p>
-      )}
-    </div>
   );
 }
 

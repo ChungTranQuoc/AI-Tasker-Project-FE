@@ -78,16 +78,18 @@ function ExpertPublicProfile({
       ),
     [expertProfileId, publicServicesQuery.data],
   );
+  const profile = profileQuery.data;
   const serviceIdentity = services[0];
   const displayName =
     routeIdentity?.expertName?.trim() ||
     serviceIdentity?.expertName?.trim() ||
+    profile?.expertName?.trim() ||
     "Hồ sơ chuyên gia";
   const avatarUrl =
     routeIdentity?.expertAvatarUrl?.trim() ||
     serviceIdentity?.expertAvatarUrl?.trim() ||
+    profile?.avatarUrl?.trim() ||
     "";
-  const profile = profileQuery.data;
   const category =
     typeof profile?.category === "string"
       ? profile.category
@@ -100,19 +102,8 @@ function ExpertPublicProfile({
         .filter(Boolean) ?? [];
   const yearsOfExperience =
     profile?.yearsOfExperience ?? profile?.yearOfExperience ?? 0;
-  const ratingCount = services.reduce(
-    (total, service) => total + (service.ratingCount ?? 0),
-    0,
-  );
-  const weightedRatingTotal = services.reduce(
-    (total, service) =>
-      total + (service.rating ?? 0) * (service.ratingCount ?? 0),
-    0,
-  );
-  const rating =
-    ratingCount > 0
-      ? weightedRatingTotal / ratingCount
-      : 0;
+  const rating = Number(profile?.rating ?? 0);
+  const ratingCount = profile?.ratingCount ?? 0;
   const isVerified = profile?.verification?.verificationStatus === "VERIFIED";
 
   return (

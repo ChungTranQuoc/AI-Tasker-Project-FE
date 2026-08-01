@@ -52,7 +52,7 @@ const businessFieldOptions = [
 ];
 
 const inputClassName =
-  "h-10 rounded-md border-input bg-background/70 px-3 text-sm placeholder:text-muted-foreground";
+  "h-10 min-h-10 box-border rounded-md border-input bg-background/70 px-3 text-sm placeholder:text-muted-foreground";
 const labelClassName = "text-xs font-bold text-foreground";
 
 function ClientRegisterForm({
@@ -316,7 +316,7 @@ function ClientRegisterForm({
                 <Select value={field.value || undefined} onValueChange={field.onChange}>
                   <SelectTrigger
                     aria-invalid={fieldState.invalid}
-                    className={`${inputClassName} w-full`}
+                    className={`${inputClassName} w-full data-[size=default]:h-10`}
                   >
                     <SelectValue placeholder="Chọn ngành nghề" />
                   </SelectTrigger>

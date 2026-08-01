@@ -194,7 +194,7 @@ function MyJobPostCard({ jobPost, relatedProject }: MyJobPostCardProps) {
                 {jobPost.skills?.length ? (
                   jobPost.skills.map((skill) => (
                     <Badge key={skill.skillId} variant="secondary">
-                      {skill.skillName || skill.skillId}
+                      {skill.skillName || "Kỹ năng chưa đặt tên"}
                     </Badge>
                   ))
                 ) : (

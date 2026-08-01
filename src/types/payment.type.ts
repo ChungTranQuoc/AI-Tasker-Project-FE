@@ -1,3 +1,5 @@
+import type { PageResponse } from "@/types/dashboard-kit";
+
 export type PaymentMethod = "WALLET" | "SEPAY";
 
 export type SepayCheckoutFormResponse = {
@@ -6,7 +8,12 @@ export type SepayCheckoutFormResponse = {
     fields: Record<string, string | number>; 
 }
 
-export type PaymentStatus = "PENDING" | "SUCCESS" | "FAILED" | "EXPIRED";
+export type PaymentStatus =
+    | "PENDING"
+    | "SUCCESS"
+    | "FAILED"
+    | "EXPIRED"
+    | "CANCELED";
 
 export type PaymentTransactionResponse = {
     paymentTransactionId: number;
@@ -35,6 +42,15 @@ export type PaymentTransactionResponse = {
     createAt?: string | null;
     updateAt?: string | null;
 }
+
+export type AdminTransactionsRequest = {
+    page: number;
+    size: number;
+    status?: PaymentStatus;
+    transactionType?: string;
+}
+
+export type AdminTransactionsPage = PageResponse<PaymentTransactionResponse>;
 
 export type UserWalletResponse = {
     userWalletId: number;

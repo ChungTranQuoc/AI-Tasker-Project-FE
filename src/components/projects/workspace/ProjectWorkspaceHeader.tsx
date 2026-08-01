@@ -11,7 +11,6 @@ import type { ProjectCard } from "@/types/project.type";
 
 type ProjectWorkspaceHeaderProps = {
   project: ProjectCard | null;
-  projectId: number;
   role: "CLIENT" | "EXPERT";
   milestoneStatus?: string | null;
   isRefreshing: boolean;
@@ -21,7 +20,6 @@ type ProjectWorkspaceHeaderProps = {
 
 const ProjectWorkspaceHeader = ({
   project,
-  projectId,
   role,
   milestoneStatus,
   isRefreshing,
@@ -37,7 +35,7 @@ const ProjectWorkspaceHeader = ({
 
       <div className="min-w-0">
         <h1 className="truncate text-xl font-extrabold text-foreground md:text-2xl">
-          {project?.title ?? `Dự án #${projectId}`}
+          {project?.title ?? "Không gian làm việc dự án"}
         </h1>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <Badge variant="outline">

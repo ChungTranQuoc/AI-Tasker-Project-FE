@@ -8,13 +8,20 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { formatStatusLabel } from "@/lib/statusLabel";
+import { formatTransactionTypeLabel } from "@/lib/transactionLabel";
 import type {
   PaymentTransactionResponse,
   UserWalletResponse,
 } from "@/types/payment.type";
 import { formatSignedWalletMoney } from "./walletFormat";
 
-type WalletTransactionStatus = "SUCCESS" | "PENDING" | "FAILED" | "EXPIRED";
+type WalletTransactionStatus =
+  | "SUCCESS"
+  | "PENDING"
+  | "FAILED"
+  | "EXPIRED"
+  | "CANCELED";
 
 type WalletTransaction = {
   id: number;
@@ -54,18 +61,12 @@ function getStatusClassName(status: WalletTransactionStatus) {
       return "border-orange-200 bg-orange-50 text-orange-700";
     case "FAILED":
     case "EXPIRED":
+    case "CANCELED":
       return "border-red-200 bg-red-50 text-red-700";
     default:
       return "";
   }
 }
-
-const statusLabels: Record<WalletTransactionStatus, string> = {
-  EXPIRED: "Đã hết hạn",
-  FAILED: "Thất bại",
-  PENDING: "Đang chờ",
-  SUCCESS: "Thành công",
-};
 
 const formatTransactionDate = (value?: string | null) => {
   if (!value) return "N/A";
@@ -83,8 +84,7 @@ const formatTransactionDate = (value?: string | null) => {
 };
 
 const getTransactionTitle = (transaction: PaymentTransactionResponse) =>
-  transaction.description ||
-  transaction.transactionType.replaceAll("_", " ").toLowerCase();
+  formatTransactionTypeLabel(transaction.transactionType);
 
 const mapTransaction = (
   transaction: PaymentTransactionResponse,
@@ -188,7 +188,7 @@ function WalletTransactionHistory({
                   variant="outline"
                   className={`mt-2 rounded-full px-3 text-[10px] font-bold ${getStatusClassName(transaction.status)}`}
                 >
-                  {statusLabels[transaction.status]}
+                  {formatStatusLabel(transaction.status)}
                 </Badge>
               </div>
             </div>

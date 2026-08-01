@@ -2,6 +2,7 @@ import { Controller, type UseFormReturn } from "react-hook-form";
 import { ShieldCheck } from "lucide-react";
 
 import { Checkbox } from "@/components/ui/checkbox";
+import TermsDocumentLink from "@/components/invitations/TermsDocumentLink";
 import type { InvitationFormValues } from "@/validation/invitation";
 
 type InvitationTermsProps = {
@@ -37,6 +38,11 @@ function InvitationTerms({ form, disabled }: InvitationTermsProps) {
               Mọi thay đổi sau khi chấp nhận phải được cả hai bên đồng ý và ghi nhận trên hệ thống.
             </li>
           </ul>
+          <p className="mt-3 text-xs leading-5 text-muted-foreground">
+            Các nội dung trên là phần tóm tắt. Bạn nên đọc toàn văn trước khi
+            gửi lời mời.{" "}
+            <TermsDocumentLink label="Xem điều khoản và hợp đồng" />
+          </p>
         </div>
       </div>
 
@@ -54,7 +60,8 @@ function InvitationTerms({ form, disabled }: InvitationTermsProps) {
                 onCheckedChange={(checked) => field.onChange(checked === true)}
               />
               <span className="text-sm font-medium leading-5 text-foreground">
-                Tôi đã đọc, hiểu và đồng ý với các điều khoản lời mời ở trên.
+                Tôi đã đọc, hiểu và đồng ý với các điều khoản lời mời cùng
+                điều khoản và hợp đồng của AITaster.
               </span>
             </label>
 

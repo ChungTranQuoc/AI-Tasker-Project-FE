@@ -344,7 +344,7 @@ function AdminUsersDashboard() {
                               {displayName}
                             </div>
                             <div className="break-words text-xs text-muted-foreground">
-                              @{user.username || "chưa có tên người dùng"} · #{user.userId}
+                              @{user.username || "chưa có tên người dùng"}
                             </div>
                           </div>
                         </div>

@@ -88,7 +88,7 @@ const ProjectDisputeDialog = ({
                 />
                 <span>
                   <span className="block font-semibold">
-                    Đính kèm sản phẩm bàn giao mới nhất #{latestDeliverableId}
+                    Đính kèm sản phẩm bàn giao mới nhất
                   </span>
                   <span className="text-muted-foreground">
                     Quản trị viên có thể dùng sản phẩm bàn giao này làm bối cảnh tranh chấp.

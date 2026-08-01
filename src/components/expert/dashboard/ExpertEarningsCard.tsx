@@ -1,4 +1,4 @@
-import { TrendingUp } from "lucide-react";
+import { Clock3, TrendingUp, WalletCards } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
@@ -38,7 +38,11 @@ function ExpertEarningsCard({
     .filter(
       (transaction) =>
         transaction.paymentStatus === "SUCCESS" &&
-        transaction.transactionType === "PROJECT_ESCROW_RELEASE" &&
+        ["PROJECT_ESCROW_RELEASE", "EXPERT_SERVICE_PURCHASE"].includes(
+          transaction.transactionType,
+        ) &&
+        (transaction.receiverId === wallet?.userId ||
+          transaction.targetWalletId === wallet?.userWalletId) &&
         isThisMonth(transaction.paidAt ?? transaction.createAt),
     )
     .reduce(
@@ -51,32 +55,43 @@ function ExpertEarningsCard({
     : 0;
 
   return (
-    <Card>
-      <CardContent className="p-6">
-        <p className="text-sm font-medium uppercase text-muted-foreground">
-          Tổng thu nhập trong tháng
-        </p>
+    <Card className="h-full">
+      <CardContent className="p-5">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-sm font-medium text-muted-foreground">
+              Thu nhập tháng này
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Khoản dự án và dịch vụ đã thanh toán
+            </p>
+          </div>
+          <TrendingUp className="size-5 text-emerald-600" />
+        </div>
 
-        <h2 className="mt-4 text-5xl font-bold text-foreground">
+        <h2 className="mt-5 text-3xl font-bold text-foreground">
           {isLoading ? <Spinner /> : formatMoney(monthEarnings)}
         </h2>
 
-        <p className="mt-4 inline-flex items-center gap-1 text-sm text-emerald-700">
-          <TrendingUp className="size-4" />
-          Số dư ví: {formatMoney(wallet?.balance ?? 0)}
-        </p>
-
-        <div className="my-12 border-t" />
-
-        <div className="flex items-center justify-between text-sm">
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <span className="size-2 rounded-full bg-primary" />
-            Khoản rút đang chờ
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-md border bg-muted/30 p-4">
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <WalletCards className="size-4" />
+              Số dư khả dụng
+            </div>
+            <p className="mt-2 font-bold text-foreground">
+              {formatMoney(wallet?.balance ?? 0)}
+            </p>
           </div>
-
-          <p className="font-bold text-foreground">
-            {formatMoney(pendingWithdrawal)}
-          </p>
+          <div className="rounded-md border bg-muted/30 p-4">
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Clock3 className="size-4" />
+              Rút tiền đang chờ
+            </div>
+            <p className="mt-2 font-bold text-foreground">
+              {formatMoney(pendingWithdrawal)}
+            </p>
+          </div>
         </div>
       </CardContent>
     </Card>

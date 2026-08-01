@@ -113,7 +113,7 @@ function AdminWithdrawalRequestsDashboard() {
               <thead className="bg-muted/50">
                 <tr className="text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   <th className="px-4 py-4">Người dùng</th>
-                  <th className="px-4 py-4">Ví</th>
+                  <th className="px-4 py-4">Số dư ví</th>
                   <th className="px-4 py-4">Tài khoản ngân hàng</th>
                   <th className="px-4 py-4">Số tiền yêu cầu</th>
                   <th className="px-4 py-4">Trạng thái</th>
@@ -165,9 +165,8 @@ function AdminWithdrawalRequestsDashboard() {
                       </div>
                     </td>
                     <td className="px-4 py-5">
-                      <div className="font-medium">#{wallet.userWalletId}</div>
-                      <div className="mt-1 text-xs text-muted-foreground">
-                        Số dư: {formatWalletMoney(wallet.balance, wallet.currency)}
+                      <div className="font-medium">
+                        {formatWalletMoney(wallet.balance, wallet.currency)}
                       </div>
                     </td>
                     <td className="px-4 py-5">

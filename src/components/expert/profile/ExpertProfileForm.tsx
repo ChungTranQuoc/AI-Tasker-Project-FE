@@ -1,11 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { Save } from "lucide-react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { BriefcaseBusiness, Save, Star } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 
+import SkillMultiSelect from "@/components/common/SkillMultiSelect";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,28 +19,37 @@ import {
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useAvatarPreview } from "@/hooks/useAvatarPreview";
 import { setCurrentUser } from "@/redux/features/currentUserSlice";
 import type { RootState } from "@/redux/store";
+import { categoryApi } from "@/services/categoryApi";
 import {
   getExpertProfileApi,
   updateExpertProfileApi,
 } from "@/services/expertApi";
 import { uploadAvatar } from "@/services/uploadAvatar";
+import type { ApiError } from "@/types/ApiError.type";
 import type { UpdateExpertProfileRequest } from "@/types/expert.type";
-import {
-  formatExpertCategory,
-  formatExpertSkills,
-} from "@/utils/expertProfile";
 import {
   expertProfileValidation,
   type ExpertProfileFormValues,
 } from "@/validation/expert.profile";
 import ExpertVerificationStatusCard from "./ExpertVerificationStatusCard";
 
-function getProfileFormValues(user: RootState["currentUser"]) {
+function getProfileFormValues(
+  user: RootState["currentUser"],
+): ExpertProfileFormValues {
   const expertProfile = user?.expertProfile;
+  const category = expertProfile?.category;
+  const skills = expertProfile?.skills;
 
   return {
     user: {
@@ -51,11 +61,14 @@ function getProfileFormValues(user: RootState["currentUser"]) {
     },
     expertProfileId: expertProfile?.expertProfileId ?? 0,
     bio: expertProfile?.bio ?? "",
-    category: formatExpertCategory(expertProfile?.category ?? null),
-    skills: formatExpertSkills(expertProfile?.skills ?? null),
+    categoryId:
+      category && typeof category === "object" ? category.categoryId : 0,
+    skillIds: Array.isArray(skills)
+      ? skills.map((skill) => skill.skillId)
+      : [],
     yearsOfExperience:
       expertProfile?.yearsOfExperience ?? expertProfile?.yearOfExperience ?? 0,
-    rating: expertProfile?.rating ?? 0,
+    rating: Number(expertProfile?.rating ?? 0),
     completedProjects: expertProfile?.completedProjects ?? 0,
   };
 }
@@ -63,10 +76,28 @@ function getProfileFormValues(user: RootState["currentUser"]) {
 function ExpertProfileForm() {
   const user = useSelector((state: RootState) => state.currentUser);
   const dispatch = useDispatch();
+  const queryClient = useQueryClient();
   const expertProfileId = user?.expertProfile?.expertProfileId;
   const initialAvatarUrl = user?.avatarUrl ?? null;
   const { avatarFile, selectAvatar } = useAvatarPreview(initialAvatarUrl);
-  const [isSaving, setIsSaving] = useState(false);
+  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
+
+  const form = useForm<ExpertProfileFormValues>({
+    resolver: zodResolver(expertProfileValidation),
+    mode: "onBlur",
+    defaultValues: getProfileFormValues(user),
+  });
+
+  const expertProfileQuery = useQuery({
+    queryKey: ["expert-profile", expertProfileId],
+    queryFn: () => getExpertProfileApi(expertProfileId ?? 0),
+    enabled: Boolean(expertProfileId),
+  });
+
+  const categoriesQuery = useQuery({
+    queryKey: ["categories"],
+    queryFn: categoryApi.getCategories,
+  });
 
   const saveExpertProfileMutation = useMutation({
     mutationFn: ({
@@ -76,34 +107,22 @@ function ExpertProfileForm() {
       id: number;
       data: UpdateExpertProfileRequest;
     }) => updateExpertProfileApi(id, data),
-    onSuccess: (data, variables) => {
-      const updatedUser = {
-        ...data,
-        expertProfile: data.expertProfile
-          ? {
-              ...data.expertProfile,
-              yearsOfExperience: variables.data.yearOfExperience,
-            }
-          : data.expertProfile,
-      };
+    onSuccess: (updatedUser, variables) => {
       dispatch(setCurrentUser(updatedUser));
+      queryClient.setQueryData(
+        ["expert-profile", variables.id],
+        updatedUser.expertProfile,
+      );
       form.reset(getProfileFormValues(updatedUser));
       toast.success("Cập nhật hồ sơ thành công");
     },
-    onError: () => {
-      toast.error("Cập nhật hồ sơ thất bại");
+    onError: (error: ApiError) => {
+      toast.error(
+        error.response?.data?.messages ??
+          error.response?.data?.message ??
+          "Cập nhật hồ sơ thất bại",
+      );
     },
-  });
-
-  const form = useForm<ExpertProfileFormValues>({
-    resolver: zodResolver(expertProfileValidation),
-    mode: "onBlur",
-    defaultValues: getProfileFormValues(user),
-  });
-  const expertProfileQuery = useQuery({
-    queryKey: ["expert-profile", expertProfileId],
-    queryFn: () => getExpertProfileApi(expertProfileId ?? 0),
-    enabled: Boolean(expertProfileId),
   });
 
   useEffect(() => {
@@ -113,301 +132,362 @@ function ExpertProfileForm() {
   useEffect(() => {
     if (!expertProfileQuery.data || !user) return;
 
-    const updatedUser = {
-      ...user,
-      expertProfile: {
-        ...expertProfileQuery.data,
-        yearsOfExperience:
-          expertProfileQuery.data.yearsOfExperience ??
-          expertProfileQuery.data.yearOfExperience ??
-          0,
-      },
-    };
+    const currentProfile = user.expertProfile;
+    const nextProfile = expertProfileQuery.data;
+    const hasSameStatistics =
+      currentProfile?.updateAt === nextProfile.updateAt &&
+      Number(currentProfile?.rating ?? 0) === Number(nextProfile.rating ?? 0) &&
+      (currentProfile?.ratingCount ?? 0) === (nextProfile.ratingCount ?? 0) &&
+      (currentProfile?.completedProjects ?? 0) ===
+        (nextProfile.completedProjects ?? 0);
 
-    dispatch(setCurrentUser(updatedUser));
-    form.reset(getProfileFormValues(updatedUser));
-  }, [dispatch, expertProfileQuery.data, form, user?.userId]);
+    if (currentProfile && hasSameStatistics) return;
+
+    dispatch(
+      setCurrentUser({
+        ...user,
+        expertProfile: {
+          ...expertProfileQuery.data,
+          yearsOfExperience:
+            expertProfileQuery.data.yearsOfExperience ??
+            expertProfileQuery.data.yearOfExperience ??
+            0,
+        },
+      }),
+    );
+  }, [dispatch, expertProfileQuery.data, user]);
 
   const rating = useWatch({ control: form.control, name: "rating" }) ?? 0;
   const completedProjects =
     useWatch({ control: form.control, name: "completedProjects" }) ?? 0;
+  const yearsOfExperience =
+    useWatch({ control: form.control, name: "yearsOfExperience" }) ?? 0;
+  const selectedCategoryId =
+    useWatch({ control: form.control, name: "categoryId" }) ?? 0;
+  const avatarUrl = useWatch({
+    control: form.control,
+    name: "user.avatarUrl",
+  });
+  const fullName = useWatch({ control: form.control, name: "user.fullName" });
+
+  const selectedCategoryName = useMemo(
+    () =>
+      categoriesQuery.data?.find(
+        (category) => category.categoryId === selectedCategoryId,
+      )?.categoryName ?? "Chưa chọn danh mục",
+    [categoriesQuery.data, selectedCategoryId],
+  );
+
+  const initials = useMemo(() => {
+    const name = (fullName ?? "").trim();
+    if (!name) return "CG";
+
+    return name
+      .split(/\s+/)
+      .slice(-2)
+      .map((part) => part[0])
+      .join("")
+      .toUpperCase();
+  }, [fullName]);
+
+  const isSaving =
+    isUploadingAvatar || saveExpertProfileMutation.isPending;
 
   const onSubmit = async (data: ExpertProfileFormValues) => {
     try {
-      setIsSaving(true);
-
+      setIsUploadingAvatar(true);
       const uploadedAvatarUrl = avatarFile
         ? await uploadAvatar(avatarFile)
         : data.user.avatarUrl;
 
-      const updateExpertProfileRequest: UpdateExpertProfileRequest = {
-        fullName: data.user.fullName,
-        email: data.user.email,
-        phone: data.user.phone,
-        avatarUrl: uploadedAvatarUrl,
-        bio: data.bio,
-        category: data.category,
-        skills: data.skills,
-        yearOfExperience: data.yearsOfExperience,
-        yearsOfExperience: data.yearsOfExperience,
-      };
-
-      // form.setValue("user.avatarUrl", uploadedAvatarUrl ?? null);
-
-      saveExpertProfileMutation.mutate({
+      await saveExpertProfileMutation.mutateAsync({
         id: data.expertProfileId,
-        data: updateExpertProfileRequest,
+        data: {
+          username: data.user.username,
+          fullName: data.user.fullName,
+          email: data.user.email,
+          phone: data.user.phone,
+          avatarUrl: uploadedAvatarUrl,
+          bio: data.bio,
+          categoryId: data.categoryId,
+          skillIds: data.skillIds,
+          yearOfExperience: data.yearsOfExperience,
+        },
       });
-    } catch {
-      toast.error("Tải ảnh đại diện lên thất bại. Vui lòng thử lại.");
+    } catch (error) {
+      if (!(error as ApiError).response) {
+        toast.error("Tải ảnh đại diện thất bại. Vui lòng thử lại.");
+      }
     } finally {
-      setIsSaving(false);
+      setIsUploadingAvatar(false);
     }
   };
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 rounded-3xl bg-muted p-6 lg:grid-cols-[380px_1fr]">
-        <div className="space-y-6">
+    <form
+      onSubmit={form.handleSubmit(onSubmit)}
+      className="mx-auto w-full max-w-7xl space-y-5"
+    >
+      <Card>
+        <CardContent className="grid gap-6 p-5 lg:grid-cols-[minmax(16rem,1fr)_repeat(3,minmax(9rem,0.55fr))] lg:items-center">
           <Controller
             name="user.avatarUrl"
             control={form.control}
             render={({ field }) => (
-              <Card>
-                <CardHeader>
-                  <CardTitle>Ảnh đại diện hồ sơ</CardTitle>
-                  <CardDescription>Thay đổi ảnh đại diện của bạn</CardDescription>
-                </CardHeader>
+              <div className="flex min-w-0 items-center gap-4">
+                <Avatar className="size-20 shrink-0 border-4 border-primary/10">
+                  <AvatarImage src={avatarUrl ?? ""} alt="Ảnh đại diện chuyên gia" />
+                  <AvatarFallback className="text-lg font-semibold">
+                    {initials}
+                  </AvatarFallback>
+                </Avatar>
 
-                <CardContent className="flex flex-col items-center gap-4">
-                  <Avatar className="size-36 border-4 border-primary/10">
-                    <AvatarImage src={field.value ?? ""} alt="Xem trước ảnh đại diện" />
-                    <AvatarFallback className="text-xl font-semibold">
-                      CG
-                    </AvatarFallback>
-                  </Avatar>
-
-                  <Label className="cursor-pointer rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
-                    Tải ảnh đại diện lên
-                    <Input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (!file) return;
-
-                        const previewUrl = selectAvatar(file);
-                        field.onChange(previewUrl);
-                        e.target.value = "";
-                      }}
-                    />
+                <div className="min-w-0">
+                  <p className="truncate text-xl font-bold">
+                    {user?.fullName || "Hồ sơ chuyên gia"}
+                  </p>
+                  <p className="mt-1 truncate text-sm text-muted-foreground">
+                    {selectedCategoryName}
+                  </p>
+                  <Label
+                    htmlFor="expert-avatar"
+                    className="mt-3 inline-flex cursor-pointer text-sm font-semibold text-primary hover:underline"
+                  >
+                    Thay ảnh đại diện
                   </Label>
-                </CardContent>
-              </Card>
+                  <Input
+                    id="expert-avatar"
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    disabled={isSaving}
+                    onChange={(event) => {
+                      const file = event.target.files?.[0];
+                      if (!file) return;
+
+                      field.onChange(selectAvatar(file));
+                      event.target.value = "";
+                    }}
+                  />
+                </div>
+              </div>
             )}
           />
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Thông tin tài khoản</CardTitle>
-              <CardDescription>
-                Thông tin cơ bản từ tài khoản đã đăng ký
-              </CardDescription>
-            </CardHeader>
+          <div className="border-t pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Star className="size-4 text-amber-500" />
+              Đánh giá
+            </div>
+            <p className="mt-2 text-2xl font-bold">
+              {Number(rating).toLocaleString("vi-VN", {
+                maximumFractionDigits: 2,
+              })}
+              <span className="ml-1 text-sm font-normal text-muted-foreground">
+                / 5
+              </span>
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {user?.expertProfile?.ratingCount ?? 0} lượt đánh giá
+            </p>
+          </div>
 
-            <CardContent className="space-y-4">
-              <Controller
-                name="user.fullName"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field>
-                    <FieldLabel>Họ và tên</FieldLabel>
-                    <Input
-                      {...field}
-                      readOnly
-                      value={field.value ?? ""}
-                      aria-invalid={fieldState.invalid}
-                    />
-                    <FieldError errors={[fieldState.error]} />
-                  </Field>
-                )}
-              />
+          <div className="border-t pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <BriefcaseBusiness className="size-4 text-primary" />
+              Dự án hoàn thành
+            </div>
+            <p className="mt-2 text-2xl font-bold">{completedProjects}</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Lấy từ dự án đã nghiệm thu
+            </p>
+          </div>
 
-              <Controller
-                name="user.username"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field>
-                    <FieldLabel>Tên người dùng</FieldLabel>
-                    <Input
-                      {...field}
-                      readOnly
-                      value={field.value ?? ""}
-                      aria-invalid={fieldState.invalid}
-                    />
-                    <FieldError errors={[fieldState.error]} />
-                  </Field>
-                )}
-              />
+          <div className="border-t pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
+            <p className="text-sm text-muted-foreground">Kinh nghiệm</p>
+            <p className="mt-2 text-2xl font-bold">{yearsOfExperience}</p>
+            <p className="mt-1 text-xs text-muted-foreground">năm</p>
+          </div>
+        </CardContent>
+      </Card>
 
-              <Controller
-                name="user.phone"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field>
-                    <FieldLabel>Số điện thoại</FieldLabel>
-                    <Input
-                      {...field}
-                      readOnly
-                      value={field.value ?? ""}
-                      aria-invalid={fieldState.invalid}
-                    />
-                    <FieldError errors={[fieldState.error]} />
-                  </Field>
-                )}
-              />
-
-              <Controller
-                name="user.email"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field>
-                    <FieldLabel>Email</FieldLabel>
-                    <Input
-                      {...field}
-                      readOnly
-                      type="email"
-                      value={field.value ?? ""}
-                      aria-invalid={fieldState.invalid}
-                    />
-                    <FieldError errors={[fieldState.error]} />
-                  </Field>
-                )}
-              />
-            </CardContent>
-          </Card>
-
-          <ExpertVerificationStatusCard />
-        </div>
-
-        <Card className="flex h-full flex-col">
-          <CardHeader>
-            <CardTitle>Thông tin chuyên môn</CardTitle>
+      <div className="grid items-stretch gap-5 xl:grid-cols-[0.9fr_1.1fr]">
+        <Card className="h-full">
+          <CardHeader className="pb-4">
+            <CardTitle>Thông tin tài khoản</CardTitle>
             <CardDescription>
-              Thông tin về hồ sơ chuyên gia và kỹ năng của bạn
+              Cập nhật thông tin dùng để liên hệ và hiển thị trên hệ thống
             </CardDescription>
           </CardHeader>
+          <CardContent className="grid gap-4 sm:grid-cols-2">
+            <Controller
+              name="user.fullName"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field>
+                  <FieldLabel>Họ và tên</FieldLabel>
+                  <Input {...field} value={field.value ?? ""} />
+                  <FieldError errors={[fieldState.error]} />
+                </Field>
+              )}
+            />
 
-          <CardContent className="flex flex-1 flex-col">
-            <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-xl bg-muted p-4">
-                <p className="text-sm text-muted-foreground">Đánh giá</p>
-                <p className="mt-1 text-2xl font-bold text-foreground">
-                  {rating}
-                </p>
-              </div>
+            <Controller
+              name="user.username"
+              control={form.control}
+              render={({ field }) => (
+                <Field>
+                  <FieldLabel>Tên đăng nhập</FieldLabel>
+                  <Input {...field} value={field.value ?? ""} disabled />
+                  <p className="text-xs text-muted-foreground">
+                    Tên đăng nhập không thể thay đổi
+                  </p>
+                </Field>
+              )}
+            />
 
-              <div className="rounded-xl bg-muted p-4">
-                <p className="text-sm text-muted-foreground">
-                  Dự án đã hoàn thành
-                </p>
-                <p className="mt-1 text-2xl font-bold text-foreground">
-                  {completedProjects}
-                </p>
-              </div>
-            </div>
+            <Controller
+              name="user.phone"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field>
+                  <FieldLabel>Số điện thoại</FieldLabel>
+                  <Input {...field} value={field.value ?? ""} />
+                  <FieldError errors={[fieldState.error]} />
+                </Field>
+              )}
+            />
 
-            <div className="grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2">
-              <Controller
-                name="category"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field>
-                    <FieldLabel>Danh mục</FieldLabel>
-                    <Input
-                      {...field}
-                      value={field.value ?? ""}
-                      aria-invalid={fieldState.invalid}
-                    />
-                    <FieldError errors={[fieldState.error]} />
-                  </Field>
-                )}
-              />
-
-              <Controller
-                name="yearsOfExperience"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field>
-                    <FieldLabel>Số năm kinh nghiệm</FieldLabel>
-                    <Input
-                      {...field}
-                      type="number"
-                      value={field.value ?? 0}
-                      aria-invalid={fieldState.invalid}
-                      onChange={(e) => {
-                        field.onChange(
-                          e.target.value === ""
-                            ? 0
-                            : e.target.valueAsNumber
-                        );
-                      }}
-                    />
-                    <FieldError errors={[fieldState.error]} />
-                  </Field>
-                )}
-              />
-
-              <Controller
-                name="skills"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field className="sm:col-span-2">
-                    <FieldLabel>Kỹ năng</FieldLabel>
-                    <Textarea
-                      {...field}
-                      value={field.value ?? ""}
-                      className="min-h-24"
-                      aria-invalid={fieldState.invalid}
-                    />
-                    <FieldError errors={[fieldState.error]} />
-                  </Field>
-                )}
-              />
-
-              <Controller
-                name="bio"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field className="sm:col-span-2">
-                    <FieldLabel>Giới thiệu</FieldLabel>
-                    <Textarea
-                      {...field}
-                      value={field.value ?? ""}
-                      className="min-h-40"
-                      aria-invalid={fieldState.invalid}
-                    />
-                    <FieldError errors={[fieldState.error]} />
-                  </Field>
-                )}
-              />
-            </div>
-
-            <div className="mt-auto flex justify-end pt-10">
-              <Button
-                type="submit"
-                disabled={isSaving || saveExpertProfileMutation.isPending}
-                className="h-10 px-6"
-              >
-                <Save className="mr-2 size-4" />
-                {isSaving || saveExpertProfileMutation.isPending
-                  ? "Đang lưu..."
-                  : "Lưu thay đổi"}
-              </Button>
-            </div>
+            <Controller
+              name="user.email"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field>
+                  <FieldLabel>Email</FieldLabel>
+                  <Input {...field} type="email" value={field.value ?? ""} />
+                  <FieldError errors={[fieldState.error]} />
+                </Field>
+              )}
+            />
           </CardContent>
         </Card>
+
+        <Card className="h-full">
+          <CardHeader className="pb-4">
+            <CardTitle>Thông tin chuyên môn</CardTitle>
+            <CardDescription>
+              Danh mục và kỹ năng được lấy trực tiếp từ dữ liệu hệ thống
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="grid gap-4 sm:grid-cols-2">
+            <Controller
+              name="categoryId"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field>
+                  <FieldLabel>Danh mục</FieldLabel>
+                  <Select
+                    value={field.value ? String(field.value) : undefined}
+                    onValueChange={(value) => field.onChange(Number(value))}
+                    disabled={categoriesQuery.isLoading || categoriesQuery.isError}
+                  >
+                    <SelectTrigger className="h-10 w-full">
+                      <SelectValue
+                        placeholder={
+                          categoriesQuery.isLoading
+                            ? "Đang tải danh mục..."
+                            : "Chọn danh mục"
+                        }
+                      />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {(categoriesQuery.data ?? []).map((category) => (
+                        <SelectItem
+                          key={category.categoryId}
+                          value={String(category.categoryId)}
+                        >
+                          {category.categoryName}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  {categoriesQuery.isError ? (
+                    <p className="text-sm text-destructive">
+                      Không thể tải danh mục từ cơ sở dữ liệu.
+                    </p>
+                  ) : null}
+                  <FieldError errors={[fieldState.error]} />
+                </Field>
+              )}
+            />
+
+            <Controller
+              name="yearsOfExperience"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field>
+                  <FieldLabel>Số năm kinh nghiệm</FieldLabel>
+                  <Input
+                    {...field}
+                    type="number"
+                    min={0}
+                    value={field.value ?? 0}
+                    onChange={(event) =>
+                      field.onChange(
+                        event.target.value === ""
+                          ? 0
+                          : event.target.valueAsNumber,
+                      )
+                    }
+                  />
+                  <FieldError errors={[fieldState.error]} />
+                </Field>
+              )}
+            />
+
+            <Controller
+              name="skillIds"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <div className="sm:col-span-2">
+                  <SkillMultiSelect
+                    value={field.value}
+                    onValueChange={field.onChange}
+                    label="Kỹ năng"
+                    placeholder="Chọn kỹ năng chuyên môn..."
+                    error={fieldState.error?.message}
+                  />
+                </div>
+              )}
+            />
+
+            <Controller
+              name="bio"
+              control={form.control}
+              render={({ field, fieldState }) => (
+                <Field className="sm:col-span-2">
+                  <FieldLabel>Giới thiệu</FieldLabel>
+                  <Textarea
+                    {...field}
+                    value={field.value ?? ""}
+                    className="min-h-28 resize-y"
+                    placeholder="Mô tả kinh nghiệm, thế mạnh và cách bạn làm việc..."
+                  />
+                  <FieldError errors={[fieldState.error]} />
+                </Field>
+              )}
+            />
+          </CardContent>
+        </Card>
+      </div>
+
+      <ExpertVerificationStatusCard />
+
+      <div className="sticky bottom-4 z-10 flex justify-end">
+        <Button type="submit" disabled={isSaving} className="h-11 px-6 shadow-lg">
+          <Save className="size-4" />
+          {isSaving ? "Đang lưu..." : "Lưu thay đổi"}
+        </Button>
       </div>
     </form>
   );

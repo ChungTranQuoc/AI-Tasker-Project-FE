@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Điều khoản sử dụng dịch vụ — AITaster</title>
+<meta name="description" content="Điều khoản và điều kiện sử dụng nền tảng AITaster dành cho Client và Expert.">
+<style>
+:root{
+  --bg:#ffffff; --fg:#1a1d21; --muted:#5b6470; --line:#e3e7ec;
+  --accent:#0f6b4f; --accent-soft:#e8f4ef;
+  --warn:#8a4b00; --warn-bg:#fff6e6; --warn-line:#f0c987;
+  --danger:#96261f; --danger-bg:#fdeeed; --danger-line:#f0b3ae;
+  --info-bg:#eef4fb; --info-line:#b9d2ee; --info:#14446f;
+  --code-bg:#f4f6f8;
+  --sidebar:300px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Inter","Noto Sans",Roboto,Arial,sans-serif;
+  font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---------- Layout ---------- */
+.wrap{display:flex; max-width:1280px; margin:0 auto; gap:0; align-items:flex-start}
+nav.toc{
+  width:var(--sidebar); flex:0 0 var(--sidebar);
+  position:sticky; top:0; height:100vh; overflow-y:auto;
+  border-right:1px solid var(--line); padding:28px 20px 60px 24px;
+}
+main{flex:1 1 auto; min-width:0; padding:36px 48px 120px 48px; max-width:860px}
+
+/* ---------- Sidebar ---------- */
+.toc-brand{font-weight:700; font-size:17px; letter-spacing:-.2px; margin-bottom:2px}
+.toc-sub{font-size:12.5px; color:var(--muted); margin-bottom:20px}
+.toc h2{
+  font-size:11px; text-transform:uppercase; letter-spacing:.09em;
+  color:var(--muted); margin:22px 0 8px; font-weight:700;
+}
+.toc ol{list-style:none; margin:0; padding:0; counter-reset:t}
+.toc li{margin:0}
+.toc a{
+  display:block; padding:6px 10px; border-radius:6px; font-size:13.5px;
+  color:var(--fg); border-left:2px solid transparent; line-height:1.45;
+}
+.toc a:hover{background:#f5f7f9; text-decoration:none}
+.toc a.active{background:var(--accent-soft); border-left-color:var(--accent); color:var(--accent); font-weight:600}
+
+/* ---------- Header ---------- */
+header.doc{border-bottom:1px solid var(--line); padding-bottom:24px; margin-bottom:30px}
+header.doc h1{font-size:29px; line-height:1.25; margin:0 0 12px; letter-spacing:-.4px}
+.meta{display:flex; flex-wrap:wrap; gap:8px 20px; font-size:13.5px; color:var(--muted)}
+.meta b{color:var(--fg); font-weight:600}
+
+/* ---------- Typography ---------- */
+h2.art{
+  font-size:21px; margin:52px 0 14px; padding-top:14px; letter-spacing:-.25px;
+  border-top:1px solid var(--line); scroll-margin-top:20px;
+}
+h2.art:first-of-type{border-top:none}
+h3{font-size:16.5px; margin:28px 0 8px; scroll-margin-top:20px}
+h4{font-size:15px; margin:20px 0 6px; color:var(--muted); font-weight:600}
+p{margin:0 0 13px}
+ul,ol{margin:0 0 14px; padding-left:22px}
+li{margin-bottom:7px}
+small{color:var(--muted); font-size:13px}
+code{background:var(--code-bg); padding:1.5px 5px; border-radius:4px; font-size:13.5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.anchor{opacity:0; margin-left:8px; font-size:.65em; font-weight:400; color:var(--muted)}
+h2.art:hover .anchor,h3:hover .anchor{opacity:1}
+
+/* ---------- Callouts ---------- */
+.box{border:1px solid var(--line); border-left-width:4px; border-radius:8px; padding:16px 18px; margin:18px 0}
+.box p:last-child{margin-bottom:0}
+.box .box-t{font-weight:700; margin:0 0 7px; font-size:14.5px; display:flex; align-items:center; gap:8px}
+.box.info{background:var(--info-bg); border-color:var(--info-line); border-left-color:var(--info)}
+.box.info .box-t{color:var(--info)}
+.box.warn{background:var(--warn-bg); border-color:var(--warn-line); border-left-color:#d98b1f}
+.box.warn .box-t{color:var(--warn)}
+.box.danger{background:var(--danger-bg); border-color:var(--danger-line); border-left-color:var(--danger)}
+.box.danger .box-t{color:var(--danger)}
+.box.ok{background:var(--accent-soft); border-color:#bfe0d3; border-left-color:var(--accent)}
+.box.ok .box-t{color:var(--accent)}
+
+/* ---------- Summary card ---------- */
+.summary{background:#fafbfc; border:1px solid var(--line); border-radius:10px; padding:22px 24px; margin:0 0 34px}
+.summary h2{margin:0 0 4px; font-size:17px; border:none; padding:0}
+.summary .lead{font-size:13.5px; color:var(--muted); margin-bottom:16px}
+.summary ul{margin:0; padding-left:20px; font-size:14.5px}
+.summary li{margin-bottom:9px}
+
+/* ---------- Tables ---------- */
+table{border-collapse:collapse; width:100%; margin:16px 0; font-size:14.5px}
+th,td{border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top}
+th{background:#f6f8fa; font-weight:600; font-size:13.5px}
+tbody tr:nth-child(even){background:#fcfdfe}
+.tnum{white-space:nowrap; font-variant-numeric:tabular-nums}
+
+/* ---------- Flow steps ---------- */
+.steps{counter-reset:s; list-style:none; padding:0; margin:16px 0}
+.steps li{
+  counter-increment:s; position:relative; padding:0 0 16px 42px;
+  border-left:2px solid var(--line); margin-left:13px;
+}
+.steps li:last-child{border-left-color:transparent; padding-bottom:0}
+.steps li::before{
+  content:counter(s); position:absolute; left:-14px; top:-2px;
+  width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff;
+  font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center;
+}
+.steps b{display:block; margin-bottom:2px}
+
+/* ---------- Fill-in placeholder ---------- */
+.fill{background:#fff3cd; border-bottom:1.5px dashed #c79100; padding:0 4px; font-weight:600; color:#7a5a00}
+
+/* ---------- Back to top ---------- */
+#top-btn{
+  position:fixed; right:26px; bottom:26px; background:var(--fg); color:#fff;
+  border:none; border-radius:8px; padding:10px 15px; font-size:13.5px; cursor:pointer;
+  opacity:0; pointer-events:none; transition:opacity .2s; box-shadow:0 3px 14px rgba(0,0,0,.18);
+  font-family:inherit;
+}
+#top-btn.show{opacity:1; pointer-events:auto}
+
+/* ---------- Mobile ---------- */
+.toc-toggle{display:none}
+@media (max-width:960px){
+  html,body{max-width:100%; overflow-x:hidden}
+  .wrap{width:100%; max-width:100%; flex-direction:column; overflow:hidden}
+  nav.toc{
+    position:static; width:100%; height:auto; border-right:none;
+    border-bottom:1px solid var(--line); padding:16px 20px;
+  }
+  nav.toc ol{display:none}
+  nav.toc.open ol{display:block}
+  .toc-toggle{
+    display:block; width:100%; text-align:left; background:#f5f7f9; border:1px solid var(--line);
+    border-radius:7px; padding:10px 13px; font-size:14px; cursor:pointer; font-family:inherit; font-weight:600;
+  }
+  main{width:100%; max-width:100%; padding:24px 20px 90px; overflow:hidden}
+  header.doc h1{font-size:23px}
+  h2.art{font-size:19px}
+  table{max-width:100%; font-size:13.5px; display:block; overflow-x:auto; white-space:nowrap}
+}
+
+/* ---------- Print ---------- */
+@media print{
+  nav.toc,#top-btn{display:none}
+  .wrap{display:block; max-width:none}
+  main{padding:0; max-width:none}
+  body{font-size:11pt}
+  h2.art{page-break-after:avoid; border-top:1px solid #999}
+  table,.box,.summary{page-break-inside:avoid}
+  a{color:#000; text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc" id="toc">
+  <div class="toc-brand">AITaster</div>
+  <div class="toc-sub">Điều khoản sử dụng dịch vụ</div>
+  <button class="toc-toggle" onclick="document.getElementById('toc').classList.toggle('open')">☰ Mục lục</button>
+  <h2>Nội dung</h2>
+  <ol>
+    <li><a href="#tom-tat">Tóm tắt nhanh</a></li>
+    <li><a href="#dieu-1">Điều 1. Giới thiệu và chấp thuận</a></li>
+    <li><a href="#dieu-2">Điều 2. Giải thích thuật ngữ</a></li>
+    <li><a href="#dieu-3">Điều 3. Tài khoản và xác minh</a></li>
+    <li><a href="#dieu-4">Điều 4. Quy tắc sử dụng và kiểm duyệt nội dung</a></li>
+    <li><a href="#dieu-5">Điều 5. Điều khoản dành cho Client</a></li>
+    <li><a href="#dieu-6">Điều 6. Điều khoản dành cho Expert</a></li>
+    <li><a href="#dieu-7">Điều 7. Dự án theo yêu cầu riêng</a></li>
+    <li><a href="#dieu-8">Điều 8. Sản phẩm AI dựng sẵn</a></li>
+    <li><a href="#dieu-9">Điều 9. Thanh toán, ví và phí nền tảng</a></li>
+    <li><a href="#dieu-10">Điều 10. Rút tiền và hóa đơn</a></li>
+    <li><a href="#dieu-11">Điều 11. Đánh giá và báo cáo vi phạm</a></li>
+    <li><a href="#dieu-12">Điều 12. Tranh chấp</a></li>
+    <li><a href="#dieu-13">Điều 13. Sở hữu trí tuệ</a></li>
+    <li><a href="#dieu-14">Điều 14. Giới hạn trách nhiệm</a></li>
+    <li><a href="#dieu-15">Điều 15. Tạm ngưng và chấm dứt</a></li>
+    <li><a href="#dieu-16">Điều 16. Dữ liệu cá nhân</a></li>
+    <li><a href="#dieu-17">Điều 17. Sửa đổi điều khoản</a></li>
+    <li><a href="#dieu-18">Điều 18. Điều khoản chung</a></li>
+  </ol>
+  <h2>Phụ lục</h2>
+  <ol>
+    <li><a href="#pl-a">A. Bảng thời hạn</a></li>
+    <li><a href="#pl-b">B. Bảng phí và hạn mức</a></li>
+    <li><a href="#pl-c">C. Bảng trạng thái</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="doc">
+  <h1>Điều khoản và điều kiện sử dụng dịch vụ nền tảng AITaster</h1>
+  <div class="meta">
+    <span>Phiên bản <b>1.0</b></span>
+    <span>Ngày ban hành: <b><span class="fill">[NGÀY/THÁNG/NĂM]</span></b></span>
+    <span>Ngày có hiệu lực: <b><span class="fill">[NGÀY/THÁNG/NĂM]</span></b></span>
+    <span>Áp dụng cho: <b>Client và Expert</b></span>
+  </div>
+</header>
+
+<div class="box info">
+  <p class="box-t">Trước khi bạn đồng ý</p>
+  <p>Đây là hợp đồng điện tử có giá trị ràng buộc giữa bạn và AITaster. Văn bản liên quan trực tiếp đến <b>tiền của bạn</b>: cơ chế giữ tiền, thời hạn thanh toán, phí nền tảng và các trường hợp tiền được giải ngân tự động. Vui lòng đọc kỹ <a href="#dieu-9">Điều 9</a> và <a href="#dieu-7">Điều 7</a> trước khi tích chọn đồng ý.</p>
+</div>
+
+<section class="summary" id="tom-tat">
+  <h2>Tóm tắt nhanh</h2>
+  <p class="lead">Phần này chỉ để bạn nắm ý chính. Nội dung ràng buộc pháp lý là toàn văn các điều khoản bên dưới.</p>
+  <ul>
+    <li><b>AITaster là bên trung gian.</b> Chúng tôi kết nối và cung cấp công cụ giữ tiền, không phải một bên trong hợp đồng dịch vụ giữa Client và Expert.</li>
+    <li><b>Phí nền tảng 10%</b> trên mỗi giao dịch phát sinh doanh thu cho Expert. Expert nhận về 90%.</li>
+    <li><b>Expert phải được xác minh hồ sơ</b> mới được nhận dự án. Không có ngoại lệ.</li>
+    <li><b>Tiền dự án được giữ trong Escrow</b>, chỉ giải ngân khi Client duyệt Mốc bàn giao cuối cùng.</li>
+    <li><b>Dự án đi qua 3 Mốc bàn giao bắt buộc</b>, theo đúng thứ tự, không bỏ qua được mốc nào.</li>
+    <li><b>Client có 24 giờ để thanh toán</b> kể từ khi Expert chấp nhận lời mời. Quá hạn thì lời mời mất hiệu lực.</li>
+    <li><b class="" style="color:#96261f">Client có 3 ngày để xác nhận Mốc cuối cùng.</b> Quá hạn, hệ thống <b>tự động giải ngân</b> cho Expert. Xem <a href="#dieu-7-6">mục 7.6</a>.</li>
+    <li><b>Sản phẩm AI dựng sẵn giao ngay khi thanh toán</b>, không qua Escrow và không hoàn tiền.</li>
+    <li><b>Cấm giao dịch ngoài nền tảng.</b> Hệ thống tự động chặn số điện thoại, email và đường dẫn trong nội dung bạn nhập.</li>
+    <li><b>Rút tiền được xử lý thủ công</b> bởi đội ngũ vận hành, sau khi bạn liên kết và xác minh tài khoản ngân hàng bằng OTP.</li>
+  </ul>
+</section>
+
+<p>Điều khoản này (sau đây gọi là <b>"Điều khoản"</b>) là hợp đồng điện tử được giao kết giữa <b><span class="fill">[TÊN ĐƠN VỊ VẬN HÀNH NỀN TẢNG AITASTER]</span></b>, mã số doanh nghiệp <b><span class="fill">[MÃ SỐ DOANH NGHIỆP]</span></b>, địa chỉ trụ sở tại <b><span class="fill">[ĐỊA CHỈ]</span></b> (sau đây gọi là <b>"AITaster"</b> hoặc <b>"Nền tảng"</b>) và cá nhân, tổ chức đăng ký tài khoản trên Nền tảng (sau đây gọi là <b>"Người dùng"</b> hoặc <b>"bạn"</b>).</p>
+
+<p>Bằng việc tích chọn ô <b>"Tôi đã đọc và đồng ý với Điều khoản sử dụng dịch vụ"</b> tại biểu mẫu đăng ký, hoặc bằng việc tiếp tục sử dụng bất kỳ chức năng nào của Nền tảng, bạn xác nhận đã đọc, hiểu rõ và đồng ý bị ràng buộc bởi toàn bộ nội dung Điều khoản này.</p>
+
+<!-- ══════════════════ ĐIỀU 1 ══════════════════ -->
+<h2 class="art" id="dieu-1">Điều 1. Giới thiệu và chấp thuận <a class="anchor" href="#dieu-1">#</a></h2>
+
+<h3 id="dieu-1-1">1.1. Bản chất của Nền tảng</h3>
+<p>AITaster là nền tảng trực tuyến kết nối <b>Client</b> — người có nhu cầu về giải pháp tự động hóa bằng trí tuệ nhân tạo — với <b>Expert</b> — người cung cấp dịch vụ hoặc sản phẩm trong lĩnh vực này. Nền tảng cung cấp hai hình thức giao dịch:</p>
+<ul>
+  <li><b>Dự án theo yêu cầu riêng</b>, có cơ chế giữ tiền và bàn giao theo mốc (<a href="#dieu-7">Điều 7</a>).</li>
+  <li><b>Sản phẩm AI dựng sẵn</b>, mua và nhận sản phẩm ngay (<a href="#dieu-8">Điều 8</a>).</li>
+</ul>
+<p>AITaster <b>không phải là một bên</b> trong hợp đồng dịch vụ giữa Client và Expert. Nền tảng cung cấp hạ tầng kỹ thuật, công cụ giữ tiền trung gian, cơ chế kiểm duyệt nội dung tự động và dịch vụ xử lý tranh chấp trong phạm vi nêu tại <a href="#dieu-12">Điều 12</a>.</p>
+
+<h3 id="dieu-1-2">1.2. Phạm vi áp dụng</h3>
+<p>Điều khoản này áp dụng cho toàn bộ Người dùng đăng ký tài khoản trên Nền tảng, không phân biệt hình thức đăng ký bằng email và mật khẩu hay đăng nhập bằng tài khoản Google.</p>
+
+<h3 id="dieu-1-3">1.3. Điều kiện về chủ thể</h3>
+<p>Bạn phải đủ tuổi và đủ năng lực hành vi dân sự theo quy định pháp luật Việt Nam để giao kết hợp đồng. Nếu đăng ký với tư cách tổ chức, người thực hiện đăng ký phải có thẩm quyền đại diện hợp pháp cho tổ chức đó.</p>
+
+<h3 id="dieu-1-4">1.4. Thời điểm chấp thuận</h3>
+<p>Điều khoản có hiệu lực với bạn kể từ thời điểm bạn tích chọn ô đồng ý tại biểu mẫu đăng ký. Nền tảng ghi nhận thời điểm này cùng địa chỉ IP và định danh phiên làm việc như bằng chứng của việc giao kết hợp đồng điện tử.</p>
+
+<!-- ══════════════════ ĐIỀU 2 ══════════════════ -->
+<h2 class="art" id="dieu-2">Điều 2. Giải thích thuật ngữ <a class="anchor" href="#dieu-2">#</a></h2>
+<p>Trong Điều khoản này, các thuật ngữ dưới đây được hiểu như sau:</p>
+<table>
+  <thead><tr><th style="width:26%">Thuật ngữ</th><th>Định nghĩa</th></tr></thead>
+  <tbody>
+    <tr><td><b>Nền tảng</b></td><td>Hệ thống phần mềm AITaster, bao gồm giao diện web và các dịch vụ liên quan.</td></tr>
+    <tr><td><b>Client</b></td><td>Người dùng đăng Tin tuyển dụng để tìm Expert, hoặc mua Sản phẩm AI dựng sẵn.</td></tr>
+    <tr><td><b>Expert</b></td><td>Người dùng cung cấp dịch vụ, ứng tuyển Tin tuyển dụng hoặc đăng bán Sản phẩm AI dựng sẵn.</td></tr>
+    <tr><td><b>Quản trị viên</b></td><td>Đội ngũ vận hành Nền tảng, có thẩm quyền duyệt hồ sơ, kiểm duyệt nội dung, xử lý báo cáo, xử lý tranh chấp và duyệt yêu cầu rút tiền.</td></tr>
+    <tr><td><b>Tin tuyển dụng</b></td><td>Bài đăng do Client tạo, mô tả yêu cầu công việc, ngân sách, thời gian và kỹ năng cần thiết.</td></tr>
+    <tr><td><b>Hồ sơ ứng tuyển</b></td><td>Nội dung Expert gửi cho một Tin tuyển dụng, gồm mức giá đề xuất, thời gian dự kiến và lời nhắn ngắn.</td></tr>
+    <tr><td><b>Đề xuất chi tiết</b></td><td>Phần nội dung mở rộng đính kèm Hồ sơ ứng tuyển. Client phải trả phí mở khóa mới đọc được, nếu Expert đặt mức phí lớn hơn không.</td></tr>
+    <tr><td><b>Lời mời hợp tác</b></td><td>Đề nghị Client gửi cho một Expert đã chọn, ghi nhận yêu cầu cuối, sản phẩm đầu ra, tiêu chí nghiệm thu, giá và thời gian thực hiện đã thỏa thuận.</td></tr>
+    <tr><td><b>Dự án</b></td><td>Công việc theo yêu cầu riêng, được khởi tạo tại thời điểm Client thanh toán Escrow thành công.</td></tr>
+    <tr><td><b>Escrow</b></td><td>Cơ chế Nền tảng tạm giữ số tiền Client thanh toán cho một Dự án cụ thể cho tới khi có căn cứ giải ngân hoặc hoàn trả.</td></tr>
+    <tr><td><b>Mốc bàn giao</b></td><td>Ba giai đoạn nghiệm thu bắt buộc của mọi Dự án: (1) Review tài liệu, (2) Phát triển, (3) Nghiệm thu cuối cùng.</td></tr>
+    <tr><td><b>Sản phẩm bàn giao</b></td><td>Tệp tin Expert nộp cho một Mốc bàn giao. Mỗi lần nộp lại tạo một phiên bản mới, các phiên bản cũ được lưu giữ.</td></tr>
+    <tr><td><b>Sản phẩm AI dựng sẵn</b></td><td>Sản phẩm số Expert tạo sẵn, được Quản trị viên kiểm duyệt trước khi bán công khai, Client mua và nhận ngay.</td></tr>
+    <tr><td><b>Ví</b></td><td>Tài khoản số dư nội bộ của mỗi Người dùng trên Nền tảng.</td></tr>
+    <tr><td><b>Phí nền tảng</b></td><td>Khoản phí Nền tảng thu trên mỗi giao dịch phát sinh doanh thu cho Expert, quy định tại <a href="#dieu-9-5">mục 9.5</a>.</td></tr>
+    <tr><td><b>Cổng thanh toán</b></td><td>Đơn vị trung gian xử lý chuyển khoản ngân hàng cho Nền tảng, hiện là SePay.</td></tr>
+  </tbody>
+</table>
+
+<!-- ══════════════════ ĐIỀU 3 ══════════════════ -->
+<h2 class="art" id="dieu-3">Điều 3. Tài khoản và xác minh <a class="anchor" href="#dieu-3">#</a></h2>
+
+<h3 id="dieu-3-1">3.1. Đăng ký tài khoản</h3>
+<p>Bạn có thể đăng ký bằng email và mật khẩu, hoặc bằng tài khoản Google. Bạn cam kết cung cấp thông tin trung thực, chính xác và cập nhật khi có thay đổi.</p>
+
+<h3 id="dieu-3-2">3.2. Một tài khoản, một vai trò</h3>
+<p>Mỗi tài khoản chỉ mang <b>một vai trò duy nhất</b>: Client hoặc Expert. Vai trò được xác định tại thời điểm đăng ký và không thể tự thay đổi. Nếu bạn muốn sử dụng cả hai vai trò, bạn cần đăng ký hai tài khoản riêng biệt với hai địa chỉ email, tên đăng nhập và số điện thoại khác nhau.</p>
+
+<h3 id="dieu-3-3">3.3. Bảo mật tài khoản</h3>
+<p>Bạn chịu trách nhiệm bảo mật thông tin đăng nhập và toàn bộ hoạt động phát sinh từ tài khoản của mình. Nếu phát hiện tài khoản bị truy cập trái phép, bạn phải thông báo ngay cho Nền tảng.</p>
+
+<h3 id="dieu-3-4">3.4. Xác minh hồ sơ Expert — điều kiện bắt buộc</h3>
+<div class="box warn">
+  <p class="box-t">Điều kiện tiên quyết, không có ngoại lệ</p>
+  <p>Expert <b>bắt buộc</b> phải nộp chứng chỉ hoặc hồ sơ năng lực chuyên môn khi đăng ký, và phải được Quản trị viên phê duyệt (trạng thái <b>Đã xác minh</b>) thì mới được phép chấp nhận Lời mời hợp tác. Hệ thống sẽ từ chối thao tác chấp nhận nếu hồ sơ chưa được duyệt.</p>
+</div>
+<p>Quy trình xác minh:</p>
+<ol>
+  <li>Expert nộp chứng chỉ khi đăng ký. Hồ sơ ở trạng thái <b>Đã nộp</b>.</li>
+  <li>Quản trị viên xem xét và phê duyệt hoặc từ chối kèm lý do bằng văn bản.</li>
+  <li>Nếu bị từ chối, Expert được quyền nộp lại hồ sơ mới. Hồ sơ trở lại trạng thái <b>Đã nộp</b>.</li>
+  <li>Expert chỉ nhận được Dự án sau khi hồ sơ ở trạng thái <b>Đã xác minh</b>.</li>
+</ol>
+<p>Expert có nghĩa vụ duy trì tính hợp lệ của hồ sơ trong suốt thời gian hoạt động. Nền tảng có quyền yêu cầu xác minh lại hoặc thu hồi trạng thái đã xác minh nếu phát hiện hồ sơ giả mạo hoặc hết hiệu lực.</p>
+
+<h3 id="dieu-3-5">3.5. Trạng thái tài khoản</h3>
+<p>Tài khoản của bạn có thể ở một trong các trạng thái: <b>Đang hoạt động</b>, <b>Chưa kích hoạt</b>, <b>Bị khóa</b> hoặc <b>Bị cấm</b>. Chỉ tài khoản đang hoạt động mới đăng nhập và sử dụng dịch vụ được.</p>
+
+<!-- ══════════════════ ĐIỀU 4 ══════════════════ -->
+<h2 class="art" id="dieu-4">Điều 4. Quy tắc sử dụng và kiểm duyệt nội dung <a class="anchor" href="#dieu-4">#</a></h2>
+
+<h3 id="dieu-4-1">4.1. Cấm giao dịch ngoài Nền tảng</h3>
+<p>Bạn <b>không được</b> yêu cầu, đề nghị, trao đổi hoặc cung cấp thông tin liên hệ cá nhân (số điện thoại, địa chỉ email, đường dẫn mạng xã hội, tài khoản nhắn tin...) cho đối tác trên Nền tảng nhằm mục đích thực hiện giao dịch hoặc thanh toán bên ngoài Nền tảng để né tránh Phí nền tảng.</p>
+
+<h3 id="dieu-4-2">4.2. Cơ chế kiểm duyệt tự động</h3>
+<p>Để bảo vệ Người dùng và bảo đảm quy tắc tại mục 4.1, hệ thống <b>tự động rà soát và chặn</b> các nội dung văn bản bạn nhập vào Nền tảng. Nội dung chứa các yếu tố sau sẽ bị từ chối lưu:</p>
+<ul>
+  <li><b>Đường dẫn</b> — bao gồm địa chỉ bắt đầu bằng <code>http://</code>, <code>https://</code>, <code>www.</code> và các tên miền phổ biến.</li>
+  <li><b>Số điện thoại Việt Nam</b> — kể cả khi bạn chèn khoảng trắng, dấu chấm hoặc dấu gạch ngang giữa các chữ số.</li>
+  <li><b>Địa chỉ email.</b></li>
+  <li><b>Câu lệnh thao túng trợ lý AI</b> (prompt injection).</li>
+  <li><b>Từ khóa bị cấm</b> theo danh sách do Quản trị viên cấu hình.</li>
+</ul>
+<p>Bộ lọc có khả năng nhận diện cả các biến thể né tránh như bỏ dấu tiếng Việt, chèn khoảng trắng hoặc ký tự lạ giữa các chữ cái.</p>
+
+<h4>Phạm vi áp dụng của bộ lọc</h4>
+<p>Bộ lọc được áp dụng cho: nội dung Tin tuyển dụng, nội dung do trợ lý AI sinh ra, Hồ sơ ứng tuyển và Đề xuất chi tiết, nội dung Lời mời hợp tác, thông tin Sản phẩm AI dựng sẵn, và <b>toàn bộ tin nhắn trao đổi</b> giữa Client và Expert.</p>
+
+<div class="box info">
+  <p class="box-t">Lưu ý thực tế</p>
+  <p>Vì bộ lọc chặn cả đường dẫn, bạn không thể gửi link tài liệu, link repository hay link bản demo qua tin nhắn. Hãy sử dụng chức năng đính kèm tệp của Nền tảng để trao đổi tài liệu.</p>
+</div>
+
+<h3 id="dieu-4-3">4.3. Cấm lách bộ lọc</h3>
+<p>Bạn cam kết không cố tình lách các cơ chế kiểm duyệt nêu trên. Hành vi cố ý lách bộ lọc để trao đổi thông tin liên hệ được coi là vi phạm nghiêm trọng và có thể dẫn tới khóa tài khoản theo <a href="#dieu-15">Điều 15</a>.</p>
+
+<h3 id="dieu-4-4">4.4. Nội dung bị cấm</h3>
+<p>Bạn không được đăng tải, gửi hoặc lưu trữ trên Nền tảng nội dung: vi phạm pháp luật Việt Nam; xâm phạm quyền sở hữu trí tuệ của bên thứ ba; mang tính lừa đảo, quấy rối, phân biệt đối xử; chứa mã độc; hoặc nhằm mục đích khai thác lỗ hổng của Nền tảng.</p>
+
+<h3 id="dieu-4-5">4.5. Quyền gỡ nội dung của Quản trị viên</h3>
+<p>Quản trị viên có quyền gỡ bỏ Tin tuyển dụng hoặc Sản phẩm AI dựng sẵn khỏi phạm vi hiển thị công khai, có ghi nhận lý do, và có thể đồng thời cấm tài khoản của chủ sở hữu nội dung đó trong cùng một thao tác.</p>
+
+<h3 id="dieu-4-6">4.6. Về trợ lý AI hỗ trợ soạn tin</h3>
+<p>Nền tảng cung cấp công cụ AI hỗ trợ Client soạn bản nháp Tin tuyển dụng. Nội dung do AI sinh ra chỉ là <b>bản nháp mang tính gợi ý</b>. Client có nghĩa vụ đọc lại, chỉnh sửa và chịu trách nhiệm về nội dung cuối cùng trước khi đăng. Nền tảng không bảo đảm tính chính xác, đầy đủ hay phù hợp của nội dung do AI sinh ra.</p>
+<!-- ══════════════════ ĐIỀU 5 ══════════════════ -->
+<h2 class="art" id="dieu-5">Điều 5. Điều khoản dành cho Client <a class="anchor" href="#dieu-5">#</a></h2>
+
+<h3 id="dieu-5-1">5.1. Quyền của Client</h3>
+<ul>
+  <li>Đăng Tin tuyển dụng, tự soạn hoặc sử dụng công cụ AI hỗ trợ soạn bản nháp.</li>
+  <li>Ẩn, hiện lại hoặc hủy Tin tuyển dụng của mình.</li>
+  <li>Xem danh sách Hồ sơ ứng tuyển gửi tới Tin tuyển dụng của mình.</li>
+  <li>Mở khóa Đề xuất chi tiết của Expert bằng cách thanh toán phí mở khóa do Expert đặt. Nếu Expert đặt phí bằng không, nội dung hiển thị miễn phí.</li>
+  <li>Mở kênh trao đổi với Expert đã ứng tuyển. <b>Chỉ Client mới có quyền khởi tạo kênh trao đổi</b>, và mỗi Hồ sơ ứng tuyển chỉ có một kênh trao đổi duy nhất.</li>
+  <li>Gửi Lời mời hợp tác với các điều khoản cụ thể cho một Expert đã chọn.</li>
+  <li>Duyệt hoặc yêu cầu chỉnh sửa lại tại từng Mốc bàn giao.</li>
+  <li>Mở tranh chấp nếu sản phẩm bàn giao không đáp ứng tiêu chí nghiệm thu đã thỏa thuận.</li>
+  <li>Mua Sản phẩm AI dựng sẵn đã được kiểm duyệt và đang mở bán.</li>
+  <li>Đánh giá Expert sau khi Dự án hoàn tất, và đánh giá Sản phẩm AI dựng sẵn sau khi mua.</li>
+  <li>Gửi báo cáo vi phạm về một người dùng khác.</li>
+  <li>Tra cứu lịch sử giao dịch và hóa đơn của mình.</li>
+</ul>
+
+<h3 id="dieu-5-2">5.2. Nghĩa vụ của Client</h3>
+<ul>
+  <li>Cung cấp yêu cầu công việc trung thực, rõ ràng, không vi phạm pháp luật hoặc quyền của bên thứ ba.</li>
+  <li>Ghi rõ và đầy đủ <b>tiêu chí nghiệm thu</b> trong Lời mời hợp tác. Đây là căn cứ chính để Quản trị viên xử lý tranh chấp về sau.</li>
+  <li><b>Thanh toán Escrow trong vòng 24 giờ</b> kể từ thời điểm Expert chấp nhận Lời mời hợp tác. Quá thời hạn, Lời mời hợp tác chuyển sang trạng thái hết hạn thanh toán và Dự án không được khởi tạo.</li>
+  <li><b>Xem xét và phản hồi từng Mốc bàn giao trong thời gian hợp lý.</b> Không được cố tình trì hoãn nghiệm thu nhằm né tránh nghĩa vụ thanh toán. Xem cảnh báo tại <a href="#dieu-7-6">mục 7.6</a>.</li>
+  <li>Không yêu cầu Expert thực hiện công việc nằm ngoài phạm vi đã ghi trong Lời mời hợp tác mà không thỏa thuận lại.</li>
+  <li>Không giao dịch ngoài Nền tảng theo quy định tại <a href="#dieu-4-1">mục 4.1</a>.</li>
+  <li>Chịu trách nhiệm về tính hợp pháp của việc sử dụng sản phẩm nhận được.</li>
+  <li>Chấp nhận Phí nền tảng được khấu trừ từ khoản thanh toán theo <a href="#dieu-9-5">mục 9.5</a>.</li>
+</ul>
+
+<h3 id="dieu-5-3">5.3. Quy trình tóm tắt cho Client</h3>
+<ol class="steps">
+  <li><b>Đăng Tin tuyển dụng</b> — tự soạn hoặc dùng AI hỗ trợ, sau đó công khai tin.</li>
+  <li><b>Nhận và xem Hồ sơ ứng tuyển</b> — mở khóa Đề xuất chi tiết nếu cần.</li>
+  <li><b>Trao đổi với Expert</b> — mở kênh chat để làm rõ phạm vi công việc.</li>
+  <li><b>Gửi Lời mời hợp tác</b> — chốt yêu cầu cuối, sản phẩm đầu ra, tiêu chí nghiệm thu, giá và thời gian.</li>
+  <li><b>Thanh toán Escrow trong 24 giờ</b> sau khi Expert chấp nhận. Dự án được khởi tạo tại đúng thời điểm này.</li>
+  <li><b>Duyệt từng Mốc bàn giao</b> — duyệt hoặc yêu cầu làm lại ở cả 3 mốc.</li>
+  <li><b>Xác nhận Mốc cuối cùng</b> — tiền được giải ngân cho Expert, Dự án hoàn tất, hóa đơn được gửi qua email.</li>
+  <li><b>Đánh giá Expert</b> — để lại điểm số và nhận xét.</li>
+</ol>
+
+<!-- ══════════════════ ĐIỀU 6 ══════════════════ -->
+<h2 class="art" id="dieu-6">Điều 6. Điều khoản dành cho Expert <a class="anchor" href="#dieu-6">#</a></h2>
+
+<h3 id="dieu-6-1">6.1. Quyền của Expert</h3>
+<ul>
+  <li>Ứng tuyển vào các Tin tuyển dụng đang mở, kèm Đề xuất chi tiết và mức phí mở khóa do mình đặt.</li>
+  <li>Từ chối Lời mời hợp tác không phù hợp.</li>
+  <li>Trao đổi với Client qua kênh tin nhắn của Nền tảng sau khi Client mở kênh.</li>
+  <li>Đăng bán Sản phẩm AI dựng sẵn sau khi được Quản trị viên kiểm duyệt.</li>
+  <li>Biết rõ lý do khi Sản phẩm AI dựng sẵn hoặc hồ sơ xác minh bị từ chối, và được quyền nộp lại.</li>
+  <li>Nhận đủ số tiền đã thỏa thuận sau khi trừ Phí nền tảng, ghi có vào Ví ngay khi Client duyệt Mốc cuối cùng.</li>
+  <li>Được bảo vệ bởi cơ chế tự động giải ngân nếu Client không phản hồi Mốc cuối cùng đúng hạn.</li>
+  <li>Mở tranh chấp nếu Client vi phạm cam kết.</li>
+  <li>Liên kết tài khoản ngân hàng và yêu cầu rút tiền từ Ví.</li>
+  <li>Gửi báo cáo vi phạm về một người dùng khác.</li>
+</ul>
+
+<h3 id="dieu-6-2">6.2. Nghĩa vụ của Expert</h3>
+<ul>
+  <li><b>Hoàn tất xác minh hồ sơ</b> trước khi chấp nhận bất kỳ Lời mời hợp tác nào (<a href="#dieu-3-4">mục 3.4</a>).</li>
+  <li><b>Chỉ bắt đầu thực hiện công việc sau khi Dự án được khởi tạo</b>, tức sau khi Client hoàn tất thanh toán Escrow. Mọi công sức bỏ ra trước thời điểm đó không được Nền tảng bảo đảm chi trả.</li>
+  <li>Bàn giao đúng nội dung, đúng tiêu chí nghiệm thu và đúng thời hạn đã thỏa thuận trong Lời mời hợp tác.</li>
+  <li><b>Tuân thủ đúng trình tự ba Mốc bàn giao.</b> Hệ thống không cho phép nộp Mốc 2 khi Mốc 1 chưa được duyệt.</li>
+  <li>Nộp lại bản chỉnh sửa trong thời gian hợp lý khi Client yêu cầu làm lại.</li>
+  <li>Bảo đảm sản phẩm bàn giao và Sản phẩm AI dựng sẵn <b>không xâm phạm quyền sở hữu trí tuệ của bên thứ ba</b>, và chịu trách nhiệm nếu phát sinh khiếu nại.</li>
+  <li>Mô tả Sản phẩm AI dựng sẵn trung thực, đúng với nội dung tệp tin đính kèm.</li>
+  <li>Không giao dịch ngoài Nền tảng theo quy định tại <a href="#dieu-4-1">mục 4.1</a>.</li>
+  <li>Duy trì hồ sơ xác minh hợp lệ trong suốt thời gian hoạt động.</li>
+</ul>
+
+<h3 id="dieu-6-3">6.3. Giới hạn số lần ứng tuyển</h3>
+<p>Mỗi Expert chỉ được gửi <b>một Hồ sơ ứng tuyển cho một Tin tuyển dụng</b>. Hệ thống từ chối hồ sơ thứ hai gửi tới cùng một tin.</p>
+
+<h3 id="dieu-6-4">6.4. Quy trình tóm tắt cho Expert</h3>
+<ol class="steps">
+  <li><b>Đăng ký và nộp chứng chỉ</b> — chờ Quản trị viên duyệt hồ sơ xác minh.</li>
+  <li><b>Ứng tuyển Tin tuyển dụng</b> — gửi mức giá, thời gian dự kiến và Đề xuất chi tiết.</li>
+  <li><b>Trao đổi với Client</b> — sau khi Client mở kênh chat.</li>
+  <li><b>Nhận và phản hồi Lời mời hợp tác trong 24 giờ</b> — chỉ chấp nhận được khi hồ sơ đã xác minh.</li>
+  <li><b>Chờ Client thanh toán Escrow</b> — chưa thanh toán thì chưa bắt đầu làm việc.</li>
+  <li><b>Thực hiện và nộp bàn giao theo 3 Mốc</b> — chỉnh sửa nếu Client yêu cầu.</li>
+  <li><b>Nhận tiền vào Ví</b> — ngay khi Client duyệt Mốc cuối cùng, hoặc tự động sau 3 ngày Client không phản hồi.</li>
+  <li><b>Rút tiền về ngân hàng</b> — sau khi liên kết và xác minh tài khoản bằng OTP.</li>
+</ol>
+
+<!-- ══════════════════ ĐIỀU 7 ══════════════════ -->
+<h2 class="art" id="dieu-7">Điều 7. Dự án theo yêu cầu riêng <a class="anchor" href="#dieu-7">#</a></h2>
+
+<h3 id="dieu-7-1">7.1. Lời mời hợp tác và thời hạn phản hồi</h3>
+<p>Client gửi Lời mời hợp tác tới một Expert đã chọn. Lời mời ghi nhận: tiêu đề dự án, yêu cầu cuối cùng, sản phẩm đầu ra mong muốn, tiêu chí nghiệm thu, giá đã thỏa thuận và thời gian thực hiện. Cả hai bên phải xác nhận đồng ý với điều khoản của Nền tảng khi gửi và khi chấp nhận Lời mời.</p>
+<p>Expert có <b>24 giờ</b> để phản hồi. Quá thời hạn mà không phản hồi, Lời mời tự động hết hiệu lực và Dự án không được khởi tạo.</p>
+<p>Khi Expert chấp nhận, <b>Tin tuyển dụng liên quan sẽ tự động đóng lại</b> và không nhận thêm hồ sơ ứng tuyển.</p>
+
+<h3 id="dieu-7-2">7.2. Thời điểm khởi tạo Dự án</h3>
+<div class="box info">
+  <p class="box-t">Điểm quan trọng cần hiểu đúng</p>
+  <p>Việc Expert chấp nhận Lời mời hợp tác <b>chưa làm phát sinh Dự án</b>. Dự án, tài khoản Escrow và tiến trình Mốc bàn giao chỉ được khởi tạo tại <b>đúng thời điểm khoản thanh toán Escrow của Client được xác nhận thành công</b>. Trước thời điểm đó, hai bên chưa có ràng buộc thực hiện công việc trên Nền tảng.</p>
+</div>
+<p>Client có <b>24 giờ kể từ thời điểm Expert chấp nhận</b> để hoàn tất thanh toán. Quá hạn, Lời mời chuyển sang trạng thái hết hạn thanh toán, giao dịch đang chờ bị hủy và Dự án không được khởi tạo.</p>
+<p>Ngay khi thanh toán thành công, hệ thống thực hiện đồng thời trong một giao dịch: khởi tạo Dự án ở trạng thái <b>Đang thực hiện</b>, khởi tạo Escrow ở trạng thái <b>Đang giữ tiền</b>, khởi tạo tiến trình Mốc bàn giao tại Mốc 1, ghi nhận ngày bắt đầu và hạn hoàn thành, đồng thời chuyển kênh trao đổi sẵn có sang ngữ cảnh dự án.</p>
+
+<h3 id="dieu-7-3">7.3. Điều khoản đã chốt không thay đổi được</h3>
+<p>Tại thời điểm khởi tạo, Nền tảng <b>sao lưu cố định</b> yêu cầu cuối cùng, sản phẩm đầu ra và tiêu chí nghiệm thu vào hồ sơ Dự án. Bản sao lưu này là căn cứ ràng buộc giữa hai bên và không bị ảnh hưởng bởi bất kỳ thay đổi nào về sau.</p>
+
+<h3 id="dieu-7-4">7.4. Ba Mốc bàn giao bắt buộc</h3>
+<p>Mọi Dự án đều đi qua ba Mốc bàn giao theo <b>đúng thứ tự cố định</b>. Không bỏ qua, không đảo thứ tự, không tùy chỉnh số lượng mốc:</p>
+<table>
+  <thead><tr><th style="width:10%">Mốc</th><th style="width:26%">Tên</th><th>Nội dung</th></tr></thead>
+  <tbody>
+    <tr><td class="tnum"><b>1</b></td><td><b>Review tài liệu</b></td><td>Expert nộp tài liệu phân tích, thiết kế hoặc kế hoạch triển khai để Client xem xét và thống nhất trước khi bắt tay vào làm.</td></tr>
+    <tr><td class="tnum"><b>2</b></td><td><b>Phát triển</b></td><td>Expert nộp sản phẩm đã xây dựng. Hệ thống <b>không cho phép</b> nộp Mốc 2 nếu Mốc 1 chưa được Client duyệt.</td></tr>
+    <tr><td class="tnum"><b>3</b></td><td><b>Nghiệm thu cuối cùng</b></td><td>Expert nộp bản hoàn thiện. Client duyệt mốc này là căn cứ để giải ngân toàn bộ Escrow.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="dieu-7-5">7.5. Nộp bài, duyệt và yêu cầu chỉnh sửa</h3>
+<ul>
+  <li>Expert chỉ nộp được bài khi Escrow đang ở trạng thái <b>Đang giữ tiền</b>.</li>
+  <li><b>Mỗi lần nộp lại tạo một phiên bản mới.</b> Toàn bộ phiên bản cũ được lưu giữ và cả hai bên đều xem lại được — đây là bằng chứng khi có tranh chấp.</li>
+  <li>Với mỗi Mốc, Client chọn <b>Duyệt</b> để chuyển sang mốc kế tiếp, hoặc <b>Yêu cầu chỉnh sửa</b> để trả lại cho Expert.</li>
+  <li><b>Yêu cầu chỉnh sửa tại Mốc 3 sẽ đưa Dự án lùi về Mốc 2</b> (Phát triển), không lùi về Mốc 1.</li>
+  <li>Chỉ Client và Expert của Dự án mới tải được tệp bàn giao của Dự án đó.</li>
+</ul>
+
+<h3 id="dieu-7-6">7.6. Tự động giải ngân khi Client không phản hồi</h3>
+<div class="box danger">
+  <p class="box-t">⚠ Điều khoản quan trọng — Client vui lòng đọc kỹ</p>
+  <p>Sau khi Expert nộp sản phẩm tại <b>Mốc 3 — Nghiệm thu cuối cùng</b>, Client có <b>3 (ba) ngày</b> để duyệt hoặc yêu cầu chỉnh sửa.</p>
+  <p>Nếu hết thời hạn này mà Client <b>không thực hiện bất kỳ thao tác nào</b>, hệ thống sẽ <b>tự động giải ngân toàn bộ số tiền trong Escrow cho Expert</b> (sau khi trừ Phí nền tảng), đánh dấu Dự án hoàn tất và phát hành hóa đơn. Việc giải ngân này là <b>không thể hoàn tác</b>.</p>
+  <p>Cơ chế này nhằm bảo vệ Expert khỏi trường hợp Client im lặng để giữ tiền vô thời hạn. Bằng việc đồng ý Điều khoản này, Client xác nhận đã hiểu và chấp thuận cơ chế nêu trên.</p>
+  <p><b>Cách ngăn việc tự động giải ngân:</b> nếu sản phẩm chưa đạt, Client phải bấm <b>Yêu cầu chỉnh sửa</b> hoặc <b>mở tranh chấp</b> trước khi hết 3 ngày. Tranh chấp đang mở sẽ chặn cơ chế tự động giải ngân.</p>
+</div>
+
+<h3 id="dieu-7-7">7.7. Hoàn tất Dự án</h3>
+<p>Khi Client duyệt Mốc 3, hoặc khi cơ chế tại mục 7.6 được kích hoạt, hệ thống thực hiện: khấu trừ Phí nền tảng, ghi có phần còn lại vào Ví của Expert, chuyển Escrow sang trạng thái <b>Đã giải ngân</b>, chuyển Dự án sang trạng thái <b>Hoàn thành</b>, phát hành hóa đơn và gửi qua email cho cả hai bên.</p>
+
+<h3 id="dieu-7-8">7.8. Các trường hợp tiền rời khỏi Escrow</h3>
+<div class="box warn">
+  <p class="box-t">Không có chức năng hủy dự án để lấy lại tiền</p>
+  <p>Sau khi Escrow đã ở trạng thái <b>Đang giữ tiền</b>, tiền chỉ rời khỏi Escrow theo <b>đúng ba trường hợp</b> sau, ngoài ra không có cách nào khác:</p>
+  <ol>
+    <li>Client duyệt Mốc 3 — giải ngân cho Expert.</li>
+    <li>Hết 3 ngày Client không phản hồi Mốc 3 — tự động giải ngân cho Expert.</li>
+    <li>Có tranh chấp và Quản trị viên ra quyết định xử lý (<a href="#dieu-12">Điều 12</a>).</li>
+  </ol>
+  <p>Nếu bạn muốn dừng Dự án giữa chừng và thu hồi tiền, con đường duy nhất là <b>mở tranh chấp</b> để Quản trị viên xem xét.</p>
+</div>
+
+<!-- ══════════════════ ĐIỀU 8 ══════════════════ -->
+<h2 class="art" id="dieu-8">Điều 8. Sản phẩm AI dựng sẵn <a class="anchor" href="#dieu-8">#</a></h2>
+
+<h3 id="dieu-8-1">8.1. Bản chất</h3>
+<p>Sản phẩm AI dựng sẵn là <b>sản phẩm số có sẵn</b>, do Expert chuẩn bị và đính kèm tệp tin ngay từ lúc tạo. Đây <b>không phải</b> hình thức đặt hàng: sau khi Client thanh toán, Expert <b>không phải thực hiện thêm thao tác nào</b> và Client nhận được sản phẩm ngay lập tức.</p>
+<p>Hình thức này <b>không sử dụng cơ chế Escrow</b>, không có Mốc bàn giao, không có quy trình nghiệm thu.</p>
+
+<h3 id="dieu-8-2">8.2. Kiểm duyệt trước khi bán</h3>
+<p>Expert <b>không thể tự đưa sản phẩm lên bán công khai</b>. Quy trình bắt buộc:</p>
+<ol class="steps">
+  <li><b>Expert tạo sản phẩm</b> — nhập tên, mô tả, giá, danh mục, kỹ năng, ảnh, video demo và <b>đính kèm tệp sản phẩm</b>. Trạng thái: Bản nháp.</li>
+  <li><b>Expert gửi duyệt</b> — trạng thái chuyển sang Chờ duyệt.</li>
+  <li><b>Quản trị viên xem xét</b> — phê duyệt để mở bán công khai, hoặc từ chối kèm lý do bằng văn bản.</li>
+  <li><b>Nếu bị từ chối</b> — Expert xem lý do, chỉnh sửa và gửi duyệt lại.</li>
+</ol>
+
+<h3 id="dieu-8-3">8.3. Mua và nhận sản phẩm</h3>
+<ul>
+  <li>Client và khách chưa đăng nhập đều xem được thông tin sản phẩm đang mở bán, nhưng <b>không tải được tệp trước khi mua</b>.</li>
+  <li>Client thanh toán bằng số dư Ví hoặc chuyển khoản ngân hàng.</li>
+  <li>Ngay khi thanh toán được xác nhận thành công: Phí nền tảng được khấu trừ, phần còn lại ghi có vào Ví của Expert, hóa đơn được phát hành và gửi email cho cả hai bên, và <b>Client được cấp quyền tải tệp ngay</b>.</li>
+</ul>
+
+<h3 id="dieu-8-4">8.4. Mỗi sản phẩm chỉ mua được một lần</h3>
+<p>Mỗi Client chỉ mua được <b>một lần duy nhất</b> đối với cùng một Sản phẩm AI dựng sẵn. Hệ thống từ chối lần mua thứ hai. Quyền tải tệp của bạn được lưu vĩnh viễn theo lịch sử giao dịch, kể cả khi Expert gỡ sản phẩm khỏi trang bán về sau.</p>
+
+<h3 id="dieu-8-5">8.5. Không hoàn tiền</h3>
+<div class="box warn">
+  <p class="box-t">Đặc thù của sản phẩm số</p>
+  <p>Do sản phẩm được giao ngay tại thời điểm thanh toán và không thể thu hồi sau khi tải xuống, giao dịch mua Sản phẩm AI dựng sẵn <b>về nguyên tắc không được hoàn tiền</b>.</p>
+  <p>Nếu sản phẩm không đúng như mô tả, Client có quyền gửi <b>báo cáo vi phạm</b> đối với Expert bán sản phẩm (<a href="#dieu-11-2">mục 11.2</a>). Quản trị viên sẽ xem xét và có thể áp dụng chế tài với Expert vi phạm, bao gồm gỡ sản phẩm và khóa tài khoản. <span class="fill">[CẦN XÁC NHẬN: chính sách hoàn tiền ngoại lệ cho trường hợp sản phẩm sai mô tả nghiêm trọng — hiện hệ thống chưa có chức năng hoàn tiền cho giao dịch loại này.]</span></p>
+</div>
+
+<h3 id="dieu-8-6">8.6. Trách nhiệm của Expert với sản phẩm</h3>
+<p>Expert cam kết mô tả sản phẩm trung thực, tệp đính kèm đúng với nội dung đã mô tả, và sản phẩm không xâm phạm quyền sở hữu trí tuệ của bên thứ ba.</p>
+<!-- ══════════════════ ĐIỀU 9 ══════════════════ -->
+<h2 class="art" id="dieu-9">Điều 9. Thanh toán, ví và phí nền tảng <a class="anchor" href="#dieu-9">#</a></h2>
+
+<h3 id="dieu-9-1">9.1. Đơn vị tiền tệ</h3>
+<p>Toàn bộ giao dịch trên Nền tảng được thực hiện bằng <b>Đồng Việt Nam (VNĐ)</b>.</p>
+
+<h3 id="dieu-9-2">9.2. Hai phương thức thanh toán</h3>
+<table>
+  <thead><tr><th style="width:24%">Phương thức</th><th>Cách hoạt động</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><b>Số dư Ví</b></td>
+      <td>Trừ trực tiếp từ số dư Ví nội bộ. Giao dịch <b>thành công ngay lập tức</b>. Nếu số dư không đủ, giao dịch bị từ chối.</td>
+    </tr>
+    <tr>
+      <td><b>Chuyển khoản ngân hàng</b></td>
+      <td>Qua cổng thanh toán trung gian <b>SePay</b>. Hệ thống tạo giao dịch ở trạng thái <b>Chờ thanh toán</b> kèm mã giao dịch riêng. Bạn chuyển khoản đúng số tiền và đúng nội dung mã giao dịch. Khi ngân hàng báo có, cổng thanh toán gửi thông báo tự động về Nền tảng và giao dịch mới chuyển sang <b>Thành công</b>.</td>
+    </tr>
+  </tbody>
+</table>
+<div class="box warn">
+  <p class="box-t">Lưu ý khi chuyển khoản</p>
+  <p>Bạn phải chuyển <b>đúng số tiền</b> và ghi <b>đúng nội dung mã giao dịch</b> mà hệ thống cung cấp. Chuyển sai số tiền hoặc sai nội dung có thể khiến hệ thống không đối soát được, giao dịch bị đánh dấu thất bại và <b>nghiệp vụ tương ứng không được thực hiện</b>.</p>
+  <p>Mỗi giao dịch chuyển khoản có <b>thời hạn hiệu lực</b>. Quá hạn mà chưa nhận được tiền, giao dịch tự động hết hạn và nghiệp vụ liên quan bị hủy.</p>
+</div>
+
+<h3 id="dieu-9-3">9.3. Cơ chế giữ tiền Escrow</h3>
+<p>Khi Client thanh toán cho một Dự án, số tiền <b>không được chuyển thẳng cho Expert</b>. Tiền được ghi nhận vào một tài khoản giữ tiền riêng của Dự án đó.</p>
+<p>Escrow đi qua các trạng thái: <b>Chờ thanh toán</b> → <b>Đang giữ tiền</b> (Dự án bắt đầu, Expert được phép làm việc) → <b>Đã giải ngân</b> cho Expert, hoặc <b>Đã hoàn tiền</b> cho Client theo quyết định xử lý tranh chấp.</p>
+<p>Nền tảng cam kết không giải ngân Escrow quá một lần cho cùng một Dự án, và không giải ngân khi chưa có căn cứ theo <a href="#dieu-7-8">mục 7.8</a>.</p>
+
+<h3 id="dieu-9-4">9.4. Ví điện tử nội bộ</h3>
+<ul>
+  <li>Mỗi Người dùng có <b>một Ví duy nhất</b>, dùng chung cho mọi giao dịch: nạp tiền, thanh toán Escrow, mua Sản phẩm AI dựng sẵn, mở khóa Đề xuất chi tiết, nhận tiền từ Dự án hoàn tất, rút tiền.</li>
+  <li>Nạp tiền vào Ví thực hiện qua chuyển khoản ngân hàng và chỉ được ghi có sau khi có xác nhận thành công.</li>
+  <li>Ví có thể ở trạng thái <b>Đang hoạt động</b>, <b>Tạm ngưng</b> hoặc <b>Bị khóa</b>. Ví không ở trạng thái đang hoạt động sẽ không thực hiện được giao dịch.</li>
+  <li>Nền tảng có quyền tạm ngưng hoặc khóa Ví khi có dấu hiệu vi phạm Điều khoản, dấu hiệu gian lận, hoặc theo yêu cầu của cơ quan nhà nước có thẩm quyền.</li>
+  <li>Số dư Ví <b>không phát sinh lãi</b>.</li>
+</ul>
+
+<h3 id="dieu-9-5">9.5. Phí nền tảng</h3>
+<div class="box ok">
+  <p class="box-t">Mức phí hiện hành</p>
+  <p>Nền tảng thu <b>Phí nền tảng bằng 10% (mười phần trăm)</b> trên giá trị mỗi giao dịch phát sinh doanh thu cho Expert. Expert nhận về <b>90%</b> giá trị giao dịch.</p>
+</div>
+<p>Phí nền tảng áp dụng cho:</p>
+<ul>
+  <li>Giá trị Dự án được giải ngân từ Escrow.</li>
+  <li>Giá trị Sản phẩm AI dựng sẵn được bán ra.</li>
+  <li>Phần tiền được giải ngân cho Expert theo quyết định xử lý tranh chấp.</li>
+</ul>
+<p>Phí được <b>khấu trừ tự động</b> trước khi số tiền còn lại ghi có vào Ví của Expert. Client thanh toán đủ giá trị đã thỏa thuận; phần phí được trừ từ khoản Expert nhận, không thu thêm của Client.</p>
+<p><b>Khoản hoàn tiền cho Client không bị trừ phí.</b> Nếu Quản trị viên quyết định hoàn tiền, Client nhận lại đúng số tiền được hoàn.</p>
+<p>Nền tảng có quyền điều chỉnh mức Phí nền tảng theo từng thời kỳ. Mức phí mới sẽ được công bố công khai trên Nền tảng và <b>chỉ áp dụng cho các giao dịch phát sinh sau ngày có hiệu lực</b>, không hồi tố với Dự án đang thực hiện.</p>
+
+<h3 id="dieu-9-6">9.6. Phí mở khóa Đề xuất chi tiết</h3>
+<p>Expert được quyền đặt mức phí để Client mở khóa Đề xuất chi tiết. Nếu mức phí bằng không, nội dung hiển thị miễn phí. Khoản phí này <b>không hoàn lại</b> sau khi nội dung đã được hiển thị, kể cả khi Client không chọn Expert đó.</p>
+
+<h3 id="dieu-9-7">9.7. Hạn mức nạp tiền</h3>
+<p>Mỗi lần nạp tiền vào Ví phải nằm trong hạn mức <b>từ 10.000 VNĐ đến 50.000.000 VNĐ</b> và là số nguyên đồng.</p>
+
+<!-- ══════════════════ ĐIỀU 10 ══════════════════ -->
+<h2 class="art" id="dieu-10">Điều 10. Rút tiền và hóa đơn <a class="anchor" href="#dieu-10">#</a></h2>
+
+<h3 id="dieu-10-1">10.1. Liên kết tài khoản ngân hàng</h3>
+<p>Trước khi rút tiền, bạn phải liên kết <b>một tài khoản ngân hàng</b> (mã ngân hàng, số tài khoản, tên chủ tài khoản) và <b>xác minh bằng mã OTP</b> gửi tới email đã đăng ký. Tài khoản chưa xác minh không dùng để rút tiền được.</p>
+<p>Bạn chịu trách nhiệm về tính chính xác của thông tin tài khoản ngân hàng. Nền tảng không chịu trách nhiệm với khoản tiền chuyển nhầm do bạn cung cấp sai thông tin.</p>
+
+<h3 id="dieu-10-2">10.2. Quy trình rút tiền</h3>
+<ol class="steps">
+  <li><b>Bạn gửi yêu cầu rút tiền</b> — số tiền không vượt quá số dư khả dụng.</li>
+  <li><b>Yêu cầu ở trạng thái chờ duyệt</b> — <b>số dư Ví chưa bị trừ tại bước này</b>.</li>
+  <li><b>Quản trị viên xem xét</b> — nếu hợp lệ, thực hiện chuyển khoản thủ công ra ngoài hệ thống.</li>
+  <li><b>Quản trị viên xác nhận hoàn tất</b> — lúc này số dư Ví mới bị trừ và giao dịch rút tiền được ghi nhận.</li>
+</ol>
+<div class="box warn">
+  <p class="box-t">Hai lưu ý về rút tiền</p>
+  <p><b>Một yêu cầu tại một thời điểm.</b> Bạn chỉ có tối đa một yêu cầu rút tiền đang chờ xử lý. Muốn gửi yêu cầu mới, phải chờ yêu cầu hiện tại được duyệt hoặc bị từ chối.</p>
+  <p><b>Số dư không bị phong tỏa.</b> Vì số dư chỉ bị trừ ở bước xác nhận cuối, bạn vẫn có thể tiêu số tiền đó trong lúc chờ duyệt. Nếu tại thời điểm Quản trị viên xác nhận mà số dư không còn đủ, yêu cầu rút tiền có thể không thực hiện được.</p>
+</div>
+<p>Quản trị viên có quyền từ chối yêu cầu rút tiền nếu phát hiện dấu hiệu bất thường, gian lận, hoặc tài khoản đang bị điều tra. Khi bị từ chối, số dư Ví giữ nguyên không thay đổi.</p>
+<p><span class="fill">[CẦN XÁC NHẬN: thời gian xử lý yêu cầu rút tiền — đề xuất công bố cam kết cụ thể, ví dụ trong vòng 3 ngày làm việc.]</span></p>
+
+<h3 id="dieu-10-3">10.3. Hóa đơn</h3>
+<p>Nền tảng phát hành hóa đơn điện tử, mỗi hóa đơn có mã riêng, cho ba loại giao dịch sau:</p>
+<table>
+  <thead><tr><th style="width:34%">Loại hóa đơn</th><th>Thời điểm phát hành</th></tr></thead>
+  <tbody>
+    <tr><td><b>Hoàn tất Dự án</b></td><td>Khi Escrow được giải ngân và Dự án chuyển sang Hoàn thành.</td></tr>
+    <tr><td><b>Mua Sản phẩm AI dựng sẵn</b></td><td>Ngay khi giao dịch mua thành công.</td></tr>
+    <tr><td><b>Xử lý tranh chấp</b></td><td>Khi Quản trị viên ra quyết định có phát sinh chuyển tiền.</td></tr>
+  </tbody>
+</table>
+<p>Hóa đơn được <b>gửi qua email cho cả Client và Expert</b>, đồng thời tra cứu được trong mục hóa đơn của tài khoản.</p>
+<p>Các giao dịch <b>nạp tiền vào Ví</b>, <b>mở khóa Đề xuất chi tiết</b> và <b>rút tiền</b> hiện <b>không phát hành hóa đơn riêng</b>, nhưng được ghi nhận đầy đủ trong lịch sử giao dịch của bạn.</p>
+<p><span class="fill">[CẦN XÁC NHẬN: hóa đơn điện tử ở đây là chứng từ nội bộ của Nền tảng. Nếu cần hóa đơn giá trị gia tăng hợp lệ theo quy định thuế, cần bổ sung quy trình xuất hóa đơn riêng.]</span></p>
+
+<!-- ══════════════════ ĐIỀU 11 ══════════════════ -->
+<h2 class="art" id="dieu-11">Điều 11. Đánh giá và báo cáo vi phạm <a class="anchor" href="#dieu-11">#</a></h2>
+
+<h3 id="dieu-11-1">11.1. Đánh giá</h3>
+<ul>
+  <li>Client được đánh giá Expert <b>sau khi Dự án hoàn tất</b>, và đánh giá Sản phẩm AI dựng sẵn <b>sau khi mua</b>.</li>
+  <li>Điểm đánh giá theo thang <b>1 đến 5</b>, kèm nhận xét không quá 2.000 ký tự.</li>
+  <li>Mỗi Client chỉ đánh giá <b>một lần</b> cho một Dự án và <b>một lần</b> cho một sản phẩm đã mua. Bạn được quyền sửa hoặc xóa đánh giá của mình.</li>
+  <li>Đánh giá phải trung thực, dựa trên trải nghiệm thực tế. Nền tảng có quyền gỡ đánh giá có nội dung xúc phạm, sai sự thật hoặc nhằm mục đích bôi nhọ.</li>
+</ul>
+
+<h3 id="dieu-11-2">11.2. Báo cáo vi phạm</h3>
+<p>Bạn có quyền gửi báo cáo về <b>một người dùng khác</b> khi phát hiện hành vi vi phạm Điều khoản: không thực hiện đúng cam kết, cung cấp sản phẩm sai mô tả, cố tình né tránh nghĩa vụ, chia sẻ thông tin liên hệ để giao dịch ngoài Nền tảng, hoặc có hành vi quấy rối.</p>
+<p>Báo cáo gồm: tiêu đề, lý do, mô tả chi tiết và tệp bằng chứng đính kèm. Báo cáo đi qua các trạng thái <b>Chờ xử lý</b> → <b>Đã xử lý</b> hoặc <b>Bị từ chối</b>, kèm phản hồi của Quản trị viên.</p>
+<div class="box info">
+  <p class="box-t">Phân biệt Báo cáo và Tranh chấp</p>
+  <p><b>Báo cáo vi phạm</b> nhắm vào <b>hành vi của người dùng</b> và có thể dẫn tới chế tài với tài khoản. Báo cáo <b>không làm thay đổi dòng tiền</b> của Dự án.</p>
+  <p><b>Tranh chấp</b> (<a href="#dieu-12">Điều 12</a>) nhắm vào <b>một Dự án cụ thể</b> và là cơ chế duy nhất để can thiệp vào khoản tiền đang giữ trong Escrow.</p>
+</div>
+
+<!-- ══════════════════ ĐIỀU 12 ══════════════════ -->
+<h2 class="art" id="dieu-12">Điều 12. Tranh chấp <a class="anchor" href="#dieu-12">#</a></h2>
+
+<h3 id="dieu-12-1">12.1. Quyền mở tranh chấp</h3>
+<p>Client hoặc Expert đều có quyền mở tranh chấp đối với một Dự án khi Escrow đang ở trạng thái <b>Đang giữ tiền</b>. Bên mở tranh chấp phải nêu lý do và cung cấp bằng chứng, có thể chỉ rõ sản phẩm bàn giao cụ thể đang bị khiếu nại.</p>
+
+<h3 id="dieu-12-2">12.2. Hiệu lực khi tranh chấp đang mở</h3>
+<p>Ngay khi tranh chấp được mở, Dự án và Escrow chuyển sang trạng thái <b>Đang tranh chấp</b>. Cơ chế tự động giải ngân tại <a href="#dieu-7-6">mục 7.6</a> <b>bị chặn</b> cho đến khi tranh chấp được giải quyết.</p>
+
+<h3 id="dieu-12-3">12.3. Căn cứ xử lý</h3>
+<p>Quản trị viên xem xét dựa trên:</p>
+<ul>
+  <li><b>Bản sao lưu điều khoản đã chốt</b> trong Lời mời hợp tác — yêu cầu cuối, sản phẩm đầu ra, tiêu chí nghiệm thu, thời hạn.</li>
+  <li><b>Toàn bộ phiên bản sản phẩm bàn giao</b> đã nộp và thời điểm nộp.</li>
+  <li><b>Lịch sử trao đổi</b> giữa hai bên trên Nền tảng.</li>
+  <li><b>Bằng chứng</b> do hai bên cung cấp.</li>
+</ul>
+<div class="box info">
+  <p class="box-t">Lời khuyên thực tế</p>
+  <p>Mọi trao đổi liên quan tới phạm vi công việc nên thực hiện <b>trên kênh chat của Nền tảng</b>. Trao đổi ngoài Nền tảng sẽ không được lưu và rất khó dùng làm căn cứ khi tranh chấp.</p>
+</div>
+
+<h3 id="dieu-12-4">12.4. Bốn quyết định xử lý</h3>
+<table>
+  <thead><tr><th style="width:26%">Quyết định</th><th>Hệ quả</th></tr></thead>
+  <tbody>
+    <tr><td><b>Hoàn tiền cho Client</b></td><td>Toàn bộ số tiền giữ trong Escrow được hoàn cho Client, <b>không trừ phí</b>. Dự án chuyển sang trạng thái Đã hủy.</td></tr>
+    <tr><td><b>Giải ngân cho Expert</b></td><td>Toàn bộ số tiền được giải ngân cho Expert sau khi trừ Phí nền tảng. Dự án chuyển sang trạng thái Đã hủy.</td></tr>
+    <tr><td><b>Chia đôi</b></td><td>Số tiền được chia theo tỷ lệ do Quản trị viên quyết định. <b>Tổng phần hoàn và phần giải ngân phải đúng bằng số tiền đang giữ.</b> Phần giải ngân cho Expert bị trừ Phí nền tảng; phần hoàn cho Client không bị trừ phí. Dự án chuyển sang trạng thái Đã hủy.</td></tr>
+    <tr><td><b>Từ chối tranh chấp</b></td><td>Tranh chấp không có căn cứ. Dự án <b>trở lại trạng thái Đang thực hiện</b>, Escrow trở lại Đang giữ tiền, quy trình Mốc bàn giao tiếp tục bình thường.</td></tr>
+  </tbody>
+</table>
+<div class="box warn">
+  <p class="box-t">Lưu ý về trạng thái Dự án sau tranh chấp</p>
+  <p>Với ba quyết định đầu tiên, Dự án chuyển sang trạng thái <b>Đã hủy</b> kể cả khi tiền được giải ngân toàn bộ cho Expert. Đây là cách hệ thống ghi nhận rằng Dự án kết thúc thông qua xử lý tranh chấp, không phải qua nghiệm thu thông thường.</p>
+</div>
+<p>Khi quyết định có phát sinh chuyển tiền, Nền tảng phát hành hóa đơn xử lý tranh chấp và gửi email cho cả hai bên.</p>
+
+<h3 id="dieu-12-5">12.5. Thẩm quyền quyết định</h3>
+<div class="box info">
+  <p class="box-t">Giai đoạn hiện tại</p>
+  <p>Đối với các tranh chấp phát sinh trực tiếp từ việc sử dụng Nền tảng — bao gồm chất lượng và tiến độ bàn giao, quyết định duyệt hoặc từ chối một Mốc bàn giao, quyết định giải ngân hoặc hoàn tiền Escrow — Client và Expert đồng ý rằng <b>quyết định của Quản trị viên trong phạm vi Nền tảng là căn cứ để giải quyết vụ việc ở giai đoạn hiện tại</b>.</p>
+  <p>Quyết định này chỉ có hiệu lực trong phạm vi các công cụ và dòng tiền do Nền tảng quản lý. Nó <b>không thay thế và không loại trừ</b> quyền khởi kiện của các bên tại cơ quan tài phán có thẩm quyền theo pháp luật Việt Nam.</p>
+  <p><span class="fill">[CẦN XÁC NHẬN: cơ chế giải quyết tranh chấp bên ngoài Nền tảng, thời hạn xử lý tranh chấp cam kết, và quyền khiếu nại lại quyết định của Quản trị viên — sẽ bổ sung khi Nền tảng vận hành thương mại chính thức.]</span></p>
+</div>
+
+<!-- ══════════════════ ĐIỀU 13 ══════════════════ -->
+<h2 class="art" id="dieu-13">Điều 13. Sở hữu trí tuệ <a class="anchor" href="#dieu-13">#</a></h2>
+
+<h3 id="dieu-13-1">13.1. Quyền của Nền tảng</h3>
+<p>Toàn bộ giao diện, mã nguồn, thương hiệu, logo và tài liệu của Nền tảng thuộc quyền sở hữu của AITaster. Bạn không được sao chép, phân phối lại hoặc khai thác thương mại nếu không có sự đồng ý bằng văn bản.</p>
+
+<h3 id="dieu-13-2">13.2. Sản phẩm của Dự án theo yêu cầu riêng</h3>
+<p>Trừ khi hai bên có thỏa thuận khác ghi rõ trong Lời mời hợp tác, <b>quyền sở hữu và quyền sử dụng sản phẩm bàn giao được chuyển cho Client kể từ thời điểm Escrow được giải ngân cho Expert</b>.</p>
+<p>Nếu hai bên muốn thỏa thuận khác về quyền sở hữu trí tuệ (ví dụ Expert giữ quyền tái sử dụng một phần mã nguồn), nội dung đó phải được ghi rõ trong phần yêu cầu cuối cùng hoặc tiêu chí nghiệm thu của Lời mời hợp tác.</p>
+
+<h3 id="dieu-13-3">13.3. Sản phẩm AI dựng sẵn</h3>
+<p>Trừ khi Expert ghi rõ điều kiện cấp phép khác trong mô tả sản phẩm, Client mua Sản phẩm AI dựng sẵn được cấp <b>quyền sử dụng không độc quyền</b> cho mục đích của mình. Client <b>không được</b> bán lại, phân phối lại hoặc đăng lại sản phẩm đó trên chính Nền tảng hoặc bất kỳ nền tảng nào khác.</p>
+
+<h3 id="dieu-13-4">13.4. Cam kết và bồi thường của Expert</h3>
+<p>Expert cam kết mọi sản phẩm bàn giao và Sản phẩm AI dựng sẵn do mình cung cấp không xâm phạm quyền sở hữu trí tuệ của bên thứ ba. Expert chịu trách nhiệm và bồi thường cho Client và cho Nền tảng đối với mọi khiếu nại phát sinh từ việc vi phạm cam kết này.</p>
+
+<h3 id="dieu-13-5">13.5. Nội dung do bạn đăng tải</h3>
+<p>Bạn giữ quyền sở hữu đối với nội dung mình đăng tải. Bạn cấp cho Nền tảng quyền lưu trữ, hiển thị và xử lý nội dung đó trong phạm vi cần thiết để vận hành dịch vụ.</p>
+<!-- ══════════════════ ĐIỀU 14 ══════════════════ -->
+<h2 class="art" id="dieu-14">Điều 14. Giới hạn trách nhiệm <a class="anchor" href="#dieu-14">#</a></h2>
+
+<h3 id="dieu-14-1">14.1. Vai trò trung gian</h3>
+<p>AITaster là bên trung gian kết nối và cung cấp công cụ hỗ trợ giao dịch. Nền tảng <b>không phải là một bên</b> trong quan hệ hợp đồng dịch vụ giữa Client và Expert, <b>không bảo đảm và không chịu trách nhiệm</b> về chất lượng chuyên môn, tính chính xác, tính phù hợp hay tính hợp pháp của nội dung và sản phẩm do Người dùng cung cấp, ngoài phạm vi kiểm duyệt tự động và xử lý tranh chấp nêu tại Điều khoản này.</p>
+
+<h3 id="dieu-14-2">14.2. Kiểm duyệt không phải bảo chứng chất lượng</h3>
+<p>Việc Quản trị viên phê duyệt một Sản phẩm AI dựng sẵn hoặc xác minh hồ sơ một Expert chỉ là <b>bước sàng lọc hình thức</b>, không phải cam kết hay bảo chứng của Nền tảng về chất lượng chuyên môn hay kết quả công việc.</p>
+
+<h3 id="dieu-14-3">14.3. Về nội dung do AI sinh ra</h3>
+<p>Nội dung do công cụ AI của Nền tảng sinh ra chỉ mang tính gợi ý. Nền tảng không chịu trách nhiệm về hậu quả phát sinh từ việc Người dùng sử dụng nội dung đó mà không kiểm tra lại.</p>
+
+<h3 id="dieu-14-4">14.4. Về dịch vụ bên thứ ba</h3>
+<p>Nền tảng phụ thuộc vào một số dịch vụ bên thứ ba: cổng thanh toán, dịch vụ trí tuệ nhân tạo, dịch vụ lưu trữ tệp, dịch vụ gửi email. Nền tảng nỗ lực hợp lý để duy trì hoạt động nhưng <b>không chịu trách nhiệm về gián đoạn</b> phát sinh từ sự cố của các dịch vụ này, ngoài việc bảo đảm dữ liệu giao dịch không bị sai lệch.</p>
+
+<h3 id="dieu-14-5">14.5. Giới hạn mức bồi thường</h3>
+<p>Trong mọi trường hợp, trách nhiệm bồi thường tối đa của Nền tảng đối với một Người dùng liên quan tới một giao dịch cụ thể <b>không vượt quá tổng số Phí nền tảng mà Nền tảng đã thực nhận từ giao dịch đó</b>.</p>
+<p>Nền tảng không chịu trách nhiệm về thiệt hại gián tiếp, thiệt hại do mất lợi nhuận, mất cơ hội kinh doanh hoặc mất dữ liệu.</p>
+
+<h3 id="dieu-14-6">14.6. Trường hợp bất khả kháng</h3>
+<p>Nền tảng không chịu trách nhiệm về việc không thực hiện được nghĩa vụ do sự kiện bất khả kháng: thiên tai, dịch bệnh, chiến tranh, sự cố hạ tầng viễn thông diện rộng, thay đổi pháp luật, hoặc quyết định của cơ quan nhà nước có thẩm quyền.</p>
+
+<!-- ══════════════════ ĐIỀU 15 ══════════════════ -->
+<h2 class="art" id="dieu-15">Điều 15. Tạm ngưng và chấm dứt <a class="anchor" href="#dieu-15">#</a></h2>
+
+<h3 id="dieu-15-1">15.1. Quyền của Nền tảng</h3>
+<p>Quản trị viên có quyền tạm ngưng, khóa hoặc cấm tài khoản của Người dùng trong các trường hợp: vi phạm Điều khoản này; có hành vi gian lận hoặc dấu hiệu gian lận; cố tình lách cơ chế kiểm duyệt để giao dịch ngoài Nền tảng; đăng nội dung vi phạm pháp luật; hoặc theo yêu cầu của cơ quan nhà nước có thẩm quyền.</p>
+<p>Quản trị viên có thể đồng thời gỡ bỏ nội dung và cấm tài khoản chủ sở hữu trong cùng một thao tác.</p>
+
+<h3 id="dieu-15-2">15.2. Quyền của Người dùng</h3>
+<p>Bạn có quyền ngừng sử dụng dịch vụ bất kỳ lúc nào. Tuy nhiên bạn vẫn phải hoàn tất các nghĩa vụ đang dở dang tại thời điểm ngừng sử dụng, bao gồm nghĩa vụ bàn giao đối với Dự án đang thực hiện.</p>
+
+<h3 id="dieu-15-3">15.3. Xử lý Dự án và số dư khi tài khoản bị khóa</h3>
+<p>Việc tài khoản bị khóa <b>không tự động làm chấm dứt</b> các Dự án đang thực hiện hay làm mất số dư trong Ví. Quản trị viên xử lý các Dự án dở dang theo cơ chế tranh chấp tại <a href="#dieu-12">Điều 12</a>.</p>
+<p><span class="fill">[CẦN XÁC NHẬN: quy trình hoàn trả số dư Ví còn lại cho Người dùng bị khóa tài khoản, và thời hạn lưu giữ số dư đó.]</span></p>
+
+<!-- ══════════════════ ĐIỀU 16 ══════════════════ -->
+<h2 class="art" id="dieu-16">Điều 16. Dữ liệu cá nhân <a class="anchor" href="#dieu-16">#</a></h2>
+
+<h3 id="dieu-16-1">16.1. Dữ liệu Nền tảng thu thập</h3>
+<p>Để vận hành dịch vụ, Nền tảng thu thập và xử lý: thông tin tài khoản (họ tên, email, tên đăng nhập, số điện thoại, ảnh đại diện); thông tin hồ sơ nghề nghiệp và chứng chỉ đối với Expert; thông tin tài khoản ngân hàng dùng để rút tiền; nội dung bạn đăng tải và tin nhắn trao đổi; lịch sử giao dịch và hóa đơn; địa chỉ IP và thời điểm chấp thuận Điều khoản.</p>
+
+<h3 id="dieu-16-2">16.2. Nội dung được lưu trữ phục vụ xử lý tranh chấp</h3>
+<p>Toàn bộ tin nhắn trao đổi, các phiên bản sản phẩm bàn giao và lịch sử thao tác trên Dự án <b>được lưu trữ</b> và có thể được Quản trị viên truy cập khi xử lý tranh chấp hoặc báo cáo vi phạm. Bằng việc sử dụng Nền tảng, bạn đồng ý với việc lưu trữ và truy cập này.</p>
+
+<h3 id="dieu-16-3">16.3. Chia sẻ với bên thứ ba</h3>
+<p>Nền tảng chia sẻ dữ liệu ở mức tối thiểu cần thiết với các nhà cung cấp dịch vụ: cổng thanh toán để xử lý giao dịch, dịch vụ email để gửi thông báo và hóa đơn, dịch vụ trí tuệ nhân tạo để xử lý yêu cầu soạn nội dung, dịch vụ lưu trữ tệp và dịch vụ xác thực. Nền tảng không bán dữ liệu cá nhân của bạn.</p>
+
+<h3 id="dieu-16-4">16.4. Chính sách bảo mật</h3>
+<p>Chi tiết về việc thu thập, sử dụng, lưu trữ và quyền của bạn đối với dữ liệu cá nhân được quy định tại <b>Chính sách bảo mật</b> — <span class="fill">[LIÊN KẾT CHÍNH SÁCH BẢO MẬT — CẦN BỔ SUNG]</span> — là một phần không tách rời của Điều khoản này.</p>
+<div class="box warn">
+  <p class="box-t">Cần bổ sung trước khi vận hành chính thức</p>
+  <p>Nền tảng xử lý dữ liệu cá nhân nhạy cảm (thông tin tài khoản ngân hàng, chứng chỉ nghề nghiệp). Cần có Chính sách bảo mật riêng đáp ứng quy định pháp luật Việt Nam về bảo vệ dữ liệu cá nhân trước khi đưa hệ thống vào vận hành thương mại.</p>
+</div>
+
+<!-- ══════════════════ ĐIỀU 17 ══════════════════ -->
+<h2 class="art" id="dieu-17">Điều 17. Sửa đổi điều khoản <a class="anchor" href="#dieu-17">#</a></h2>
+<p>AITaster có quyền sửa đổi, bổ sung Điều khoản này. Phiên bản sửa đổi được công bố trên Nền tảng kèm số phiên bản và ngày hiệu lực.</p>
+<p>Đối với các thay đổi <b>ảnh hưởng trọng yếu</b> đến quyền lợi Người dùng — đặc biệt là mức Phí nền tảng, cơ chế Escrow, thời hạn tự động giải ngân và cơ chế xử lý tranh chấp — Nền tảng sẽ thông báo trước qua email hoặc thông báo trong hệ thống, và <b>chỉ áp dụng cho các giao dịch phát sinh sau ngày có hiệu lực</b>.</p>
+<p>Việc bạn tiếp tục sử dụng dịch vụ sau ngày hiệu lực của phiên bản mới được xem là chấp thuận nội dung sửa đổi.</p>
+
+<!-- ══════════════════ ĐIỀU 18 ══════════════════ -->
+<h2 class="art" id="dieu-18">Điều 18. Điều khoản chung <a class="anchor" href="#dieu-18">#</a></h2>
+<p><b>18.1. Luật áp dụng.</b> Điều khoản này được điều chỉnh và giải thích theo pháp luật nước Cộng hòa Xã hội Chủ nghĩa Việt Nam.</p>
+<p><b>18.2. Hiệu lực từng phần.</b> Nếu một điều khoản bất kỳ bị tuyên vô hiệu, các điều khoản còn lại vẫn giữ nguyên hiệu lực.</p>
+<p><b>18.3. Thông báo.</b> Mọi thông báo chính thức được thực hiện qua email đã đăng ký hoặc kênh thông báo trong Nền tảng. Bạn có trách nhiệm giữ địa chỉ email luôn chính xác và theo dõi thông báo.</p>
+<p><b>18.4. Chuyển nhượng.</b> Bạn không được chuyển nhượng tài khoản hoặc quyền và nghĩa vụ theo Điều khoản này cho bên thứ ba nếu không có sự đồng ý bằng văn bản của Nền tảng.</p>
+<p><b>18.5. Toàn bộ thỏa thuận.</b> Điều khoản này, cùng với Chính sách bảo mật và các quy định được công bố trên Nền tảng, tạo thành toàn bộ thỏa thuận giữa bạn và AITaster về việc sử dụng dịch vụ.</p>
+<p><b>18.6. Liên hệ.</b> Mọi thắc mắc xin gửi về <span class="fill">[EMAIL HỖ TRỢ]</span> hoặc <span class="fill">[SỐ ĐIỆN THOẠI HỖ TRỢ]</span>.</p>
+
+<!-- ══════════════════ PHỤ LỤC ══════════════════ -->
+<h2 class="art" id="pl-a">Phụ lục A. Bảng thời hạn <a class="anchor" href="#pl-a">#</a></h2>
+<table>
+  <thead><tr><th style="width:34%">Nội dung</th><th style="width:18%">Thời hạn</th><th>Hệ quả khi quá hạn</th></tr></thead>
+  <tbody>
+    <tr><td>Expert phản hồi Lời mời hợp tác</td><td class="tnum"><b>24 giờ</b></td><td>Lời mời hết hiệu lực. Dự án không được khởi tạo.</td></tr>
+    <tr><td>Client thanh toán Escrow sau khi Expert chấp nhận</td><td class="tnum"><b>24 giờ</b></td><td>Lời mời chuyển sang hết hạn thanh toán. Dự án không được khởi tạo.</td></tr>
+    <tr><td><b>Client xác nhận Mốc 3 — Nghiệm thu cuối cùng</b></td><td class="tnum"><b>3 ngày</b></td><td><b>Hệ thống tự động giải ngân toàn bộ Escrow cho Expert.</b> Không thể hoàn tác.</td></tr>
+    <tr><td>Hiệu lực giao dịch chuyển khoản ngân hàng</td><td class="tnum">Theo thông báo trên màn hình thanh toán</td><td>Giao dịch hết hạn, nghiệp vụ liên quan bị hủy.</td></tr>
+    <tr><td>Hiệu lực mã OTP xác minh tài khoản ngân hàng</td><td class="tnum">Theo thông báo trong email</td><td>Phải yêu cầu gửi lại mã mới.</td></tr>
+    <tr><td>Client xác nhận Mốc 1 và Mốc 2</td><td class="tnum">Không giới hạn</td><td>Không có cơ chế tự động. Dự án chờ đến khi Client phản hồi hoặc một bên mở tranh chấp.</td></tr>
+  </tbody>
+</table>
+
+<h2 class="art" id="pl-b">Phụ lục B. Bảng phí và hạn mức <a class="anchor" href="#pl-b">#</a></h2>
+<table>
+  <thead><tr><th style="width:38%">Khoản mục</th><th style="width:22%">Mức áp dụng</th><th>Ghi chú</th></tr></thead>
+  <tbody>
+    <tr><td><b>Phí nền tảng — Dự án</b></td><td class="tnum"><b>10%</b></td><td>Trừ vào phần Expert nhận. Client thanh toán đủ giá đã thỏa thuận.</td></tr>
+    <tr><td><b>Phí nền tảng — Sản phẩm AI dựng sẵn</b></td><td class="tnum"><b>10%</b></td><td>Trừ vào phần Expert nhận.</td></tr>
+    <tr><td><b>Phí nền tảng — phần giải ngân theo quyết định tranh chấp</b></td><td class="tnum"><b>10%</b></td><td>Chỉ áp dụng cho phần giải ngân cho Expert.</td></tr>
+    <tr><td><b>Phí trên khoản hoàn tiền cho Client</b></td><td class="tnum"><b>0%</b></td><td>Client nhận lại đúng số tiền được hoàn.</td></tr>
+    <tr><td>Phí đăng ký tài khoản</td><td class="tnum">Miễn phí</td><td></td></tr>
+    <tr><td>Phí đăng Tin tuyển dụng</td><td class="tnum">Miễn phí</td><td></td></tr>
+    <tr><td>Phí ứng tuyển</td><td class="tnum">Miễn phí</td><td></td></tr>
+    <tr><td>Phí mở khóa Đề xuất chi tiết</td><td class="tnum">Do Expert đặt</td><td>Có thể bằng 0. Không hoàn lại sau khi đã hiển thị nội dung.</td></tr>
+    <tr><td>Phí nạp tiền vào Ví</td><td class="tnum">Miễn phí</td><td>Không tính phí bên phía Nền tảng. Phí chuyển khoản của ngân hàng do bạn chịu.</td></tr>
+    <tr><td>Phí rút tiền</td><td class="tnum"><span class="fill">[CẦN XÁC NHẬN]</span></td><td>Hiện hệ thống không trừ phí khi rút. Cần chốt chính sách chính thức.</td></tr>
+    <tr><td><b>Hạn mức nạp tiền mỗi lần</b></td><td class="tnum"><b>10.000 – 50.000.000 VNĐ</b></td><td>Chỉ nhận số nguyên đồng.</td></tr>
+    <tr><td>Hạn mức rút tiền mỗi lần</td><td class="tnum">Tối đa bằng số dư khả dụng</td><td>Chỉ một yêu cầu đang chờ tại một thời điểm.</td></tr>
+  </tbody>
+</table>
+
+<h2 class="art" id="pl-c">Phụ lục C. Bảng trạng thái <a class="anchor" href="#pl-c">#</a></h2>
+<p>Bảng này giúp bạn hiểu ý nghĩa các trạng thái hiển thị trên giao diện.</p>
+<table>
+  <thead><tr><th style="width:24%">Đối tượng</th><th>Các trạng thái</th></tr></thead>
+  <tbody>
+    <tr><td><b>Tin tuyển dụng</b></td><td>Bản nháp → Đang mở → Đã ẩn → Đã đóng (khi Expert chấp nhận lời mời) → Đã hủy</td></tr>
+    <tr><td><b>Lời mời hợp tác</b></td><td>Chờ phản hồi → Đã chấp nhận / Đã từ chối / Hết hạn phản hồi / Hết hạn thanh toán</td></tr>
+    <tr><td><b>Dự án</b></td><td>Đang thực hiện → Hoàn thành / Đang tranh chấp / Đã hủy</td></tr>
+    <tr><td><b>Escrow</b></td><td>Chờ thanh toán → Đang giữ tiền → Đã giải ngân / Đã hoàn tiền / Đang tranh chấp / Đã xử lý</td></tr>
+    <tr><td><b>Mốc bàn giao</b></td><td>Chờ Expert nộp → Chờ Client duyệt → Yêu cầu chỉnh sửa → Hoàn tất</td></tr>
+    <tr><td><b>Giao dịch thanh toán</b></td><td>Chờ thanh toán → Thành công / Thất bại / Hết hạn</td></tr>
+    <tr><td><b>Sản phẩm AI dựng sẵn</b></td><td>Bản nháp → Chờ duyệt → Đang mở bán / Bị từ chối → Đã gỡ</td></tr>
+    <tr><td><b>Hồ sơ xác minh Expert</b></td><td>Đã nộp → Đã xác minh / Bị từ chối</td></tr>
+    <tr><td><b>Tranh chấp</b></td><td>Mới mở → Đang xem xét → Đã xử lý / Bị từ chối</td></tr>
+    <tr><td><b>Báo cáo vi phạm</b></td><td>Chờ xử lý → Đã xử lý / Bị từ chối</td></tr>
+    <tr><td><b>Tài khoản</b></td><td>Đang hoạt động / Chưa kích hoạt / Bị khóa / Bị cấm</td></tr>
+    <tr><td><b>Ví</b></td><td>Đang hoạt động / Tạm ngưng / Bị khóa</td></tr>
+  </tbody>
+</table>
+
+<div class="box ok" style="margin-top:44px">
+  <p class="box-t">Xác nhận chấp thuận</p>
+  <p>Bằng việc tích chọn ô <b>"Tôi đã đọc và đồng ý với Điều khoản sử dụng dịch vụ"</b> tại biểu mẫu đăng ký, bạn xác nhận đã đọc, hiểu rõ và tự nguyện đồng ý bị ràng buộc bởi toàn bộ nội dung nêu trên, bao gồm cơ chế <b>tự động giải ngân sau 3 ngày</b> tại mục 7.6 và mức <b>Phí nền tảng 10%</b> tại mục 9.5.</p>
+  <p>Nền tảng ghi nhận thời điểm, địa chỉ IP và định danh phiên làm việc của bạn tại thời điểm chấp thuận làm bằng chứng giao kết hợp đồng điện tử.</p>
+</div>
+
+<p style="margin-top:36px; color:#5b6470; font-size:13.5px; border-top:1px solid #e3e7ec; padding-top:16px">
+  Điều khoản sử dụng dịch vụ nền tảng AITaster — Phiên bản 1.0.<br>
+  Nội dung được biên soạn dựa trên nghiệp vụ thực tế của hệ thống tại thời điểm ban hành.
+</p>
+
+</main>
+</div>
+
+<button id="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Lên đầu trang</button>
+
+<script>
+(function(){
+  var btn = document.getElementById('top-btn');
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  var targets = links.map(function(a){
+    return document.getElementById(a.getAttribute('href').slice(1));
+  });
+
+  function onScroll(){
+    // nut len dau trang
+    if (window.scrollY > 500) btn.classList.add('show'); else btn.classList.remove('show');
+
+    // highlight muc dang xem
+    var idx = -1;
+    for (var i = 0; i < targets.length; i++){
+      if (targets[i] && targets[i].getBoundingClientRect().top <= 120) idx = i;
+    }
+    links.forEach(function(a,i){ a.classList.toggle('active', i === idx); });
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // tren mobile: bam vao muc luc thi dong menu lai
+  links.forEach(function(a){
+    a.addEventListener('click', function(){
+      if (window.innerWidth <= 960) document.getElementById('toc').classList.remove('open');
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -52,6 +52,7 @@
   ADMIN_DISPUTES: "disputes",
   ADMIN_TAXONOMY: "taxonomy",
   ADMIN_CONTENT_MODERATION: "content-moderation",
+  ADMIN_TRANSACTIONS: "transactions",
   
   NOTFOUND_PAGE: "*",
 };

@@ -28,7 +28,7 @@ function ExpertInvitations({
   const previewInvitations = pendingInvitations.slice(0, 2);
 
   return (
-    <Card>
+    <Card className="h-full">
       <CardHeader className="flex-row items-center justify-between">
         <CardTitle className="text-xl">Lời mời đang hiệu lực</CardTitle>
         <Badge variant="secondary">{pendingInvitations.length} mới</Badge>

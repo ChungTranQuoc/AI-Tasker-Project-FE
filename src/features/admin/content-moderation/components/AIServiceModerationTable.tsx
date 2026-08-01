@@ -69,10 +69,7 @@ function AIServiceModerationTable({
                 {service.expertName ?? "Chuyên gia không xác định"}
               </div>
               <div className="mt-1 break-all text-xs text-muted-foreground">
-                {service.expertEmail ??
-                  `Chuyên gia #${
-                    service.expertProfileId ?? service.expertUserId ?? "Không có"
-                  }`}
+                {service.expertEmail ?? "Không có thông tin liên hệ"}
               </div>
             </td>
             <td className="px-6 py-5 font-semibold text-primary">

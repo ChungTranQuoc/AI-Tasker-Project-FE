@@ -32,7 +32,9 @@ function CreateAIService() {
 
   const form = useForm<CreateAIServiceFormValues>({
     resolver: zodResolver(createAIServiceSchema),
-    mode: "onBlur",
+    mode: "onChange",
+    reValidateMode: "onChange",
+    shouldFocusError: true,
     defaultValues: {
       serviceName: "",
       serviceDescription: "",

@@ -87,6 +87,7 @@ function ExpertInvitationsList() {
   const [deleteInvitationTarget, setDeleteInvitationTarget] =
     useState<InvitationResponse | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   const {
     data: invitations = [],
@@ -132,13 +133,22 @@ function ExpertInvitationsList() {
 
   const openDetail = (invitation: InvitationResponse) => {
     setSelectedInvitation(invitation);
+    setAcceptedTerms(false);
     setDetailOpen(true);
   };
 
-  const handleAccept = (invitation: InvitationResponse) => {
+  const openAcceptDetail = (invitation: InvitationResponse) => {
     if (!verified) {
       return;
     }
+
+    setSelectedInvitation(invitation);
+    setAcceptedTerms(false);
+    setDetailOpen(true);
+  };
+
+  const handleConfirmAccept = (invitation: InvitationResponse) => {
+    if (!acceptedTerms || !verified) return;
 
     acceptInvitation.mutate(invitation.invitationId, {
       onSuccess: (updatedInvitation) => {
@@ -147,6 +157,8 @@ function ExpertInvitationsList() {
             ? updatedInvitation
             : current,
         );
+        setDetailOpen(false);
+        setAcceptedTerms(false);
       },
     });
   };
@@ -342,7 +354,7 @@ function ExpertInvitationsList() {
                                       ? "Chấp nhận lời mời"
                                       : "Cần xác minh chuyên gia"
                                   }
-                                  onClick={() => handleAccept(invitation)}
+                                  onClick={() => openAcceptDetail(invitation)}
                                 >
                                   {currentResponding &&
                                   acceptInvitation.isPending
@@ -406,10 +418,15 @@ function ExpertInvitationsList() {
       <InvitationDetailDialog
         invitation={selectedInvitation}
         open={detailOpen}
-        onOpenChange={setDetailOpen}
+        onOpenChange={(open) => {
+          setDetailOpen(open);
+          if (!open && !isResponding) setAcceptedTerms(false);
+        }}
         isResponding={isResponding}
         canAccept={verified}
-        onAccept={handleAccept}
+        acceptedTerms={acceptedTerms}
+        onAcceptedTermsChange={setAcceptedTerms}
+        onAccept={handleConfirmAccept}
         onReject={handleReject}
         onDeadlineExpire={handleInvitationExpired}
       />
@@ -427,6 +444,7 @@ function ExpertInvitationsList() {
         isPending={deleteInvitation.isPending}
         onConfirm={handleConfirmDelete}
       />
+
     </section>
   );
 }

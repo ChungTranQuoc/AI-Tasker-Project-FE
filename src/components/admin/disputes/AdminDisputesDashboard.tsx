@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  AlertTriangle,
   CheckCircle2,
   FileArchive,
   RefreshCcw,
@@ -38,7 +37,6 @@ import { adminDisputesQueryKey, myDisputesQueryKey } from "@/hooks/useDisputes";
 import { myProjectsQueryKey } from "@/hooks/useMyProjects";
 import { useMarkNotificationsReadByReference } from "@/hooks/useNotificationReads";
 import { walletQueryKeys } from "@/hooks/useWalletDashboard";
-import { formatStatusLabel } from "@/lib/statusLabel";
 import { cn } from "@/lib/utils";
 import { disputeApi } from "@/services/disputeApi";
 import type { ApiError } from "@/types/ApiError.type";
@@ -75,7 +73,7 @@ const decisionOptions: DisputeDecision[] = [
 
 const statusLabels: Record<DisputeStatusFilter, string> = {
   ALL: "Tất cả trạng thái",
-  OPEN: "Đang mở",
+  OPEN: "Đang tranh chấp",
   UNDER_REVIEW: "Đang xem xét",
   RESOLVED: "Đã giải quyết",
   REJECTED: "Đã từ chối",
@@ -94,20 +92,6 @@ const statusClassNames: Record<DisputeStatus, string> = {
   RESOLVED: "border-emerald-200 bg-emerald-50 text-emerald-700",
   REJECTED: "border-border bg-muted text-muted-foreground",
 };
-
-const projectStatusLabels: Record<string, string> = {
-  ACTIVE: "Đang hoạt động",
-  CANCELED: "Đã hủy",
-  COMPLETED: "Đã hoàn thành",
-  DISPUTED: "Đang tranh chấp",
-  REVISION_REQUESTED: "Đã yêu cầu chỉnh sửa",
-  WAITING_CLIENT_REVIEW: "Chờ khách hàng xem xét",
-};
-
-const formatProjectStatus = (status?: string | null) =>
-  status
-    ? projectStatusLabels[status] ?? formatStatusLabel(status)
-    : "Không có";
 
 const formatDateTime = (value?: string | null) => {
   if (!value) return "N/A";
@@ -340,15 +324,6 @@ const ResolveDisputeDialog = ({
               Chuyên gia nhận được nếu giải ngân toàn bộ:{" "}
               {formatWalletMoney(fullExpertAmount)}
             </div>
-            <div className="mt-1 text-xs text-muted-foreground">
-              Dự án #{dispute?.projectId ?? "Không có"}
-              {dispute?.project?.jobPostId
-                ? ` | Bài đăng #${dispute.project.jobPostId}`
-                : ""}
-              {dispute?.conversationId
-                ? ` | Cuộc trò chuyện #${dispute.conversationId}`
-                : ""}
-            </div>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               <div className="rounded-md border bg-background p-2">
                 <p className="text-xs font-semibold text-muted-foreground">
@@ -362,13 +337,12 @@ const ResolveDisputeDialog = ({
               </div>
               <div className="rounded-md border bg-background p-2">
                 <p className="text-xs font-semibold text-muted-foreground">
-                  Trạng thái dự án hiện tại
+                  Trạng thái tranh chấp
                 </p>
                 <p className="mt-1 break-words">
-                  {formatProjectStatus(
-                    dispute?.project?.milestoneStatus ??
-                      dispute?.project?.projectStatus,
-                  )}
+                  {dispute
+                    ? statusLabels[dispute.disputeStatus]
+                    : "Không có"}
                 </p>
               </div>
             </div>
@@ -422,7 +396,7 @@ const ResolveDisputeDialog = ({
                       className="rounded-md bg-muted/40 p-2"
                     >
                       <p className="font-medium text-foreground">
-                        {message.senderName ?? `Người dùng #${message.senderId}`}
+                        {message.senderName ?? "Người dùng"}
                         <span className="ml-2 font-normal text-muted-foreground">
                           {formatDateTime(message.sendAt)}
                         </span>
@@ -715,33 +689,10 @@ function AdminDisputesDashboard() {
                     >
                       <td className="px-4 py-5">
                         <div className="break-words font-semibold">
-                          #{dispute.disputeId} - {dispute.projectTitle}
+                          {dispute.projectTitle}
                         </div>
                         <div className="mt-1 text-xs text-muted-foreground">
-                          Dự án #{dispute.projectId}
-                          {dispute.deliverableId
-                            ? ` | Bản bàn giao #${dispute.deliverableId}`
-                            : ""}
-                        </div>
-                        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-                          {dispute.disputedStepTitle ||
-                          dispute.project?.currentStepTitle ? (
-                            <Badge
-                              variant="outline"
-                              className="max-w-full border-orange-200 bg-orange-50 text-orange-700 whitespace-normal"
-                            >
-                              <span className="break-words">
-                                Đang tranh chấp:{" "}
-                                {dispute.disputedStepTitle ??
-                                  dispute.project?.currentStepTitle}
-                              </span>
-                            </Badge>
-                          ) : null}
-                          {dispute.project?.milestoneStatus ? (
-                            <Badge variant="secondary">
-                              {formatProjectStatus(dispute.project.milestoneStatus)}
-                            </Badge>
-                          ) : null}
+                          Yêu cầu xử lý tranh chấp dự án
                         </div>
                         {dispute.deliverables?.length ? (
                           <div className="mt-2 flex items-center gap-1 text-xs text-muted-foreground">
@@ -765,12 +716,6 @@ function AdminDisputesDashboard() {
                         {dispute.evidence ? (
                           <p className="mt-2 line-clamp-2 break-words text-xs text-muted-foreground">
                             Bằng chứng: {richTextToPlainText(dispute.evidence)}
-                          </p>
-                        ) : null}
-                        {dispute.projectOutcome === "PENDING_ADMIN_REVIEW" ? (
-                          <p className="mt-2 flex items-start gap-1 text-xs font-medium text-amber-700">
-                            <AlertTriangle className="size-3.5" />
-                            Dự án tạm dừng để quản trị viên xem xét
                           </p>
                         ) : null}
                       </td>
@@ -800,16 +745,6 @@ function AdminDisputesDashboard() {
                         >
                           {statusLabels[dispute.disputeStatus]}
                         </Badge>
-                        {dispute.disputeDecision ? (
-                          <div className="mt-2 text-xs text-muted-foreground">
-                            {decisionLabels[dispute.disputeDecision]}
-                          </div>
-                        ) : null}
-                        {dispute.projectOutcome ? (
-                          <div className="mt-1 text-xs text-muted-foreground">
-                            Kết quả: {dispute.projectOutcome}
-                          </div>
-                        ) : null}
                       </td>
                       <td className="px-4 py-5 text-muted-foreground">
                         {formatDateTime(dispute.createdAt)}

@@ -7,13 +7,13 @@ import {
   formatMoney,
 } from "@/components/projects/workspace/workspaceHelpers";
 import type { ProjectCard } from "@/types/project.type";
+import { normalizeTimelineLabel } from "@/utils/timeline";
 
 type ProjectSummaryCardProps = {
   project: ProjectCard | null;
-  projectId: number;
 };
 
-const ProjectSummaryCard = ({ project, projectId }: ProjectSummaryCardProps) => (
+const ProjectSummaryCard = ({ project }: ProjectSummaryCardProps) => (
   <Card className="border-border bg-card shadow-sm">
     <CardHeader className="border-b">
       <CardTitle className="flex items-center gap-2 text-base">
@@ -22,12 +22,14 @@ const ProjectSummaryCard = ({ project, projectId }: ProjectSummaryCardProps) => 
       </CardTitle>
     </CardHeader>
     <CardContent className="space-y-4">
-      <InfoRow label="Mã dự án" value={`#${projectId}`} />
       <InfoRow label="Khách hàng" value={project?.clientName ?? project?.companyName} />
       <InfoRow label="Chuyên gia" value={project?.expertName} />
       <InfoRow label="Ngân sách" value={formatMoney(project?.budget)} />
       <InfoRow label="Hạn hoàn thành" value={formatDate(project?.deadlineAt)} />
-      <InfoRow label="Thời gian" value={project?.timeline} />
+      <InfoRow
+        label="Thời gian"
+        value={normalizeTimelineLabel(project?.timeline)}
+      />
     </CardContent>
   </Card>
 );

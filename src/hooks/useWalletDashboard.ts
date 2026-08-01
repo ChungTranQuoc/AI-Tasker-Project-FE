@@ -24,16 +24,24 @@ export const useWalletDashboard = () => {
   const walletQuery = useQuery({
     queryKey: walletQueryKeys.myWallet,
     queryFn: paymentApi.getMyWallet,
+    refetchInterval: 10_000,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: true,
   });
 
   const transactionsQuery = useQuery({
     queryKey: walletQueryKeys.transactions,
     queryFn: paymentApi.getMyTransactions,
+    refetchInterval: 10_000,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: true,
   });
 
   const bankAccountQuery = useQuery({
     queryKey: walletQueryKeys.bankAccount,
     queryFn: paymentApi.getMyBankAccount,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: true,
   });
 
   const integrateBankAccountMutation = useMutation<

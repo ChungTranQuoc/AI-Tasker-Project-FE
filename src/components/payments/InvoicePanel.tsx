@@ -127,7 +127,7 @@ const InvoiceAmountRow = ({
 };
 
 const InvoicePanel = ({ className, invoice, title = "Hóa đơn" }: InvoicePanelProps) => {
-  const code = invoice.invoiceCode || `#${invoice.invoiceId}`;
+  const code = invoice.invoiceCode || "Hóa đơn";
   const paidAt = formatInvoiceDate(invoice.paidAt);
   const issuedAt = formatInvoiceDate(invoice.createdAt ?? invoice.createAt);
   const currency = invoice.currency || "VND";

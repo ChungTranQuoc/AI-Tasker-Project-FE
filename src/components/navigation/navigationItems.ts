@@ -3,6 +3,7 @@
   FolderOpen,
   LayoutDashboard,
   FileSearch,
+  History,
   ListChecks,
   MessageSquare,
   Newspaper,
@@ -102,6 +103,10 @@ export const adminNavigationItems: NavigationItem[] = [
     title: "Yêu cầu rút tiền",
     url: adminPath(ROUTES.ADMIN_WITHDRAWAL_REQUESTS),
     icon: ReceiptText,
+  },{
+    title: "Lịch sử giao dịch",
+    url: adminPath(ROUTES.ADMIN_TRANSACTIONS),
+    icon: History,
   },{
     title: "Tranh chấp",
     url: adminPath(ROUTES.ADMIN_DISPUTES),

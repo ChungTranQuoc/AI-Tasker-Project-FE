@@ -47,7 +47,7 @@ function RecentAccountsTable({
               <div className="min-w-0">
                 <div className="break-words font-medium">{displayName}</div>
                 <div className="break-words text-xs text-muted-foreground">
-                  @{account.username || "no-username"}
+                  {account.username ? `@${account.username}` : "Chưa có tên đăng nhập"}
                 </div>
               </div>
             </div>

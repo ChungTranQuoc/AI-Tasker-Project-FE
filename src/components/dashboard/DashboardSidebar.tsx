@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { HelpCircle, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useSelector } from "react-redux";
 import { NavLink, useLocation } from "react-router-dom";
 
@@ -232,7 +232,7 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
 
         <SidebarFooter
           className="
-            gap-2 p-3
+            gap-2 px-2 pb-6 pt-3
             group-data-[collapsible=icon]:items-center
             group-data-[collapsible=icon]:px-2
             group-data-[collapsible=icon]:py-3
@@ -262,22 +262,6 @@ function DashboardSidebar({ role }: DashboardSidebarProps) {
               </NavLink>
             </Button>
           ) : null}
-
-          <Button
-            type="button"
-            variant="ghost"
-            className="
-              h-11 w-full justify-start gap-2 rounded-md px-3 text-sidebar-foreground/75
-              hover:bg-sidebar-accent hover:text-sidebar-accent-foreground
-              group-data-[collapsible=icon]:h-10 group-data-[collapsible=icon]:w-10
-              group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0
-            "
-          >
-            <HelpCircle className="size-4 group-data-[collapsible=icon]:size-5" />
-            <span className="group-data-[collapsible=icon]:hidden">
-              Trung tâm trợ giúp
-            </span>
-          </Button>
         </SidebarFooter>
 
         <SidebarRail />

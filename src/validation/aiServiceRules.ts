@@ -5,6 +5,7 @@ const MB = 1024 * 1024;
 
 export const AI_SERVICE_NAME_MAX_LENGTH = 100;
 export const AI_SERVICE_DESCRIPTION_MAX_LENGTH = 2000;
+export const AI_SERVICE_FEE_MIN = 10_000;
 export const AI_SERVICE_FEE_MAX = 1_000_000_000;
 
 const isFile = (value: unknown): value is File =>
@@ -43,7 +44,10 @@ export const serviceDescriptionSchema = z
 export const serviceFeeSchema = z
   .number({ error: "Phí dịch vụ không hợp lệ" })
   .int("Phí dịch vụ phải là số nguyên")
-  .min(1, "Phí dịch vụ phải từ 1 VND")
+  .min(
+    AI_SERVICE_FEE_MIN,
+    "Phí dịch vụ AI phải từ 10.000 VND trở lên",
+  )
   .max(
     AI_SERVICE_FEE_MAX,
     `Phí dịch vụ không được vượt quá ${AI_SERVICE_FEE_MAX.toLocaleString("vi-VN")} VND`,

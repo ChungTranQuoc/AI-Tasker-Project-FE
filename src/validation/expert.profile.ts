@@ -19,15 +19,11 @@ export const expertProfileValidation = z.object({
     .min(5, errorForms.MIN("phần giới thiệu", 5))
     .max(500, errorForms.MAX("phần giới thiệu", 500)),
 
-  category: z
-    .string()
-    .min(2, errorForms.MIN("danh mục", 2))
-    .max(100, errorForms.MAX("danh mục", 100)),
+  categoryId: z.number().int().positive("Vui lòng chọn danh mục"),
 
-  skills: z
-    .string()
-    .min(2, errorForms.MIN("kỹ năng", 2))
-    .max(300, errorForms.MAX("kỹ năng", 300)),
+  skillIds: z
+    .array(z.number().int().positive())
+    .min(1, "Vui lòng chọn ít nhất một kỹ năng"),
 
   yearsOfExperience: z
     .number()

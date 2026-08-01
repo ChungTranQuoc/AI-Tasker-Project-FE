@@ -1,6 +1,6 @@
 import type { TimelineUnit, TimelineValue } from "@/types/timeline.type";
 
-const TIMELINE_LABELS: Record<
+const API_TIMELINE_LABELS: Record<
   TimelineUnit,
   { singular: string; plural: string }
 > = {
@@ -9,16 +9,29 @@ const TIMELINE_LABELS: Record<
   MONTH: { singular: "month", plural: "months" },
 };
 
+const TIMELINE_DISPLAY_LABELS: Record<TimelineUnit, string> = {
+  DAY: "ngày",
+  WEEK: "tuần",
+  MONTH: "tháng",
+};
+
 /**
  * Ghép số lượng và đơn vị thành chuỗi backend application đang sử dụng.
  */
 export function formatTimeline(value: number, unit: TimelineUnit): string {
   const label =
     value === 1
-      ? TIMELINE_LABELS[unit].singular
-      : TIMELINE_LABELS[unit].plural;
+      ? API_TIMELINE_LABELS[unit].singular
+      : API_TIMELINE_LABELS[unit].plural;
 
   return `${value} ${label}`;
+}
+
+export function formatTimelineLabel(
+  value: number,
+  unit: TimelineUnit,
+): string {
+  return `${value} ${TIMELINE_DISPLAY_LABELS[unit]}`;
 }
 
 /**
@@ -62,8 +75,8 @@ export function parseTimeline(
 export function normalizeTimelineLabel(
   timeline: string | null | undefined,
 ): string {
-  if (!timeline?.trim()) return "Not set";
+  if (!timeline?.trim()) return "Chưa thiết lập";
 
   const parsed = parseTimeline(timeline);
-  return formatTimeline(parsed.value, parsed.unit);
+  return formatTimelineLabel(parsed.value, parsed.unit);
 }

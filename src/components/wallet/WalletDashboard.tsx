@@ -56,7 +56,13 @@ function WalletDashboard() {
       <SepayPaymentDialog
         open={Boolean(latestDepositPayment)}
         onOpenChange={(open) => {
-          if (!open) setLatestDepositPayment(null);
+          if (!open) {
+            setLatestDepositPayment(null);
+            void Promise.all([
+              walletQuery.refetch(),
+              transactionsQuery.refetch(),
+            ]);
+          }
         }}
         payment={latestDepositPayment}
         title="Thanh toán nạp ví qua SePay"

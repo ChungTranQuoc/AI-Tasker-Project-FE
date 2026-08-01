@@ -240,7 +240,6 @@ const ProjectWorkspaceDashboard = () => {
     <div className="app-page-shell">
       <ProjectWorkspaceHeader
         project={project}
-        projectId={projectId}
         role={role}
         milestoneStatus={milestone?.status}
         isRefreshing={milestoneQuery.isFetching || deliverablesQuery.isFetching}
@@ -344,7 +343,7 @@ const ProjectWorkspaceDashboard = () => {
             />
           )}
 
-          <ProjectSummaryCard project={project} projectId={projectId} />
+          <ProjectSummaryCard project={project} />
           <EscrowCard project={project} />
         </div>
       </div>

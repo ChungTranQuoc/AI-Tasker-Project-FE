@@ -54,6 +54,7 @@ import AdminUsersPage from "@/pages/AdminUsersPage";
 import AdminDisputesPage from "@/pages/AdminDisputesPage";
 import AdminTaxonomyPage from "@/pages/AdminTaxonomyPage";
 import AdminContentModerationPage from "@/pages/AdminContentModerationPage";
+import AdminTransactionsPage from "@/pages/AdminTransactionsPage";
 import InvoicesPage from "@/pages/InvoicesPage";
 import ReviewCenterPage from "@/pages/ReviewCenterPage";
 import DisputeReportsPage from "@/pages/DisputeReportsPage";
@@ -309,6 +310,10 @@ export const router = createBrowserRouter([
         path: ROUTES.ADMIN_CONTENT_MODERATION,
         element: <AdminContentModerationPage />,
       },
+      {
+        path: ROUTES.ADMIN_TRANSACTIONS,
+        element: <AdminTransactionsPage />,
+      },
     ],
   },
   {
@@ -332,5 +337,4 @@ export const router = createBrowserRouter([
     element: <NotFoundPage />,
   },
 ]);
-
 

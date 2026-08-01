@@ -27,8 +27,6 @@ type PaymentMethodDialogProps = {
   currency?: string | null;
   paymentSubject?: string | null;
   paymentDescription?: string | null;
-  referenceLabel?: string;
-  referenceValue?: string | number | null;
   walletDisabledReason?: string;
   sepayDisabledReason?: string;
   isSubmitting?: boolean;
@@ -54,8 +52,6 @@ function PaymentMethodDialog({
   currency,
   paymentSubject,
   paymentDescription,
-  referenceLabel = "Tham chiếu",
-  referenceValue,
   walletDisabledReason,
   sepayDisabledReason,
   isSubmitting = false,
@@ -114,14 +110,6 @@ function PaymentMethodDialog({
                 {paymentDescription ? (
                   <p className="mt-1 break-words text-sm text-muted-foreground">
                     {paymentDescription}
-                  </p>
-                ) : null}
-                {referenceValue != null && referenceValue !== "" ? (
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    {referenceLabel}:{" "}
-                    <span className="font-semibold text-foreground">
-                      {referenceValue}
-                    </span>
                   </p>
                 ) : null}
               </div>

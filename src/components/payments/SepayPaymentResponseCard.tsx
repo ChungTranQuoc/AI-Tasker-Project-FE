@@ -79,12 +79,6 @@ const SepayPaymentResponseCard = ({
   const amount = formatWalletMoney(payment.amount, currency);
   const expiredAt = formatDateTime(payment.expiredAt);
   const createdAt = formatDateTime(payment.createAt);
-  const referenceText =
-    payment.referenceId != null
-      ? `${formatLabel(payment.paymentReferenceType) ?? "Tham chiếu"} #${
-          payment.referenceId
-        }`
-      : null;
   const metaItems = [
     {
       label: "Phương thức thanh toán",
@@ -105,14 +99,7 @@ const SepayPaymentResponseCard = ({
     <Card className="overflow-hidden border-primary/20 bg-card shadow-sm">
       <CardHeader className="border-b bg-background">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <div className="min-w-0">
-            <CardTitle className="text-xl">{title}</CardTitle>
-            {referenceText ? (
-              <p className="mt-2 text-sm text-muted-foreground">
-                {referenceText}
-              </p>
-            ) : null}
-          </div>
+          <CardTitle className="min-w-0 text-xl">{title}</CardTitle>
           <div className="flex flex-wrap items-center gap-2">
             {expiredAt ? (
               <span className="flex items-center gap-1 text-xs font-semibold text-destructive">

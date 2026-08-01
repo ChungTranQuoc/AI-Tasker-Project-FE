@@ -188,7 +188,7 @@ function CreateJobPost() {
 
   return (
     <div className="mx-auto w-full max-w-4xl px-6 py-10">
-      <div className="mb-8 flex items-start justify-between gap-4">
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
             Tạo bài đăng dự án
@@ -200,6 +200,18 @@ function CreateJobPost() {
               : "Xác định phạm vi và yêu cầu để tìm chuyên gia AI phù hợp."}
           </p>
         </div>
+
+        {canUseAiFromTitle ? (
+          <Button
+            type="button"
+            disabled={aiDraftMutation.isPending}
+            className="shrink-0 self-start gap-2 rounded-md bg-[#FF8A00] font-bold text-white hover:bg-[#F97316]"
+            onClick={handleUseAI}
+          >
+            <Bot className="size-4" />
+            {aiDraftMutation.isPending ? "Đang tạo..." : "Sử dụng AI"}
+          </Button>
+        ) : null}
       </div>
 
       <form
@@ -234,20 +246,6 @@ function CreateJobPost() {
             </Field>
           )}
         />
-
-        {canUseAiFromTitle ? (
-          <div className="mt-4 flex justify-end">
-            <Button
-              type="button"
-              disabled={aiDraftMutation.isPending}
-              className="gap-2 rounded-md bg-[#FF8A00] font-bold text-white hover:bg-[#F97316]"
-              onClick={handleUseAI}
-            >
-              <Bot className="size-4" />
-              {aiDraftMutation.isPending ? "Đang tạo..." : "Sử dụng AI"}
-            </Button>
-          </div>
-        ) : null}
 
         <>
             <Controller

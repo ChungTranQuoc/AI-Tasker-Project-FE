@@ -138,10 +138,7 @@ function MyInvoicesDashboard() {
                   >
                     <td className="px-4 py-5">
                       <div className="font-semibold text-foreground">
-                        {invoice.invoiceCode || `#${invoice.invoiceId}`}
-                      </div>
-                      <div className="mt-1 text-xs text-muted-foreground">
-                        Thanh toán #{invoice.paymentTransactionId ?? "Không có"}
+                        {invoice.invoiceCode || "Hóa đơn"}
                       </div>
                     </td>
                     <td className="px-4 py-5">

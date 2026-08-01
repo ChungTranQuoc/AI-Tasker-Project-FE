@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-const appLogoSrc = "/0dd711c8-8192-40a0-b065-db0e8cd1003a.png";
+const appLogoSrc = "/cb17232b-5f47-4377-9cc2-1df154eb2108.png";
 
 type AppLogoProps = {
   className?: string;

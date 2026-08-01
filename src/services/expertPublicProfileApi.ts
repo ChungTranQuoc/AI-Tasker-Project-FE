@@ -5,7 +5,7 @@ import type { APIResponse } from "@/types/auth";
 export const expertPublicProfileApi = {
   getById: async (expertProfileId: number): Promise<ExpertProfile> => {
     const response = await api.get<APIResponse<ExpertProfile>>(
-      `/expert-profiles/${expertProfileId}`,
+      `/expert-profiles/public/${expertProfileId}`,
     );
 
     return response.data.result;

@@ -87,7 +87,7 @@ const PurchasedServiceDetailDialog = ({
                       Hóa đơn
                     </span>
                     <span className="mt-1 max-w-full truncate text-sm font-semibold text-foreground">
-                      {invoice.invoiceCode || "#" + invoice.invoiceId}
+                      {invoice.invoiceCode || "Hóa đơn"}
                     </span>
                   </Button>
                 )}

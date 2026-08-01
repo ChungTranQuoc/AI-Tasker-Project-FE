@@ -4,15 +4,18 @@ import StatCard from "@/components/dashboard/StatCard";
 import { useMyInvoices } from "@/hooks/useInvoices";
 import useMyJobPosts from "@/hooks/useMyJobPosts";
 import { useMyProjects } from "@/hooks/useMyProjects";
+import { ROUTES } from "@/models/routePath";
 import type { RootState } from "@/redux/store";
 import { Briefcase, FileText, ListChecks, Wallet } from "lucide-react";
 import { useMemo } from "react";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 const formatMoney = (value: number) =>
   `${value.toLocaleString("vi-VN")} VND`;
 
 function ClientDashboard() {
+  const navigate = useNavigate();
   const user = useSelector((state: RootState) => state.currentUser);
   const displayName = user?.fullName || user?.username || "Khách hàng";
   const projectsQuery = useMyProjects("");
@@ -23,30 +26,27 @@ function ClientDashboard() {
   const myJobPosts = jobPosts.data;
 
   const statCards = useMemo(() => {
-    const activeProjects = projects.filter((project) =>
-      ["ACTIVE", "DISPUTED"].includes(
-        String(project.workflowStatus ?? project.projectStatus ?? ""),
-      ),
+    const activeProjects = projects.filter(
+      (project) =>
+        String(project.workflowStatus ?? project.projectStatus ?? "") ===
+        "ACTIVE",
     ).length;
     const proposalCount = myJobPosts.reduce(
       (sum, jobPost) => sum + (jobPost.applicationCount ?? 0),
       0,
     );
-    const waitingClientTasks = projects.filter((project) =>
-      ["WAITING_CLIENT_REVIEW", "REVISION_REQUESTED"].includes(
-        String(project.milestoneStatus ?? ""),
-      ),
+    const waitingClientTasks = projects.filter(
+      (project) => project.milestoneStatus === "WAITING_CLIENT_REVIEW",
     ).length;
-    const totalSpend = invoices.reduce(
-      (sum, invoice) => sum + (invoice.totalAmount ?? 0),
-      0,
-    );
+    const totalSpend = invoices
+      .filter((invoice) => invoice.invoiceStatus === "PAID")
+      .reduce((sum, invoice) => sum + (invoice.totalAmount ?? 0), 0);
 
     return [
       { title: "Dự án đang hoạt động", value: String(activeProjects), icon: Briefcase },
       { title: "Đề xuất", value: String(proposalCount), icon: FileText },
       {
-        title: "Công việc đang thực hiện",
+        title: "Chờ bạn duyệt",
         value: String(waitingClientTasks),
         icon: ListChecks,
       },
@@ -70,6 +70,9 @@ function ClientDashboard() {
         <ClientRecentProjects
           projects={projects}
           isLoading={projectsQuery.isLoading}
+          onViewAll={() =>
+            navigate(`${ROUTES.CLIENT_PAGE}/${ROUTES.PROJECTS_DASHBOARD}`)
+          }
         />
 
         <ClientRecentProposals

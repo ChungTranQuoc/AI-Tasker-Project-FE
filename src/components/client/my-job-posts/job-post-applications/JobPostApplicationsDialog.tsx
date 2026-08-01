@@ -336,8 +336,6 @@ function JobPostApplicationsDialog({
         amount={paymentApplication?.proposal?.priceToUnlock}
         paymentSubject={paymentApplication?.proposal?.title ?? jobPost.title}
         paymentDescription={paymentApplication?.expertName ?? undefined}
-        referenceLabel="Đề xuất"
-        referenceValue={paymentApplication?.proposal?.proposalId}
         isSubmitting={unlockMutation.isPending || sepayUnlockMutation.isPending}
         onConfirm={handlePaymentMethod}
       />

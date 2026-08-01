@@ -1,6 +1,8 @@
 import api from "@/configs/api";
 import type { APIResponse } from "@/types/auth";
 import type {
+    AdminTransactionsPage,
+    AdminTransactionsRequest,
     BankAccountOtpVerifyRequest,
     PaymentTransactionResponse,
     ProjectPaymentResponse,
@@ -49,6 +51,12 @@ export const paymentApi = {
     return response.data.result;
   },
 
+  cancelSepayPayment: async (paymentCode: string): Promise<void> => {
+    await api.post(
+      `/payments/sepay/${encodeURIComponent(paymentCode)}/cancel`,
+    );
+  },
+
   getMyWallet: async (): Promise<UserWalletResponse> => {
     const response = await api.get<APIResponse<UserWalletResponse>>(
       "/wallet/my",
@@ -68,6 +76,16 @@ export const paymentApi = {
       "/wallet/transactions/my",
     );
     return response.data.result ?? [];
+  },
+
+  getAdminTransactions: async (
+    request: AdminTransactionsRequest,
+  ): Promise<AdminTransactionsPage> => {
+    const response = await api.get<APIResponse<AdminTransactionsPage>>(
+      "/wallet/admin/transactions",
+      { params: request },
+    );
+    return response.data.result;
   },
 
   getMyBankAccount: async (): Promise<UserBankAccountResponse | null> => {

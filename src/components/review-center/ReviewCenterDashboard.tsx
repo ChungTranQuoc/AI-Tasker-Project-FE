@@ -148,7 +148,7 @@ function AIServicesReviewList({
                 <div className="space-y-1 text-xs text-muted-foreground">
                   <p>Ngày gửi: {formatDate(service.submittedAt)}</p>
                   <p>Ngày duyệt: {formatDate(service.reviewedAt)}</p>
-                  <p>Lượt duyệt #{service.reviewCount ?? 1}</p>
+                  <p>Lượt duyệt: {service.reviewCount ?? 1}</p>
                 </div>
                 <div className="grid gap-2">
                   <Button

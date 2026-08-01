@@ -264,8 +264,6 @@ function AIServiceDetailActions({
         currency={service.currency}
         paymentSubject={service.serviceName}
         paymentDescription={summary}
-        referenceLabel="Dịch vụ"
-        referenceValue={service.serviceId}
         isSubmitting={purchaseMutation.isPending || sepayPurchaseMutation.isPending}
         onConfirm={handlePaymentMethod}
       />
