@@ -23,6 +23,7 @@ import type {
   ForgotPasswordRequest,
   ResetPasswordRequest,
 } from "@/types/auth";
+import { normalizeOtp, OTP_LENGTH } from "@/utils/otp";
 
 type ForgotPasswordDialogProps = {
   open: boolean;
@@ -94,16 +95,20 @@ function ForgotPasswordDialog({
   const handleResetSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmedEmail = email.trim();
-    const trimmedOtp = otp.trim();
+    const normalizedOtp = normalizeOtp(otp);
 
-    if (!trimmedEmail || !trimmedOtp || newPassword.length < 8) {
-      toast.error("Nhập email, mã OTP và mật khẩu có ít nhất 8 ký tự");
+    if (
+      !trimmedEmail ||
+      normalizedOtp.length !== OTP_LENGTH ||
+      newPassword.length < 8
+    ) {
+      toast.error("Nhập email, mã OTP gồm 6 số và mật khẩu có ít nhất 8 ký tự");
       return;
     }
 
     resetPasswordMutation.mutate({
       email: trimmedEmail,
-      otp: trimmedOtp,
+      otp: normalizedOtp,
       newPassword,
     });
   };
@@ -160,10 +165,12 @@ function ForgotPasswordDialog({
               <Input
                 value={otp}
                 inputMode="numeric"
-                maxLength={6}
+                autoComplete="one-time-code"
+                pattern="[0-9]*"
+                maxLength={OTP_LENGTH}
                 placeholder="123456"
                 disabled={isSubmitting}
-                onChange={(event) => setOtp(event.target.value)}
+                onChange={(event) => setOtp(normalizeOtp(event.target.value))}
               />
             </Field>
             <Field>

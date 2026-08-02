@@ -17,6 +17,7 @@ import type {
   UserBankAccountRequest,
   UserBankAccountResponse,
 } from "@/types/payment.type";
+import { normalizeOtp, OTP_LENGTH } from "@/utils/otp";
 
 type BankAccountDialogProps = {
   account?: UserBankAccountResponse | null;
@@ -57,7 +58,10 @@ const BankAccountDialog = ({
   const handleVerifyOtp = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    await onVerifyOtp(otp.trim());
+    const normalizedOtp = normalizeOtp(otp);
+    if (normalizedOtp.length !== OTP_LENGTH) return;
+
+    await onVerifyOtp(normalizedOtp);
   };
 
   return (
@@ -158,10 +162,12 @@ const BankAccountDialog = ({
                 id="wallet-bank-otp"
                 value={otp}
                 inputMode="numeric"
-                maxLength={6}
+                autoComplete="one-time-code"
+                pattern="[0-9]*"
+                maxLength={OTP_LENGTH}
                 placeholder="123456"
                 className="h-12 text-center text-xl font-bold tracking-[0.35em]"
-                onChange={(event) => setOtp(event.target.value)}
+                onChange={(event) => setOtp(normalizeOtp(event.target.value))}
               />
             </div>
 
@@ -174,7 +180,10 @@ const BankAccountDialog = ({
               >
                 Quay lại
               </Button>
-              <Button type="submit" disabled={isSubmitting || otp.length < 6}>
+              <Button
+                type="submit"
+                disabled={isSubmitting || otp.length !== OTP_LENGTH}
+              >
                 {isSubmitting ? <Spinner /> : null}
                 Xác nhận tài khoản
               </Button>
